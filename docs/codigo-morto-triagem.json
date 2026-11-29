@@ -1,0 +1,214 @@
+{
+  "total": 25,
+  "resumo": {
+    "sem_referencia": 25
+  },
+  "itens": [
+    {
+      "tipo": "export_sem_uso",
+      "nome": "ALL_SCOPES",
+      "arquivo": "mcp/dz23-subagents-universal-mcp/src/auth.js",
+      "classe": "sem_referencia",
+      "em_teste": 0,
+      "em_doc": 0
+    },
+    {
+      "tipo": "export_sem_uso",
+      "nome": "readSecretFile",
+      "arquivo": "mcp/dz23-subagents-universal-mcp/src/auth.js",
+      "classe": "sem_referencia",
+      "em_teste": 0,
+      "em_doc": 0
+    },
+    {
+      "tipo": "export_sem_uso",
+      "nome": "permissionWarning",
+      "arquivo": "mcp/dz23-subagents-universal-mcp/src/auth.js",
+      "classe": "sem_referencia",
+      "em_teste": 0,
+      "em_doc": 0
+    },
+    {
+      "tipo": "export_sem_uso",
+      "nome": "intEnv",
+      "arquivo": "mcp/dz23-subagents-universal-mcp/src/config.js",
+      "classe": "sem_referencia",
+      "em_teste": 0,
+      "em_doc": 0
+    },
+    {
+      "tipo": "export_sem_uso",
+      "nome": "jaccard",
+      "arquivo": "mcp/dz23-subagents-universal-mcp/src/consensus.js",
+      "classe": "sem_referencia",
+      "em_teste": 0,
+      "em_doc": 0
+    },
+    {
+      "tipo": "export_sem_uso",
+      "nome": "divergentTerms",
+      "arquivo": "mcp/dz23-subagents-universal-mcp/src/consensus.js",
+      "classe": "sem_referencia",
+      "em_teste": 0,
+      "em_doc": 0
+    },
+    {
+      "tipo": "export_sem_uso",
+      "nome": "reversedComparison",
+      "arquivo": "mcp/dz23-subagents-universal-mcp/src/consensus.js",
+      "classe": "sem_referencia",
+      "em_teste": 0,
+      "em_doc": 0
+    },
+    {
+      "tipo": "export_sem_uso",
+      "nome": "activeLease",
+      "arquivo": "mcp/dz23-subagents-universal-mcp/src/coordination.js",
+      "classe": "sem_referencia",
+      "em_teste": 0,
+      "em_doc": 0
+    },
+    {
+      "tipo": "export_sem_uso",
+      "nome": "dashboardData",
+      "arquivo": "mcp/dz23-subagents-universal-mcp/src/dashboard.js",
+      "classe": "sem_referencia",
+      "em_teste": 0,
+      "em_doc": 0
+    },
+    {
+      "tipo": "export_sem_uso",
+      "nome": "atomicWrite",
+      "arquivo": "mcp/dz23-subagents-universal-mcp/src/fsutil.js",
+      "classe": "sem_referencia",
+      "em_teste": 0,
+      "em_doc": 0
+    },
+    {
+      "tipo": "export_sem_uso",
+      "nome": "OWNER_FILE",
+      "arquivo": "mcp/dz23-subagents-universal-mcp/src/locks.js",
+      "classe": "sem_referencia",
+      "em_teste": 0,
+      "em_doc": 0
+    },
+    {
+      "tipo": "export_sem_uso",
+      "nome": "processAlive",
+      "arquivo": "mcp/dz23-subagents-universal-mcp/src/locks.js",
+      "classe": "sem_referencia",
+      "em_teste": 0,
+      "em_doc": 0
+    },
+    {
+      "tipo": "export_sem_uso",
+      "nome": "PROMPTS",
+      "arquivo": "mcp/dz23-subagents-universal-mcp/src/mcp-resources.js",
+      "classe": "sem_referencia",
+      "em_teste": 0,
+      "em_doc": 0
+    },
+    {
+      "tipo": "export_sem_uso",
+      "nome": "DEFAULT_MAX_LIST_ITEMS",
+      "arquivo": "mcp/dz23-subagents-universal-mcp/src/memory.js",
+      "classe": "sem_referencia",
+      "em_teste": 0,
+      "em_doc": 0
+    },
+    {
+      "tipo": "export_sem_uso",
+      "nome": "mergeCheckpointFields",
+      "arquivo": "mcp/dz23-subagents-universal-mcp/src/memory.js",
+      "classe": "sem_referencia",
+      "em_teste": 0,
+      "em_doc": 0
+    },
+    {
+      "tipo": "export_sem_uso",
+      "nome": "failureSummary",
+      "arquivo": "mcp/dz23-subagents-universal-mcp/src/orchestration.js",
+      "classe": "sem_referencia",
+      "em_teste": 0,
+      "em_doc": 0
+    },
+    {
+      "tipo": "export_sem_uso",
+      "nome": "inlineOutputs",
+      "arquivo": "mcp/dz23-subagents-universal-mcp/src/orchestration.js",
+      "classe": "sem_referencia",
+      "em_teste": 0,
+      "em_doc": 0
+    },
+    {
+      "tipo": "export_sem_uso",
+      "nome": "roleInstruction",
+      "arquivo": "mcp/dz23-subagents-universal-mcp/src/prompts.js",
+      "classe": "sem_referencia",
+      "em_teste": 0,
+      "em_doc": 0
+    },
+    {
+      "tipo": "export_sem_uso",
+      "nome": "callAnthropic",
+      "arquivo": "mcp/dz23-subagents-universal-mcp/src/providers.js",
+      "classe": "sem_referencia",
+      "em_teste": 0,
+      "em_doc": 0
+    },
+    {
+      "tipo": "export_sem_uso",
+      "nome": "isSensitiveKey",
+      "arquivo": "mcp/dz23-subagents-universal-mcp/src/redact.js",
+      "classe": "sem_referencia",
+      "em_teste": 0,
+      "em_doc": 0
+    },
+    {
+      "tipo": "export_sem_uso",
+      "nome": "redactString",
+      "arquivo": "mcp/dz23-subagents-universal-mcp/src/redact.js",
+      "classe": "sem_referencia",
+      "em_teste": 0,
+      "em_doc": 0
+    },
+    {
+      "tipo": "export_sem_uso",
+      "nome": "distinctCount",
+      "arquivo": "mcp/dz23-subagents-universal-mcp/src/routing.js",
+      "classe": "sem_referencia",
+      "em_teste": 0,
+      "em_doc": 0
+    },
+    {
+      "tipo": "export_sem_uso",
+      "nome": "ACOES_SENSIVEIS",
+      "arquivo": "mcp/dz23-subagents-universal-mcp/src/scope-guard.js",
+      "classe": "sem_referencia",
+      "em_teste": 0,
+      "em_doc": 0
+    },
+    {
+      "tipo": "export_sem_uso",
+      "nome": "isDeclaredFree",
+      "arquivo": "mcp/dz23-subagents-universal-mcp/src/targets.js",
+      "classe": "sem_referencia",
+      "em_teste": 0,
+      "em_doc": 0
+    },
+    {
+      "tipo": "export_sem_uso",
+      "nome": "DEFAULT_TOOL_LIMITS",
+      "arquivo": "mcp/dz23-subagents-universal-mcp/src/tools.js",
+      "classe": "sem_referencia",
+      "em_teste": 0,
+      "em_doc": 0
+    }
+  ],
+  "criterio": "export só é código morto se não tem consumidor em teste nem em documentação; sem_referencia é candidato, não ordem de remoção",
+  "decisao": {
+    "resumo": "25 exports sem consumidor em teste, documentação ou dentro do pacote. Não são removidos agora: o pacote publica src/ inteiro e a remoção quebraria consumidor externo sem bump de versão.",
+    "acao": "registrado como superfície exportada sem consumidor declarado; remoção fica para mudança versionada",
+    "por_que_nao_removi": "remover 25 símbolos de um pacote publicado é breaking change, e o mandato manda preservar funcionalidade existente"
+  }
+}

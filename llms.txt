@@ -1,0 +1,56 @@
+# dz23-arsenal
+
+> 20 skills (12 próprias + 8 incorporadas), 2 MCPs e 1 bundle de 88 agentes para engenharia de software com agentes de IA. Quality gate com 128 checks offline.
+
+## Comece por aqui
+
+- [README](https://github.com/LMPrado-DZ23/dz23-arsenal/blob/main/README.md): visão geral, quick start e catálogo
+- [AGENTS.md](https://github.com/LMPrado-DZ23/dz23-arsenal/blob/main/AGENTS.md): mapa para agentes, regras de segurança e política de evidência
+- [INSTALL.md](https://github.com/LMPrado-DZ23/dz23-arsenal/blob/main/INSTALL.md): doctor, plano, consentimento, apply, verify, rollback
+- [DEPENDENCIES.md](https://github.com/LMPrado-DZ23/dz23-arsenal/blob/main/DEPENDENCIES.md): dependências por capacidade e como verificar
+- [LIMITATIONS.md](https://github.com/LMPrado-DZ23/dz23-arsenal/blob/main/LIMITATIONS.md): o que não está provado
+- [inventario-publico.json](https://github.com/LMPrado-DZ23/dz23-arsenal/blob/main/docs/inventario-publico.json): números medidos do disco
+
+## Skills
+
+- [dz23-autonomous-improvement-ultimate](https://github.com/LMPrado-DZ23/dz23-arsenal/blob/main/skills/dz23-autonomous-improvement-ultimate/SKILL.md): Orquestra objetivos /goal em ciclos autônomos e verificáveis de auditoria, diagnóstico de causa raiz, implementação, testes, revisão adversarial, corr
+- [dz23-backend-data-architect](https://github.com/LMPrado-DZ23/dz23-arsenal/blob/main/skills/dz23-backend-data-architect/SKILL.md): Skill de engenharia de backend, banco de dados, contratos de API, migrações seguras, multi-tenancy, segurança de aplicação e observabilidade. Ative ao
+- [dz23-codebase-cartographer](https://github.com/LMPrado-DZ23/dz23-arsenal/blob/main/skills/dz23-codebase-cartographer/SKILL.md): Engenharia de contexto e mapeamento de codebase: transforma um repositório desconhecido em mapa verificável antes de qualquer mudança — topologia, ent
+- [dz23-devops-cloud-deployer](https://github.com/LMPrado-DZ23/dz23-arsenal/blob/main/skills/dz23-devops-cloud-deployer/SKILL.md): DevSecOps, containers e deploy autônomo com evidência: imagem mínima e reproduzível, pipeline com gates, configuração e segredos por ambiente, identid
+- [dz23-e2e-browser-verifier](https://github.com/LMPrado-DZ23/dz23-arsenal/blob/main/skills/dz23-e2e-browser-verifier/SKILL.md): Automação de testes E2E com browser real (Playwright + cross-browser). Verifica fluxos críticos de UI, captura evidências (screenshot, vídeo, trace, n
+- [dz23-penteste](https://github.com/LMPrado-DZ23/dz23-arsenal/blob/main/skills/dz23-penteste/SKILL.md): - Governança e triagem de avaliações de segurança autorizadas com seleção dos motores PentAGI, ARTEX, RAPTOR e REA; valida escopo, aprovações e evidên
+- [dz23-performance-scalability-engine](https://github.com/LMPrado-DZ23/dz23-arsenal/blob/main/skills/dz23-performance-scalability-engine/SKILL.md): Plano cirúrgico de otimização de performance e escalabilidade em 4 camadas — Frontend/Interface (UX e renderização), Comunicação/Rede (APIs e fluxos),
+- [dz23-postgres-prod-preflight](https://github.com/LMPrado-DZ23/dz23-arsenal/blob/main/skills/dz23-postgres-prod-preflight/SKILL.md): - Auditoria de pré-produção para Postgres e Supabase: 10 gates de segurança e integridade que a IA costuma deixar passar (RLS sem FORCE, statement_tim
+- [dz23-project-governance](https://github.com/LMPrado-DZ23/dz23-arsenal/blob/main/skills/dz23-project-governance/SKILL.md): Govern L1-L3 project work with a decision gate, evidence-based planning, architecture, execution, verification, and a panel derived from the canonical
+- [dz23-reverse-engineer-anything](https://github.com/LMPrado-DZ23/dz23-arsenal/blob/main/skills/dz23-reverse-engineer-anything/SKILL.md): Engenharia reversa de binários nativos e firmware com motor próprio em Python puro (zero dependências, offline): parser de U-Boot uImage com CRC, tabe
+- [dz23-spec-to-system-engine](https://github.com/LMPrado-DZ23/dz23-arsenal/blob/main/skills/dz23-spec-to-system-engine/SKILL.md): Transforma pedido, ideia ou documento em especificação executável e plano de construção: requisitos verificáveis, critério de aceite, decomposição em 
+- [dz23-ultimate-pro-max](https://github.com/LMPrado-DZ23/dz23-arsenal/blob/main/skills/dz23-ultimate-pro-max/SKILL.md): Skill de direção de arte premium, UX, frontend, arquitetura de interface, segurança, acessibilidade, performance, QA visual e entrega verificável para
+- [prune-tests](https://github.com/LMPrado-DZ23/dz23-arsenal/blob/main/skills/prune-tests/SKILL.md): Poda todo teste que não guarda comportamento. Uma suíte cheia de testes que não falham numa regressão (ou que falham sem regressão) custa manutenção e
+- [replica-brand](https://github.com/LMPrado-DZ23/dz23-arsenal/blob/main/skills/replica-brand/SKILL.md): Nomeia e rebranda um clone de app para ser o do próprio usuário: candidatos a nome com as checagens de trademark, domínio, loja e handle a rodar; uma 
+- [replica-diff](https://github.com/LMPrado-DZ23/dz23-arsenal/blob/main/skills/replica-diff/SKILL.md): Compara um clone contra o app original: um score de paridade de features a partir da matriz (pesado por must/should/could) com a lista do que falta em
+- [replica-entrepreneur](https://github.com/LMPrado-DZ23/dz23-arsenal/blob/main/skills/replica-entrepreneur/SKILL.md): Pesquisa o app que está sendo clonado e lê o que os usuários reais dizem em avaliações públicas (App Store, Google Play, G2, Capterra, Trustpilot, Red
+- [replica-launch](https://github.com/LMPrado-DZ23/dz23-arsenal/blob/main/skills/replica-launch/SKILL.md): Escreve o lançamento de um clone: a landing page construída sobre o ângulo de posicionamento, o preço fixado contra o preço público do original e as r
+- [replica-recon](https://github.com/LMPrado-DZ23/dz23-arsenal/blob/main/skills/replica-recon/SKILL.md): Engenharia reversa black-box de um app em um mapa de recon: inventário de telas, fluxos de usuário, lista de componentes, modelo de dados inferido e m
+- [untangle-codebase](https://github.com/LMPrado-DZ23/dz23-arsenal/blob/main/skills/untangle-codebase/SKILL.md): Desembaraça um codebase inteiro num passe só, para que agentes que trabalham nele leiam menos por mudança, quebrem menos sem perceber e depurem mais r
+- [web-design-guidelines](https://github.com/LMPrado-DZ23/dz23-arsenal/blob/main/skills/web-design-guidelines/SKILL.md): Revisa código de UI contra as Web Interface Guidelines (104 regras em 17 categorias: acessibilidade, foco, formulários, animação, tipografia, performa
+
+## Núcleo e bundle
+
+- [MCP dz23-subagents](https://github.com/LMPrado-DZ23/dz23-arsenal/blob/main/mcp/dz23-subagents-universal-mcp/README.md): orquestração com DAG, deadline, retry e memória
+- [MCP pentagi](https://github.com/LMPrado-DZ23/dz23-arsenal/blob/main/mcp/pentagi-mcp/README.md): integração PentAGI (não é instalação padrão)
+- [Bundle dz23-dsh-agency](https://github.com/LMPrado-DZ23/dz23-arsenal/blob/main/bundle/dz23-dsh-agency/README.md): 88 perfis de especialistas
+
+## Prompts
+
+- [BASE MASTER v3](https://github.com/LMPrado-DZ23/dz23-arsenal/blob/main/prompts/BASE_MASTER_v3.md): prompt universal de engenharia (hash em .meta.json)
+
+## Verificação
+
+- [Quality gate](https://github.com/LMPrado-DZ23/dz23-arsenal/blob/main/scripts/quality-gate.py): 128 checks, offline
+- [Doctor](https://github.com/LMPrado-DZ23/dz23-arsenal/blob/main/scripts/dz23-doctor.py): diagnóstico somente leitura
+- [Certificação](https://github.com/LMPrado-DZ23/dz23-arsenal/blob/main/docs/CERTIFICATION-REPORT.md): nota e lacunas por requisito
+- [Homologação individual](https://github.com/LMPrado-DZ23/dz23-arsenal/blob/main/docs/HOMOLOGACAO-INDIVIDUAL.md): skills, ferramentas, núcleo, fontes
+
+## Nota de formato
+
+`llms.txt` é convenção de comunidade; não há garantia de que todo harness o leia. Descoberta local de skills usa `SKILL.md`; instruções para agentes usam `AGENTS.md`.

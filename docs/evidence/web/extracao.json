@@ -1,0 +1,47 @@
+{
+  "itens": [
+    {
+      "id": "skill-penteste",
+      "titulo": "dz23-penteste",
+      "origem": "pagina-1.html#skill-penteste",
+      "proveniencia": {
+        "url": "http://127.0.0.1:61593/pagina-1.html",
+        "coletado_em": "2026-11-29T04:16:43+00:00"
+      }
+    },
+    {
+      "id": "skill-governanca",
+      "titulo": "dz23-project-governance",
+      "origem": "pagina-1.html#skill-governanca",
+      "proveniencia": {
+        "url": "http://127.0.0.1:61593/pagina-1.html",
+        "coletado_em": "2026-11-29T04:16:43+00:00"
+      }
+    },
+    {
+      "id": "skill-cartographer",
+      "titulo": "dz23-codebase-cartographer",
+      "origem": "pagina-2.html#skill-cartographer",
+      "proveniencia": {
+        "url": "http://127.0.0.1:61593/pagina-2.html",
+        "coletado_em": "2026-11-29T04:16:43+00:00"
+      }
+    }
+  ],
+  "repetidos": [
+    {
+      "id": "skill-governanca",
+      "origem_repetida": "pagina-2.html#skill-governanca"
+    }
+  ],
+  "paginas": [
+    {
+      "pagina": "pagina-1.html",
+      "itens": 2
+    },
+    {
+      "pagina": "pagina-2.html",
+      "itens": 2
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "missao": "checker de código morto não pode confundir import() dinâmico com dependência não usada",
+  "requisito": "dependência carregada por import() dinâmico conta como uso",
+  "defeito": "scripts/checa-codigo-morto.py acusava 'undici' como dependência não usada; pentagi-mcp usa await import('undici') em index.js:42 e selftest.js:50",
+  "ciclo": [
+    {
+      "fase": "vermelho",
+      "comando": "checa-codigo-morto.py --autoteste",
+      "resultado": "FALHA: fixture limpa gerou falso positivo"
+    },
+    {
+      "fase": "correcao",
+      "arquivo": "scripts/checa-codigo-morto.py",
+      "mudanca": "regex passa a incluir import( além de from/require("
+    },
+    {
+      "fase": "verde",
+      "comando": "checa-codigo-morto.py --autoteste",
+      "resultado": "OK"
+    },
+    {
+      "fase": "efeito real",
+      "antes": 26,
+      "depois": 25,
+      "removido": "dependencia undici (falso positivo)"
+    }
+  ],
+  "revisao_do_diff": {
+    "ferramenta": "scripts/revisa-diff.py",
+    "achados": []
+  },
+  "veredito": "PASS",
+  "entrega": "commit com correção + teste que reproduz o defeito"
+}

@@ -2,9 +2,9 @@
   "schema": 2,
   "generated_by": "scripts/build-manifest.py",
   "counts": {
-    "skills": 18,
-    "external": 16,
-    "prompts": 1,
+    "skills": 20,
+    "external": 20,
+    "prompts": 10,
     "mcp": 2,
     "bundle": 1
   },
@@ -14,7 +14,7 @@
       "version": "2.2.0",
       "description": "Orquestra objetivos /goal em ciclos autônomos e verificáveis de auditoria, diagnóstico de causa raiz, implementação, testes, revisão adversarial, correção e reteste. Usar em desenvolvimento, depuração, refatoração, QA e melhorias contínuas; combinar com dz23-ultimate-pro-max em interfaces.",
       "user_invocable": true,
-      "files": 21,
+      "files": 22,
       "references": 5,
       "templates": 2,
       "scripts": 4,
@@ -26,24 +26,24 @@
       "version": "1.1.2",
       "description": "Skill de engenharia de backend, banco de dados, contratos de API, migrações seguras, multi-tenancy, segurança de aplicação e observabilidade. Ative ao criar, revisar, refatorar ou depurar serviços, endpoints, schemas, migrações, integrações e pipelines de dados.",
       "user_invocable": true,
-      "files": 32,
+      "files": 33,
       "references": 11,
       "templates": 2,
       "scripts": 4,
       "evals": 12,
-      "sha256_skill_md": "f32d2d95f7faaa8911e4f129a4a8dd3eb2273701c38d22a67b4a3e8268677c0b"
+      "sha256_skill_md": "a8f15b0932e5e0b26c6d79998801d13dad57f9b9f492083ffd7ee17d2fe15cfd"
     },
     {
       "name": "dz23-codebase-cartographer",
       "version": "1.2.0",
       "description": ">",
       "user_invocable": true,
-      "files": 39,
+      "files": 40,
       "references": 15,
       "templates": 8,
       "scripts": 6,
       "evals": 15,
-      "sha256_skill_md": "a161b59ac7d26aa06892b07fd5062491eee2b58a7bd26495a1f5df994738e01e"
+      "sha256_skill_md": "8e330c003fc067bb8cc8d6648a2a866b9d1027b78ba2447947ab5c1c8dee9ad4"
     },
     {
       "name": "dz23-devops-cloud-deployer",
@@ -70,6 +70,18 @@
       "sha256_skill_md": "78f4e90bddea2a3576532844eb4ad71af0744fb4119fd9d860e50c7c41b8fe4a"
     },
     {
+      "name": "dz23-penteste",
+      "version": "0.1.0",
+      "description": ">-",
+      "user_invocable": true,
+      "files": 12,
+      "references": 2,
+      "templates": 0,
+      "scripts": 5,
+      "evals": 10,
+      "sha256_skill_md": "4eb1388eb617726e70c6bc46dbffe62934e974ea5d869524572f3536bf9151e3"
+    },
+    {
       "name": "dz23-performance-scalability-engine",
       "version": "1.3.4",
       "description": ">",
@@ -79,7 +91,7 @@
       "templates": 6,
       "scripts": 7,
       "evals": 16,
-      "sha256_skill_md": "ae291cecd44837eb0e0276021d6e335145f761707ddbf41800512c42a65cda6b"
+      "sha256_skill_md": "8b31d759d0c4c55485d483a9cb873333a145dffd2d5200714ed4e32fe85dc1b1"
     },
     {
       "name": "dz23-postgres-prod-preflight",
@@ -92,6 +104,18 @@
       "scripts": 5,
       "evals": 13,
       "sha256_skill_md": "ae8378f69997a3d5086f7d2b08290858573f3b50c828174230a8cfbec4a944cd"
+    },
+    {
+      "name": "dz23-project-governance",
+      "version": "1.0.0",
+      "description": "Govern L1-L3 project work with a decision gate, evidence-based planning, architecture, execution, verification, and a panel derived from the canonical plan.",
+      "user_invocable": true,
+      "files": 11,
+      "references": 1,
+      "templates": 0,
+      "scripts": 3,
+      "evals": 8,
+      "sha256_skill_md": "9eee48003e553901992633e24129e3267b82a80480dd0dabf0bf30e46117efd8"
     },
     {
       "name": "dz23-reverse-engineer-anything",
@@ -115,7 +139,7 @@
       "templates": 11,
       "scripts": 6,
       "evals": 15,
-      "sha256_skill_md": "da29654aeb415d6d479ca7ad4188b411654b4de9a7a8774b778f86082d7aa374"
+      "sha256_skill_md": "b509e57edb028de0e15651b247196523d05b87a62c04196eac111731c28638fb"
     },
     {
       "name": "dz23-ultimate-pro-max",
@@ -134,12 +158,12 @@
       "version": "1.0.0",
       "description": ">",
       "user_invocable": true,
-      "files": 14,
+      "files": 17,
       "references": 4,
       "templates": 1,
-      "scripts": 3,
+      "scripts": 4,
       "evals": 6,
-      "sha256_skill_md": "5cc960f0c74558cc182ff3ff781cedc6c4ce91c4a425a57f54da7914edbbcbc5"
+      "sha256_skill_md": "c4e438acd747b7c8bad71f645de8fa636bc0c3595e30e7a3ea9f086559c6e7eb"
     },
     {
       "name": "replica-brand",
@@ -206,12 +230,12 @@
       "version": "1.0.0",
       "description": ">",
       "user_invocable": true,
-      "files": 14,
+      "files": 17,
       "references": 4,
       "templates": 1,
-      "scripts": 3,
+      "scripts": 4,
       "evals": 6,
-      "sha256_skill_md": "9ef5b16a1e31668e604e44b32a8229b75a37d1bb1492f3d2984220ef4066fbe8"
+      "sha256_skill_md": "c772672a3a285b98ffa0f9433f0142c4ce7c3c6efe0e6ec0fdd73e874cdd1346"
     },
     {
       "name": "web-design-guidelines",
@@ -228,14 +252,14 @@
   ],
   "external": [
     {
-      "file": "external/absorcao-2026-11-17.md",
-      "autor": null,
-      "repo": null
-    },
-    {
       "file": "external/anthropic-skills.md",
       "autor": "Anthropic",
       "repo": "https://github.com/anthropics/skills"
+    },
+    {
+      "file": "external/app-store-compliance.md",
+      "autor": "Mirza Iqbal (mjmirza)",
+      "repo": "https://github.com/mjmirza/app-store-compliance"
     },
     {
       "file": "external/astryx.md",
@@ -253,9 +277,29 @@
       "repo": "https://github.com/cloudflare/security-audit-skill"
     },
     {
+      "file": "external/hallmark.md",
+      "autor": "Nutlope (Hassan El Mghari)",
+      "repo": "https://github.com/Nutlope/hallmark"
+    },
+    {
       "file": "external/modern-web-guidance.md",
       "autor": null,
       "repo": null
+    },
+    {
+      "file": "external/omnibridge.md",
+      "autor": "ayoubmep",
+      "repo": "https://github.com/ayoubmep/omnibridge-mcp"
+    },
+    {
+      "file": "external/openbot.md",
+      "autor": "nightly-labs",
+      "repo": "https://github.com/nightly-labs/openbot"
+    },
+    {
+      "file": "external/paperclip.md",
+      "autor": "paperclipai",
+      "repo": "https://github.com/paperclipai/paperclip"
     },
     {
       "file": "external/pentagi.md",
@@ -309,7 +353,16 @@
     }
   ],
   "prompts": [
-    "prompts/performance-4-camadas.md"
+    "prompts/BASE_MASTER_v3.md",
+    "prompts/agentes-skills-mcp.md",
+    "prompts/arquitetura-escalabilidade.md",
+    "prompts/banco-de-dados.md",
+    "prompts/devops-supply-chain.md",
+    "prompts/engenharia-reversa-autorizada.md",
+    "prompts/performance-4-camadas.md",
+    "prompts/seguranca-owasp.md",
+    "prompts/testes-qualidade.md",
+    "prompts/ui-ux-acessibilidade.md"
   ],
   "mcp": [
     {

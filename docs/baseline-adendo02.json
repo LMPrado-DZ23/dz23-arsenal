@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "adendo": "ADENDO 02 — homologação funcional individual e recertificação",
+  "capturado_em_utc": "2026-11-29T09:09:38+00:00",
+  "git": {
+    "head": "61a1f09a041a1fb785ec2726008b7d8f80d698ee",
+    "branch": "local-arsenal",
+    "status": "?? scripts/baseline-adendo02.py",
+    "ultimo_commit": "61a1f09a041a1fb785ec2726008b7d8f80d698ee 2026-11-29 06:09:04 -0300 docs(auditoria): inventario de capacidades, commits e decisao GO/NO-GO no relatorio",
+    "commits_totais": "211"
+  },
+  "ambiente": {
+    "os": "Windows 11 10.0.26300",
+    "machine": "AMD64",
+    "python": "3.12.10",
+    "node": "v26.13.1",
+    "npm": "ERRO:FileNotFoundError",
+    "git": "git version 2.56.0.windows.4",
+    "docker": "29.9.3",
+    "powershell": "7.7.0",
+    "cpu_logicos": 6
+  },
+  "inventario": {
+    "skills": {
+      "total": 20,
+      "nomes": [
+        "dz23-autonomous-improvement-ultimate",
+        "dz23-backend-data-architect",
+        "dz23-codebase-cartographer",
+        "dz23-devops-cloud-deployer",
+        "dz23-e2e-browser-verifier",
+        "dz23-penteste",
+        "dz23-performance-scalability-engine",
+        "dz23-postgres-prod-preflight",
+        "dz23-project-governance",
+        "dz23-reverse-engineer-anything",
+        "dz23-spec-to-system-engine",
+        "dz23-ultimate-pro-max",
+        "prune-tests",
+        "replica-brand",
+        "replica-diff",
+        "replica-entrepreneur",
+        "replica-launch",
+        "replica-recon",
+        "untangle-codebase",
+        "web-design-guidelines"
+      ]
+    },
+    "mcps": {
+      "total": 2,
+      "nomes": [
+        "dz23-subagents-universal-mcp",
+        "pentagi-mcp"
+      ]
+    },
+    "fontes": {
+      "total": 28,
+      "itens": 28
+    },
+    "requisitos": {
+      "total": 47,
+      "aprovados": 46,
+      "peso_total": 100
+    },
+    "gate": {
+      "contagem_declarada": 125,
+      "logs_existentes": 5,
+      "ultimo_log": "gate-20261129T090025Z.log"
+    },
+    "scripts": {
+      "total": 111
+    },
+    "testes_nucleo": {
+      "arquivos": 51
+    }
+  },
+  "gate_anterior": {
+    "arquivo": "docs/evidence/gate-20261129T090025Z.log",
+    "sha256": "6d8d9b0ddc52fd4361aa2a5df6075f6e46c0d6a8f5c5c7e81b178f8bb84d250c",
+    "cabecalho": [
+      "executado_em_utc: 2026-11-29T09:08:34+00:00",
+      "commit: 8d46a37cc6a91baf5dd0bc86b7c808939819952b",
+      "arvore_suja: nao",
+      "comando: <externo>/dz23 arsenal\\dz23-arsenal-main\\.venv\\Scripts\\python.exe scripts/quality-gate.py",
+      "ambiente: Windows 11 · Python 3.12.10 · Node v26.13.1",
+      "contagem: 125/125",
+      "exit_code: 0",
+      "duracao_s: 489.7"
+    ]
+  },
+  "recursos": {
+    "ram_total_gib": null
+  },
+  "nota": "contagens reconfirmadas por leitura do disco; nenhum número histórico foi aceito sem medição. Se alguma contagem divergir do documento, a divergência está registrada aqui."
+}

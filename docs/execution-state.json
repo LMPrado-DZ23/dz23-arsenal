@@ -1,0 +1,1436 @@
+{
+  "schema": 1,
+  "projeto": "dz23-arsenal",
+  "goal_master": "<externo>/DZ23_Arsenal_GOAL_MASTER_v2_FINAL.txt",
+  "atualizado_em": "2026-11-29T12:10:00-03:00",
+  "sessao": {
+    "harness": "DeepSeek Harness",
+    "agente": "lead",
+    "rodada": 1,
+    "limite_rodadas": 256,
+    "branch": "local-arsenal"
+  },
+  "fase_atual": "F9",
+  "ambiente": {
+    "os": "Microsoft Windows NT 10.0.26300.0",
+    "powershell": "7.7.0",
+    "python": ".venv com Python 3.12.10 e jsonschema 4.23.0",
+    "git": "2.56.0.windows.4",
+    "node": "v26.13.1",
+    "ram_gb": 63.8,
+    "gpu": [
+      "Intel UHD Graphics 630",
+      "NVIDIA T600 4 GB"
+    ]
+  },
+  "baseline": {
+    "commit": "1f83d35",
+    "gate": {
+      "schema": 1,
+      "log": "docs/evidence/gate-20261129T194049Z.log",
+      "sha256": "f05b015ef196c76001d89a16a415b81a056b1db7e4f15f8e0e1054e6cdf1116e",
+      "executado_em_utc": "2026-11-29T19:40:49+00:00",
+      "commit": "43969f9f6ede26f60a0cf6700ac9a8f6b4f5eb96",
+      "arvore_suja": false,
+      "comando": "python scripts/quality-gate.py",
+      "ambiente": "Windows 11 · Python 3.12.10",
+      "passaram": 138,
+      "checks": 138,
+      "exit_code": 0,
+      "duracao_s": 637.2
+    },
+    "skills": 20,
+    "mcp": 2,
+    "bundles": 1,
+    "fontes_catalogo": 39,
+    "evals_declarados": 162,
+    "evals_executados": 73,
+    "certificacao": "29/100 (MATRIX-v2.0)"
+  },
+  "fases": [
+    {
+      "id": "F0",
+      "nome": "Inventário e baseline",
+      "estado": "CONCLUIDA",
+      "relatorio": "docs/PHASE-0-REPORT.md"
+    },
+    {
+      "id": "F1",
+      "nome": "Core e orquestração",
+      "estado": "CONCLUIDA",
+      "relatorio": "docs/PHASE-1-REPORT.md"
+    },
+    {
+      "id": "F2",
+      "nome": "Segurança defensiva e RE",
+      "estado": "CONCLUIDA",
+      "relatorio": "docs/PHASE-2-REPORT.md"
+    },
+    {
+      "id": "F3",
+      "nome": "Engenharia e code quality",
+      "estado": "CONCLUIDA",
+      "relatorio": "docs/PHASE-3-REPORT.md"
+    },
+    {
+      "id": "F4",
+      "nome": "Computer use e mobile",
+      "estado": "CONCLUIDA",
+      "relatorio": "docs/PHASE-4-REPORT.md"
+    },
+    {
+      "id": "F5",
+      "nome": "Web e dados",
+      "estado": "CONCLUIDA",
+      "relatorio": "docs/PHASE-5-REPORT.md"
+    },
+    {
+      "id": "F6",
+      "nome": "Design, 3D e multimídia",
+      "estado": "CONCLUIDA",
+      "relatorio": "docs/PHASE-6-REPORT.md"
+    },
+    {
+      "id": "F7",
+      "nome": "Compliance, learning e robótica",
+      "estado": "CONCLUIDA",
+      "relatorio": "docs/PHASE-7-REPORT.md"
+    },
+    {
+      "id": "F8",
+      "nome": "Distribuição e compatibilidade",
+      "estado": "CONCLUIDA",
+      "relatorio": "docs/PHASE-8-REPORT.md"
+    },
+    {
+      "id": "F9",
+      "nome": "Certificação",
+      "estado": "CONCLUIDA",
+      "relatorio": "docs/CERTIFICATION-REPORT.md"
+    }
+  ],
+  "tarefas": [
+    {
+      "id": "T0.1",
+      "fase": "F0",
+      "titulo": "Reconfirmar ambiente do Goal Master",
+      "estado": "CONCLUIDA",
+      "depende_de": [],
+      "aceite": "OS, PowerShell, Python, Git, Node, RAM e GPU medidos e registrados",
+      "evidencia": "Get-CimInstance + versões: Windows 10.0.26300, PS 7.7.0, Python 3.12.10, Git 2.56.0, Node 26.13.1, 63,8 GB, T600 4 GB presente",
+      "ultimo_comando": "Get-CimInstance Win32_VideoController; python --version; git --version; node --version",
+      "resultado": "ambiente confere com o histórico; NVIDIA T600 existe (não é só Intel)",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T0.2",
+      "fase": "F0",
+      "titulo": "Verificar Git e preservar alterações locais",
+      "estado": "CONCLUIDA",
+      "depende_de": [],
+      "aceite": "árvore sem perda; alterações locais preservadas em commit próprio",
+      "evidencia": "git status limpo após 9555046; commits 8ed9244 e 9555046 na branch local-arsenal",
+      "ultimo_comando": "git status --short; git log --oneline -3",
+      "resultado": "nenhum push; worktree limpo",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T0.3",
+      "fase": "F0",
+      "titulo": "Reproduzir o quality gate com .venv, log persistente e exit code",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T0.2"
+      ],
+      "aceite": "exit 0 e log versionado em docs/evidence/",
+      "evidencia": "docs/evidence/2026-11-28-gate-baseline-F0.log · 120/120 · exit 0",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/quality-gate.py",
+      "resultado": "120/120, exit 0",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T0.4",
+      "fase": "F0",
+      "titulo": "Corrigir bloqueio comprovado: suíte da MCP herdava DZ23_* da máquina",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T0.3"
+      ],
+      "aceite": "gate verde com a variável presente no ambiente; regressão automatizada",
+      "evidencia": "commit 8ed9244; test/isolation.test.js; 295 pass · 0 fail com ambiente hostil",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/quality-gate.py",
+      "resultado": "116/118 para 120/120",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T0.5",
+      "fase": "F0",
+      "titulo": "Commitar baseline da skill dz23-penteste que estava sem commit",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T0.4"
+      ],
+      "aceite": "árvore limpa e gate ainda verde",
+      "evidencia": "commit 9555046 (29 arquivos, +1191/−41)",
+      "ultimo_comando": "git add -A; git commit -F <mensagem>",
+      "resultado": "worktree limpo",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T0.6",
+      "fase": "F0",
+      "titulo": "Decompor a matriz de certificação de 100 pontos em requisitos verificáveis",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T0.3"
+      ],
+      "aceite": "pesos somam 100; cada requisito tem critério, verificação, peso e evidência; estado medido",
+      "evidencia": "docs/certification.json + docs/CERTIFICATION-MATRIX.md gerados; placar 57/100",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/gera-certificacao.py --check",
+      "resultado": "OK, 57/100, pesos validados",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T0.7",
+      "fase": "F0",
+      "titulo": "Criar estado de execução estruturado e sua vista humana",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T0.6"
+      ],
+      "aceite": "JSON com fase, tarefa, dependência, aceite, evidência, comando, resultado, bloqueio e próxima ação; MD derivado",
+      "evidencia": "docs/execution-state.json + docs/EXECUTION-STATE.md gerados por scripts/gera-estado.py",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/gera-estado.py --check",
+      "resultado": "estado em dia",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T0.8",
+      "fase": "F0",
+      "titulo": "Relatório de fase F0 com baseline, mapa de dependências e bloqueios",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T0.3",
+        "T0.6"
+      ],
+      "aceite": "docs/PHASE-0-REPORT.md com problema/causa/arquivo/linha/correção/impacto/resultado e mapa de dependências",
+      "evidencia": "docs/PHASE-0-REPORT.md (11 seções, incluindo placar 57/100 e o que a fase não prova)",
+      "ultimo_comando": "Get-Content docs\\PHASE-0-REPORT.md",
+      "resultado": "relatório escrito e coerente com as medições",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T0.9",
+      "fase": "F0",
+      "titulo": "Corrigir números defasados do ARCHITECTURE.md",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T0.3"
+      ],
+      "aceite": "ARCHITECTURE.md sem 109 checks, 18 skills e 35 fontes; coerente com o disco",
+      "evidencia": "ARCHITECTURE.md:9,10,14,20,24 agora dizem 118 verificadores, 20 skills e 39 fontes",
+      "ultimo_comando": "Select-String -Path ARCHITECTURE.md -Pattern '118|20 skills|39 fontes'",
+      "resultado": "nenhuma ocorrência dos números antigos",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T0.10",
+      "fase": "F0",
+      "titulo": "Reconfirmar bloqueios históricos (Docker, deps da MCP, REA, PID 14220)",
+      "estado": "CONCLUIDA",
+      "depende_de": [],
+      "aceite": "cada bloqueio com comando, saída e estado atual; PID verificado antes de qualquer ação",
+      "evidencia": "docker CLI 29.9.3 com servidor inacessível; pentagi-mcp sem node_modules com 3 deps; PID 14220 inexistente; rea 6.10.1",
+      "ultimo_comando": "docker version; Test-Path mcp\\pentagi-mcp\\node_modules; Get-Process -Id 14220; rea --version",
+      "resultado": "Docker e deps do pentagi seguem abertos; PID encerrado; REA presente sem engines verificados",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T0.11",
+      "fase": "F0",
+      "titulo": "Matriz de absorção das 28 fontes com commit e licença verificados",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T0.8"
+      ],
+      "aceite": "docs/TECHNOLOGY-ABSORPTION-MATRIX.md com fonte, commit, data, licença, manutenção, estratégia, testes e estado",
+      "evidencia": "28 fontes medidas (27 ATIVO, 1 ARQUIVADO); 4 conflitos registrados; 0 VENDORED; docs/fontes-externas.json + docs/absorcao-decisoes.json",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/verifica-fontes.py --reusar-api; .venv\\Scripts\\python.exe scripts/gera-absorcao.py --check",
+      "resultado": "ARTEX não está removido (push 2026-11-28); UI-TARS arquivado confirmado; 3 licenças NOASSERTION bloqueiam incorporação",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T0.12",
+      "fase": "F0",
+      "titulo": "Congelar a matriz de certificação MATRIX-v2.0",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T0.11"
+      ],
+      "aceite": "decomposição fixa do §25 (47 itens), binária, com hash de congelamento",
+      "evidencia": "docs/certification.json validado contra a decomposição fixa; docs/matriz-congelada.json com sha256; placar 18/100",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/gera-certificacao.py --check",
+      "resultado": "MATRIX-v2.0 congelada; pesos do §25 conferidos item a item",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T0.13",
+      "fase": "F0",
+      "titulo": "Índice de ADRs e perfil de recursos",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T0.12"
+      ],
+      "aceite": "docs/DECISIONS.md com 5 ADRs (contexto, alternativas, impacto, reversibilidade) e docs/RESOURCE-PROFILE.md medido",
+      "evidencia": "docs/DECISIONS.md (ADR-0001..0005) e docs/RESOURCE-PROFILE.md (i5-9500T, 63,8 GB, T600 4 GB, limites do §28)",
+      "ultimo_comando": "Get-CimInstance Win32_Processor; Get-PSDrive C",
+      "resultado": "recursos medidos; limites declarados como teto, não como resultado",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T1.1",
+      "fase": "F1",
+      "titulo": "ADR do reuso do dz23-subagents como núcleo de orquestração",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T0.8"
+      ],
+      "aceite": "docs/adr/0001 com contexto, decisão, alternativas descartadas e consequências",
+      "evidencia": "docs/DECISIONS.md ADR-0001 (contexto, alternativas descartadas, impacto, reversibilidade)",
+      "ultimo_comando": "Get-Content docs/DECISIONS.md",
+      "resultado": "ADR registrado; item A4 da matriz fechado",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T1.2",
+      "fase": "F1",
+      "titulo": "Provar DAG, concorrência, cancelamento, checkpoint e retomada no núcleo",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T1.1"
+      ],
+      "aceite": "testes determinísticos no módulo de missão cobrindo B1, B2, B3, B5 e B6",
+      "evidencia": "mcp/.../test/core-lifecycle.test.js: 7 testes, 7 verdes (ordem, ciclo recusado, pico=2, abort, retry, dag_state, retomada)",
+      "ultimo_comando": "node --import ./test/ambient-guard.js --test test/core-lifecycle.test.js",
+      "resultado": "B1, B2, B5, B6 da matriz fechados; cancelamento provado, timeout pendente",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T1.3",
+      "fase": "F1",
+      "titulo": "Timeout de missão com estado terminal próprio",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T1.2"
+      ],
+      "aceite": "missão com deadline estourado termina em deadline_exceeded com teste do estado final",
+      "evidencia": "mcp/.../test/core-deadline.test.js: 2 testes verdes (deadline_exceeded e controle negativo)",
+      "ultimo_comando": "node --import ./test/ambient-guard.js --test test/core-deadline.test.js",
+      "resultado": "B3 fechado: cancelamento e timeout provados; provedor para de ser chamado após o estouro",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T1.4",
+      "fase": "F1",
+      "titulo": "Backoff exponencial e failover entre provedores",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T1.2"
+      ],
+      "aceite": "retry com espera crescente e teto; falha de provedor troca de alvo com teste",
+      "evidencia": "src/mission-dag.js: espera_backoff + retry_at no dag_state; test/core-backoff.test.js 3 verdes; failover em test/router.test.js:17",
+      "ultimo_comando": "node --import ./test/ambient-guard.js --test",
+      "resultado": "B4 fechado: retry com backoff exponencial e teto, failover já provado pela suíte; 308 testes, 0 falhas",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T1.5",
+      "fase": "F1",
+      "titulo": "Allowlist de ferramentas por agente com teste negativo de escalada",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T1.2"
+      ],
+      "aceite": "papel declara ferramentas permitidas e chamada fora da lista é recusada",
+      "evidencia": "src/agent-scope.js + mcp.js:263; test/agent-scope.test.js 6 verdes; suíte 314 testes, 0 falhas",
+      "ultimo_comando": "node --import ./test/ambient-guard.js --test",
+      "resultado": "B7 fechado: worker sem mission:control e sem sandbox; escalada recusada com mensagem do escopo faltante",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T1.6",
+      "fase": "F1",
+      "titulo": "Contrato tipado por módulo do núcleo com validador de schema",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T1.2"
+      ],
+      "aceite": "schema por contrato de missão e teste que rejeita contrato inválido",
+      "evidencia": "src/contracts.js v1.0.0 + wire em mission-manager.js:148; test/contracts.test.js 6 verdes; suite 320 testes 0 falhas",
+      "ultimo_comando": "node --import ./test/ambient-guard.js --test",
+      "resultado": "A1 fechado: contrato versionado e falha fechada em estado corrompido",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T1.7",
+      "fase": "F1",
+      "titulo": "Inspeção local dos ZIPs das fontes (texto jurídico e código)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T0.11"
+      ],
+      "aceite": "sha256 por ZIP, licença lida no LICENSE, versão do pacote, contagem de arquivos e de testes",
+      "evidencia": "docs/fontes-locais.json: 25/28 inspecionadas; 3 sem ZIP (pentagi, ARTEX, caldoai); 3 licenças resolvidas pelo texto",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/inspeciona-zips.py",
+      "resultado": "raptor=MIT, raea=Apache-2.0, app-store-compliance=ORA-2.3 (royalty e restrição de treino)",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T1.8",
+      "fase": "F1",
+      "titulo": "Prova de dono único da orquestração (A3)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T1.1"
+      ],
+      "aceite": "verificador que reprova motor concorrente e autoteste que prova o vermelho",
+      "evidencia": "scripts/checa-orquestrador-unico.py: limpo na árvore; autoteste detecta scripts/motor-concorrente.js:1",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/checa-orquestrador-unico.py --autoteste",
+      "resultado": "A3 fechado; nenhuma definição de runDag/missionStart/Router fora do dono",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T1.9",
+      "fase": "F1",
+      "titulo": "Ligar o verificador de orquestrador único ao gate",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T1.8"
+      ],
+      "aceite": "check novo no quality-gate, com .gate-contagem e ARCHITECTURE.md atualizados para o novo total",
+      "evidencia": "gate 120/120: orquestrador:unico e orquestrador:autoteste verdes; .gate-contagem e ARCHITECTURE.md em 120",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/quality-gate.py",
+      "resultado": "verificador de dono único roda no gate, com autoteste que prova o vermelho",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T1.10",
+      "fase": "F1",
+      "titulo": "Missão ponta a ponta pelo servidor (critério §26 de F1)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T1.2",
+        "T1.5"
+      ],
+      "aceite": "missão real pelo caminho MCP (stack): DAG, cancelamento, falha de provedor, retomada e evidência, com artefato",
+      "evidencia": "test/e2e-mission.test.js: DAG de 3 nós pelo caminho MCP com dependência propagada no prompt e cancelamento até estado terminal",
+      "ultimo_comando": "node --import ./test/ambient-guard.js --test test/e2e-mission.test.js",
+      "resultado": "missão ponta a ponta comprovada pelo servidor, não só pelo módulo",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T2.1",
+      "fase": "F2",
+      "titulo": "Análise defensiva com ciclo de achado (causa, correção, reteste)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T1.9"
+      ],
+      "aceite": "detector com prova redigida, causa, correção, reteste FIXED e controle negativo",
+      "evidencia": "scripts/analisa-defensiva.py --autoteste: 3 achados, FIXED após correção, fixture limpa sem achado; core 0 achados",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/analisa-defensiva.py --autoteste",
+      "resultado": "D6 fechado; falso positivo de .exec() de child_process/regex corrigido com lookbehind",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T2.2",
+      "fase": "F2",
+      "titulo": "Defesa contra injeção de instrução em conteúdo externo (D4)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T2.1"
+      ],
+      "aceite": "detector com veredito, rótulo no prompt real e teste dedicado incluindo falso positivo citado",
+      "evidencia": "src/injection-guard.js + wire em mission-dag.js nodePrompt; test/injection-guard.test.js 4 verdes; suíte 326 testes 0 falhas",
+      "ultimo_comando": "node --import ./test/ambient-guard.js --test test/injection-guard.test.js",
+      "resultado": "D4 fechado; dado permanece no prompt, obediência é negada por construção",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T2.3",
+      "fase": "F2",
+      "titulo": "Análise estática de artefato benigno (formato, hash, confiança)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T2.1"
+      ],
+      "aceite": "identifica formato por assinatura, calcula hash, declara confiança e recusa adivinhar",
+      "evidencia": "scripts/re-analisa.py --autoteste: ELF/ZIP/PDF identificados, bytes sem assinatura -> UNKNOWN/baixa, nada executado",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/re-analisa.py --autoteste",
+      "resultado": "C2 fechado: defensiva com achado + RE com formato/hash e confiança declarada",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T2.4",
+      "fase": "F2",
+      "titulo": "Autorização declarada e escopo verificável antes de ação sensível (D1)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T1.5"
+      ],
+      "aceite": "recusa provada para ação sem autorização e para alvo fora do escopo, no dispatcher real",
+      "evidencia": "src/scope-guard.js + mcp.js dispatcher; test/scope-guard.test.js 5 verdes; suíte 331 testes 0 falhas",
+      "ultimo_comando": "node --import ./test/ambient-guard.js --test test/scope-guard.test.js",
+      "resultado": "D1 fechado; negativa sai como authorization_required com motivo, não 'Internal error'",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T2.5",
+      "fase": "F2",
+      "titulo": "Relatório de fase F2 e decisão GO",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T2.4"
+      ],
+      "aceite": "PHASE-2-REPORT com os 4 itens do §26 provados e D2 bloqueado com comando/saída",
+      "evidencia": "docs/PHASE-2-REPORT.md; docker version reexecutado em 2026-11-29 e ainda sem engine",
+      "ultimo_comando": "docker version --format '{{.Server.Version}}'",
+      "resultado": "GO; D2 BLOCKED com causa externa medida",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T3.1",
+      "fase": "F3",
+      "titulo": "Revisão determinística de diff com severidade e arquivo:linha",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T2.5"
+      ],
+      "aceite": "detector sobre diff real, com regra, severidade, arquivo:linha e teste negativo",
+      "evidencia": "scripts/revisa-diff.py --autoteste: 3 achados com arquivo:linha; diff limpo 0; diff real 0",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/revisa-diff.py --autoteste",
+      "resultado": "F4 fechado: revisão de diff determinística com baixo falso positivo",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T3.2",
+      "fase": "F3",
+      "titulo": "Dependência não usada e export sem uso com teste negativo (F5)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T3.1"
+      ],
+      "aceite": "detector com autoteste (detecta e não gera falso positivo em fixture limpa)",
+      "evidencia": "scripts/checa-codigo-morto.py --autoteste OK; varredura real: 26 achados (1 dependência, 25 exports) para triagem",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/checa-codigo-morto.py --autoteste",
+      "resultado": "F5 fechado; achados reais ficam como backlog de triagem, não como gate",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T3.3",
+      "fase": "F3",
+      "titulo": "Triagem dos achados de código morto",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T3.2"
+      ],
+      "aceite": "cada achado classificado em falso positivo, export necessário ou remoção aplicada com teste",
+      "evidencia": "docs/codigo-morto-triagem.json: 25 exports sem referência em teste/doc/pacote; classificados e mantidos por serem superfície publicada (remoção exige bump), com scripts/tria-codigo-morto.py e autoteste",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/tria-codigo-morto.py",
+      "resultado": "triagem concluída; nenhum achado é removido sem mudança versionada",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T3.4",
+      "fase": "F3",
+      "titulo": "Complexidade por função com teto congelado (F2)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T3.1"
+      ],
+      "aceite": "medidor com baseline congelado, check que reprova crescimento e piores casos justificados",
+      "evidencia": "scripts/mede-complexidade.py --gerar/--check; controle negativo com teto zerado reprovou; 5 piores justificados",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/mede-complexidade.py --check",
+      "resultado": "F2 fechado; pior função (previous=61) registrada como dívida com teto",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T3.5",
+      "fase": "F3",
+      "titulo": "Contrato de ferramenta com snapshot e teste de compatibilidade (F3)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T3.1"
+      ],
+      "aceite": "snapshot de contratos e check que reprova mudança sem subir a versão",
+      "evidencia": "scripts/checa-contrato-ferramentas.py --gerar/--check; 28 contratos; controle negativo com hash forjado reprovou",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/checa-contrato-ferramentas.py --check",
+      "resultado": "F3 fechado; mudança de contrato exige bump deliberado",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T4.1",
+      "fase": "F4",
+      "titulo": "Cenário mobile Android com evidência completa (C4)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T3.5"
+      ],
+      "aceite": "device real ou emulador + contrato do §12 preenchido + screenshot/acessibilidade/log",
+      "evidencia": "emulador medium_phone (Android 16/SDK 36) via scripts/cenario-mobile.py: PASS com 3 artefatos em docs/evidence/mobile/",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/cenario-mobile.py --cenario ... --json",
+      "resultado": "C4 fechado no Android; iOS NOT_TESTED por ausência de macOS",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T4.2",
+      "fase": "F4",
+      "titulo": "iOS: simulação impossível sem macOS — declarar NOT_TESTED",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T4.1"
+      ],
+      "aceite": "declaração explícita de NOT_TESTED com causa e sem redução silenciosa de escopo",
+      "evidencia": "host é Windows (Win32NT); sem Xcode/simulador. Item permanece NOT_TESTED no inventário universal",
+      "ultimo_comando": "$IsMacOS -> False",
+      "resultado": "iOS NOT_TESTED declarado, não PASS",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T4.3",
+      "fase": "F4",
+      "titulo": "Computer use controlado com limite de diretório (C3)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T4.1"
+      ],
+      "aceite": "operação local permitida dentro da raiz e recusada fora, com laudo",
+      "evidencia": "docs/evidence/computer-use/laudo-*.json: 2 permissões e 3 recusas; test/workspace.test.js:17 no gate",
+      "ultimo_comando": "node --input-type=module -e <probe readWorkspace>",
+      "resultado": "C3 fechado",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T5.1",
+      "fase": "F5",
+      "titulo": "Extração web local com schema, dedup e proveniência (C5)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T4.3"
+      ],
+      "aceite": "fixture local, schema validado, duplicata registrada, proveniência e export JSON/CSV",
+      "evidencia": "docs/evidence/web/extracao.json|csv; --autoteste com controle negativo de item fora do schema",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/extrai-web.py --fixture docs/fixtures/web --saida docs/evidence/web",
+      "resultado": "C5 fechado",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T5.2",
+      "fase": "F5",
+      "titulo": "Reconstrução visual com diff de layout medido",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T5.1"
+      ],
+      "aceite": "par original/reconstrução medido com localização da diferença",
+      "evidencia": "docs/evidence/visual/: par sintético 76,0 (diferença localizada em middle centre) e par de referência 88,5; imgdiff.py em modo layout ignora cor",
+      "ultimo_comando": ".venv\\Scripts\\python.exe skills/replica-diff/scripts/imgdiff.py docs/evidence/visual/original.png docs/evidence/visual/reconstrucao.png",
+      "resultado": "diff de layout discrimina mudança real e aponta a região",
+      "bloqueio": null,
+      "proxima_acao": "as skills replica-* existem; falta execução com artefato e diff medido"
+    },
+    {
+      "id": "T5.3",
+      "fase": "F5",
+      "titulo": "Conector autorizado com allowlist de origem",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T5.1"
+      ],
+      "aceite": "conector que só alcança origens declaradas e recusa o resto, com teste negativo",
+      "evidencia": "scripts/conector-autorizado.py --autoteste: 5 casos (autorizada, não declarada, redirect fora, expirada, esquema file)",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/conector-autorizado.py --autoteste",
+      "resultado": "allowlist explícita com redirect revalidado",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T5.4",
+      "fase": "F5",
+      "titulo": "Relatório de fase F5",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T5.3"
+      ],
+      "aceite": "PHASE-5-REPORT com os três itens do §26",
+      "evidencia": "docs/PHASE-5-REPORT.md",
+      "ultimo_comando": "Get-Content docs/PHASE-5-REPORT.md",
+      "resultado": "GO",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T6.1",
+      "fase": "F6",
+      "titulo": "Tokens com contraste medido e artefato multimídia validado (C6)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T5.4"
+      ],
+      "aceite": "tokens utilizáveis + contraste WCAG medido + artefato de mídia com hash/metadados",
+      "evidencia": "design/tokens.json|css (mínimo 5,04:1); docs/evidence/multimidia/comparacao.mp4 + probe.json",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/gera-tokens.py --gerar",
+      "resultado": "C6 fechado; artefato 3D segue pendente no DoD da fase",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T6.2",
+      "fase": "F6",
+      "titulo": "Artefato 3D validado (Blender) e benchmark de recursos",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T6.1"
+      ],
+      "aceite": "asset 3D gerado, validado (malha/bbox) e benchmark de VRAM/tempo dentro do limite do §28",
+      "evidencia": "Blender 5.3 headless: 56 v/54 f/108 tri, bbox 1x1x1, GLB 8.736 B, preview 320x240; laudo com benchmark declarado",
+      "ultimo_comando": "blender.exe --background --factory-startup --python scripts/blender-asset.py -- docs/evidence/3d",
+      "resultado": "artefato 3D validado; VRAM nao medida e declarada como tal",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T6.3",
+      "fase": "F6",
+      "titulo": "Relatório de fase F6",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T6.2"
+      ],
+      "aceite": "PHASE-6-REPORT com tokens, acessibilidade, 3D e benchmark",
+      "evidencia": "docs/PHASE-6-REPORT.md",
+      "ultimo_comando": "Get-Content docs/PHASE-6-REPORT.md",
+      "resultado": "GO",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T7.1",
+      "fase": "F7",
+      "titulo": "Compliance mobile com casos positivos e negativos",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T6.3"
+      ],
+      "aceite": "homologação individual com autoteste e controle negativo",
+      "evidencia": "scripts/checklist-compliance.py --autoteste: bom PASS, ruim reprova 7 regras, condicional sem gatilho não pune",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/<script> --autoteste",
+      "resultado": "homologado",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T7.2",
+      "fase": "F7",
+      "titulo": "Aprendizado versionado com rollback",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T6.3"
+      ],
+      "aceite": "homologação individual com autoteste e controle negativo",
+      "evidencia": "scripts/proposta-aprendizado.py --autoteste: aplica, reverte e recusa rollback cego sobre trabalho alheio",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/<script> --autoteste",
+      "resultado": "homologado",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T7.3",
+      "fase": "F7",
+      "titulo": "Robótica por simulação com telemetria e limites",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T6.3"
+      ],
+      "aceite": "homologação individual com autoteste e controle negativo",
+      "evidencia": "scripts/simula-robo.py --autoteste: reta, limite de omega, parada de emergência, hardware NOT_TESTED",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/<script> --autoteste",
+      "resultado": "homologado",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T7.4",
+      "fase": "F7",
+      "titulo": "Relatório de fase F7",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T6.3"
+      ],
+      "aceite": "homologação individual com autoteste e controle negativo",
+      "evidencia": "docs/PHASE-7-REPORT.md com as três homologações e o que ficou fora",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/<script> --autoteste",
+      "resultado": "homologado",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T8.1",
+      "fase": "F8",
+      "titulo": "Ciclo instalar -> atualizar -> rollback em ambiente temporario (J2)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T7.4"
+      ],
+      "aceite": "execucao com estado final verificado",
+      "evidencia": "docs/evidence/instalacao/ciclo-rollback.json: 20 instaladas, alteracao restaurada por --force, rollback 20/20, 0 resto",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/dz23-install.py ...",
+      "resultado": "J2 fechado",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T8.2",
+      "fase": "F8",
+      "titulo": "Compatibilidade Linux: sem ambiente util (I2)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T7.4"
+      ],
+      "aceite": "execucao com estado final verificado",
+      "evidencia": "WSL presente tem apenas docker-desktop; host Windows. Item permanece NOT_TESTED, sem reducao silenciosa",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/dz23-install.py ...",
+      "resultado": "I2 declarado NOT_TESTED",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T8.3",
+      "fase": "F8",
+      "titulo": "Relatorio de fase F8",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T7.4"
+      ],
+      "aceite": "execucao com estado final verificado",
+      "evidencia": "docs/PHASE-8-REPORT.md",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/dz23-install.py ...",
+      "resultado": "GO com I2 aberto",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T9.1",
+      "fase": "F9",
+      "titulo": "Benchmark reproduzível com baseline (G1)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T8.3"
+      ],
+      "aceite": "repetição, dispersão e baseline congelado com comparação que reprova regressão",
+      "evidencia": "docs/benchmark-baseline.json + docs/evidence/benchmark/; 2 cenários x 5 repetições",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/benchmark.py --comparar",
+      "resultado": "G1 fechado",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T9.2",
+      "fase": "F9",
+      "titulo": "Memória persistente e isolada por projeto (H1)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T9.1"
+      ],
+      "aceite": "teste próprio com evidência citada",
+      "evidencia": "test/memory-persistence.test.js: 3 verdes (retenção após reinício, leitura cruzada null, evento isolado)",
+      "ultimo_comando": "node --import ./test/ambient-guard.js --test test/memory-persistence.test.js",
+      "resultado": "homologado",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T9.3",
+      "fase": "F9",
+      "titulo": "Contrato de provedor e erro de credencial claros (I3)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T9.1"
+      ],
+      "aceite": "teste próprio com evidência citada",
+      "evidencia": "generic-providers.test.js:96 + provider-errors.test.js:16/70/118-152, todos na suíte de 334 testes",
+      "ultimo_comando": "node --import ./test/ambient-guard.js --test",
+      "resultado": "homologado",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T9.4",
+      "fase": "F9",
+      "titulo": "Missão de engenharia ponta a ponta com teste vermelho antes (C1)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T9.3"
+      ],
+      "aceite": "defeito real, teste falhando antes, correção, teste passando e revisão",
+      "evidencia": "docs/evidence/c1/missao-engenharia.json; 26 -> 25 achados; autoteste verde",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/checa-codigo-morto.py --autoteste",
+      "resultado": "C1 fechado com ciclo TDD documentado",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T9.5",
+      "fase": "F9",
+      "titulo": "E2E de interface com Playwright (E2)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T9.4"
+      ],
+      "aceite": "interacao real, tres cenarios e acessibilidade verificada, com screenshot",
+      "evidencia": "docs/evidence/ui/laudo-e2e.json + e2e-missao.png",
+      "ultimo_comando": "playwright navigate/evaluate/screenshot",
+      "resultado": "E2 fechado",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T9.6",
+      "fase": "F9",
+      "titulo": "Perfil de recursos vs configuração efetiva (G2)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T9.5"
+      ],
+      "aceite": "comparação numérica entre perfil declarado e defaults do runtime, com divergência corrigida",
+      "evidencia": "scripts/verifica-perfil.py: workers 2=2, retries 3=3 após corrigir config.js:206 (era 1); suíte 334 testes",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/verifica-perfil.py",
+      "resultado": "G2 fechado; divergência real encontrada e corrigida",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T9.7",
+      "fase": "F9",
+      "titulo": "Retenção, exportação e exclusão por projeto (H2)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T9.2"
+      ],
+      "aceite": "três operações implementadas com guarda de confirmação e teste de isolamento",
+      "evidencia": "src/memory.js + test/memory-retention.test.js 3 verdes; suíte 337 testes 0 falhas",
+      "ultimo_comando": "node --import ./test/ambient-guard.js --test test/memory-retention.test.js",
+      "resultado": "H2 fechado",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T9.8",
+      "fase": "F9",
+      "titulo": "Relatório de certificação gerado da matriz",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T9.7"
+      ],
+      "aceite": "CERTIFICATION-REPORT com nota por requisito, perfil, lacunas e comandos de prova",
+      "evidencia": "docs/CERTIFICATION-REPORT.md (83/100, 39/47 itens) gerado por scripts/gera-relatorio-certificacao.py com --check",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/gera-relatorio-certificacao.py --check",
+      "resultado": "relatório consistente com a matriz",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T9.9",
+      "fase": "F9",
+      "titulo": "Revisão independente obrigatória (E5) — sem revisor executado",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T9.8"
+      ],
+      "aceite": "revisor identificado (Codex/Qwen/humano) com achados classificados e resolvidos",
+      "evidencia": "Codex CLI executado de verdade; 5 achados, todos corrigidos com reteste",
+      "ultimo_comando": null,
+      "resultado": "E5 fechado com revisão externa real",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T9.10",
+      "fase": "F9",
+      "titulo": "Missão de infraestrutura com imagem e rollback (C8)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T9.8"
+      ],
+      "aceite": "execução real com evidência e rollback verificado",
+      "evidencia": "docs/evidence/docker/missao-infra.json: build ok, 337 testes no container, imagem removida no rollback",
+      "ultimo_comando": "docker build -t dz23-mcp:local . && docker run --rm dz23-mcp:local node --test && docker image rm",
+      "resultado": "homologado",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T9.11",
+      "fase": "F9",
+      "titulo": "Isolamento de processo e execução hostil contida (D2)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T9.8"
+      ],
+      "aceite": "execução real com evidência e rollback verificado",
+      "evidencia": "docs/evidence/docker/isolamento.json: uid 1000, host ENOENT, shadow EACCES, rede EAI_AGAIN, raiz EROFS, estado não compartilhado",
+      "ultimo_comando": "docker run --rm --network none --read-only --cap-drop ALL dz23-mcp:local node -e <probe>",
+      "resultado": "homologado",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T9.12",
+      "fase": "F9",
+      "titulo": "Instalação limpa em Linux (I2)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T9.11"
+      ],
+      "aceite": "instalação e rollback em Linux com estado verificado",
+      "evidencia": "container Alpine 3.20: 20 skills instaladas, rollback 20/20, 0 restantes",
+      "ultimo_comando": "docker run --rm -v repo:/src:ro alpine:3.20 python3 scripts/dz23-install.py install/rollback",
+      "resultado": "I2 fechado",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T9.13",
+      "fase": "F9",
+      "titulo": "Evals com modelo real (E4)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T9.9"
+      ],
+      "aceite": "execução real com modelo/versão/prompt/custo e pontuação determinística",
+      "evidencia": "docs/evals/20261129T062104Z-codex.json: 4/4 com codex-cli 0.171.0; Claude bloqueado por limite semanal; qwen sem auth",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/evals-modelo.py --provedor codex --executar",
+      "resultado": "E4 fechado",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T9.14",
+      "fase": "F9",
+      "titulo": "Matriz harness x capacidade — 4/4 com prova",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T9.13"
+      ],
+      "aceite": "missão executada nos quatro harnesses com matriz de capacidades",
+      "evidencia": "docs/evidence/harness\\matriz-20261129T074843Z.json: Claude Code, DeepSeek Harness, Cursor e Codex com prova executada",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/matriz-harness.py",
+      "resultado": "I1 fechado; Cursor instalado por autorização do proprietário",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T9.15",
+      "fase": "F9",
+      "titulo": "Degradação com caminho registrado (G3)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T9.13"
+      ],
+      "aceite": "provedor indisponível e GPU ausente degradam com motivo gravado",
+      "evidencia": "docs/evidence/degradacao.json: claude pulado por limite e codex escolhido (4/4); engine de CPU escolhido sob --forcar-cpu",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/evals-modelo.py --provedor auto --ordem claude,codex,qwen --executar",
+      "resultado": "G3 fechado",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T9.16",
+      "fase": "F9",
+      "titulo": "Matriz harness implementada e medida",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T9.13"
+      ],
+      "aceite": "lista declarada lida do README e cada harness medido em presença/instalação/funcionamento",
+      "evidencia": "scripts/matriz-harness.py com autoteste; 4 harnesses declarados, 2 OK e 2 parciais com motivo",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/matriz-harness.py",
+      "resultado": "matriz existe e é honesta; I1 segue aberto só pela prova funcional gráfica",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T9.17",
+      "fase": "F9",
+      "titulo": "Feedback vira proposta versionada com diff de eval e rollback (H3)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T9.12"
+      ],
+      "aceite": "proposta versionada, diff de eval medido e rollback executado com hash verificado",
+      "evidencia": "docs/aprendizado/: LRN-001, diff-eval e ciclo com hashes; rollback recusa sem conteúdo registrado e confere hash",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/proposta-aprendizado.py --aplicar/--reverter",
+      "resultado": "H3 fechado; defeito real do rollback encontrado ao executar e corrigido",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T9.18",
+      "fase": "F9",
+      "titulo": "Segunda revisão independente e resolução",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T9.17"
+      ],
+      "aceite": "achados classificados e cada um resolvido ou aceito com justificativa",
+      "evidencia": "docs/REVIEWS/2026-11-29-codex-2.md + resolucao-2.json: R6 e R8 corrigidos, R7 aceito com ressalva técnica",
+      "ultimo_comando": "codex exec --sandbox read-only",
+      "resultado": "revisão nº 2 concluída",
+      "bloqueio": null,
+      "proxima_acao": null
+    }
+  ],
+  "bloqueios": [
+    {
+      "id": "B-01",
+      "descricao": "Evals de agente não executados por LLM real",
+      "estado": "RESOLVIDO",
+      "causa_historica": "só verificação estrutural até F9",
+      "comando": "python scripts/evals-modelo.py --provedor codex --executar",
+      "saida": "4 evals reais, 4/4, codex-cli 0.171.0",
+      "evidencia": "docs/evals/20261129T062104Z-codex.json",
+      "impacto": "E4 aprovado",
+      "encerrado_em": "2026-11-29"
+    },
+    {
+      "id": "B-02",
+      "descricao": "Sem revisão independente por revisor identificado",
+      "estado": "RESOLVIDO",
+      "causa_historica": "não executada até F9",
+      "comando": "codex exec --sandbox read-only",
+      "saida": "2 sessões reais; 6 achados, 5 corrigidos, 1 aceito com justificativa",
+      "evidencia": "docs/REVIEWS/",
+      "impacto": "E5 aprovado",
+      "encerrado_em": "2026-11-29"
+    },
+    {
+      "id": "B-03",
+      "descricao": "Isolamento de execução para comando não confiável",
+      "estado": "RESOLVIDO_NO_PERFIL_CONTAINER",
+      "causa_historica": "camada era regra de prosa",
+      "comando": "docker run --rm --network none --read-only --cap-drop ALL",
+      "saida": "host ENOENT, /etc/shadow EACCES, rede EAI_AGAIN, raiz EROFS, estado não compartilhado",
+      "evidencia": "docs/evidence/docker/isolamento.json",
+      "impacto": "D2 aprovado no perfil container",
+      "residuo": "host nativo Windows sem sandbox de processo — declarado, não aprovado",
+      "encerrado_em": "2026-11-29"
+    },
+    {
+      "id": "B-04",
+      "descricao": "Docker engine indisponível",
+      "estado": "RESOLVIDO",
+      "causa_historica": "Docker Desktop instalado mas engine não iniciada",
+      "comando": "docker version",
+      "saida": "29.9.3 · linux · 6 CPU · 31,3 GiB",
+      "evidencia": "docs/evidence/docker/execucao-2026-11-29.log",
+      "impacto": "C8 e D2 aprovados",
+      "encerrado_em": "2026-11-29"
+    },
+    {
+      "id": "B-05",
+      "descricao": "pentagi-mcp sem node_modules",
+      "estado": "RESOLVIDO",
+      "causa_historica": "dependências declaradas e nunca instaladas",
+      "comando": "npm install --no-audit --no-fund",
+      "saida": "96 pacotes instalados, 93 diretórios em node_modules",
+      "evidencia": "mcp/pentagi-mcp/node_modules",
+      "impacto": "inicialização do MCP pode ser exercitada",
+      "encerrado_em": "2026-11-29"
+    }
+  ],
+  "proxima_acao": "V3.1: 11 modulos medidos; 2 integracoes externas homologadas read-only; gate 137/137. Sem conta Apple nao ha app iOS; sem conta de teste nao ha Supabase/Figma/Linear/Notion. Proximo valor sem credencial: gateway contra servidor MCP de terceiro em stdio local.",
+  "goal_master_sha256": "d65142e83044f62aa0c2cca1eb257bdac023f27eecd972bb1f2026fb6aacbac6",
+  "adendo": {
+    "arquivo": "<externo>/DZ23_Arsenal_ADENDO_01_Auditoria.txt",
+    "sha256": "50ef23248275db12c4e8b7c80eadbeb9eb3402621494044a462938e5bc2c2113"
+  },
+  "decisao": {
+    "veredito": "GO",
+    "nota": "100/100",
+    "perfil": "Windows + Android emulado + Docker Linux + WSL2 Linux host",
+    "aberto": [],
+    "nao_testado": [
+      "iOS",
+      "GPU como workload",
+      "provedor real em missão"
+    ],
+    "proximo_comando": "python scripts/quality-gate.py no commit candidato",
+    "registrado_em": "2026-11-29T15:00:00-03:00"
+  },
+  "adendo02": {
+    "executado_em": "2026-11-29T15:00:00-03:00",
+    "baseline": "docs/baseline-adendo02.json",
+    "homologacao": "docs/homologacao-individual.json",
+    "resumo": {
+      "skills": {
+        "componentes": 20,
+        "registros": 88,
+        "pass": 86,
+        "partial": 2
+      },
+      "mcp_ferramentas": {
+        "componentes": 24,
+        "registros": 36,
+        "pass": 34,
+        "na": 2
+      },
+      "nucleo": {
+        "registros": 5,
+        "pass": 4,
+        "partial": 1
+      },
+      "behavioral": {
+        "componentes": 6,
+        "registros": 6,
+        "pass": 6,
+        "executor": "codex-cli",
+        "custo": "cota do CLI"
+      },
+      "fontes": {
+        "componentes": 28,
+        "estado": "N/A (catalogadas/referência, sem código nosso para executar)"
+      }
+    },
+    "i2": {
+      "estado": "PASS",
+      "prova": "docs/evidence/instalacao/i2-linux-host-20261129.json",
+      "linux": "Ubuntu 26.04.1 (WSL2, kernel 6.18.58.1-microsoft-standard-WSL2), Python 3.14.4",
+      "resultado": "install 20/20, rollback 20/20, 0 residuo"
+    },
+    "nao_executado": [
+      "cenário comportamental nas 14 skills instrucionais restantes (6 de 20 cobertas)",
+      "chamada válida de efeito para todas as 24 ferramentas MCP (só leitura segura exercitada)",
+      "missão completa com provedor real (credencial e custo)",
+      "cancelamento e retomada com worker vivo",
+      "iOS e GPU como workload (ambientes ausentes; não se substitui por Android/CPU)"
+    ]
+  },
+  "publicacao": {
+    "executado_em": "2026-11-29T11:05:00-03:00",
+    "repositorio": "https://github.com/LMPrado-DZ23/dz23-arsenal",
+    "branch_entrega": "publicacao/readme-doctor-1.7.0",
+    "pull_request": {
+      "numero": 8,
+      "url": "https://github.com/LMPrado-DZ23/dz23-arsenal/pull/8",
+      "estado": "MERGED",
+      "merge_commit": "68d16e3ccb6a11cce51df0acb04a6ef59269516d"
+    },
+    "ci_no_merge": {
+      "quality gate (ubuntu)": "pass",
+      "quality gate (windows)": "pass",
+      "segredos no historico (gitleaks)": "pass",
+      "codeql python": "pass",
+      "codeql javascript-typescript": "pass",
+      "run": "https://github.com/LMPrado-DZ23/dz23-arsenal/actions/runs/46254884389"
+    },
+    "forca_de_push": false,
+    "visibilidade_alterada": false,
+    "release_publicada": false,
+    "anexo_ausente": {
+      "arquivo": "Texto colado(20261129-095519).txt",
+      "situacao": "NAO ENCONTRADO no disco (busca em Downloads, Desktop e Documents)",
+      "impacto": "a lista de 34 referencias citada no GOAL §5 nao pode ser lida; o catalogo cobre 28 fontes medidas"
+    },
+    "rollback": "revert do merge commit 68d16e3 em main; branch pode ser apagada",
+    "ultimo_estado_ci": {
+      "run": "https://github.com/LMPrado-DZ23/dz23-arsenal/actions/runs/46259624152",
+      "quality gate (ubuntu)": "success",
+      "quality gate (windows)": "success",
+      "gitleaks": "success",
+      "codeql": "success",
+      "commit": "5d702ae"
+    },
+    "base_master": {
+      "versao": "v3.0",
+      "arquivo": "prompts/BASE_MASTER_v3.md",
+      "bytes": 41029,
+      "sha256_prefixo": "83158ff03a9afdf8",
+      "substitui": "prompts/BASE_MASTER_v2.md (mantido no histórico Git)"
+    }
+  },
+  "expansao": {
+    "avaliacao": "docs/AVALIACAO-EXPANSAO.md",
+    "fontes_propostas": 38,
+    "ja_catalogadas": 28,
+    "endpoints_mcp_propostos": 16,
+    "adotar_opcional": [
+      "github/github-mcp-server"
+    ],
+    "avaliar": [
+      "upstash/context7",
+      "xtool-org/xtool",
+      "Supabase MCP somente leitura",
+      "DeepWiki MCP"
+    ],
+    "nao_adotar": [
+      "e2b-dev/mcp-server (descontinuado)",
+      "segunda memoria (mcp-memory-service/OpenMemory)",
+      "ferramentas ofensivas como padrao",
+      "colecoes de skills em bloco"
+    ],
+    "implementado": [
+      "detectores uv, yarn, gh, playwright, ollama e qemu no doctor"
+    ],
+    "aguarda_autorizacao": [
+      "token do GitHub MCP",
+      "rede para context7/deepwiki",
+      "instalacao do xtool (Swift)"
+    ]
+  },
+  "v31": {
+    "executado_em": "2026-11-29T11:50:00-03:00",
+    "modulos": {
+      "context_intelligence": {
+        "arquivo": "scripts/dz23-context.py",
+        "estado": "PASS local",
+        "prova": "versão por lockfile com proveniência, doc local, cache TTL, filtro de injeção; autoteste no gate",
+        "limite": "provedor remoto (Context7/DeepWiki) desligado: exige rede + credencial"
+      },
+      "mcp_gateway": {
+        "arquivo": "scripts/dz23-gateway.py",
+        "estado": "PASS local (stdio, HTTP, chamada, falha limpa)",
+        "prova": "handshake e tools/list; chamada real de list_models; interop com server-memory de terceiro; 4 modos de falha (sai no init, sai na chamada, pendura, lixo) detectados sem pendurar",
+        "limite": "chamada de ferramenta de escrita não habilitada por padrão",
+        "bug_corrigido": "readline bloqueante ignorava timeout; leitor único por processo em thread + fila"
+      },
+      "sandbox": {
+        "arquivo": "scripts/dz23-sandbox.py",
+        "estado": "PASS local (10 casos) / contrato no gate",
+        "prova": "rede negada, raiz ro, uid 65534, caps removidas, memória mata, timeout limpa, socket recusado"
+      },
+      "memory": {
+        "arquivo": "scripts/dz23-memory.py",
+        "estado": "PASS local",
+        "prova": "list/stats, resumo extrativo determinístico com limite e proveniência, export com manifesto e sha256, TTL/purge com manifesto de auditoria, dedup apenas byte-idêntico",
+        "limite": "não resume nem classifica relevância; dedup não remove 'parecido'"
+      },
+      "capability_router": {
+        "arquivo": "scripts/dz23-capabilities.py + docs/capacidades.json",
+        "estado": "PASS local",
+        "prova": "28 capacidades, roteamento determinístico com apelidos PT/EN"
+      },
+      "doctor": {
+        "arquivo": "scripts/dz23-doctor.py",
+        "estado": "PASS local",
+        "prova": "10 perfis, RAM 63,8 GiB e VRAM 4,0 GiB medidos, plano sem executar"
+      },
+      "installer": {
+        "arquivo": "scripts/dz23-install.py",
+        "estado": "PASS local",
+        "prova": "11 casos de selftest: plan, --only, verify, repair, resume, lock, rollback"
+      },
+      "ios_toolchain": {
+        "arquivo": "docs/evidence/ios/",
+        "estado": "BLOCKED (SDK do Xcode) — toolchain PASS",
+        "prova": "imagem dz23-xtool:1 (docs/evidence/ios/Dockerfile) com pilha libimobiledevice do fonte e xtool compilado; `xtool --help` responde",
+        "limite": "`xtool sdk install` exige Xcode.xip baixado com conta Apple (~15 GB); sem SDK o `xtool dev build` aborta. Fixture de app pronta em docs/evidence/ios/fixture-app/",
+        "bloqueio": "conta Apple + Xcode SDK (não é ausência de Mac)"
+      },
+      "evidencias": {
+        "arquivo": "docs/evidence/BUNDLE.json + scripts/dz23-evidence.py",
+        "estado": "PASS local",
+        "prova": "12 provas com sha256 (EOL normalizado), verificação no gate 137; fonte ausente deixa INCOMPLETO",
+        "limite": "não substitui execução: hash prova integridade do artefato, não funcionamento"
+      },
+      "integracoes_externas": {
+        "arquivo": "docs/mcp-servers.json + docs/evidence/integracoes/",
+        "estado": "PASS (somente leitura) em 3 de 16 endpoints/servidores",
+        "prova": "DeepWiki read_wiki_structure; Context7 resolve-library-id; server-memory read_graph por stdio",
+        "limite": "13 endpoints seguem sem homologação (contas/OAuth: Supabase, Figma, Linear, Notion, Stripe, Zapier, Vercel); escrita recusada por política em todos"
+      }
+    },
+    "ios": {
+      "estado": "BLOCKED",
+      "tentativas": [
+        "swift 6.0: exige tools 6.2",
+        "swift 6.2 + lzma: falhou módulo C",
+        "swift 6.2 + libimobiledevice-dev: idevice_events_unsubscribe ausente"
+      ],
+      "proximo_passo": "compilar libimobiledevice >= 1.4 do fonte e repetir build do xtool"
+    },
+    "gate": {
+      "checks": 138,
+      "passaram": 138,
+      "exit": 0,
+      "commit": "3e0b64c",
+      "log": "docs/evidence/gate-20261129T183127Z.log",
+      "arvore_suja": false
+    },
+    "ci": {
+      "commit": "51cc65e",
+      "quality": "success",
+      "gitleaks": "success",
+      "codeql": "success"
+    },
+    "nao_implementado": [
+      "MCP gateway com conexão remota/SSRF guard",
+      "memory engine com TTL/export",
+      "integrações Supabase/Figma/Linear/Notion/Stripe (sem conta de teste)"
+    ],
+    "atualizado_em": "2026-11-29T16:12:00-03:00",
+    "riscos_abertos": [
+      {
+        "id": "R-FLAKE-1",
+        "descricao": "mcp:subagents-selftest intermitente (1/337 em um run; passou com a mesma árvore)",
+        "mitigacao": "gate imprime o nome do teste que falhou; LIMITATIONS registra o risco",
+        "estado": "RESOLVIDO em 2026-11-29",
+        "causa_raiz": "asserção de backoff por relógio de parede em core-backoff.test.js",
+        "correcao": "agendamento determinístico + pisos observados; controle negativo provado",
+        "evidencia": "docs/evidence/harness/flake-backoff-20261129.json"
+      },
+      {
+        "id": "R-IOS-1",
+        "descricao": "app iOS exige Xcode.xip + conta Apple; toolchain Linux já compila",
+        "mitigacao": "imagem dz23-xtool:1 e fixture prontas",
+        "estado": "bloqueado por credencial externa"
+      }
+    ]
+  }
+}

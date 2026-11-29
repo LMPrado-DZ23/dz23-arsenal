@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "executado_em_utc": "2026-11-29T19:15:00+00:00",
+  "risco": "R-FLAKE-1 — mcp:subagents-selftest intermitente (1 de 337 em um run de CI)",
+  "reproducao": {
+    "metodo": "9 execucoes da suite, 3 concorrentes por rodada, com DZ23_* poluido no ambiente",
+    "resultado": "falhou sob concorrencia com 1 teste vermelho",
+    "teste": "test/core-backoff.test.js:33 — 'B4: a espera entre tentativas cresce'",
+    "mensagem": "AssertionError: a espera cresce entre tentativas"
+  },
+  "causa_raiz": "o teste afirmava o crescimento pelo RELOGIO DE PAREDE (`segunda > primeira`). Sob carga, o agendamento atrasa a PRIMEIRA chamada, o intervalo observado infla e fica maior que o da segunda — reprovando sem defeito nenhum no backoff.",
+  "correcao": {
+    "arquivos": [
+      "mcp/dz23-subagents-universal-mcp/src/mission-dag.js",
+      "mcp/dz23-subagents-universal-mcp/test/core-backoff.test.js"
+    ],
+    "mudanca": "`espera_backoff` passa a ser exportada e o teste afirma o AGENDAMENTO (60 → 120, exato e deterministico); os pisos observados (>=48ms, >=96ms) continuam, porque setTimeout nunca dispara antes do prazo."
+  },
+  "controle_negativo": {
+    "mutacao": "trocar Math.pow(2, ...) por Math.pow(1, ...) no calculo do backoff",
+    "resultado": "teste reprova (fail 1) com a mutacao e passa apos restaurar o arquivo",
+    "conclusao": "o teste ainda sabe ficar vermelho; nao foi afrouxado para passar"
+  },
+  "estabilidade_pos_correcao": {
+    "runs": [
+      "2 sequenciais",
+      "2 concorrentes"
+    ],
+    "resultado": "4/4 com tests 337 · pass 337 · fail 0"
+  },
+  "veredito": "RESOLVIDO — causa raiz identificada, correcao deterministica, controle negativo provado"
+}
