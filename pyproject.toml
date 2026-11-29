@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "dz23arsenal"
-version = "1.7.0"
+version = "1.8.0"
 description = "DZ23 Arsenal — skills, MCP e verificadores para agentes de IA, com evidência e limites declarados."
 readme = "README.md"
 requires-python = ">=3.10"
