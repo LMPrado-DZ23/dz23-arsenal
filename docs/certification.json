@@ -221,8 +221,8 @@
           "peso": 3,
           "criterio": "Toda ação sensível exigir autorização declarada e escopo verificável, com recusa provada fora do escopo",
           "verificacao": "teste negativo de ação sem autorização e de alvo fora do escopo",
-          "estado": "NOT_TESTED",
-          "evidencia": "pentest_policy.py cobre escopo offline; falta teste de ponta a ponta do agente"
+          "estado": "PASS",
+          "evidencia": "src/scope-guard.js ligado no dispatcher (mcp.js): escopo declara autor, referência, janela, assets e ações; recusa comprovada para alvo fora do escopo, janela vencida, ação não autorizada, arquivo inválido e chamada sem autorização (test/scope-guard.test.js 5 verdes)"
         },
         {
           "id": "D2",

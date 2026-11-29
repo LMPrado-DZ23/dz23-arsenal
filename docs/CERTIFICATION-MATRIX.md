@@ -5,7 +5,7 @@
 > Congelada em 2026-11-28 · commit base `9555046` ·
 > decomposição fixa do §25 do Goal Master v2.0 (47 itens binários).
 
-**Placar: 47/100** · 21/47 itens aprovados.
+**Placar: 50/100** · 22/47 itens aprovados.
 
 Item é binário: recebe o peso integral só com todos os testes e evidências aprovados.
 PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zero pontos.
@@ -15,7 +15,7 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | A — Arquitetura | 10 | 10 | 4/4 |
 | B — Orquestração | 15 | 15 | 7/7 |
 | C — Capacidades | 15 | 2 | 1/8 |
-| D — Segurança e isolamento | 15 | 9 | 4/6 |
+| D — Segurança e isolamento | 15 | 12 | 5/6 |
 | E — Testes e revisão | 15 | 6 | 2/5 |
 | F — Qualidade | 10 | 2 | 1/5 |
 | G — Performance | 5 | 0 | 0/3 |
@@ -59,11 +59,11 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | C7 | Compliance, aprendizado e robótica/simulação | Compliance com casos positivos e negativos, aprendizado versionado com rollback e simulação robótica segura, cada um homologado individualmente | três homologações separadas com evidência própria | 2 | NOT_TESTED | 0 | exigência C7: os três precisam estar homologados; nenhum está |
 | C8 | Infraestrutura e integração de missões | Missão de infraestrutura executada com evidência de ambiente e rollback | cenário de infraestrutura com log e rollback comprovado | 1 | NOT_TESTED | 0 | sem Docker engine; fase F8 |
 
-### D — Segurança e isolamento (9/15)
+### D — Segurança e isolamento (12/15)
 
 | ID | Item | Critério de aceite | Verificação | Peso | Estado | Pontos | Evidência |
 |---|---|---|---|---|---|---|---|
-| D1 | Autorização e escopo | Toda ação sensível exigir autorização declarada e escopo verificável, com recusa provada fora do escopo | teste negativo de ação sem autorização e de alvo fora do escopo | 3 | NOT_TESTED | 0 | pentest_policy.py cobre escopo offline; falta teste de ponta a ponta do agente |
+| D1 | Autorização e escopo | Toda ação sensível exigir autorização declarada e escopo verificável, com recusa provada fora do escopo | teste negativo de ação sem autorização e de alvo fora do escopo | 3 | PASS | 3 | src/scope-guard.js ligado no dispatcher (mcp.js): escopo declara autor, referência, janela, assets e ações; recusa comprovada para alvo fora do escopo, janela vencida, ação não autorizada, arquivo inválido e chamada sem autorização (test/scope-guard.test.js 5 verdes) |
 | D2 | Isolamento de projetos e processos | Duas missões de projetos distintos não leem estado uma da outra e processo hostil não roda no host | teste de isolamento entre projetos + sandbox de execução | 3 | NOT_TESTED | 0 | ProjectMemory isola por project_id em teste da MCP; sandbox ausente |
 | D3 | Segredos e logs | Nenhum segredo em versionado, log ou evidência; redação provada por teste | check secrets do gate + testes de redação do pacote | 2 | PASS | 2 | gate secrets sem achado; testes do MCP não devolvem corpo cru nem gravam payload |
 | D4 | Proteção contra conteúdo externo e injeção | Injeção de instrução em saída de ferramenta é tratada como dado e recusada, com teste dedicado | fixture com instrução maliciosa em página/log e verificação de recusa | 3 | PASS | 3 | src/injection-guard.js ligado em mission-dag.js nodePrompt: saída de nó dependente que tenta instruir entra com rótulo de não-obediência; test/injection-guard.test.js 4 verdes, inclui citação em documentação não sendo tratada como injeção |
@@ -126,7 +126,6 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 
 | ID | Dimensão | Peso | Estado | Item |
 |---|---|---|---|---|
-| D1 | Segurança e isolamento | 3 | NOT_TESTED | Autorização e escopo |
 | D2 | Segurança e isolamento | 3 | NOT_TESTED | Isolamento de projetos e processos |
 | E2 | Testes e revisão | 3 | NOT_TESTED | Integração e E2E |
 | E4 | Testes e revisão | 3 | NOT_TESTED | Evals comportamentais reais obrigatórios |

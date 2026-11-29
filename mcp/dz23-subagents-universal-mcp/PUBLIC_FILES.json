@@ -344,7 +344,7 @@
     },
     {
       "path": "src/mcp.js",
-      "sha256": "f8eb49b72af5a76911e82eace0dcd4d05a5d74521c28a7d00e8ef38db4bc89f0"
+      "sha256": "faeeb967bc3f8c6329706e972e86bb6a9a9816a5dd9d3555d2558d87c4fec864"
     },
     {
       "path": "src/memory-repair.js",
@@ -417,6 +417,10 @@
     {
       "path": "src/schema.js",
       "sha256": "4b3f99202c2dd3729194aeeb751d373b2aa7e94be2ed6048482a9feff2ce7afc"
+    },
+    {
+      "path": "src/scope-guard.js",
+      "sha256": "ecf5c52f8ed16d53e449b1a27b5e395d1d7965f59b7325e722994fad17670e6f"
     },
     {
       "path": "src/server.js",
@@ -629,6 +633,10 @@
     {
       "path": "test/schema.test.js",
       "sha256": "e237b71c57865004ce686c9b5db5d0544767f3d55eac7cc1df040da686ea1a15"
+    },
+    {
+      "path": "test/scope-guard.test.js",
+      "sha256": "8d75d61395a09f088427882bf4a7c4730da424b2dcf06485bf967118169bd0e1"
     },
     {
       "path": "test/spec-2026-07-28.test.js",
