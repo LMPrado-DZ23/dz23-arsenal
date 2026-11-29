@@ -61,7 +61,7 @@ def main() -> int:
         p = subprocess.run(
             [sys.executable, str(GATE), "--json"],
             cwd=str(RAIZ), capture_output=True, text=True,
-            encoding="utf-8", errors="replace", timeout=600, env=env)
+            encoding="utf-8", errors="replace", timeout=1800, env=env)
     except (OSError, subprocess.TimeoutExpired) as exc:
         print(f"FALHA: nao consegui rodar o gate sob cp1252: {exc}")
         return 1

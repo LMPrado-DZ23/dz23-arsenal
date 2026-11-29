@@ -18,10 +18,10 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -200,9 +200,14 @@ jobs:
         # escrever gate.json, o passo "Resumo" via always() imprimia "gate.json ausente"
         # e saía 0 — CI verde com o verificador morto.
         run: |
-          set -euo pipefail
-          python scripts/quality-gate.py --json > gate.json.tmp
+          # `set -e` abortava antes do `mv` quando o gate falhava, então o JSON com o nome do
+          # check reprovado nunca era publicado: sobrava só "gate.json ausente" e uma caçada.
+          # Evidência tem de sobreviver à falha. `-e` sai; o código do gate é preservado.
+          set -uo pipefail
+          rc=0
+          python scripts/quality-gate.py --json > gate.json.tmp || rc=$?
           mv gate.json.tmp gate.json
+          exit "$rc"
 
       - name: Resumo
         if: always()
@@ -250,10 +255,10 @@ jobs:
         shell: bash
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 

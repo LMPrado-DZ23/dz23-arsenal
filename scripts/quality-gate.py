@@ -20,10 +20,10 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 
 
-def rodar(nome: str, cmd: list[str], cwd: Path | None = None) -> dict:
+def rodar(nome: str, cmd: list[str], cwd: Path | None = None, timeout: int = 300) -> dict:
     try:
         p = subprocess.run(cmd, cwd=str(cwd or RAIZ), capture_output=True, text=True, encoding="utf-8", errors="replace",
-                           timeout=300)
+                           timeout=timeout)
         saida = (p.stdout or "").strip().splitlines()
         erro = (p.stderr or "").strip().splitlines()
         return {
@@ -151,6 +151,52 @@ def main(argv: list[str]) -> int:
     # enquanto as cópias baterem com a fonte.
     resultados.append(rodar("copias", [py, "scripts/check-copies.py"]))
     resultados.append(rodar("licencas", [py, "scripts/check-licenses.py"]))
+    # Catálogo de fontes externas (mandato: layer catalog/). O índice de ~35 fontes é
+    # máquina-legível em catalog/catalog.json; licença só é "verificada" com o LICENSE lido e
+    # sha256 no disco, as demais ficam "a-verificar" (catalogadas por URL, nada copiado). O
+    # verificador cruza com external/ (sem doc órfão) e tem autoteste de controle negativo.
+    resultados.append(rodar("catalogo:verifica", [py, "scripts/check-catalog.py"]))
+    resultados.append(rodar("catalogo:indice", [py, "scripts/gera-catalog.py", "--check"]))
+    resultados.append(rodar("catalogo:autoteste", [py, "scripts/check-catalog.py", "--selftest"]))
+    # SBOM (mandato: layer supply-chain/). CycloneDX gerado dos lockfiles reais; cada biblioteca
+    # com integrity sha512. O verificador reparseia os lockfiles por conta própria (independente
+    # do gerador) e reprova drift; o gerador --check pega edição manual; autoteste é controle negativo.
+    resultados.append(rodar("sbom:verifica", [py, "scripts/check-sbom.py"]))
+    resultados.append(rodar("sbom:drift", [py, "scripts/gera-sbom.py", "--check"]))
+    resultados.append(rodar("sbom:autoteste", [py, "scripts/check-sbom.py", "--selftest"]))
+    # Permissões por skill (mandato, regra 7). Toda skill que executa/altera/usa rede ou navegador
+    # declara permissões, riscos, entradas, saídas, dry-run, rollback e aprovação em
+    # security/permissoes.json. O verificador exige uma declaração por skill existente (sem skill
+    # sem declaração, sem declaração órfã); PERMISSIONS.md é gerado; autoteste é controle negativo.
+    resultados.append(rodar("permissoes:verifica", [py, "scripts/check-permissoes.py"]))
+    resultados.append(rodar("permissoes:indice", [py, "scripts/gera-permissoes.py", "--check"]))
+    resultados.append(rodar("permissoes:autoteste", [py, "scripts/check-permissoes.py", "--selftest"]))
+    # Instalador multiplataforma (mandato, layer install/). O autoteste exercita o ciclo inteiro
+    # num diretório temporário: dry-run inócuo, install das 18 skills, manifesto coerente, log sem
+    # segredo, idempotência, rollback preciso e no-op seguro. Offline por construção (só cópia).
+    resultados.append(rodar("install:autoteste", [py, "scripts/dz23-install.py", "--selftest"]))
+    # Harness de eval por replay (mandato P1; dívida nº 1). Torna vereditos de eval REPRODUZÍVEIS:
+    # re-gradua a resposta registrada com um grader determinístico e exige que reproduza o veredito
+    # E discrimine (resposta ruim sintética dá FAIL). Camada 1-reproduzível, não juízo independente
+    # (Camada 3 segue NOT_TESTED, declarado em eval-harness/README.md).
+    resultados.append(rodar("replay:executa", [py, "scripts/replay-eval.py"]))
+    resultados.append(rodar("replay:verifica", [py, "scripts/check-replay.py"]))
+    resultados.append(rodar("replay:autoteste", [py, "scripts/check-replay.py", "--selftest"]))
+    # Fecha o furo achado na revisão (Qwen): skill incorporada (não dz23-*) com evals declarados não
+    # pode ficar verde em silêncio. Exige evidência executada (dados/ ou replay) OU NOT_TESTED
+    # declarado com motivo em eval-harness/cobertura-incorporadas.json. Não move o denominador 144.
+    # untangle-codebase: acervo das 4 familias de defeito estrutural (taxonomia propria da skill),
+    # agora consultavel offline -- fecha o item 3 da revisao para a skill que tinha taxonomia real.
+    resultados.append(rodar("untangle:consulta", [py, "scripts/consulta-untangle.py", "listar"]))
+    resultados.append(rodar("gate:autoteste-consulta-untangle",
+                            [py, "scripts/prova-consulta-untangle.py"]))
+    # prune-tests: acervo das familias de teste podavel (taxonomia propria). Classifica, nunca remove.
+    resultados.append(rodar("prune:consulta", [py, "scripts/consulta-prune.py", "listar"]))
+    resultados.append(rodar("gate:autoteste-consulta-prune",
+                            [py, "scripts/prova-consulta-prune.py"]))
+    resultados.append(rodar("cobertura:incorporadas", [py, "scripts/check-cobertura-incorporadas.py"]))
+    resultados.append(rodar("cobertura:autoteste",
+                            [py, "scripts/check-cobertura-incorporadas.py", "--selftest"]))
     # Documento era a única superfície sem verificador de conteúdo: existência e link eram
     # conferidos, mas texto corrompido passava. Nesta sessão eu mesmo injetei duas vezes resíduo
     # de ferramenta num .md (caractere CJK no meio do português e uma expressão Python inteira no
@@ -289,6 +335,31 @@ def main(argv: list[str]) -> int:
     # em silencio -- alguem remove a guarda, o texto continua no CHANGELOG e vira descricao de um
     # sistema que nao existe. Este check recusa essa deriva.
     resultados.append(rodar("alegacoes:reexecucao", [py, "scripts/audita-alegacoes.py"]))
+    # Dono único da orquestração (§7): existir um só motor não se prova com prosa. O check varre
+    # definições de runDag/missionStart/Router fora do pacote adotado, e o autoteste exige que o
+    # detector fique vermelho quando um motor concorrente é injetado.
+    resultados.append(rodar("orquestrador:unico", [py, "scripts/checa-orquestrador-unico.py"]))
+    resultados.append(rodar("orquestrador:autoteste", [py, "scripts/checa-orquestrador-unico.py", "--autoteste"]))
+    resultados.append(rodar("evidencias:citadas", [py, "scripts/verifica-evidencias.py"]))
+    resultados.append(rodar("evidencias:autoteste", [py, "scripts/verifica-evidencias.py", "--autoteste"]))
+    resultados.append(rodar("consistencia:dados", [py, "scripts/valida-consistencia.py"]))
+    resultados.append(rodar("consistencia:autoteste", [py, "scripts/valida-consistencia.py", "--autoteste"]))
+    resultados.append(rodar("doctor:autoteste", [py, "scripts/dz23-doctor.py", "--autoteste"]))
+    resultados.append(rodar("publicacao:varredura", [py, "scripts/checa-publicacao.py"]))
+    resultados.append(rodar("publicacao:autoteste", [py, "scripts/checa-publicacao.py", "--autoteste"]))
+    resultados.append(rodar("sandbox:contrato", [py, "scripts/dz23-sandbox.py", "--contrato"]))
+    resultados.append(rodar("capacidades:check", [py, "scripts/dz23-capabilities.py", "gerar", "--check"]))
+    resultados.append(rodar("capacidades:autoteste", [py, "scripts/dz23-capabilities.py", "--autoteste"]))
+    resultados.append(rodar("github:autoteste", [py, "scripts/dz23-github.py", "--autoteste"]))
+    resultados.append(rodar("contexto:autoteste", [py, "scripts/dz23-context.py", "--autoteste"]))
+    resultados.append(rodar("gateway:autoteste", [py, "scripts/dz23-gateway.py", "--autoteste"]))
+    resultados.append(rodar("memoria:autoteste", [py, "scripts/dz23-memory.py", "--autoteste"]))
+    resultados.append(rodar("gateway:chamada", [py, "scripts/dz23-gateway.py", "chamar",
+                                                  "--servidor", "dz23-subagents",
+                                                  "--ferramenta", "list_models",
+                                                  "--argumentos", "{}"]))
+    resultados.append(rodar("evidencias:bundle", [py, "scripts/dz23-evidence.py", "verificar"]))
+    resultados.append(rodar("evidencias:autoteste", [py, "scripts/dz23-evidence.py", "--autoteste"]))
     # Referências citadas nos SKILL.md têm de existir. Roda sobre as 10 skills; --min 1.0
     # transforma o script em veredito: sem ele ele é relatório e sai 0 mesmo achando caminho
     # quebrado, o que faria este check parecer mais forte do que é (observado ao injetar uma
@@ -306,8 +377,10 @@ def main(argv: list[str]) -> int:
     # prova roda o proprio gate sob PYTHONIOENCODING=cp1252; a flag ARSENAL_GATE_
     # ENCODING_SELFTEST quebra a recursao, entao a rodada interna pula esta linha.
     if os.environ.get("ARSENAL_GATE_ENCODING_SELFTEST") != "1":
+        # Este verificador roda o gate INTEIRO de novo sob cp1252. Com sandbox e suítes completas a
+        # execução passou de 500s; o teto de 300s reprovava por tempo, não por encoding. Teto próprio.
         resultados.append(rodar("gate:autoteste-encoding-cp1252",
-                                [py, "scripts/prova-encoding-gate.py"]))
+                                [py, "scripts/prova-encoding-gate.py"], timeout=1500))
 
     falhas = [r for r in resultados if not r["ok"]]
     publicar_contagem(len(resultados))

@@ -1,0 +1,37 @@
+{
+  "missao": "E2E de interface com ferramenta real (Playwright) sobre fixture propria",
+  "fixture": "docs/fixtures/ui/index.html servida em 127.0.0.1:8791 (servidor local; nenhum site de terceiro)",
+  "passos": [
+    {
+      "passo": "abrir pagina",
+      "resultado": "titulo 'DZ23 - fixture E2E', lang pt-BR"
+    },
+    {
+      "passo": "submit vazio",
+      "resultado": "Informe o nome da missão."
+    },
+    {
+      "passo": "submit valido 'auditoria-f9'",
+      "resultado": "Missão registrada: auditoria-f9"
+    },
+    {
+      "passo": "submit com 41 caracteres",
+      "resultado": "Nome acima de 40 caracteres."
+    },
+    {
+      "passo": "acessibilidade",
+      "resultado": "label[for=nome]; role=status/aria-live=polite; aria-describedby=ajuda-nome"
+    }
+  ],
+  "screenshot": {
+    "arquivo": "docs/evidence/ui/e2e-missao.png",
+    "bytes": 13058,
+    "sha256": "b2b22a8f6941b1ec16f9cbe8fb7638e67ff618b04d714e4b61198e6c420b3675"
+  },
+  "console": {
+    "erros": 1,
+    "detalhe": "404 de /favicon.ico — fixture sem icone, nao erro de aplicacao"
+  },
+  "limitacao": "o MCP do Playwright so grava em .dsh/profiles/desktop; o PNG foi gerado la e copiado para a evidencia",
+  "veredito": "PASS"
+}

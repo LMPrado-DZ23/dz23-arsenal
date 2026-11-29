@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "executado_em_utc": "2026-11-29T17:55:00+00:00",
+  "objetivo": "interoperabilidade com servidor MCP de terceiro por stdio (GOAL V3.1 §6)",
+  "servidor": {
+    "pacote": "@modelcontextprotocol/server-memory",
+    "versao": "2.2.2",
+    "licenca": "Apache-2.0 (LICENSE do pacote)",
+    "origem": "modelcontextprotocol/servers (zip fornecido)"
+  },
+  "transporte": "stdio, env limpo, allowlist de ferramenta somente leitura",
+  "chamadas": {
+    "probe": {
+      "exit": 0,
+      "sha256": "a7f2ff1d721e20666b58680d197aa687",
+      "trecho": "OK    refsrv-memory              9 ferramentas · 335 ms · {'name': 'memory-server', 'version': '2.2.2'}\n"
+    },
+    "read_graph": {
+      "exit": 0,
+      "sha256": "31f09f863fd001aa449582b3d726387d",
+      "trecho": "{\n  \"estado\": \"OK\",\n  \"ferramenta\": \"read_graph\",\n  \"transporte\": \"stdio\",\n  \"resultado\": {\n    \"content\": [\n      {\n        \"type\": \"text\",\n        \"text\": \"{\\n  \\\"entities\\\": [],\\n  \\\"relations\\\": []\\n}\"\n      }\n    ],\n    \"structuredContent\": {\n      \"entities\": [],\n      \"relations\": []\n    }\n  }\n}\n"
+    },
+    "escrita_recusada": {
+      "exit": 1,
+      "sha256": "10b04db510a989e86cdeaad8d4d12d24",
+      "trecho": "{\n  \"estado\": \"RECUSADO\",\n  \"motivo\": \"ferramenta fora da allowlist do servidor: create_entities\",\n  \"permitidas\": [\n    \"read_graph\",\n    \"search_nodes\",\n    \"open_nodes\"\n  ]\n}\n"
+    }
+  },
+  "veredito": "PASS (leitura) e recusa de escrita",
+  "limites": [
+    "servidor externo roda com cwd do repositório e env limpo",
+    "somente ferramentas de leitura na allowlist; escrita recusada pelo gateway",
+    "caminho do binário vem de DZ23_REFSRV_MEMORY, não versionado"
+  ]
+}

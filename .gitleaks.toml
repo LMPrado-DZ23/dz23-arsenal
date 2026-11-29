@@ -1,0 +1,17 @@
+# Gitleaks — configuração do dz23-arsenal
+#
+# Alguns arquivos contêm FIXTURES que exercitam os próprios detectores do repositório (string com
+# aparência de chave usada para provar que o verificador fica vermelho). São sintéticas, não abrem
+# nada e vivem dentro do teste. A allowlist é estreita: só estes três caminhos.
+title = "dz23-arsenal"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Fixtures sintéticas que exercitam detectores de segredo"
+paths = [
+  '''scripts/revisa-diff\.py''',
+  '''scripts/analisa-defensiva\.py''',
+  '''mcp/dz23-subagents-universal-mcp/test/observability\.test\.js''',
+]

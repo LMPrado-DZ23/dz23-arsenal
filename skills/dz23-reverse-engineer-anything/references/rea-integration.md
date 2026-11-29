@@ -129,7 +129,7 @@ de `BLOCKED` para `AVAILABLE`, que é decisão de projeto.
 `rea doctor` pode avisar:
 
 > `skill:identity` — config_drift: Selected skill identity is stale:
-> `C:\Users\lmpra\.agents\skills\reverse-engineer-anything`
+> `<externo>/reverse-engineer-anything`
 
 Isso aponta para `reverse-engineer-anything` (skill **interna do REA**, sem prefixo `dz23-`). É
 esperado — nossa skill é `dz23-reverse-engineer-anything`. **O aviso não afeta o funcionamento** e

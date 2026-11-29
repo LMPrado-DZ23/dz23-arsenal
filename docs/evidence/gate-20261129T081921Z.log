@@ -1,0 +1,139 @@
+# Log do quality gate
+executado_em_utc: 2026-11-29T08:26:40+00:00
+commit: 43e5641bee0c76cdd52992e8725b09a84bd013e1
+arvore_suja: sim
+comando: C:\Users\lmpra\Downloads\dz23 arsenal\dz23-arsenal-main\.venv\Scripts\python.exe scripts/quality-gate.py
+ambiente: Windows 11 · Python 3.12.10 · Node v26.13.1
+contagem: 122/122
+exit_code: 0
+duracao_s: 439.2
+
+--- saida integral ---
+# Quality gate — dz23-arsenal
+
+check                                     resultado resumo
+----------------------------------------------------------------------------------------------------
+validate:dz23-autonomous-improvement-ultimateOK        PASS: 5 references + 2 templates; 13 Markdown; v2.2.
+validate:dz23-backend-data-architect      OK        PASS: 15 arquivos obrigatórios; 17 arquivos Markdown
+validate:dz23-codebase-cartographer       OK        PASS: 15 references + 7 templates + 3 scripts; 27 Ma
+validate:dz23-devops-cloud-deployer       OK        PASS: 16 references + 7 templates + 3 scripts; 24 Ma
+validate:dz23-e2e-browser-verifier        OK        PASS: 10 references + 4 templates; 17 Markdown; fron
+validate:dz23-penteste                    OK        PASS: dz23-penteste v0.1.0, 10 evals, 18 offline pol
+validate:dz23-performance-scalability-engineOK        PASS: 10 references + 6 templates + 4 scripts; 4 cam
+validate:dz23-postgres-prod-preflight     OK        OK — dz23-postgres-prod-preflight v1.2.0 · 13 evals 
+validate:dz23-project-governance          OK        PASS: dz23-project-governance v1.0.0; 8 evals; check
+validate:dz23-reverse-engineer-anything   OK        PASS: 12 references + 4 templates + 3 scripts; 20 Ma
+validate:dz23-spec-to-system-engine       OK        PASS: 17 references + 8 templates + 3 scripts + sche
+validate:dz23-ultimate-pro-max            OK        PASS: 11 arquivos obrigatórios; 13 arquivos Markdown
+validate:prune-tests                      OK        PASS: 4 references + 1 templates; 9 Markdown; frontm
+validate:replica-brand                    OK        PASS: 2 references + 2 templates + sweep.py; 6 Markd
+validate:replica-diff                     OK        PASS: 2 references + 1 templates + parity.py/imgdiff
+validate:replica-entrepreneur             OK        PASS: 2 references + 1 templates + reviews.py/themes
+validate:replica-launch                   OK        PASS: 2 references + 3 templates + listing.py; 8 Mar
+validate:replica-recon                    OK        PASS: 3 references + 2 templates; 7 Markdown; frontm
+validate:untangle-codebase                OK        PASS: 4 references + 1 templates; 9 Markdown; frontm
+validate:web-design-guidelines            OK        PASS: 1 references + 1 templates; acervo 104 regras;
+manifesto:check                           OK        manifesto em dia (20 skills, 2 MCP, 1 bundle)
+indice-skills:check                       OK        índice de skills em dia com o disco
+numeros                                   OK        nenhuma divergência numérica (1 alegação(ões) sem me
+links                                     OK        QUEBRADOS: 0
+docs-executaveis                          OK        toda referência de arquivo em bloco de comando exist
+ancoras                                   OK        todas coerentes (ordem, numeração, versão corrente n
+verificadores-sensiveis                   OK        todos os verificadores sabem ficar vermelhos no domi
+instalacao:conteudo                       OK        20/20 em dia · 0 não instaladas · 0 divergentes
+skills:scripts-executados                 OK        todos os 27 rodam com a entrada que documentam e rec
+estrutura                                 OK        PROBLEMAS: 0
+skills:enderecamento                      OK        toda referencia e nomeada no SKILL.md e toda citacao
+gate:autoteste-enderecamento              OK        OK: esconder uma referencia do SKILL.md passa a queb
+copias                                    OK        todas as cópias batem com a fonte
+licencas                                  OK        licenças consistentes
+catalogo:verifica                         OK        OK: catálogo com 39 fontes, schema e cruzamento com 
+catalogo:indice                           OK        OK: CATALOG.md, THIRD-PARTY.md e LICENSE-MATRIX.md e
+catalogo:autoteste                        OK        OK selftest: catálogo válido aprova; 4 mutações repr
+sbom:verifica                             OK        OK: SBOM coerente com 3 deps diretas dos package.jso
+sbom:drift                                OK        OK: SBOM em sincronia com os package.json (6 compone
+sbom:autoteste                            OK        OK selftest: SBOM válido aprova; 5 mutações reprovam
+permissoes:verifica                       OK        OK: 20 skills, todas com permissões declaradas e com
+permissoes:indice                         OK        OK: PERMISSIONS.md em sincronia com permissoes.json
+permissoes:autoteste                      OK        OK selftest: registro válido aprova; 5 mutações repr
+install:autoteste                         OK        OK selftest: dry-run inócuo, install de 20 skills, m
+replay:executa                            OK        8/8 reproduzem e discriminam
+replay:verifica                           OK        OK: 8 replays íntegros (schema, reproduzem, discrimi
+replay:autoteste                          OK        OK selftest: fixture válido aprova; 6 mutações repro
+untangle:consulta                         OK        teste unificador: estas pecas deveriam mudar juntas?
+gate:autoteste-consulta-untangle          OK        OK: 4 familias resolvem, 3 recusas honestas, busca +
+prune:consulta                            OK        pergunta unica: o teste depende do comportamento int
+gate:autoteste-consulta-prune             OK        OK: 4 familias resolvem, 3 recusas honestas, busca +
+cobertura:incorporadas                    OK        OK: 8 skills incorporadas com evals -- 3 com evidênc
+cobertura:autoteste                       OK        OK selftest: estado válido aprova; 5 mutações reprov
+docs-higiene                              OK        nenhum resíduo de ferramenta na prosa dos documentos
+design:consulta                           OK        comandos: estilo | produto | ux | cores | fontes | l
+gate:autoteste-consulta-design            OK        OK: consulta-design resolve em portugues (65 sinonim
+gate:autoteste-higiene                    OK                  3 aviso(s) (use --avisos); documentação po
+backend:consulta                          OK        cada linha cita o arquivo e a secao de onde veio (co
+gate:autoteste-consulta-backend           OK        OK: 15 termos em portugues resolvem, 4 recusas hones
+performance:consulta                      OK        cada linha cita origem_arquivo e origem_secao.
+gate:autoteste-consulta-performance       OK        OK: 9 consultas corretas, 41 sinonimos vivos, 3 recu
+codebase:consulta                         OK        cada linha cita origem_arquivo e origem_secao.
+gate:autoteste-consulta-codebase          OK        OK: 9 consultas corretas, 55 sinonimos vivos, 4 recu
+espec:consulta                            OK        cada linha cita origem_arquivo e origem_secao.
+gate:autoteste-consulta-espec             OK        OK: 5 consultas corretas, 40 sinonimos vivos, 2 recu
+web:consulta                              OK          Anti-patterns (flag these)    14 regras   PT: anti
+gate:autoteste-consulta-web               OK        OK: categorias certas, 5 consultas corretas, 3 recus
+postgres:consulta                         OK          checklist  checklist-de-migracao.csv           7 r
+gate:autoteste-consulta-postgres          OK        OK: 4 consultas corretas, 3 recusas honestas, esquem
+devops:consulta                           OK          checklist  checklist-producao.csv             28 r
+gate:autoteste-consulta-devops            OK        OK: 4 consultas corretas, 3 recusas honestas, esquem
+e2e:consulta                              OK          fluxo      verificar-fluxo-critico.csv         6 r
+gate:autoteste-consulta-e2e               OK        OK: 4 consultas corretas, 3 recusas honestas, esquem
+reverse:consulta                          OK          referencia selecao-de-referencia.csv          11 r
+gate:autoteste-consulta-reverse           OK        OK: 4 consultas corretas, 3 recusas honestas, esquem
+autonomous:consulta                       OK          falhas     falhas-de-agente.csv                6 r
+gate:autoteste-consulta-autonomous        OK        OK: 6 consultas corretas, 4 recusas honestas, esquem
+skills:autocontencao                      OK        toda skill leva consigo os scripts que manda rodar
+gate:autoteste-copias-de-consultor        OK        OK: check-copies pega divergencia de logica e tolera
+docs:exemplos-executaveis                 OK        quebrados: 0/29
+codebase:consulta                         OK        cada linha cita origem_arquivo e origem_secao.
+gate:autoteste-consulta-codebase          OK        OK: 9 consultas corretas, 55 sinonimos vivos, 4 recu
+espec:consulta                            OK        cada linha cita origem_arquivo e origem_secao.
+gate:autoteste-consulta-espec             OK        OK: 5 consultas corretas, 40 sinonimos vivos, 2 recu
+mcp:subagents-selftest                    OK        OK: 337 testes proprios da MCP passaram (rodados pel
+secrets                                   OK        nenhuma credencial em formato reconhecido no conteud
+bundle:consistencia                       OK        RESULTADO: OK — biblioteca consistente
+bundle:tamanho                            OK        RESULTADO: OK — todos os combinados cabem no limite.
+bundle:agents-sincronizados               OK        RESULTADO: OK — agents/ bate com as fontes (88 arqui
+evals:coerencia                           OK        casos analisados: 210 | erros: 0 | avisos: 12
+evals:schema                              OK        skills validadas contra evals.schema.json: OK
+evals:registros                           OK        PROBLEMAS: 0
+evals:citacoes                            OK        audit-results\reaudit-11-2026-11-09.md     OK     ve
+gate:autoteste                            OK        selftest OK · gate_version 1.2.0 · positivo/negativo
+claims:autoteste                          OK        selftest OK · verifica_claims 1.4.0 · positivo/âncor
+ferramentas:ataque                        OK        todas as ferramentas degradam sem explodir
+alegacoes:reexecucao                      OK        15/15 alegacoes sustentadas por execucao
+orquestrador:unico                        OK        OK: nenhum motor de missão definido fora de mcp/dz23
+orquestrador:autoteste                    OK        OK: autoteste — dono ignorado, concorrente detectado
+evidencias:citadas                        OK        PASS · 46 caminho(s) citado(s) · 0 problema(s) · 11 
+evidencias:autoteste                      OK        OK: autoteste — existente passa; inexistente e mistu
+claims:dz23-autonomous-improvement-ultimateOK        - `docs/quality-loop/acceptance.md` — destino de esc
+claims:dz23-backend-data-architect        OK        passRate: 1.00  [denominador = verificados + falhos]
+claims:dz23-codebase-cartographer         OK        passRate: 1.00  [denominador = verificados + falhos]
+claims:dz23-devops-cloud-deployer         OK        - `templates/compose.template.yml` — placeholder/exe
+claims:dz23-e2e-browser-verifier          OK        passRate: 1.00  [denominador = verificados + falhos]
+claims:dz23-penteste                      OK        passRate: 1.00  [denominador = verificados + falhos]
+claims:dz23-performance-scalability-engineOK        passRate: 1.00  [denominador = verificados + falhos]
+claims:dz23-postgres-prod-preflight       OK        passRate: 1.00  [denominador = verificados + falhos]
+claims:dz23-project-governance            OK        passRate: 1.00  [denominador = verificados + falhos]
+claims:dz23-reverse-engineer-anything     OK        passRate: 1.00  [denominador = verificados + falhos]
+claims:dz23-spec-to-system-engine         OK        passRate: 1.00  [denominador = verificados + falhos]
+claims:dz23-ultimate-pro-max              OK        passRate: 1.00  [denominador = verificados + falhos]
+claims:prune-tests                        OK        passRate: 1.00  [denominador = verificados + falhos]
+claims:replica-brand                      OK        - `examples/brand-exemplo.json` — placeholder/exempl
+claims:replica-diff                       OK        - `examples/features-exemplo.csv` — placeholder/exem
+claims:replica-entrepreneur               OK        - `replica/fixes.md` — instrução de criação, não ale
+claims:replica-launch                     OK        - `examples/listing-exemplo.json` — placeholder/exem
+claims:replica-recon                      OK        - `replica/features.csv` — instrução de criação, não
+claims:untangle-codebase                  OK        passRate: 1.00  [denominador = verificados + falhos]
+claims:web-design-guidelines              OK        passRate: 1.00  [denominador = verificados + falhos]
+gate:autoteste-encoding-cp1252            OK        OK: gate rodou ponta a ponta sob PYTHONIOENCODING=cp
+
+122/122 checks passaram

@@ -1,0 +1,30 @@
+{
+  "missao": "infraestrutura: imagem mínima do núcleo, execução da suíte e rollback",
+  "ambiente": {
+    "docker": "29.9.3",
+    "ostype": "linux",
+    "cpus": 6,
+    "ram_gib": 31.3,
+    "nota": "engine subiu ao iniciar o Docker Desktop nesta sessão; antes estava inacessível"
+  },
+  "imagem": {
+    "base": "node:24-alpine",
+    "usuario": "node (uid 1000)",
+    "tamanho_mb": 245,
+    "conteudo": "package.json, src, test, scripts, config, docs",
+    "healthcheck": true
+  },
+  "execucao": {
+    "comando": "node --test",
+    "tests": 337,
+    "pass": 333,
+    "fail": 0,
+    "rede": "none"
+  },
+  "rollback": {
+    "comando": "docker image rm -f dz23-mcp:local",
+    "imagens_restantes": 0,
+    "containers_do_operador_preservados": 41
+  },
+  "veredito": "PASS"
+}

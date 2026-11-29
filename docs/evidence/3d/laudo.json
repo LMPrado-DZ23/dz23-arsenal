@@ -1,0 +1,41 @@
+{
+  "artefato": "docs/evidence/3d/dz23-bloco.glb",
+  "preview": "docs/evidence/3d/preview.png",
+  "medido_em": "2026-11-29",
+  "blender": "5.3.0 (headless, --factory-startup, --background)",
+  "malha": {
+    "vertices": 56,
+    "faces": 54,
+    "triangulos": 108,
+    "bbox_m": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "materiais": 1
+  },
+  "render": {
+    "engine": "BLENDER_WORKBENCH",
+    "resolucao": "320x240",
+    "preview_png_bytes": 45827,
+    "preview_dimensoes": [
+      320,
+      240
+    ]
+  },
+  "benchmark": {
+    "duracao_s": 1.86,
+    "glb_bytes": 8736,
+    "vram": null,
+    "vram_motivo": "nao medida: WORKBENCH nao expoe consumo por processo de forma confiavel; declarar numero seria chute",
+    "teto_declarado_gib": 3.5,
+    "classificacao": "CPU/workbench, sem uso intensivo de GPU"
+  },
+  "validacao": {
+    "formato_glb": "detectado por assinatura glTF v2 (re-analisa.py)",
+    "sha256_glb": "2febc0544f0eaa43478614a0d0a38cc502dbc73b4c83ec95df3a2971bc2ca73a",
+    "preview": "PNG 320x240 RGBA conferido com Pillow",
+    "executado": false
+  },
+  "veredito": "PASS"
+}
