@@ -1,0 +1,30 @@
+{
+  "revisor": "Codex CLI 0.171.0 — sessão 3 (auditoria do ADENDO 01), 2026-11-29",
+  "artefato": "docs/REVIEWS/2026-11-29-codex-3.md",
+  "escopo": "diff 43e5641..1f83d35",
+  "achados": [
+    {
+      "id": "AUD-R1",
+      "classe": "Bloqueador",
+      "tema": "I2 aprovado com prova de container",
+      "status": "CORRIGIDO",
+      "correcao": "I2 rebaixado para NOT_TESTED; matriz 100 -> 98"
+    },
+    {
+      "id": "AUD-R2",
+      "classe": "Obrigatório",
+      "tema": "campos legados no estado estruturado",
+      "status": "CORRIGIDO",
+      "correcao": "baseline.commit atualizado, campo certificacao legado removido, C10 liga estado ao mandato"
+    },
+    {
+      "id": "AUD-R3",
+      "classe": "Obrigatório",
+      "tema": "furos no validador e texto fixo no relatório",
+      "status": "CORRIGIDO",
+      "correcao": "C03 numerador, C06 B-05, C08 fail-closed, C10 hash; gates e 'nao significa' derivados de falhas-criticas.json e perfil-ambiente.json"
+    }
+  ],
+  "efeito_na_nota": "100 -> 98 (a correção reduziu a nota; é o comportamento exigido pelo §9)",
+  "veredito": "3 achados, todos tratados; nota não é mais 100"
+}

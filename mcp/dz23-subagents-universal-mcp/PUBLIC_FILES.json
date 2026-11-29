@@ -40,7 +40,7 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "fc830635ac1656ea959e6c9c9da4e778742e8dd82ebb310d7d98977d5c711794"
+      "sha256": "ddf2d44022d42308eb5a3ae85234ea5ff55043c8cf9f9ce055e2e4401e3307cb"
     },
     {
       "path": "CODE_OF_CONDUCT.md",
@@ -56,7 +56,7 @@
     },
     {
       "path": "Dockerfile",
-      "sha256": "f5d96958248bf8661e9bcbb36c1b41800ac49273e153139f3a6eff89389d0aa0"
+      "sha256": "30fe9efcb28d40ac27730c0b8a18f42ad789656b883eca7ee202a6230abff366"
     },
     {
       "path": "HERMES_SELF_INSTALL_PROMPT.txt",
@@ -184,7 +184,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "c8bb8cfb770e1c8b5222096c03c542ceba22a9c21eb9be2fa98a61758ff6ed88"
+      "sha256": "51c36873eea16df3fc0ae0b644e358c15682cc0b250b83383af5175e02eeff8f"
     },
     {
       "path": "scripts/audit-public-files.mjs",
@@ -227,6 +227,10 @@
       "sha256": "12cda203cf791489fcc625a9d2ade552b84ddf7328f45033aa3b7a72d843c7c2"
     },
     {
+      "path": "src/agent-scope.js",
+      "sha256": "16dd01290acdc7f1c448d2b052e4b453e6255719b53c4b1f9a784173ae148b94"
+    },
+    {
       "path": "src/audit-log.js",
       "sha256": "f0d38b3c6fddcd8f22001b57f26ea0797f1ff7024cc2df425d27ba9c3522309c"
     },
@@ -252,7 +256,7 @@
     },
     {
       "path": "src/config.js",
-      "sha256": "c2d2a500890f9aa5a4a3ee79e66b29c9ac989f3130960474ff0d674da7152f65"
+      "sha256": "53c1cc8c5b41ea28a319b0cc1628841d5ebce0b599b5cc75aeff2d22b2fa1dca"
     },
     {
       "path": "src/consensus.js",
@@ -269,6 +273,10 @@
     {
       "path": "src/context.js",
       "sha256": "95a884a0825a287b33f3bc7867c8f8292fa8bd1ed0cee42dcc22db98c2385a8c"
+    },
+    {
+      "path": "src/contracts.js",
+      "sha256": "64e2d50d1232a65dc8397b5aba82f563005061de8d1249b0deb354c4a32f6582"
     },
     {
       "path": "src/coordination.js",
@@ -311,6 +319,10 @@
       "sha256": "fd1b2382547da4b2691eeb7e655432b74136d0c3960c1dd67bd1922987788a87"
     },
     {
+      "path": "src/injection-guard.js",
+      "sha256": "5c2c186cba774b2e3ecf68183833360478c2613c33003085fc2301f55bea29e9"
+    },
+    {
       "path": "src/insight-tools.js",
       "sha256": "d1493f861515c24b67d398d1c853d14ae9bd717ee51b99fc9c469b14f195e3ce"
     },
@@ -332,7 +344,7 @@
     },
     {
       "path": "src/mcp.js",
-      "sha256": "a8ef3fa8e999fe9e69586f01a988624b881ae9e0fe5239a0683bef21a43e6421"
+      "sha256": "faeeb967bc3f8c6329706e972e86bb6a9a9816a5dd9d3555d2558d87c4fec864"
     },
     {
       "path": "src/memory-repair.js",
@@ -344,7 +356,7 @@
     },
     {
       "path": "src/memory.js",
-      "sha256": "53dea45d24583b9595cac88f57aded78457e10e0743f833103998f61e19d183e"
+      "sha256": "2225c2d724e418d9210b438820f9abd691e8d27cd63656ec4e2170386db48de3"
     },
     {
       "path": "src/metrics.js",
@@ -352,11 +364,11 @@
     },
     {
       "path": "src/mission-dag.js",
-      "sha256": "c62b148581681dba67b242d3179f1e2c64bf6331e9c9e63bd16351c5f510b97f"
+      "sha256": "20c26efb127d90628087b202ab7752e0ac6b68d5499801dedf104822a703a6f6"
     },
     {
       "path": "src/mission-manager.js",
-      "sha256": "b32cd0799f3306131bf5f022f5e2689c5a8c2eabe2ca6b6e81fc4093eb9d6a5c"
+      "sha256": "1de663715a0d9c362fd72497f7b7db987335c8a319e4991b174ad9869bd6a35e"
     },
     {
       "path": "src/orchestration.js",
@@ -407,6 +419,10 @@
       "sha256": "4b3f99202c2dd3729194aeeb751d373b2aa7e94be2ed6048482a9feff2ce7afc"
     },
     {
+      "path": "src/scope-guard.js",
+      "sha256": "ecf5c52f8ed16d53e449b1a27b5e395d1d7965f59b7325e722994fad17670e6f"
+    },
+    {
       "path": "src/server.js",
       "sha256": "098f39b0cdf9daf01b0fc06a746a1532d5cb3c5d3348ba651651dbda9c4a8d57"
     },
@@ -440,11 +456,19 @@
     },
     {
       "path": "test/advanced.test.js",
-      "sha256": "b17147dee337b8ad18b05b6c3ce1dd9aff6d36a68407b372c2d7c87f34da5f2d"
+      "sha256": "073957f045d8207d37ffd66a8027e763925144341f13a10e6bbdcbcaf59b4819"
     },
     {
       "path": "test/adversarial-boundaries.test.js",
       "sha256": "46446a77ed39be65f556db0c024b215b6b24a299677186ec7bf2f87fa304a0bd"
+    },
+    {
+      "path": "test/agent-scope.test.js",
+      "sha256": "819a2a09723753c313beb2022376e77905cabf47059fcdf8cb5b2a43456f3a44"
+    },
+    {
+      "path": "test/ambient-guard.js",
+      "sha256": "f6e32ecc0b1f4a0830799f0501a1639494be0694ebdf6394a3cc7be1e0e72f3d"
     },
     {
       "path": "test/audit-410-missions.test.js",
@@ -495,12 +519,32 @@
       "sha256": "18544edec727c6241db1e5c3d6ee67dbb3b8f5e87dc0104497b23ee1c4ef309c"
     },
     {
+      "path": "test/contracts.test.js",
+      "sha256": "ad060488f27fb23b064ec16e50dcb0d016cb9742ee03f1bb547f3c6cb4b68491"
+    },
+    {
       "path": "test/coordination.test.js",
       "sha256": "029e04596e6ba57b9a0fc115ac2655c83b8482ece882540cf2ffc5307b83163c"
     },
     {
+      "path": "test/core-backoff.test.js",
+      "sha256": "c7ad6c7d5d316b05b35a934a48deffa32662c4e7f9b3f46d7fd38bec0f1e8043"
+    },
+    {
+      "path": "test/core-deadline.test.js",
+      "sha256": "6f7ca1663a63632c688a8c70f588df4c71e2da7c6e49db8a00e22c6ecb65145d"
+    },
+    {
+      "path": "test/core-lifecycle.test.js",
+      "sha256": "f3ce516e05be556e9a5ce0f669ac70bfefb50645fa215a96bc0c9eabf3cac157"
+    },
+    {
       "path": "test/dashboard-sandbox-420.test.js",
       "sha256": "1a81aacb21b4ce87a6e9daecf3976370a1a9f2526152d55706ab421ea1fa4d14"
+    },
+    {
+      "path": "test/e2e-mission.test.js",
+      "sha256": "5638969c25521ac9c368ec304792ed3150c2f794c832cfe863a9e92fa7a34522"
     },
     {
       "path": "test/generic-providers.test.js",
@@ -527,8 +571,16 @@
       "sha256": "745d52ee3ce9f8e2d9ae9fab2493dba7517af2f52bb2bb50c4a92237d8639a3c"
     },
     {
+      "path": "test/injection-guard.test.js",
+      "sha256": "83171bfb4127686ffc32143585308cea861c8e44101609c7d8fcb6b4ebd9721f"
+    },
+    {
       "path": "test/installation.test.js",
       "sha256": "0e12f2c4de52bcdfc55d871ae3a3696ec3b3c2532534d4565d41f80359091e8d"
+    },
+    {
+      "path": "test/isolation.test.js",
+      "sha256": "1965837fc7311008683a63c23763a674f0eb575058612bc1ea1925deb602dcff"
     },
     {
       "path": "test/jsonrpc.test.js",
@@ -541,6 +593,14 @@
     {
       "path": "test/memory-io.test.js",
       "sha256": "af6701f65bf762e38c56af3ca7a385598a00b262ed7be52b31ef3872cd8be6f2"
+    },
+    {
+      "path": "test/memory-persistence.test.js",
+      "sha256": "7d4a2bbd9aaceb839e99ca35486edc4e47bfe5b9d8d4a91561cc0c9170595bba"
+    },
+    {
+      "path": "test/memory-retention.test.js",
+      "sha256": "2d525905ef29cd28f71950191cd1ce0f3bc4c006819204fb3f18e160069f7ff8"
     },
     {
       "path": "test/memory-v2.test.js",
@@ -581,6 +641,10 @@
     {
       "path": "test/schema.test.js",
       "sha256": "e237b71c57865004ce686c9b5db5d0544767f3d55eac7cc1df040da686ea1a15"
+    },
+    {
+      "path": "test/scope-guard.test.js",
+      "sha256": "8d75d61395a09f088427882bf4a7c4730da424b2dcf06485bf967118169bd0e1"
     },
     {
       "path": "test/spec-2026-07-28.test.js",

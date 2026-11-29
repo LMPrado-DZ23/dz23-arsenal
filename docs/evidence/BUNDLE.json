@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "gerado_em_utc": "2026-11-29T19:51:27+00:00",
+  "commit": "43969f9f6ede26f60a0cf6700ac9a8f6b4f5eb96",
+  "ambiente": "Windows 11 · Python 3.12.10",
+  "itens": [
+    {
+      "nome": "gate",
+      "caminho": "docs/evidence/gate-20261129T194049Z.log",
+      "bytes": 14491,
+      "sha256": "4acb487e65993656da979b8abe5c907db395aa19651fd9898f77c0174df6f0fd",
+      "eol_normalizado": true,
+      "estado": "OK"
+    },
+    {
+      "nome": "certificacao",
+      "caminho": "docs/certification.json",
+      "bytes": 29016,
+      "sha256": "d55af7119fa65ad7ca731187ec3444bc34663f0841d9b315c62e04e56f96cd0d",
+      "eol_normalizado": false,
+      "estado": "OK"
+    },
+    {
+      "nome": "homologacao_individual",
+      "caminho": "docs/homologacao-individual.json",
+      "bytes": 181374,
+      "sha256": "006e68a042134dbcc20f3c3447743dbbbce517c08ea680bb5a77af9908c565a5",
+      "eol_normalizado": false,
+      "estado": "OK"
+    },
+    {
+      "nome": "homologacao_mcp",
+      "caminho": "docs/homologacao-mcp.json",
+      "bytes": 33181,
+      "sha256": "93f6f88e2a4f510f2f8d3ab880f76614f17cbc4aecaef7bad05c26389b8ef8ad",
+      "eol_normalizado": false,
+      "estado": "OK"
+    },
+    {
+      "nome": "homologacao_core",
+      "caminho": "docs/homologacao-core.json",
+      "bytes": 5128,
+      "sha256": "7b19b6eb24f68ad5b0b944d9e9931ae92800884960647ff596bf5a53b7541f10",
+      "eol_normalizado": false,
+      "estado": "OK"
+    },
+    {
+      "nome": "homologacao_comportamental",
+      "caminho": "docs/homologacao-behavioral.json",
+      "bytes": 15800,
+      "sha256": "c0a2937cd6c30ca319425e101284400af05370ab936af32cdd9e7b8ceb8a7812",
+      "eol_normalizado": false,
+      "estado": "OK"
+    },
+    {
+      "nome": "inventario",
+      "caminho": "docs/inventario-publico.json",
+      "bytes": 5684,
+      "sha256": "1b0d962727419c7deb32eab614e85592185e169be396ca4aadcbce0593b18853",
+      "eol_normalizado": true,
+      "estado": "OK"
+    },
+    {
+      "nome": "capacidades",
+      "caminho": "docs/capacidades.json",
+      "bytes": 24726,
+      "sha256": "efe6cc5a5c2839b4e19cd4a88f69f5c6f943c25ce46ff4f279fba5e22767e500",
+      "eol_normalizado": true,
+      "estado": "OK"
+    },
+    {
+      "nome": "instalacao_linux",
+      "caminho": "docs/evidence/instalacao/i2-linux-host-20261129.json",
+      "bytes": 1154,
+      "sha256": "2279e63ded1e29fbf733eee26df4dab8b408c77e6ec52907191110a82eda3812",
+      "eol_normalizado": false,
+      "estado": "OK"
+    },
+    {
+      "nome": "instalacao_windows",
+      "caminho": "docs/evidence/instalacao/ciclo-rollback.json",
+      "bytes": 885,
+      "sha256": "bc4f62b89466cf6ba2b122bf761f7b7c98a142748ef8be4a780dace594479efa",
+      "eol_normalizado": false,
+      "estado": "OK"
+    },
+    {
+      "nome": "ios",
+      "caminho": "docs/evidence/ios/resultado-20261129.json",
+      "bytes": 2258,
+      "sha256": "70c0c9afef99d67876a1dba12e86b173e054c572ae4803318f4d4114ce468753",
+      "eol_normalizado": true,
+      "estado": "OK"
+    },
+    {
+      "nome": "auditoria_tecnica",
+      "caminho": "docs/evidence/auditoria-tecnica.json",
+      "bytes": 6381,
+      "sha256": "92c5358b11aa7e024e9d04caca9e7c1e8f4c134f9b34b0bfee558bc463e89592",
+      "eol_normalizado": false,
+      "estado": "OK"
+    },
+    {
+      "nome": "integracoes_externas",
+      "caminho": "docs/evidence/integracoes/refsrv-memory-20261129.json",
+      "bytes": 1805,
+      "sha256": "eee10ed822e88e60c63069ba76509297775358625a151fa083a7f788f5d211b2",
+      "eol_normalizado": true,
+      "estado": "OK"
+    },
+    {
+      "nome": "harness",
+      "caminho": "docs/evidence/harness/matriz-20261129T074843Z.json",
+      "bytes": 2368,
+      "sha256": "7ddea8c86f852cca7e12643550ef9156ea4806f96f61cb9c032d82eb499cc3ec",
+      "eol_normalizado": false,
+      "estado": "OK"
+    }
+  ],
+  "resumo": {
+    "fontes": 14,
+    "ok": 14,
+    "pendentes": 0
+  },
+  "veredito": "COMPLETO",
+  "nota": "hash de cada prova; conteúdo não é copiado para não duplicar verdade"
+}

@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "executado_em_utc": "2026-11-29T16:00:00+00:00",
+  "objetivo": "toolchain iOS sem macOS (GOAL V3.1 §11)",
+  "ambiente": {
+    "imagem": "swift:6.2-noble",
+    "swift": "6.2.4",
+    "host": "Windows 11 + Docker"
+  },
+  "dependencias_compiladas_do_fonte": [
+    "libplist",
+    "libimobiledevice-glue",
+    "libtatsu",
+    "libusbmuxd",
+    "libimobiledevice"
+  ],
+  "patch": {
+    "arquivo": "docs/evidence/ios/xtool-swift62.patch",
+    "motivo": "Swift 6.2 proíbe `async` em `defer` (XTool.swift:62)",
+    "sha256": "12f6212cf45a47d55bfeaf4c85ba7a2ddcd5e2be4c14e983b767bb8d4d291ccd",
+    "limitacao": "em caso de erro o shutdown não roda; não é equivalência perfeita"
+  },
+  "script": {
+    "arquivo": "docs/evidence/ios/xtool-build.sh",
+    "sha256": "bbf8295236109180015bbfdaace984d71ae63c02b711dbda4f8d076454a7b5a7"
+  },
+  "resultado": {
+    "veredito": "PASS (toolchain)",
+    "binario": "/tmp/xtool/.build/release/xtool",
+    "help_responde": true,
+    "subcomandos": [
+      "setup",
+      "auth",
+      "sdk"
+    ]
+  },
+  "nao_executado": [
+    "xtool setup (download do Darwin SDK, ~GB)",
+    "build de .ipa",
+    "instalação em dispositivo (exige conta Apple)"
+  ],
+  "estado_ios": "BLOCKED (SDK do Xcode indisponível sem conta Apple); toolchain Linux compila e roda",
+  "tentativa_sdk": {
+    "comando": "xtool sdk install",
+    "resultado": "exige <path> para Xcode.xip / Xcode.app / darwin.xtoolsdk",
+    "mensagem": "Please download Xcode from developer.apple.com/download/all/?q=Xcode",
+    "consequencia": "o xtool NÃO baixa o SDK sozinho: o Darwin SDK vem do Xcode, que exige login de conta Apple no site e download de ~15 GB. Sem macOS e sem essa conta, não há SDK.",
+    "bloqueio_real": "Xcode SDK + conta Apple (não é a ausência de Mac)"
+  },
+  "fixture_app": {
+    "arquivo": "docs/evidence/ios/fixture-app/",
+    "propósito": "app SwiftUI mínimo para provar build quando houver SDK",
+    "estado": "não construído"
+  },
+  "imagem": {
+    "tag": "dz23-xtool:1",
+    "dockerfile": "docs/evidence/ios/Dockerfile",
+    "contem": [
+      "pilha libimobiledevice do fonte",
+      "xtool compilado",
+      "/usr/local/bin/xtool"
+    ]
+  }
+}

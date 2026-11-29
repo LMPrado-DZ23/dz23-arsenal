@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "nota": "Allowlist local de servidores MCP que o gateway pode iniciar. Servidor fora daqui é recusado. Nada de endpoint remoto comunitário como se fosse oficial.",
+  "servidores": [
+    {
+      "id": "dz23-subagents",
+      "descricao": "Núcleo de orquestração do Arsenal (stdio).",
+      "comando": [
+        "node",
+        "src/index.js",
+        "--stdio"
+      ],
+      "cwd": "mcp/dz23-subagents-universal-mcp",
+      "timeout_s": 40,
+      "limpar_env": true,
+      "transporte": "stdio",
+      "estado": "homologado",
+      "evidencia": "docs/homologacao-mcp.json",
+      "ferramentas_permitidas": [
+        "list_models",
+        "provider_inventory",
+        "account_status",
+        "mission_list",
+        "routing_explain",
+        "playbook_get"
+      ]
+    },
+    {
+      "id": "pentagi",
+      "descricao": "Integração PentAGI (stdio). Exige PENTAGI_TOKEN e endpoint; sem eles falha com mensagem.",
+      "comando": [
+        "node",
+        "dist/index.js"
+      ],
+      "cwd": "mcp/pentagi-mcp",
+      "timeout_s": 30,
+      "limpar_env": false,
+      "transporte": "stdio",
+      "estado": "BLOCKED",
+      "motivo": "sem endpoint e credencial PentAGI nesta máquina",
+      "evidencia": "docs/homologacao-mcp.json"
+    },
+    {
+      "id": "deepwiki",
+      "descricao": "DeepWiki MCP público (somente leitura de repositórios públicos). Sem credencial.",
+      "transporte": "http",
+      "url": "https://mcp.deepwiki.com/mcp",
+      "timeout_s": 25,
+      "estado": "homologado (leitura)",
+      "ferramentas_permitidas": [
+        "read_wiki_structure",
+        "read_wiki_contents",
+        "ask_question"
+      ]
+    },
+    {
+      "id": "context7",
+      "descricao": "Context7 MCP (documentação de bibliotecas). Exige CONTEXT7_API_KEY.",
+      "transporte": "http",
+      "url": "https://mcp.context7.com/mcp",
+      "timeout_s": 25,
+      "estado": "homologado (leitura)",
+      "ferramentas_permitidas": [
+        "resolve-library-id",
+        "get-library-docs"
+      ]
+    },
+    {
+      "id": "refsrv-memory",
+      "descricao": "Servidor de referência @modelcontextprotocol/server-memory 2.2.2 (terceiro, Apache-2.0). Somente leitura do grafo; caminho vem de DZ23_REFSRV_MEMORY para não versionar caminho da máquina.",
+      "transporte": "stdio",
+      "comando": [
+        "node",
+        "${DZ23_REFSRV_MEMORY}"
+      ],
+      "cwd": ".",
+      "externo": true,
+      "limpar_env": true,
+      "timeout_s": 40,
+      "ferramentas_permitidas": [
+        "read_graph",
+        "search_nodes",
+        "open_nodes"
+      ],
+      "estado": "homologado (leitura)"
+    }
+  ]
+}

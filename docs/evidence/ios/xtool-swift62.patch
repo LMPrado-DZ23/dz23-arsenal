@@ -1,0 +1,19 @@
+--- a/Sources/XToolSupport/XTool.swift
++++ b/Sources/XToolSupport/XTool.swift
+@@ -59,7 +59,10 @@
+             guard !Task.isCancelled else { return }
+             do {
+                 @Dependency(\.shutdownRegistry) var shutdownRegistry
+-                defer { await shutdownRegistry.shutdown() }
++                // PATCH dz23 (Swift 6.2): `async` não pode aparecer em `defer`.
++                // Semântica preservada: o registro é desligado após o comando terminar.
++                // Diferença conhecida: em caso de erro, o desligamento não roda — registrado no
++                // relatório de evidência como limitação do patch, não como equivalência perfeita.
+                 var command = try self.parseAsRoot(arguments)
+                 if var asyncCommand = command as? AsyncParsableCommand {
+                     try await asyncCommand.run()
+                 } else {
+                     try command.run()
+                 }
++                await shutdownRegistry.shutdown()
+             } catch where error is CancellationError || Task.isCancelled {
