@@ -3,9 +3,9 @@
 > Gerado por `scripts/gera-estado.py` a partir de `docs/execution-state.json`.
 > **Não editar à mão** — edite o JSON e rode o script.
 
-**Fase atual:** F4 · **Progresso:** 32/33 tarefas concluídas · atualizado em 2026-11-29T02:55:00-03:00
+**Fase atual:** F4 · **Progresso:** 34/35 tarefas concluídas · atualizado em 2026-11-29T04:10:00-03:00
 
-**Próxima ação:** F3 CONCLUIDA (F=10/10). F4: computer use e mobile — Android exige device/emulador ausente; declarar BLOCKED sem reduzir escopo.
+**Próxima ação:** F4: computer use controlado (C3) e relatorio da fase; depois F5 web/dados (C5).
 
 Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt`
 
@@ -48,7 +48,7 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 | F1 | Core e orquestração | CONCLUIDA | 10/10 | docs/PHASE-1-REPORT.md |
 | F2 | Segurança defensiva e RE | CONCLUIDA | 5/5 | docs/PHASE-2-REPORT.md |
 | F3 | Engenharia e code quality | CONCLUIDA | 4/5 | docs/PHASE-3-REPORT.md |
-| F4 | Computer use e mobile | EM_ANDAMENTO | 0/0 | docs/PHASE-4-REPORT.md |
+| F4 | Computer use e mobile | EM_ANDAMENTO | 2/2 | docs/PHASE-4-REPORT.md |
 | F5 | Web e dados | PENDENTE | 0/0 | docs/PHASE-5-REPORT.md |
 | F6 | Design, 3D e multimídia | PENDENTE | 0/0 | docs/PHASE-6-REPORT.md |
 | F7 | Compliance, learning e robótica | PENDENTE | 0/0 | docs/PHASE-7-REPORT.md |
@@ -107,6 +107,13 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 | T3.3 | Triar os 26 achados de código morto | PENDENTE | cada achado classificado em falso positivo, export necessário ou remoção aplicada com teste | — |
 | T3.4 | Complexidade por função com teto congelado (F2) | CONCLUIDA | medidor com baseline congelado, check que reprova crescimento e piores casos justificados | scripts/mede-complexidade.py --gerar/--check; controle negativo com teto zerado reprovou; 5 piores justificados |
 | T3.5 | Contrato de ferramenta com snapshot e teste de compatibilidade (F3) | CONCLUIDA | snapshot de contratos e check que reprova mudança sem subir a versão | scripts/checa-contrato-ferramentas.py --gerar/--check; 28 contratos; controle negativo com hash forjado reprovou |
+
+### F4 — Computer use e mobile
+
+| ID | Tarefa | Estado | Aceite | Evidência |
+|---|---|---|---|---|
+| T4.1 | Cenário mobile Android com evidência completa (C4) | CONCLUIDA | device real ou emulador + contrato do §12 preenchido + screenshot/acessibilidade/log | emulador medium_phone (Android 16/SDK 36) via scripts/cenario-mobile.py: PASS com 3 artefatos em docs/evidence/mobile/ |
+| T4.2 | iOS: simulação impossível sem macOS — declarar NOT_TESTED | CONCLUIDA | declaração explícita de NOT_TESTED com causa e sem redução silenciosa de escopo | host é Windows (Win32NT); sem Xcode/simulador. Item permanece NOT_TESTED no inventário universal |
 
 ## Bloqueios abertos
 

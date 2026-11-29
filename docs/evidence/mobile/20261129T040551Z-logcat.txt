@@ -1,0 +1,83 @@
+--------- beginning of main
+11-29 01:05:59.119  2409  2917 W MendelPackageState: Shared storage file not found for googledata.experiments.mobile.assistant.client_packages.component.assistant_suw.user#com.google.android.googlequicksearchbox
+11-29 01:05:59.120  2409  2527 W MendelPackageState: Shared storage file not found for googledata.experiments.mobile.assistant.client_packages.component.nlu_ff.user#com.google.android.googlequicksearchbox
+11-29 01:05:59.120  2409  2918 W MendelPackageState: Shared storage file not found for assistant_auto_tng_libraries_user#com.google.android.googlequicksearchbox
+11-29 01:05:59.120  2409  2480 W MendelPackageState: Shared storage file not found for com.google.android.apps.gsa.pcp.user#com.google.android.googlequicksearchbox
+11-29 01:05:59.120  2409  2920 W MendelPackageState: Shared storage file not found for com.google.android.apps.search.pronunciationlearning#com.google.android.googlequicksearchbox
+11-29 01:05:59.121  2409  2913 W MendelPackageState: Shared storage file not found for com.google.android.libraries.search.voicesearch#com.google.android.googlequicksearchbox
+11-29 01:05:59.121  2409  3622 W MendelPackageState: Shared storage file not found for com.google.android.apps.search.soundsearch.user#com.google.android.googlequicksearchbox
+11-29 01:05:59.121  2409  2503 W MendelPackageState: Shared storage file not found for com.google.android.apps.search.assistant.platform.ondevice.fulfillment.server.pop.user#com.google.android.googlequicksearchbox
+11-29 01:05:59.121  2409  2524 I dzqq    : (REDACTED) Unable to retrieve flag snapshot for %s, using defaults.
+11-29 01:05:59.122  2409  2453 D WM-SystemJobScheduler: Scheduling work ID 8ff761a3-ffdd-4813-9310-e8ba3d3bf03aJob ID 14
+11-29 01:05:59.123  3106  3106 D PrivateSpaceSafetySrc: Setting safety source data
+11-29 01:05:59.124   696  1153 D SafetySourceDataValidat: No cert check requested for package com.android.settings
+11-29 01:05:59.124  2409  2453 D WM-GreedyScheduler: Starting tracking for bcec166c-021e-47ba-9b02-e0eabdcfd99d,89f6906c-2667-44a5-9330-35408d733c8b,e7bc1b47-9872-444e-ae40-66122a403324,818da502-3b8e-4cc6-8f5f-66edce74da64,863e52a5-b700-4f70-9dc8-81176b617429
+11-29 01:05:59.129  2409  2453 D WM-SystemJobScheduler: Scheduling work ID 0a3a8907-e89d-447a-bebc-0d0b34df9d4eJob ID 15
+11-29 01:05:59.129   489   489 D Zygote  : Forked child process 3687
+11-29 01:05:59.131   696  1153 D SafetySourceDataValidat: No cert check requested for package com.android.settings
+11-29 01:05:59.132  2409  2453 D WM-GreedyScheduler: Starting tracking for bcec166c-021e-47ba-9b02-e0eabdcfd99d,89f6906c-2667-44a5-9330-35408d733c8b,e7bc1b47-9872-444e-ae40-66122a403324,818da502-3b8e-4cc6-8f5f-66edce74da64,863e52a5-b700-4f70-9dc8-81176b617429
+11-29 01:05:59.132   696  1153 D SafetySourceDataValidat: No cert check requested for package com.android.settings
+11-29 01:05:59.133  2409  2453 I eobv    : (REDACTED) AppFlow %s is about to be transmitted
+11-29 01:05:59.136  2409  2478 I eoet    : (REDACTED) %s TNG App is logging Clearcut event named %s with the %s account state and %s source
+11-29 01:05:59.138  2409  2453 D WM-Processor: kug: processing WorkGenerationalId(workSpecId=818da502-3b8e-4cc6-8f5f-66edce74da64, generation=0)
+11-29 01:05:59.138  2409  2478 I fcke    : Successfully scheduled next periodic workers
+11-29 01:05:59.139  3082  3197 I DialerVvmExecutorImpl: com.android.dialer.voicemail.service.impl.scheduler.VvmExecutorImpl.execute:229 Beginning VVM action: ACTIVATE with retryCount: 0 for ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, 1, UserHandle{0} [CONTEXT enable_persistent_logger=true ]
+11-29 01:05:59.140  3687  3687 I d.configupdater: Using CollectorTypeCMC GC.
+11-29 01:05:59.141  3687  3687 W d.configupdater: Unexpected CPU variant for x86: x86_64.
+11-29 01:05:59.141  3687  3687 W d.configupdater: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, default
+11-29 01:05:59.142   696   713 D SafetySourceDataValidat: No cert check requested for package com.android.settings
+11-29 01:05:59.145  3687  3687 E d.configupdater: Not starting debugger since process cannot load the jdwp agent.
+11-29 01:05:59.146  3106  3106 D PrivateSpaceBroadcastReceiver: Received Intent: android.intent.action.BOOT_COMPLETED
+11-29 01:05:59.148  1481  3607 I NetworkScheduler.Stats: (REDACTED) Task %s/%s started execution. cause:%s exec_start_elapsed_seconds: %s
+11-29 01:05:59.149  3106  3106 D PrivateSpaceBroadcastReceiver: Setting component ComponentInfo{com.android.settings/com.android.settings.privatespace.PrivateSpaceAuthenticationActivity} state: 1
+11-29 01:05:59.150  3082  3082 D WM-WorkerWrapper: Starting work for com.google.apps.tiktok.contrib.work.TikTokListenableWorker
+11-29 01:05:59.152  2409  2453 D WM-Processor: kug: processing WorkGenerationalId(workSpecId=1c7962f5-3b67-4e2b-a168-59936db70273, generation=0)
+11-29 01:05:59.158  1357  1403 W HWUI    : Image decoding logging dropped!
+--------- beginning of system
+11-29 01:05:59.158   696   728 I ActivityManager: Start proc 3687:com.google.android.configupdater/u0a132 for broadcast {com.google.android.configupdater/com.google.android.configupdater.MainReceiver}
+11-29 01:05:59.159   696   728 I ActivityManager: ProcessObserver broadcast disabled
+11-29 01:05:59.160  3082  3174 I DialerSingletonScopedExternalsLogging: com.google.android.dialershared.externals.logging.SingletonScopedExternalsLogging.recordCallMethodInvocation:75 event: TIKTOK_WORK_EXECUTION_MONITOR_ON_WORK_STARTED, function parameters: [0968c4d2-5d0e-4d3b-b989-55d41451f6d5,com.android.dialer.voicemail.service.impl.VvmTaskWorker], return value: <empty>
+11-29 01:05:59.160  3082  3174 I DialerVvmTaskWorkerDelegate: com.android.dialer.voicemail.service.impl.scheduler.VvmTaskWorker$VvmTaskWorkerDelegate.executeVvmJob:191 Beginning execution of job ID: 1
+11-29 01:05:59.160  3082  3174 I DialerSingletonScopedExternalsLogging: com.google.android.dialershared.externals.logging.SingletonScopedExternalsLogging.recordCallMethodInvocation:66 event: VVM_TASK_WORKER_EXECUTE_VVM_JOB, function parameters: [1], return value: <empty> [CONTEXT enable_persistent_logger=true ]
+11-29 01:05:59.160  2409  2453 D WM-Processor: Work WorkGenerationalId(workSpecId=1c7962f5-3b67-4e2b-a168-59936db70273, generation=0) is already enqueued for processing
+11-29 01:05:59.161  2409  2453 D WM-Processor: kug: processing WorkGenerationalId(workSpecId=5ee7b691-9f0c-4bcb-a6da-fdff1f7ec724, generation=0)
+11-29 01:05:59.163  2409  2453 D WM-Processor: Work WorkGenerationalId(workSpecId=5ee7b691-9f0c-4bcb-a6da-fdff1f7ec724, generation=0) is already enqueued for processing
+11-29 01:05:59.164  2409  2453 D WM-Processor: kug: processing WorkGenerationalId(workSpecId=59d13865-5dce-4815-87f8-9f2fe7425d86, generation=0)
+11-29 01:05:59.166  2409  2453 D WM-GreedyScheduler: Starting tracking for bcec166c-021e-47ba-9b02-e0eabdcfd99d,89f6906c-2667-44a5-9330-35408d733c8b,e7bc1b47-9872-444e-ae40-66122a403324,818da502-3b8e-4cc6-8f5f-66edce74da64,863e52a5-b700-4f70-9dc8-81176b617429
+11-29 01:05:59.166  1357  1403 W HWUI    : Image decoding logging dropped!
+11-29 01:05:59.168  1357  1403 W HWUI    : Image decoding logging dropped!
+11-29 01:05:59.169  2409  2453 D WM-GreedyScheduler: Starting tracking for bcec166c-021e-47ba-9b02-e0eabdcfd99d,89f6906c-2667-44a5-9330-35408d733c8b,e7bc1b47-9872-444e-ae40-66122a403324,818da502-3b8e-4cc6-8f5f-66edce74da64,863e52a5-b700-4f70-9dc8-81176b617429
+11-29 01:05:59.171  3687  3687 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+11-29 01:05:59.176  1774  2190 I IntentFilterIntentOp: (REDACTED) Verification %d complete. Success:%b. Failed hosts:%s.
+11-29 01:05:59.182  1357  1403 W HWUI    : Image decoding logging dropped!
+11-29 01:05:59.197  2409  2409 D WM-WorkerWrapper: Starting work for com.google.apps.tiktok.contrib.work.TikTokListenableWorker
+11-29 01:05:59.216  2409  3591 I GnpSdk  : (REDACTED) Finished Broadcast execution [%d].
+11-29 01:05:59.217   696  1091 I BroadcastQueue: BOOT_COMPLETED_BROADCAST_COMPLETION_LATENCY_REPORTED action:android.intent.action.BOOT_COMPLETED dispatchLatency:7056 completeLatency:37053 dispatchRealLatency:7056 completeRealLatency:37053 receiversSize:6 userId:0 userType:android.os.usertype.full.SYSTEM
+11-29 01:05:59.221  1774  2190 I IntentFilterIntentOp: (REDACTED) Verifying IntentFilter. verificationId:%d scheme:"%s" hosts:"%s" package:"%s".
+11-29 01:05:59.221  1357  1403 I s.nexuslauncher: AssetManager2(0x754125bc0dd8) locale list changing from [] to [en-US]
+11-29 01:05:59.226  1357  1367 I s.nexuslauncher: NativeAlloc concurrent mark compact GC freed 2418KB AllocSpace bytes, 27(2116KB) LOS objects, 49% free, 6985KB/13MB, paused 269us,868us total 150.008ms
+11-29 01:05:59.228  1357  1403 W HWUI    : Image decoding logging dropped!
+11-29 01:05:59.235  1774  2190 I AppLinksUtilsV1: Legacy cross-profile verification enabled [CONTEXT service_id=244 ]
+11-29 01:05:59.236  1667  1710 I .apps.wellbeing: AssetManager2(0x754125bb3318) locale list changing from [] to [en-US]
+11-29 01:05:59.239  1357  1403 W HWUI    : Image decoding logging dropped!
+11-29 01:05:59.241   696   727 D ActivityManager: sync unfroze 1639 com.google.android.ext.services for 3
+11-29 01:05:59.245  1357  1403 W HWUI    : Image decoding logging dropped!
+11-29 01:05:59.252  1357  1403 W HWUI    : Image decoding logging dropped!
+11-29 01:05:59.292  1713  2106 I SP.AiAi : Scheduling: download registered, 0 started, 0 paused, 2 scheduled, 7 pending: manifests:kg_collections_table-21051103 {W:C:I:l, bg}, manifests:text-classifier-annotator-272525175 {W:C:I:l, bg}, manifests:text-classifier-actions-1140547708 {W:C:I:l, bg}, manifests:text-classifier-langid-1941001461 {W:C:I:l, bg}, manifests:spelling_correction-22110320 {W:C:I:l, bg}, captions_i18n_v0_mandatory:sound_recognition_v1 * {W:b:u:l, bg}, captions_i18n_v0_en-US:asr_en-US_v3003 * {W:b:u:l, bg}
+11-29 01:05:59.295  2409  2409 D WM-WorkerWrapper: Starting work for com.google.apps.tiktok.contrib.work.TikTokListenableWorker
+11-29 01:05:59.302  1639  1639 I extservices: AdServices files cleanup receiver received BOOT_COMPLETED broadcast for user 0
+11-29 01:05:59.302  2409  2409 D WM-WorkerWrapper: Starting work for com.google.apps.tiktok.contrib.work.TikTokListenableWorker
+11-29 01:05:59.305  2409  2409 I aspo    : Start work
+11-29 01:05:59.305  1639  1639 E ashmem  : Pinning is deprecated since Android Q. Please use trim or other methods.
+11-29 01:05:59.318  1639  1639 D extservices: AdServices files cleanup receiver data deletion success: true
+11-29 01:05:59.318  1639  1639 D extservices: Scheduling AdServicesAppsearchDeleteJobService ...
+11-29 01:05:59.321  1639  1639 W JobInfo : Requested flex +15m0s0ms for job 27 is too small; raising to +8h24m0s0ms
+11-29 01:05:59.326   696   713 D ConnectivityService: requestNetwork for uid/pid:1000/696 asUid: 10214 activeRequest: null callbackRequest: 107 [NetworkRequest [ REQUEST id=108, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10214 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false declaredMethods: AVAIL|LOST|BLK
+11-29 01:05:59.326  1639  1639 D extservices: Scheduled AdServicesAppsearchDeleteJobService with job id: 27
+11-29 01:05:59.330   696  1021 D ConnectivityService: NetReassign [108 : null → 100] [c 1] [a 3] [i 0]
+11-29 01:05:59.331   696  1015 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=108, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10214 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+11-29 01:05:59.331   696  1015 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=108, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10214 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+11-29 01:05:59.332   696  1015 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=108, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10214 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+11-29 01:05:59.332   696  1015 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=108, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10214 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+11-29 01:05:59.338  1639  1639 D extservices: Disabled AdServices files cleanup receiver
+11-29 01:05:59.339   696   753 E ActivityManager: Unable to freeze binder for 1639: -11

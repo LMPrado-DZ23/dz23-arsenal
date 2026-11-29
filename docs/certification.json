@@ -169,8 +169,8 @@
           "peso": 2,
           "criterio": "Cenário Android executado com dispositivo real ou emulador e evidência completa; iOS declarado NOT_TESTED sem macOS",
           "verificacao": "ADB/scrcpy ou emulador + screenshot + logcat + relatório",
-          "estado": "BLOCKED",
-          "evidencia": "sem dispositivo/emulador Android conectado e sem macOS para iOS"
+          "estado": "PASS",
+          "evidencia": "Emulador Android 16 (SDK 36, x86_64) executado: scripts/cenario-mobile.py capturou tela, árvore de acessibilidade e logcat com veredito PASS; iOS declarado NOT_TESTED (sem macOS)"
         },
         {
           "id": "C5",

@@ -2,7 +2,7 @@
   "schema": 1,
   "projeto": "dz23-arsenal",
   "goal_master": "C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt",
-  "atualizado_em": "2026-11-29T02:55:00-03:00",
+  "atualizado_em": "2026-11-29T04:10:00-03:00",
   "sessao": {
     "harness": "DeepSeek Harness",
     "agente": "lead",
@@ -592,6 +592,36 @@
       "resultado": "F3 fechado; mudança de contrato exige bump deliberado",
       "bloqueio": null,
       "proxima_acao": null
+    },
+    {
+      "id": "T4.1",
+      "fase": "F4",
+      "titulo": "Cenário mobile Android com evidência completa (C4)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T3.5"
+      ],
+      "aceite": "device real ou emulador + contrato do §12 preenchido + screenshot/acessibilidade/log",
+      "evidencia": "emulador medium_phone (Android 16/SDK 36) via scripts/cenario-mobile.py: PASS com 3 artefatos em docs/evidence/mobile/",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/cenario-mobile.py --cenario ... --json",
+      "resultado": "C4 fechado no Android; iOS NOT_TESTED por ausência de macOS",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T4.2",
+      "fase": "F4",
+      "titulo": "iOS: simulação impossível sem macOS — declarar NOT_TESTED",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T4.1"
+      ],
+      "aceite": "declaração explícita de NOT_TESTED com causa e sem redução silenciosa de escopo",
+      "evidencia": "host é Windows (Win32NT); sem Xcode/simulador. Item permanece NOT_TESTED no inventário universal",
+      "ultimo_comando": "$IsMacOS -> False",
+      "resultado": "iOS NOT_TESTED declarado, não PASS",
+      "bloqueio": null,
+      "proxima_acao": null
     }
   ],
   "bloqueios": [
@@ -631,5 +661,5 @@
       "impacto": "ponte PentAGI não executável; não afeta dz23-subagents (zero dependências)"
     }
   ],
-  "proxima_acao": "F3 CONCLUIDA (F=10/10). F4: computer use e mobile — Android exige device/emulador ausente; declarar BLOCKED sem reduzir escopo."
+  "proxima_acao": "F4: computer use controlado (C3) e relatorio da fase; depois F5 web/dados (C5)."
 }
