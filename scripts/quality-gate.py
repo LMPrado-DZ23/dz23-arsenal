@@ -20,10 +20,10 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 
 
-def rodar(nome: str, cmd: list[str], cwd: Path | None = None) -> dict:
+def rodar(nome: str, cmd: list[str], cwd: Path | None = None, timeout: int = 300) -> dict:
     try:
         p = subprocess.run(cmd, cwd=str(cwd or RAIZ), capture_output=True, text=True, encoding="utf-8", errors="replace",
-                           timeout=300)
+                           timeout=timeout)
         saida = (p.stdout or "").strip().splitlines()
         erro = (p.stderr or "").strip().splitlines()
         return {
@@ -365,8 +365,10 @@ def main(argv: list[str]) -> int:
     # prova roda o proprio gate sob PYTHONIOENCODING=cp1252; a flag ARSENAL_GATE_
     # ENCODING_SELFTEST quebra a recursao, entao a rodada interna pula esta linha.
     if os.environ.get("ARSENAL_GATE_ENCODING_SELFTEST") != "1":
+        # Este verificador roda o gate INTEIRO de novo sob cp1252. Com sandbox e suítes completas a
+        # execução passou de 500s; o teto de 300s reprovava por tempo, não por encoding. Teto próprio.
         resultados.append(rodar("gate:autoteste-encoding-cp1252",
-                                [py, "scripts/prova-encoding-gate.py"]))
+                                [py, "scripts/prova-encoding-gate.py"], timeout=1500))
 
     falhas = [r for r in resultados if not r["ok"]]
     publicar_contagem(len(resultados))
