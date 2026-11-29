@@ -71,10 +71,16 @@ def main() -> int:
           f"fail {fails} | skipped {_num(out,'skipped') or 0}")
     if not ok:
         # mostrar as linhas de falha para o dev nao ter que caçar
+        nomes = []
         for l in out.splitlines():
             if l.strip().startswith("✖") or "not ok" in l.lower():
                 print("   ", l.strip()[:150])
-        print(f"FALHA: exit={p.returncode}, fail={fails}")
+                if len(nomes) < 3:
+                    nomes.append(l.strip()[:80])
+        # O gate resume o check pela ÚLTIMA linha. Sem o nome aqui, o CI dizia só "fail=1" e a
+        # investigação começava do zero (aconteceu em 2026-11-29, teste intermitente).
+        detalhe = (" · " + " | ".join(nomes)) if nomes else ""
+        print(f"FALHA: exit={p.returncode}, fail={fails}{detalhe}")
         return 1
     print(f"OK: {tests} testes proprios da MCP passaram (rodados pelo gate do arsenal)")
     return 0

@@ -89,3 +89,11 @@ repositório e aponta defeito, mas não testa uso real nem responde por qualidad
 Chamadas pagas, geração de mídia e deploy não disparam sem pedido. Deletar produção, pagar/mover
 dinheiro, publicar e mudar credencial exigem revisão humana. Nunca automático: pagamento, envio em
 massa, destruição irreversível, review falsa.
+
+## Teste intermitente conhecido (2026-11-29)
+
+`mcp:subagents-selftest` (337 testes do núcleo) falhou **1 teste** em um run de CI e passou no run
+seguinte **com a mesma árvore** (commit vazio, `0e90613` → `e8ff682`). Não é regressão: é
+intermitência. O gate agora imprime o **nome** do teste que falhou na própria linha de resumo, para
+que a próxima ocorrência seja diagnosticável sem arqueologia de log. Enquanto a causa raiz não for
+identificada, isto fica registrado como risco aberto — não como flake aceitável.
