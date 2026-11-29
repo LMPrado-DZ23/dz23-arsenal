@@ -16,7 +16,7 @@ framework: é um conjunto de capacidades com verificadores, evidência e limites
 | Bundle de agentes | **1** (88 perfis) | `bundle/dz23-dsh-agency/` |
 | Fontes de referência | **28** | `docs/fontes-externas.json` |
 | Prompts | **10** | `prompts/` |
-| Checks do quality gate | **138** | `scripts/quality-gate.py` |
+| Checks do quality gate | **139** | `scripts/quality-gate.py` |
 
 ## Mapa de arquivos
 
@@ -74,7 +74,7 @@ Verificadores disponíveis:
 
 | Verificador | Comando | O que garante |
 |---|---|---|
-| Qualidade | `python scripts/quality-gate.py` | 138 checks, offline |
+| Qualidade | `python scripts/quality-gate.py` | 139 checks, offline |
 | Consistência | `python scripts/valida-consistencia.py` | documentos contra dados |
 | Evidências | `python scripts/verifica-evidencias.py` | caminho citado existe |
 | Contrato de ferramentas | `python scripts/checa-contrato-ferramentas.py --check` | schema não muda sem versão |

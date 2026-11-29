@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "medido_em_utc": "2026-11-29T17:52:41+00:00",
-  "commit": "4e0c76e11cc3339dadb69fbee1fe5831421e4255",
+  "medido_em_utc": "2026-11-29T23:31:58+00:00",
+  "commit": "00f37fc8deffe22e29592e1230149452e4533137",
   "skills": {
     "total": 20,
     "proprias": [
@@ -204,11 +204,11 @@
   "nucleo": {
     "versao_pacote": "4.4.1",
     "arquivos_de_teste": 51,
-    "gate_checks": 138,
+    "gate_checks": 139,
     "bundle_agentes": 88
   },
   "prompts": 10,
-  "scripts": 130,
+  "scripts": 131,
   "mcps": [
     "dz23-subagents-universal-mcp",
     "pentagi-mcp"
