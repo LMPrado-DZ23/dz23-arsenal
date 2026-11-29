@@ -2,7 +2,7 @@
 
 **20 skills (12 próprias + 8 incorporadas), 2 MCPs e 1 bundle de 88 agentes** para agentes de IA que trabalham em engenharia de software. Cada capacidade vem com verificador, evidência e limites declarados — não com promessa.
 
-`133 checks` no quality gate · `28` fontes catalogadas · `10` prompts · `210` casos de eval declarados
+`134 checks` no quality gate · `28` fontes catalogadas · `10` prompts · `210` casos de eval declarados
 
 ## O que é isto
 
@@ -98,6 +98,7 @@ flowchart LR
 | `scripts/dz23-capabilities.py` | registro canônico + roteador de capacidade | `python scripts/dz23-capabilities.py --autoteste` |
 | `scripts/dz23-github.py` | GitHub somente leitura via OAuth do `gh` | `python scripts/dz23-github.py --autoteste` |
 | `scripts/dz23-context.py` | contexto de dependências offline-first, com cache e filtro de injeção | `python scripts/dz23-context.py --autoteste` |
+| `scripts/dz23-gateway.py` | gateway MCP por allowlist: handshake, ferramentas e latência | `python scripts/dz23-gateway.py --autoteste` |
 
 ## Arsenal tools
 
@@ -108,6 +109,7 @@ flowchart LR
 | `scripts/dz23-capabilities.py` | canonical registry + capability router | `python scripts/dz23-capabilities.py --autoteste` |
 | `scripts/dz23-github.py` | read-only GitHub through `gh` OAuth | `python scripts/dz23-github.py --autoteste` |
 | `scripts/dz23-context.py` | offline-first dependency context, cache and injection filter | `python scripts/dz23-context.py --autoteste` |
+| `scripts/dz23-gateway.py` | allowlisted MCP gateway: handshake, tools and latency | `python scripts/dz23-gateway.py --autoteste` |
 
 ## Documentação
 

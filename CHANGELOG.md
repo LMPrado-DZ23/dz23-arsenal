@@ -19,6 +19,10 @@
   (hash em `prompts/BASE_MASTER_v2.meta.json`).
 - **`scripts/gera-inventario-publico.py`**, **`gera-readme.py`**, **`gera-llms.py`**,
   **`gera-dependencias.py`**: números publicados passam a ser derivados, com `--check`.
+- **`scripts/dz23-gateway.py`** + **`docs/mcp-servers.json`**: gateway MCP por allowlist local —
+  handshake stdio, `tools/list` e latência medidos, recusa de comando com metacaractere de shell, de
+  `cwd` fora do repositório, de script inexistente e de ambiente com `DZ23_*` herdado. Handshake real
+  no núcleo: **24 ferramentas em ~200–900 ms**. Gate 133 → 134.
 - **`docs/integration-map.md`**: o que está conectado, o que toca e como foi provado, incluindo a
   tentativa de iOS por xtool com a causa raiz do bloqueio (Swift 6.2 e `libimobiledevice` com API de
   eventos que o Ubuntu 24.04 não traz).

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "nota": "Allowlist local de servidores MCP que o gateway pode iniciar. Servidor fora daqui é recusado. Nada de endpoint remoto comunitário como se fosse oficial.",
+  "servidores": [
+    {
+      "id": "dz23-subagents",
+      "descricao": "Núcleo de orquestração do Arsenal (stdio).",
+      "comando": ["node", "src/index.js", "--stdio"],
+      "cwd": "mcp/dz23-subagents-universal-mcp",
+      "timeout_s": 40,
+      "limpar_env": true,
+      "transporte": "stdio",
+      "estado": "homologado",
+      "evidencia": "docs/homologacao-mcp.json"
+    },
+    {
+      "id": "pentagi",
+      "descricao": "Integração PentAGI (stdio). Exige PENTAGI_TOKEN e endpoint; sem eles falha com mensagem.",
+      "comando": ["node", "dist/index.js"],
+      "cwd": "mcp/pentagi-mcp",
+      "timeout_s": 30,
+      "limpar_env": false,
+      "transporte": "stdio",
+      "estado": "BLOCKED",
+      "motivo": "sem endpoint e credencial PentAGI nesta máquina",
+      "evidencia": "docs/homologacao-mcp.json"
+    }
+  ]
+}

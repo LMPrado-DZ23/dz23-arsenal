@@ -4,7 +4,7 @@
     "skills/*/SKILL.md",
     "docs/homologacao-individual.json"
   ],
-  "total": 27,
+  "total": 28,
   "capacidades": [
     {
       "id": "dz23-autonomous-improvement-ultimate",
@@ -605,6 +605,30 @@
       "permissoes": "OAuth do gh; nenhuma escrita",
       "estado": "PASS",
       "evidencia": "scripts/dz23-github.py"
+    },
+    {
+      "id": "script.gateway",
+      "tipo": "script",
+      "versao": "1.0.0",
+      "descricao": "Gateway MCP por allowlist: handshake stdio, contagem de ferramentas e latência.",
+      "apelidos": [
+        "mcp gateway",
+        "servidor mcp",
+        "descobrir ferramentas",
+        "handshake"
+      ],
+      "caminho": "scripts/dz23-gateway.py",
+      "requisitos": [
+        "node"
+      ],
+      "plataformas": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "permissoes": "inicia servidor local allowlisted",
+      "estado": "PASS",
+      "evidencia": "docs/mcp-servers.json"
     },
     {
       "id": "script.contexto",
