@@ -2,7 +2,7 @@
   "schema": 1,
   "projeto": "dz23-arsenal",
   "goal_master": "C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt",
-  "atualizado_em": "2026-11-29T01:45:00-03:00",
+  "atualizado_em": "2026-11-29T01:55:00-03:00",
   "sessao": {
     "harness": "DeepSeek Harness",
     "agente": "lead",
@@ -10,7 +10,7 @@
     "limite_rodadas": 256,
     "branch": "local-arsenal"
   },
-  "fase_atual": "F2",
+  "fase_atual": "F3",
   "ambiente": {
     "os": "Microsoft Windows NT 10.0.26300.0",
     "powershell": "7.7.0",
@@ -55,13 +55,13 @@
     {
       "id": "F2",
       "nome": "Segurança defensiva e RE",
-      "estado": "EM_ANDAMENTO",
+      "estado": "CONCLUIDA",
       "relatorio": "docs/PHASE-2-REPORT.md"
     },
     {
       "id": "F3",
       "nome": "Engenharia e code quality",
-      "estado": "PENDENTE",
+      "estado": "EM_ANDAMENTO",
       "relatorio": "docs/PHASE-3-REPORT.md"
     },
     {
@@ -502,6 +502,36 @@
       "resultado": "D1 fechado; negativa sai como authorization_required com motivo, não 'Internal error'",
       "bloqueio": null,
       "proxima_acao": null
+    },
+    {
+      "id": "T2.5",
+      "fase": "F2",
+      "titulo": "Relatório de fase F2 e decisão GO",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T2.4"
+      ],
+      "aceite": "PHASE-2-REPORT com os 4 itens do §26 provados e D2 bloqueado com comando/saída",
+      "evidencia": "docs/PHASE-2-REPORT.md; docker version reexecutado em 2026-11-29 e ainda sem engine",
+      "ultimo_comando": "docker version --format '{{.Server.Version}}'",
+      "resultado": "GO; D2 BLOCKED com causa externa medida",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T3.1",
+      "fase": "F3",
+      "titulo": "Revisão determinística de diff com severidade e arquivo:linha",
+      "estado": "PENDENTE",
+      "depende_de": [
+        "T2.5"
+      ],
+      "aceite": "detector sobre diff real, com regra, severidade, arquivo:linha e teste negativo",
+      "evidencia": null,
+      "ultimo_comando": null,
+      "resultado": null,
+      "bloqueio": null,
+      "proxima_acao": "item F4 da matriz (§15: revisão determinística e contextual)"
     }
   ],
   "bloqueios": [
@@ -541,5 +571,5 @@
       "impacto": "ponte PentAGI não executável; não afeta dz23-subagents (zero dependências)"
     }
   ],
-  "proxima_acao": "F2: D2 (isolamento de processo) está BLOCKED por Docker sem engine; fechar F2 com NO-GO parcial declarado e abrir F3."
+  "proxima_acao": "F3: revisão determinística de diff (F4), complexidade com teto (F2) e código morto/dependência não usada (F5)."
 }

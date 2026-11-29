@@ -3,9 +3,9 @@
 > Gerado por `scripts/gera-estado.py` a partir de `docs/execution-state.json`.
 > **Não editar à mão** — edite o JSON e rode o script.
 
-**Fase atual:** F2 · **Progresso:** 27/27 tarefas concluídas · atualizado em 2026-11-29T01:45:00-03:00
+**Fase atual:** F3 · **Progresso:** 28/29 tarefas concluídas · atualizado em 2026-11-29T01:55:00-03:00
 
-**Próxima ação:** F2: D2 (isolamento de processo) está BLOCKED por Docker sem engine; fechar F2 com NO-GO parcial declarado e abrir F3.
+**Próxima ação:** F3: revisão determinística de diff (F4), complexidade com teto (F2) e código morto/dependência não usada (F5).
 
 Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt`
 
@@ -46,8 +46,8 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 |---|---|---|---|---|
 | F0 | Inventário e baseline | CONCLUIDA | 13/13 | docs/PHASE-0-REPORT.md |
 | F1 | Core e orquestração | CONCLUIDA | 10/10 | docs/PHASE-1-REPORT.md |
-| F2 | Segurança defensiva e RE | EM_ANDAMENTO | 4/4 | docs/PHASE-2-REPORT.md |
-| F3 | Engenharia e code quality | PENDENTE | 0/0 | docs/PHASE-3-REPORT.md |
+| F2 | Segurança defensiva e RE | CONCLUIDA | 5/5 | docs/PHASE-2-REPORT.md |
+| F3 | Engenharia e code quality | EM_ANDAMENTO | 0/1 | docs/PHASE-3-REPORT.md |
 | F4 | Computer use e mobile | PENDENTE | 0/0 | docs/PHASE-4-REPORT.md |
 | F5 | Web e dados | PENDENTE | 0/0 | docs/PHASE-5-REPORT.md |
 | F6 | Design, 3D e multimídia | PENDENTE | 0/0 | docs/PHASE-6-REPORT.md |
@@ -96,6 +96,13 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 | T2.2 | Defesa contra injeção de instrução em conteúdo externo (D4) | CONCLUIDA | detector com veredito, rótulo no prompt real e teste dedicado incluindo falso positivo citado | src/injection-guard.js + wire em mission-dag.js nodePrompt; test/injection-guard.test.js 4 verdes; suíte 326 testes 0 falhas |
 | T2.3 | Análise estática de artefato benigno (formato, hash, confiança) | CONCLUIDA | identifica formato por assinatura, calcula hash, declara confiança e recusa adivinhar | scripts/re-analisa.py --autoteste: ELF/ZIP/PDF identificados, bytes sem assinatura -> UNKNOWN/baixa, nada executado |
 | T2.4 | Autorização declarada e escopo verificável antes de ação sensível (D1) | CONCLUIDA | recusa provada para ação sem autorização e para alvo fora do escopo, no dispatcher real | src/scope-guard.js + mcp.js dispatcher; test/scope-guard.test.js 5 verdes; suíte 331 testes 0 falhas |
+| T2.5 | Relatório de fase F2 e decisão GO | CONCLUIDA | PHASE-2-REPORT com os 4 itens do §26 provados e D2 bloqueado com comando/saída | docs/PHASE-2-REPORT.md; docker version reexecutado em 2026-11-29 e ainda sem engine |
+
+### F3 — Engenharia e code quality
+
+| ID | Tarefa | Estado | Aceite | Evidência |
+|---|---|---|---|---|
+| T3.1 | Revisão determinística de diff com severidade e arquivo:linha | PENDENTE | detector sobre diff real, com regra, severidade, arquivo:linha e teste negativo | — |
 
 ## Bloqueios abertos
 
