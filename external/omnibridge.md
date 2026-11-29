@@ -52,7 +52,7 @@ uv tool install git+https://github.com/ayoubmep/omnibridge-mcp
 # > Installed 1 executable: omnibridge   (exit 0)
 ```
 
-Ficou em `C:\Users\lmpra\.local\bin\omnibridge.exe`. O `config` do próprio projeto imprime o
+Ficou em `%USERPROFILE%\.local\bin\omnibridge.exe`. O `config` do próprio projeto imprime o
 snippet certo por cliente:
 
 ```powershell

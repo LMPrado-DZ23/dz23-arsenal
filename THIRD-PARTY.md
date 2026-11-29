@@ -20,6 +20,7 @@
 | ui (shadcn) | https://github.com/shadcn-ui/ui | MIT | sim | REFERENCIA | — |
 | agent-skills (vercel-labs) | https://github.com/vercel-labs/agent-skills | a-verificar | não (a-verificar) | REJEITAR | — |
 | Anthropic Skills | https://github.com/anthropics/skills | declarada em external/anthropic-skills.md | não (a-verificar) | REFERENCIA | external/anthropic-skills.md |
+| App Store Compliance | https://github.com/mjmirza/app-store-compliance | LicenseRef-OpenRoots-ORA-2.3 | não (a-verificar) | REFERENCIA | external/app-store-compliance.md |
 | ARTEX | https://github.com/BaaRai/ARTEX | AGPL-3.0 | não (a-verificar) | INTEGRAR_POR_ADAPTADOR | — |
 | Cloudflare Security Audit | https://github.com/cloudflare/cloudflare-security-audit | declarada em external/cloudflare-security-audit.md | não (a-verificar) | REFERENCIA | external/cloudflare-security-audit.md |
 | GitHub Awesome Copilot | https://github.com/github/awesome-copilot | a-verificar | não (a-verificar) | CATALOGAR | — |
@@ -28,6 +29,7 @@
 | MCP Inspector | https://github.com/modelcontextprotocol/inspector | a-verificar | não (a-verificar) | REFERENCIA | — |
 | MCP Registry | https://github.com/modelcontextprotocol/registry | a-verificar | não (a-verificar) | REFERENCIA | — |
 | Ollama | https://github.com/ollama/ollama | a-verificar | não (a-verificar) | INTEGRAR_POR_ADAPTADOR | — |
+| OmniBridge MCP | https://github.com/ayoubmep/omnibridge-mcp | MIT | não (a-verificar) | INTEGRAR_POR_ADAPTADOR | external/omnibridge.md |
 | OpenBot (nightly-labs) | https://github.com/nightly-labs/openbot | PolyForm Noncommercial 1.0.0 | não (a-verificar) | CATALOGAR | external/openbot.md |
 | OpenHands | https://github.com/All-Hands-AI/OpenHands | a-verificar | não (a-verificar) | CATALOGAR | — |
 | Paperclip (paperclipai) | https://github.com/paperclipai/paperclip | MIT | não (a-verificar) | CATALOGAR | external/paperclip.md |

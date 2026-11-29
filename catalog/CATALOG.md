@@ -2,7 +2,7 @@
 
 > **Gerado** por `scripts/gera-catalog.py` a partir de `catalog/catalog.json`. Não edite à mão — o gate (`catalogo:indice`) reprova divergência.
 
-39 fontes · 14 com licença **verificada** (LICENSE lido, sha256 registrado) · as demais **a-verificar** (catalogadas por URL, nada copiado).
+41 fontes · 14 com licença **verificada** (LICENSE lido, sha256 registrado) · as demais **a-verificar** (catalogadas por URL, nada copiado).
 
 Decisões: INCORPORAR · ADAPTAR · INTEGRAR_POR_ADAPTADOR · CATALOGAR · REFERENCIA · REJEITAR.
 
@@ -47,6 +47,8 @@ Decisões: INCORPORAR · ADAPTAR · INTEGRAR_POR_ADAPTADOR · CATALOGAR · REFER
 | [OpenBot (nightly-labs)](https://github.com/nightly-labs/openbot) | PolyForm Noncommercial 1.0.0 | — | CATALOGAR | agente local-first com acesso ao computador (não offline-only) | a verificar; binários, rede | alto — agentes rodam com danger-full-access e approvalPolicy: never (o próprio README avisa); licença PolyForm Noncommercial 1.0.0 | execução local do DZ23 (subagents-mcp, agent-desktop) com confirmação do dono |
 | [Paperclip (paperclipai)](https://github.com/paperclipai/paperclip) | MIT | — | CATALOGAR | orquestracao de time de agentes com organograma, metas e orcamento | Node.js >= 24.11; Postgres embarcado; porta loopback 3100 | alto — servidor que coordena agentes autonomos; manter em loopback, telemetria ligada por padrao | dz23-subagents-mcp + agent-desktop com confirmacao do dono |
 | [hallmark](https://github.com/Nutlope/hallmark) | MIT | ✅ | REFERENCIA | piso de design anti-AI-slop: 48 regras, 51 temas, sloplint com gates por camada | Node para os scripts (lint/tema/captura); leitura da skill nao exige nada | baixo — skill + scripts locais, sem servico; 6,6 MB por copia instalada | dz23-ultimate-pro-max (direcao de arte) + web-design-guidelines (104 regras de UI) |
+| [OmniBridge MCP](https://github.com/ayoubmep/omnibridge-mcp) | MIT | — | INTEGRAR_POR_ADAPTADOR | Ponte MCP para apps CAD/BIM/3D instalados (scripts rodam dentro do app) | App CAD instalado no Windows; Python/uv para o pacote | medio — executa scripts no app do usuario; exige allowlist e confirmacao | nenhum: sem app CAD nao ha o que automatizar; declarar BLOCKED |
+| [App Store Compliance](https://github.com/mjmirza/app-store-compliance) | LicenseRef-OpenRoots-ORA-2.3 | — | REFERENCIA | Auditoria pre-submissao contra App Store Review Guidelines e Google Play Policies | bash/PowerShell e Python; instalador proprio do projeto | alto — source-available (ORA 2.3): royalty acima de US$ 20 mi/ano e vedacao de treino de IA | checklist proprio de publicacao mobile; nao copia conteudo do pacote |
 
 ## Notas
 
