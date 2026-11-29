@@ -4,7 +4,7 @@
     "skills/*/SKILL.md",
     "docs/homologacao-individual.json"
   ],
-  "total": 24,
+  "total": 27,
   "capacidades": [
     {
       "id": "dz23-autonomous-improvement-ultimate",
@@ -556,6 +556,78 @@
       "permissoes": "docker local",
       "estado": "PASS",
       "evidencia": "docs/evidence/gate-*.log"
+    },
+    {
+      "id": "script.capacidades",
+      "tipo": "script",
+      "versao": "1.0.0",
+      "descricao": "Registro canônico de capacidades e roteador determinístico tarefa->capacidade.",
+      "apelidos": [
+        "capacidade",
+        "rotear",
+        "qual skill usar",
+        "catalogo"
+      ],
+      "caminho": "scripts/dz23-capabilities.py",
+      "requisitos": [
+        "python"
+      ],
+      "plataformas": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "permissoes": "somente leitura",
+      "estado": "PASS",
+      "evidencia": "docs/capacidades.json"
+    },
+    {
+      "id": "script.github",
+      "tipo": "script",
+      "versao": "1.0.0",
+      "descricao": "GitHub somente leitura via OAuth do gh: repo, PRs, checks e issues.",
+      "apelidos": [
+        "github",
+        "pull request",
+        "pr",
+        "issues",
+        "ci"
+      ],
+      "caminho": "scripts/dz23-github.py",
+      "requisitos": [
+        "gh"
+      ],
+      "plataformas": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "permissoes": "OAuth do gh; nenhuma escrita",
+      "estado": "PASS",
+      "evidencia": "scripts/dz23-github.py"
+    },
+    {
+      "id": "script.contexto",
+      "tipo": "script",
+      "versao": "1.0.0",
+      "descricao": "Contexto de dependências offline-first: versão por lockfile, doc local, cache e filtro de injeção.",
+      "apelidos": [
+        "contexto",
+        "documentacao da lib",
+        "versao da dependencia"
+      ],
+      "caminho": "scripts/dz23-context.py",
+      "requisitos": [
+        "python"
+      ],
+      "plataformas": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "permissoes": "somente leitura",
+      "estado": "PASS",
+      "evidencia": "scripts/dz23-context.py"
     }
   ]
 }
