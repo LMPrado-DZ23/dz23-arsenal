@@ -60,7 +60,32 @@ def carrega() -> dict:
     dados["_estado"] = _ler(ESTADO, {"baseline": {}})
     dados["_mandato"] = _ler(MANDATO, {})
     dados["_contagem"] = _ler(CONTAGEM, {"total": None})
+    dados["_falhas"] = _ler(RAIZ / "docs" / "falhas-criticas.json", {"abertas": [], "encerradas": []})
+    dados["_checks"] = _status_do_gate(dados)
     return dados
+
+
+def _status_do_gate(dados: dict) -> dict:
+    """Lê o último log do gate e devolve {nome_do_check: OK|FALHA}. Sem log, devolve vazio — e o
+    relatório então não afirma que um gate passou."""
+    log = ((dados.get("_estado") or {}).get("baseline") or {}).get("gate", {}).get("log")
+    if not log:
+        return {}
+    caminho = RAIZ / log
+    if not caminho.is_file():
+        return {}
+    import re
+    status = {}
+    for linha in caminho.read_text(encoding="utf-8", errors="replace").splitlines():
+        m = re.match(r"^([\w:.-]+)\s+(OK|FALHA)\b", linha.strip())
+        if m:
+            status[m.group(1)] = m.group(2)
+    return status
+
+
+def _todos_ok(checks: dict, prefixos: tuple[str, ...]) -> tuple[bool, int]:
+    alvos = [v for k, v in checks.items() if any(k.startswith(p) for p in prefixos)]
+    return (bool(alvos) and all(v == "OK" for v in alvos)), len(alvos)
 
 
 def texto(dados: dict) -> str:
@@ -126,7 +151,11 @@ def texto(dados: dict) -> str:
                "| Gate | Situação | Evidência |", "|---|---|---|"]
     por_id = {r["id"]: r for d in dims for r in d["requisitos"]}
     gate_ok = bool(gate) and gate.get("passaram") == gate.get("checks") and gate.get("exit") == 0
-    linhas.append(f"| Zero falhas críticas conhecidas | atende | nenhuma falha crítica aberta; bloqueios são de ambiente, declarados |")
+    falhas_abertas = (dados.get("_falhas") or {}).get("abertas", [])
+    encerradas = len((dados.get("_falhas") or {}).get("encerradas", []))
+    linhas.append(f"| Zero falhas críticas conhecidas | "
+                  f"{'atende' if not falhas_abertas else '**não atende**'} | "
+                  f"{len(falhas_abertas)} aberta(s), {encerradas} encerrada(s) — `docs/falhas-criticas.json` |")
     if gate_ok:
         linhas.append(f"| Quality gate completo | atende | `{gate.get('passaram')}/{gate.get('checks')}`, exit {gate.get('exit')} · "
                       f"log `{gate.get('log', '—')}` |")
@@ -143,9 +172,17 @@ def texto(dados: dict) -> str:
         r = por_id.get(rid, {})
         situacao = "atende" if r.get("estado") == "PASS" else "**não atende**"
         linhas.append(f"| {texto_gate} | {situacao} | {rid} = {r.get('estado', '?')} |")
-    linhas.append("| Manifests e documentação | atende | manifesto, índice, números e links no gate |")
-    linhas.append("| Nenhuma alegação sem evidência | atende | cada item aprovado cita artefato, e "
-                  "`scripts/verifica-evidencias.py` confere a existência |")
+    checks = dados.get("_checks") or {}
+    if checks:
+        ok_doc, n_doc = _todos_ok(checks, ("manifesto:", "indice", "links", "docs", "numeros", "ancoras"))
+        ok_ev, n_ev = _todos_ok(checks, ("evidencias:",))
+        linhas.append(f"| Manifests e documentação | {'atende' if ok_doc else '**não atende**'} | "
+                      f"{n_doc} check(s) no último log do gate |")
+        linhas.append(f"| Nenhuma alegação sem evidência | {'atende' if ok_ev else '**não atende**'} | "
+                      f"{n_ev} check(s) de evidência no último log do gate |")
+    else:
+        linhas.append("| Manifests e documentação | **não verificável** | sem log de gate registrado |")
+        linhas.append("| Nenhuma alegação sem evidência | **não verificável** | sem log de gate registrado |")
     linhas.append("")
 
     linhas += ["## O que este número não significa", ""]
@@ -158,12 +195,15 @@ def texto(dados: dict) -> str:
     nao_medidas = [c["camada"] for c in perfil if not c.get("medido")]
     if nao_medidas:
         linhas.append(f"- **Camadas não testadas:** {', '.join(nao_medidas)}. Elas não entram como aprovadas.")
-    linhas += [
-        "- **Não significa avaliação externa do produto.** Houve revisão de código por revisor "
-        "identificado (Codex CLI), o que é diferente de avaliação de produto por terceiro independente.",
-        "- **Não significa adoção externa.** Não há usuário externo além do proprietário registrado.",
-        "- **Não significa benchmark comparativo.** Não houve comparação medida contra outro arsenal.",
-        "",
+    fora = (dados.get("_perfil") or {}).get("fora_do_perfil", {})
+    if fora:
+        av = fora.get("avaliacao_externa_de_produto", {})
+        ad = fora.get("adocao_externa", {})
+        bm = fora.get("benchmark_comparativo", {})
+        linhas.append(f"- **Avaliação externa de produto:** {'feita' if av.get('feita') else 'não feita'} — {av.get('motivo', '—')}.")
+        linhas.append(f"- **Adoção externa:** {ad.get('usuarios_alem_do_proprietario', 0)} usuário(s) além do proprietário — {ad.get('motivo', '—')}.")
+        linhas.append(f"- **Benchmark comparativo:** {'feito' if bm.get('feito') else 'não feito'} — {bm.get('motivo', '—')}.")
+    linhas += [""
         "## Próximos passos, em ordem de dependência", "",
     ]
     if abertos:

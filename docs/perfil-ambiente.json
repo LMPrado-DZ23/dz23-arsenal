@@ -56,5 +56,19 @@
       "medido": true,
       "evidencia": "docs/evidence/harness/"
     }
-  ]
+  ],
+  "fora_do_perfil": {
+    "avaliacao_externa_de_produto": {
+      "feita": false,
+      "motivo": "revisão de código por agente identificado não é avaliação de produto por terceiro"
+    },
+    "adocao_externa": {
+      "usuarios_alem_do_proprietario": 0,
+      "motivo": "nenhum usuário externo registrado"
+    },
+    "benchmark_comparativo": {
+      "feito": false,
+      "motivo": "não houve comparação medida contra outro arsenal"
+    }
+  }
 }

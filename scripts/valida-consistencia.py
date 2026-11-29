@@ -99,6 +99,8 @@ def c03_gate(raiz: Path) -> list[str]:
     m = re.search(r"→ (\d+)/(\d+)", rel) or re.search(r"`(\d+)/(\d+)`, exit", rel)
     if m and contagem.get("total") and int(m.group(2)) != contagem.get("total"):
         problemas.append(f"C03: relatório cita {m.group(2)} checks, .gate-contagem diz {contagem.get('total')}")
+    if m and gate.get("passaram") is not None and int(m.group(1)) != gate.get("passaram"):
+        problemas.append(f"C03: relatório cita {m.group(1)} aprovados, baseline registra {gate.get('passaram')}")
     return problemas
 
 
@@ -134,6 +136,7 @@ TEMAS = {
     "B-02": ("E5", "revis"),
     "B-03": ("D2", "isolamento"),
     "B-04": ("C8", "docker"),
+    "B-05": ("D2", "dependênc"),
 }
 
 
@@ -166,8 +169,10 @@ def c08_limitacoes(raiz: Path) -> list[str]:
     lim = _texto(raiz / "LIMITATIONS.md")
     contagem = _ler(raiz / ".gate-contagem", {}) or {}
     total = contagem.get("total")
-    if not lim or not total:
-        return []
+    if not lim:
+        return ["C08: LIMITATIONS.md ausente"]
+    if not total:
+        return ["C08: .gate-contagem ausente ou sem total"]
     citados = {int(n) for n in re.findall(r"(\d+)\s+checks", lim)}
     divergentes = sorted(n for n in citados if n != total)
     if divergentes:
@@ -217,6 +222,12 @@ def c10_mandato(raiz: Path) -> list[str]:
             continue
         if info.get("sha256") and hashlib.sha256(caminho.read_bytes()).hexdigest() != info["sha256"]:
             problemas.append(f"C10: sha256 de {caminho.name} não confere com o registrado")
+    est = _ler(raiz / "docs" / "execution-state.json", {}) or {}
+    autorizado = (m.get("mandato_autorizado") or {}).get("sha256")
+    if est.get("goal_master_sha256") and autorizado and est["goal_master_sha256"] != autorizado:
+        problemas.append("C10: execution-state.goal_master_sha256 difere do mandato autorizado")
+    if not est.get("goal_master_sha256"):
+        problemas.append("C10: execution-state sem goal_master_sha256")
     return problemas
 
 

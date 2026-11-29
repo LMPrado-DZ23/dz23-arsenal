@@ -6,9 +6,9 @@
 
 > Mandato: `DZ23_Arsenal_GOAL_MASTER_v2_FINAL.txt` · sha256 `d65142e83044f62a…` · adendo sha256 `50ef23248275db12…`
 
-## Nota: **100/100**
+## Nota: **98/100**
 
-47 de 47 requisitos aprovados. Item é binário: só o aprovado pontua.
+46 de 47 requisitos aprovados. Item é binário: só o aprovado pontua.
 
 | Dimensão | Peso | Pontos | Aprovados |
 |---|---|---|---|
@@ -20,7 +20,7 @@
 | F — Qualidade | 10 | 10 | 5/5 |
 | G — Performance | 5 | 5 | 3/3 |
 | H — Memória | 5 | 5 | 3/3 |
-| I — Compatibilidade | 5 | 5 | 3/3 |
+| I — Compatibilidade | 5 | 3 | 2/3 |
 | J — Documentação e instalação | 5 | 5 | 3/3 |
 
 ## Perfil homologado
@@ -42,30 +42,31 @@ artefato onde foi medido:
 
 Declarar perfil não é reduzir escopo: requisito fora do perfil continua no denominador, em zero.
 
-## Requisitos abertos
+## Requisitos abertos, com o que os fecharia
 
-**Nenhum.** Todos os requisitos da matriz estão aprovados no perfil declarado acima.
+| ID | Item | Peso | Estado | Como provar |
+|---|---|---|---|---|
+| I2 | Plataformas e perfis | 2 | NOT_TESTED | Instalação limpa em Linux com estado final verificado. |
 
 ## Gates obrigatórios (§21)
 
 | Gate | Situação | Evidência |
 |---|---|---|
-| Zero falhas críticas conhecidas | atende | nenhuma falha crítica aberta; bloqueios são de ambiente, declarados |
+| Zero falhas críticas conhecidas | atende | 0 aberta(s), 1 encerrada(s) — `docs/falhas-criticas.json` |
 | Quality gate completo | atende | `125/125`, exit 0 · log `docs/evidence/gate-20261129T084738Z.log` |
 | Isolamento e permissões | atende | D2 = PASS |
 | Revisão independente | atende | E5 = PASS |
-| Plataformas (Linux nativo) | atende | I2 = PASS |
-| Manifests e documentação | atende | manifesto, índice, números e links no gate |
-| Nenhuma alegação sem evidência | atende | cada item aprovado cita artefato, e `scripts/verifica-evidencias.py` confere a existência |
+| Plataformas (Linux nativo) | **não atende** | I2 = NOT_TESTED |
+| Manifests e documentação | atende | 8 check(s) no último log do gate |
+| Nenhuma alegação sem evidência | atende | 2 check(s) de evidência no último log do gate |
 
 ## O que este número não significa
 
-- **Não significa 10/10 universal fora do perfil.** Os 47 requisitos estão aprovados **no perfil declarado**; camada marcada como não testada continua sem prova.
+- **Não significa 10/10.** Faltam 2 pontos, listados acima com o que fecharia cada um.
 - **Camadas não testadas:** iOS, Linux nativo. Elas não entram como aprovadas.
-- **Não significa avaliação externa do produto.** Houve revisão de código por revisor identificado (Codex CLI), o que é diferente de avaliação de produto por terceiro independente.
-- **Não significa adoção externa.** Não há usuário externo além do proprietário registrado.
-- **Não significa benchmark comparativo.** Não houve comparação medida contra outro arsenal.
-
+- **Avaliação externa de produto:** não feita — revisão de código por agente identificado não é avaliação de produto por terceiro.
+- **Adoção externa:** 0 usuário(s) além do proprietário — nenhum usuário externo registrado.
+- **Benchmark comparativo:** não feito — não houve comparação medida contra outro arsenal.
 ## Próximos passos, em ordem de dependência
 
-Nenhum requisito obrigatório aberto. Trabalho restante é evolução, não certificação: manter o gate verde a cada mudança e reabrir a matriz se o perfil mudar.
+1. **I2 — Plataformas e perfis** (peso 2): Instalação limpa em Linux com estado final verificado.

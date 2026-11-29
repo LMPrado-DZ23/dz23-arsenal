@@ -29,7 +29,7 @@ Goal Master: `C:\Users\lmpra\Downloads\DZ23_Arsenal_GOAL_MASTER_v2_FINAL.txt`
 
 | Item | Valor |
 |---|---|
-| Commit | 7a1cd62 |
+| Commit | 1f83d35 |
 | Gate | 125/125, exit 0 |
 | Log do gate | docs/evidence/gate-20261129T084738Z.log |
 | Skills | 20 |

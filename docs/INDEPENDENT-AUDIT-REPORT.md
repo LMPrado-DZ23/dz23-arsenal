@@ -198,7 +198,7 @@ superfície padrão. Registrado aqui e em `ARCHITECTURE.md`.
 
 ## 4. Decisão
 
-**GO condicionado** — os seis achados do adendo estão corrigidos e cobertos por verificador com
+**GO condicionado, nota 98/100** — os seis achados do adendo estão corrigidos e cobertos por verificador com
 controle negativo; a auditoria técnica foi executada e registrada. A nota **não** é declarada universal:
 vale no perfil de `docs/perfil-ambiente.json`, com as lacunas acima em zero.
 
@@ -206,3 +206,68 @@ vale no perfil de `docs/perfil-ambiente.json`, com as lacunas acima em zero.
 metadados), revisão independente do próprio relatório de auditoria, e recálculo da matriz.
 
 **Próximo comando:** `python scripts/quality-gate.py` no commit candidato.
+
+---
+
+## 5. Revisão independente do próprio relatório (nº 3)
+
+Depois das correções, a revisão adversarial nº 3 do Codex CLI (`codex exec --sandbox read-only`,
+sessão de 2026-11-29, transcript com sha256 registrado em `docs/REVIEWS/2026-11-29-codex-3.md`)
+achou três achados materiais. Todos foram aceitos e tratados:
+
+### AUD-R1 — `I2` aprovado com prova que não sustenta o critério · **BLOQUEADOR** · **CORRIGIDO**
+
+**Problema:** `I2` exige "instalação limpa em Windows e Linux, com perfil declarado por plataforma" e
+estava `PASS` com evidência de **container Alpine**. O §4 do adendo proíbe exatamente essa
+generalização ("container para host Linux nativo"). Minha própria `docs/perfil-ambiente.json` marcava
+Linux nativo como `NOT_TESTED` e o relatório, ao mesmo tempo, tratava I2 como aprovado.
+
+**Correção:** `I2` rebaixado para `NOT_TESTED`, com evidência explicitando o que foi medido (Windows
+em diretório temporário; Linux **apenas em container**) e por que não conta como host.
+
+**Impacto:** nota **100 → 98/100**. Este é o ponto mais importante do adendo: a correção **reduziu a
+própria nota**. Declarar 100/100 aqui seria exatamente o que o §9 proíbe.
+
+### AUD-R2 — Estado estruturado com campos legados · **OBRIGATÓRIO** · **CORRIGIDO**
+
+`docs/execution-state.json` mantinha `baseline.commit = 7a1cd62` (commit antigo) e campos de
+certificação de fases anteriores. Corrigido para o commit real das correções; `certificacao` legado
+removido. O validador ganhou regra `C10` que exige `goal_master_sha256` igual ao mandato autorizado.
+
+### AUD-R3 — Validador com furos e relatório ainda com texto fixo · **OBRIGATÓRIO** · **CORRIGIDO**
+
+| Furo apontado | Correção |
+|---|---|
+| C03 não conferia o numerador do relatório | passa a comparar aprovados do relatório com o baseline |
+| C06 ignorava B-05 | B-05 entrou no mapa de temas |
+| C08 era fail-open (sem arquivo → sucesso) | agora falha quando `LIMITATIONS.md` ou `.gate-contagem` faltam |
+| C10 não ligava estado ao mandato | compara `goal_master_sha256` com o registrado |
+| Relatório com "zero falhas críticas", "manifests atende", "nenhuma alegação sem evidência" em texto fixo | viraram derivados: `docs/falhas-criticas.json` e status lido do último log do gate |
+| "não significa avaliação/adoção/benchmark" em texto fixo | viraram campos de `docs/perfil-ambiente.json` (`fora_do_perfil`) |
+
+### Resultado da revisão nº 3
+
+| Item | Antes | Depois |
+|---|---|---|
+| Nota | 100/100 (com I2 superdeclarado) | **98/100** |
+| Inconsistências entre arquivos | 0 (mas com furo no validador) | 0 com 10 regras fechadas |
+| Gate | 125/125 no commit `43e5641` | reexecutado no commit auditado |
+
+---
+
+## 6. Estado final da recertificação
+
+| Verificação | Resultado |
+|---|---|
+| Matriz | **98/100** — 46 de 47 aprovados; **I2 `NOT_TESTED`** |
+| Gate | **125/125**, exit 0, log com commit, comando, ambiente, contagem e sha256 |
+| Consistência entre arquivos | 0 inconsistência (10 regras, 7 controles negativos) |
+| Evidências citadas | 47 caminhos, 0 problemas |
+| Relatórios de fase | F0–F9 presentes e com conteúdo |
+| Mandato | V2 FINAL `d65142e8…` + ADENDO `50ef2324…`, cobertura 47/47 e 28/28 |
+
+### O que falta para 100/100
+
+**Um item:** `I2` — instalação limpa em **host Linux** (não container). Comando:
+`python scripts/dz23-install.py install --dest <tmp>` e `rollback` em host Linux, com estado final
+verificado. Enquanto não houver host Linux, o item fica `NOT_TESTED` e a nota é **98/100**.
