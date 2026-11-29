@@ -5,7 +5,7 @@
 
 **Fase atual:** F9 · **Progresso:** 68/68 tarefas concluídas · atualizado em 2026-11-29T12:10:00-03:00
 
-**Próxima ação:** Publicado em main (PR #8, merge 68d16e3) com CI verde. Proximo: ampliar homologacao comportamental das 14 skills restantes e exercitar chamadas de efeito quando houver credencial autorizada.
+**Próxima ação:** Expansao avaliada e publicada; adocao dos itens de maior valor (GitHub MCP, context7, xtool) aguarda autorizacao de token/rede/instalacao. Arsenal segue 100/100 no perfil homologado.
 
 Goal Master: `<externo>/DZ23_Arsenal_GOAL_MASTER_v2_FINAL.txt`
 

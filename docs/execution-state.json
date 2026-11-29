@@ -1180,7 +1180,7 @@
       "encerrado_em": "2026-11-29"
     }
   ],
-  "proxima_acao": "Publicado em main (PR #8, merge 68d16e3) com CI verde. Proximo: ampliar homologacao comportamental das 14 skills restantes e exercitar chamadas de efeito quando houver credencial autorizada.",
+  "proxima_acao": "Expansao avaliada e publicada; adocao dos itens de maior valor (GitHub MCP, context7, xtool) aguarda autorizacao de token/rede/instalacao. Arsenal segue 100/100 no perfil homologado.",
   "goal_master_sha256": "d65142e83044f62aa0c2cca1eb257bdac023f27eecd972bb1f2026fb6aacbac6",
   "adendo": {
     "arquivo": "<externo>/DZ23_Arsenal_ADENDO_01_Auditoria.txt",
@@ -1273,6 +1273,50 @@
       "situacao": "NAO ENCONTRADO no disco (busca em Downloads, Desktop e Documents)",
       "impacto": "a lista de 34 referencias citada no GOAL §5 nao pode ser lida; o catalogo cobre 28 fontes medidas"
     },
-    "rollback": "revert do merge commit 68d16e3 em main; branch pode ser apagada"
+    "rollback": "revert do merge commit 68d16e3 em main; branch pode ser apagada",
+    "ultimo_estado_ci": {
+      "run": "https://github.com/LMPrado-DZ23/dz23-arsenal/actions/runs/46259624152",
+      "quality gate (ubuntu)": "success",
+      "quality gate (windows)": "success",
+      "gitleaks": "success",
+      "codeql": "success",
+      "commit": "5d702ae"
+    },
+    "base_master": {
+      "versao": "v3.0",
+      "arquivo": "prompts/BASE_MASTER_v3.md",
+      "bytes": 41029,
+      "sha256_prefixo": "83158ff03a9afdf8",
+      "substitui": "prompts/BASE_MASTER_v2.md (mantido no histórico Git)"
+    }
+  },
+  "expansao": {
+    "avaliacao": "docs/AVALIACAO-EXPANSAO.md",
+    "fontes_propostas": 38,
+    "ja_catalogadas": 28,
+    "endpoints_mcp_propostos": 16,
+    "adotar_opcional": [
+      "github/github-mcp-server"
+    ],
+    "avaliar": [
+      "upstash/context7",
+      "xtool-org/xtool",
+      "Supabase MCP somente leitura",
+      "DeepWiki MCP"
+    ],
+    "nao_adotar": [
+      "e2b-dev/mcp-server (descontinuado)",
+      "segunda memoria (mcp-memory-service/OpenMemory)",
+      "ferramentas ofensivas como padrao",
+      "colecoes de skills em bloco"
+    ],
+    "implementado": [
+      "detectores uv, yarn, gh, playwright, ollama e qemu no doctor"
+    ],
+    "aguarda_autorizacao": [
+      "token do GitHub MCP",
+      "rede para context7/deepwiki",
+      "instalacao do xtool (Swift)"
+    ]
   }
 }
