@@ -27,17 +27,17 @@
     "commit": "1f83d35",
     "gate": {
       "schema": 1,
-      "log": "docs/evidence/gate-20261129T183127Z.log",
-      "sha256": "cdf71e7277886b57acc27f196461b2d2a3e50fe78a9ae5d2e5d56bc020e6848e",
-      "executado_em_utc": "2026-11-29T18:31:27+00:00",
-      "commit": "3e0b64c0235373bc211b104c21fdffb770970fb6",
+      "log": "docs/evidence/gate-20261129T194049Z.log",
+      "sha256": "f05b015ef196c76001d89a16a415b81a056b1db7e4f15f8e0e1054e6cdf1116e",
+      "executado_em_utc": "2026-11-29T19:40:49+00:00",
+      "commit": "43969f9f6ede26f60a0cf6700ac9a8f6b4f5eb96",
       "arvore_suja": false,
       "comando": "python scripts/quality-gate.py",
       "ambiente": "Windows 11 · Python 3.12.10",
       "passaram": 138,
       "checks": 138,
       "exit_code": 0,
-      "duracao_s": 631.5
+      "duracao_s": 637.2
     },
     "skills": 20,
     "mcp": 2,
