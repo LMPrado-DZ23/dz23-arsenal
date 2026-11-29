@@ -48,9 +48,15 @@ O caminho sem Mac é o `xtool` (Swift + SDK iOS). Execução real:
    **falhou**: `idevice_events_unsubscribe` não encontrado (o binding Swift exige versão mais nova do
    `libimobiledevice` que a do Ubuntu 24.04), e a compilação do binário não conclui.
 
-**Conclusão honesta:** iOS continua `NOT_TESTED`, agora com causa raiz registrada em vez de suposição.
-Para mudar isso é preciso compilar `libimobiledevice` a partir do fonte (≥ 1.4) e repetir o build —
-trabalho de toolchain, não de código do Arsenal.
+**Atualização — toolchain resolvida (2026-11-29):** compilando do fonte a pilha completa
+(`libplist` → `libimobiledevice-glue` → `libtatsu` → `libusbmuxd` → `libimobiledevice`) e aplicando um
+patch de uma linha para a regra do Swift 6.2 (`async` em `defer`), o **xtool compila e responde**:
+`xtool --help` mostra `setup`, `auth` e `sdk`. Evidência: `docs/evidence/ios/resultado-20261129.json`,
+script reproduzível e patch com sha256.
+
+O que isso muda — e o que não muda: a **toolchain** está provada; o **app iOS** não foi construído nem
+instalado. Faltam `xtool setup` (download do Darwin SDK, ordem de grandeza de GB) e uma conta Apple para
+assinar. Portanto iOS segue `NOT_TESTED` como capacidade de produto, agora com caminho aberto e medido.
 
 ## Integrações externas candidatas (não instaladas)
 

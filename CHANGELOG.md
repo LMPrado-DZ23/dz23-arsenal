@@ -19,6 +19,11 @@
   (hash em `prompts/BASE_MASTER_v2.meta.json`).
 - **`scripts/gera-inventario-publico.py`**, **`gera-readme.py`**, **`gera-llms.py`**,
   **`gera-dependencias.py`**: números publicados passam a ser derivados, com `--check`.
+- **Toolchain iOS sem macOS provada**: `libplist` → `libimobiledevice-glue` → `libtatsu` →
+  `libusbmuxd` → `libimobiledevice` compilados do fonte em container Swift 6.2 e `xtool` compilado com
+  patch de uma linha (Swift 6.2 proíbe `async` em `defer`). `xtool --help` responde com `setup`, `auth`
+  e `sdk`. Script reproduzível e patch com sha256 em `docs/evidence/ios/`. **App iOS continua
+  `NOT_TESTED`** — falta SDK e conta Apple; toolchain não é produto.
 - **Gateway com transporte HTTP e guarda SSRF**: validação antes da conexão (esquema, credencial na
   URL, porta, resolução de DNS), loopback só com `--permitir-loopback`, rede privada e metadados de
   nuvem (169.254.169.254) recusados sempre, redirecionamento HTTP recusado. Teste real contra fixture

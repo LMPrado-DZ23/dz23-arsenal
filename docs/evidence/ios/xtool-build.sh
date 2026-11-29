@@ -4,46 +4,62 @@
 # Roda em container Linux com Swift 6.2. Constrói do FONTE a pilha libimobiledevice (a de pacote do
 # Ubuntu 24.04 não expõe a API de eventos que o xtool usa) e depois o próprio xtool.
 #
+# Ordem de dependência descoberta na prática:
+#   libplist -> glue -> libtatsu -> libusbmuxd -> libimobiledevice -> xtool
+#
 # Não é instalação no host: é prova de viabilidade em ambiente descartável.
 set -uo pipefail
+
+export PKG_CONFIG_PATH="/usr/local/lib/pkgconfig:${PKG_CONFIG_PATH:-}"
+LOG=/tmp/xtool-build.log
+: > "$LOG"
 
 echo "swift: $(swift --version 2>&1 | head -1)"
 apt-get -qq update >/dev/null 2>&1
 apt-get -qq install -y git build-essential autoconf automake libtool pkg-config \
-  libssl-dev libcurl4-openssl-dev zlib1g-dev liblzma-dev libbz2-dev >/dev/null 2>&1
+  libssl-dev libcurl4-openssl-dev zlib1g-dev liblzma-dev libbz2-dev >>"$LOG" 2>&1
 
-# Ordem de dependência descoberta na prática: libplist -> glue -> libusbmuxd -> imobiledevice.
-for repo in libplist libimobiledevice-glue libusbmuxd libimobiledevice; do
+falhou=0
+for repo in libplist libimobiledevice-glue libtatsu libusbmuxd libimobiledevice; do
   rm -rf "/tmp/$repo"
-  if ! git clone --depth 1 "https://github.com/libimobiledevice/$repo.git" "/tmp/$repo" >/dev/null 2>&1; then
-    echo "FALHA_CLONE $repo"
-    continue
+  if ! git clone --depth 1 "https://github.com/libimobiledevice/$repo.git" "/tmp/$repo" >>"$LOG" 2>&1; then
+    echo "FALHA_CLONE $repo"; falhou=1; continue
   fi
   (
     cd "/tmp/$repo" || exit 1
-    ./autogen.sh --without-cython >/dev/null 2>&1 || ./autogen.sh >/dev/null 2>&1 || true
-    make -j4 >/dev/null 2>&1 || { echo "FALHA_MAKE $repo"; exit 1; }
-    make install >/dev/null 2>&1 || { echo "FALHA_INSTALL $repo"; exit 1; }
-    ldconfig
-    echo "BUILD_OK $repo"
-  )
+    if [ -x ./autogen.sh ]; then
+      ./autogen.sh --without-cython >>"$LOG" 2>&1 || ./autogen.sh >>"$LOG" 2>&1
+    fi
+    make -j4 >>"$LOG" 2>&1 && make install >>"$LOG" 2>&1 && ldconfig
+  ) || { echo "FALHA_BUILD $repo"; tail -8 "$LOG"; falhou=1; continue; }
+  echo "BUILD_OK $repo"
 done
 
-echo "libimobiledevice instalada: $(ldconfig -p | grep -c imobiledevice)"
-echo "simbolo de eventos: $(nm -D "$(ldconfig -p | grep 'libimobiledevice-1.0.so' | awk '{print $NF}' | head -1)" 2>/dev/null | grep -c idevice_events || echo 0)"
+echo "libimobiledevice em ldconfig: $(ldconfig -p | grep -c imobiledevice)"
+if [ "$falhou" -ne 0 ]; then
+  echo "VEREDITO=BLOCKED (dependencia C nao compilou)"
+  exit 1
+fi
 
 rm -rf /tmp/xtool
-if git clone --depth 1 https://github.com/xtool-org/xtool.git /tmp/xtool >/dev/null 2>&1; then
-  cd /tmp/xtool || exit 1
-  if swift build -c release 2>&1 | tail -3; then
-    :
+if ! git clone --depth 1 https://github.com/xtool-org/xtool.git /tmp/xtool >>"$LOG" 2>&1; then
+  echo "FALHA_CLONE xtool"; echo "VEREDITO=BLOCKED"; exit 1
+fi
+cd /tmp/xtool || exit 1
+# Patch de compatibilidade Swift 6.2 (async em `defer`): aplicado só na cópia descartável.
+if [ -f /repo/docs/evidence/ios/xtool-swift62.patch ]; then
+  if git apply -p1 /repo/docs/evidence/ios/xtool-swift62.patch >>"$LOG" 2>&1; then
+    echo "PATCH_OK swift62"
+  else
+    echo "PATCH_FALHOU (o upstream pode ter corrigido; ver log)"
   fi
+fi
+if swift build -c release >>"$LOG" 2>&1; then
   if [ -x .build/release/xtool ]; then
     echo "BINARIO_OK"
     .build/release/xtool --help 2>&1 | head -12
-  else
-    echo "sem-binario"
+    echo "VEREDITO=PASS (toolchain compila e responde em Linux)"
+    exit 0
   fi
-else
-  echo "FALHA_CLONE xtool"
 fi
+echo "FALHA_BUILD xtool"; tail -12 "$LOG"; echo "VEREDITO=BLOCKED"; exit 1
