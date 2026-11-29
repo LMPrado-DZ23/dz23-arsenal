@@ -27,17 +27,17 @@
     "commit": "1f83d35",
     "gate": {
       "schema": 1,
-      "log": "docs/evidence/gate-20261129T170108Z.log",
-      "sha256": "edf5035f6a563a82d26eb3fcef33830316915a1bff94fdd630087da1ca22c391",
-      "executado_em_utc": "2026-11-29T17:01:08+00:00",
-      "commit": "a075c9585d2c4f7aa182a5137414efab5e053416",
+      "log": "docs/evidence/gate-20261129T173414Z.log",
+      "sha256": "e1dd07bb15c02d7db762cc461aade561a701fcc70033615a3942f7daaf7afcf1",
+      "executado_em_utc": "2026-11-29T17:34:14+00:00",
+      "commit": "2b55da7d7990e63847ce6c0304e64aab77a36fc3",
       "arvore_suja": false,
       "comando": "python scripts/quality-gate.py",
       "ambiente": "Windows 11 · Python 3.12.10",
       "passaram": 137,
       "checks": 137,
       "exit_code": 0,
-      "duracao_s": 573.1
+      "duracao_s": 575.0
     },
     "skills": 20,
     "mcp": 2,
@@ -1185,7 +1185,7 @@
       "encerrado_em": "2026-11-29"
     }
   ],
-  "proxima_acao": "V3.1 com 10 modulos medidos e gate 137/137. Bloqueios reais: app iOS exige Xcode SDK e conta Apple; integracoes Supabase/Figma/Linear/Notion exigem conta de teste. Proximo valor: adaptador de uma integracao com sandbox gratuito autorizado.",
+  "proxima_acao": "V3.1: 11 modulos medidos; 2 integracoes externas homologadas read-only; gate 137/137. Sem conta Apple nao ha app iOS; sem conta de teste nao ha Supabase/Figma/Linear/Notion. Proximo valor sem credencial: gateway contra servidor MCP de terceiro em stdio local.",
   "goal_master_sha256": "d65142e83044f62aa0c2cca1eb257bdac023f27eecd972bb1f2026fb6aacbac6",
   "adendo": {
     "arquivo": "<externo>/DZ23_Arsenal_ADENDO_01_Auditoria.txt",
@@ -1347,7 +1347,7 @@
       "memory": {
         "arquivo": "scripts/dz23-memory.py",
         "estado": "PASS local",
-        "prova": "list/stats, export com manifesto e sha256, TTL/purge com corte e manifesto de auditoria, dedup apenas byte-idêntico; dry-run por padrão e --confirmar obrigatório",
+        "prova": "list/stats, resumo extrativo determinístico com limite e proveniência, export com manifesto e sha256, TTL/purge com manifesto de auditoria, dedup apenas byte-idêntico",
         "limite": "não resume nem classifica relevância; dedup não remove 'parecido'"
       },
       "capability_router": {
@@ -1377,6 +1377,12 @@
         "estado": "PASS local",
         "prova": "12 provas com sha256 (EOL normalizado), verificação no gate 137; fonte ausente deixa INCOMPLETO",
         "limite": "não substitui execução: hash prova integridade do artefato, não funcionamento"
+      },
+      "integracoes_externas": {
+        "arquivo": "docs/mcp-servers.json + docs/evidence/integracoes/",
+        "estado": "PASS (somente leitura) em 2 de 16 endpoints",
+        "prova": "DeepWiki read_wiki_structure devolveu páginas da wiki de modelcontextprotocol/servers; Context7 resolve-library-id devolveu 5 entradas de React; ambos sem credencial, via gateway com allowlist de ferramenta",
+        "limite": "14 endpoints seguem sem homologação (exigem conta/OAuth: Supabase, Figma, Linear, Notion, Stripe, Zapier, Vercel); escrita não habilitada em nenhum"
       }
     },
     "ios": {
@@ -1392,8 +1398,8 @@
       "checks": 137,
       "passaram": 137,
       "exit": 0,
-      "commit": "a075c95",
-      "log": "docs/evidence/gate-20261129T170108Z.log",
+      "commit": "2b55da7",
+      "log": "docs/evidence/gate-20261129T173414Z.log",
       "arvore_suja": false
     },
     "ci": {
@@ -1407,6 +1413,6 @@
       "memory engine com TTL/export",
       "integrações Supabase/Figma/Linear/Notion/Stripe (sem conta de teste)"
     ],
-    "atualizado_em": "2026-11-29T14:25:00-03:00"
+    "atualizado_em": "2026-11-29T14:45:00-03:00"
   }
 }

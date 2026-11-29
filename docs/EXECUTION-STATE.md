@@ -5,7 +5,7 @@
 
 **Fase atual:** F9 · **Progresso:** 68/68 tarefas concluídas · atualizado em 2026-11-29T12:10:00-03:00
 
-**Próxima ação:** V3.1 com 10 modulos medidos e gate 137/137. Bloqueios reais: app iOS exige Xcode SDK e conta Apple; integracoes Supabase/Figma/Linear/Notion exigem conta de teste. Proximo valor: adaptador de uma integracao com sandbox gratuito autorizado.
+**Próxima ação:** V3.1: 11 modulos medidos; 2 integracoes externas homologadas read-only; gate 137/137. Sem conta Apple nao ha app iOS; sem conta de teste nao ha Supabase/Figma/Linear/Notion. Proximo valor sem credencial: gateway contra servidor MCP de terceiro em stdio local.
 
 Goal Master: `<externo>/DZ23_Arsenal_GOAL_MASTER_v2_FINAL.txt`
 
@@ -31,7 +31,7 @@ Goal Master: `<externo>/DZ23_Arsenal_GOAL_MASTER_v2_FINAL.txt`
 |---|---|
 | Commit | 1f83d35 |
 | Gate | 137/137, exit ? |
-| Log do gate | docs/evidence/gate-20261129T170108Z.log |
+| Log do gate | docs/evidence/gate-20261129T173414Z.log |
 | Skills | 20 |
 | MCP | 2 |
 | Bundles | 1 |
