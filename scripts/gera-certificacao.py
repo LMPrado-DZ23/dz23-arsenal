@@ -175,24 +175,71 @@ def tabela(dados: dict) -> str:
     return "\n".join(linhas)
 
 
-def congela(dados: dict) -> None:
-    bruto = FONTE.read_bytes()
+def esqueleto(dados: dict) -> dict:
+    """A parte congelada: ids, pesos e critérios. Estado e evidência mudam a cada fase; isto não."""
+    return {
+        "matriz_versao": dados["matriz_versao"],
+        "dimensoes": [
+            {
+                "id": d["id"],
+                "peso": d["peso"],
+                "requisitos": [
+                    {k: r[k] for k in ("id", "peso", "nome", "criterio", "verificacao")}
+                    for r in d["requisitos"]
+                ],
+            }
+            for d in dados["dimensoes"]
+        ],
+    }
+
+
+def sha_estrutura(dados: dict) -> str:
+    canonico = json.dumps(esqueleto(dados), sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    return hashlib.sha256(canonico.encode("utf-8")).hexdigest()
+
+
+def congela(dados: dict, recongelar: bool = False) -> str:
+    """Grava o registro de congelamento. Estrutura diferente exige --recongelar explícito.
+
+    O §21 proíbe mudar peso para esconder falha. Se o esqueleto (pesos + critérios) mudar e o
+    registro antigo existir, o script recusa: a alteração passa a exigir autorização e nova
+    certificação, em vez de acontecer como efeito colateral de rodar o gerador.
+    """
+    novo = sha_estrutura(dados)
+    anterior = None
+    if CONGELAMENTO.is_file():
+        try:
+            anterior = json.loads(CONGELAMENTO.read_text(encoding="utf-8")).get("sha256_estrutura")
+        except json.JSONDecodeError:
+            anterior = None
+    if anterior and anterior != novo and not recongelar:
+        raise Invalido(
+            "estrutura da matriz mudou (pesos ou critérios) e o congelamento anterior existe; "
+            "alterar exige autorização e nova certificação — rode com --recongelar se for deliberado"
+        )
+
+    p = placar(dados)
     registro = {
         "matriz_versao": dados["matriz_versao"],
         "congelada_em": dados.get("congelada_em"),
         "base_commit": dados.get("base_commit"),
-        "sha256_certification_json": hashlib.sha256(bruto).hexdigest(),
-        "bytes": len(bruto),
+        "sha256_estrutura": novo,
+        "sha256_arquivo": hashlib.sha256(FONTE.read_bytes()).hexdigest(),
+        "bytes_arquivo": FONTE.stat().st_size,
         "itens": sum(len(d["requisitos"]) for d in dados["dimensoes"]),
-        "placar_no_congelamento": placar(dados)["total"],
+        "placar_no_congelamento": p["total"],
+        "placar_atual": p["total"],
         "registrado_em": date.today().isoformat(),
+        "regra": "estado e evidencia podem mudar; ids, pesos e criterios exigem --recongelar",
     }
     CONGELAMENTO.write_text(json.dumps(registro, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return novo
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="gera/valida a matriz de certificacao v2.0")
     ap.add_argument("--check", action="store_true", help="falha se a tabela no disco divergir do JSON")
+    ap.add_argument("--recongelar", action="store_true", help="autoriza mudanca de pesos/criterios (exige nova certificacao)")
     args = ap.parse_args(argv)
 
     for s in (sys.stdout, sys.stderr):
@@ -222,7 +269,11 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     ALVO.write_text(texto, encoding="utf-8")
-    congela(dados)
+    try:
+        congela(dados, recongelar=args.recongelar)
+    except Invalido as exc:
+        print(f"FALHA: {exc}")
+        return 1
     print(f"tabela escrita em {ALVO.relative_to(RAIZ)} · congelamento em {CONGELAMENTO.relative_to(RAIZ)}")
     print(resumo)
     return 0

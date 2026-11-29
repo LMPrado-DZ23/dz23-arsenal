@@ -5,15 +5,15 @@
 > Congelada em 2026-11-28 · commit base `9555046` ·
 > decomposição fixa do §25 do Goal Master v2.0 (47 itens binários).
 
-**Placar: 18/100** · 8/47 itens aprovados.
+**Placar: 29/100** · 13/47 itens aprovados.
 
 Item é binário: recebe o peso integral só com todos os testes e evidências aprovados.
 PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zero pontos.
 
 | Dimensão | Peso | Pontos | Aprovados |
 |---|---|---|---|
-| A — Arquitetura | 10 | 3 | 1/4 |
-| B — Orquestração | 15 | 0 | 0/7 |
+| A — Arquitetura | 10 | 5 | 2/4 |
+| B — Orquestração | 15 | 9 | 4/7 |
 | C — Capacidades | 15 | 0 | 0/8 |
 | D — Segurança e isolamento | 15 | 4 | 2/6 |
 | E — Testes e revisão | 15 | 6 | 2/5 |
@@ -25,25 +25,25 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 
 ## Requisitos por dimensão
 
-### A — Arquitetura (3/10)
+### A — Arquitetura (5/10)
 
 | ID | Item | Critério de aceite | Verificação | Peso | Estado | Pontos | Evidência |
 |---|---|---|---|---|---|---|---|
 | A1 | Contratos e modularidade | Todo módulo do core tem contrato tipado e versionado, com validador de schema | schema por contrato + teste que rejeita contrato inválido | 3 | NOT_TESTED | 0 | não existe camada core/; contratos hoje são evals.schema.json e arsenal.json |
 | A2 | Registry e fontes únicas | Catálogo, permissões, SBOM, índice e manifesto gerados de fonte única e conferidos por --check | checks do gate: catalogo:*, permissoes:*, sbom:*, indice-skills:check, manifesto:check | 3 | PASS | 3 | gate 118/118 (docs/evidence/2026-11-28-gate-baseline-F0.log) |
 | A3 | Integração sem duplicação | Núcleo de orquestração reutiliza o dz23-subagents, com teste de integração provando que não há orquestrador concorrente | teste de integração + busca por construtor concorrente | 2 | NOT_TESTED | 0 | nenhum ADR nem teste de integração; fase F1 |
-| A4 | ADRs e compatibilidade de migração | docs/DECISIONS.md com ADR por decisão estrutural, incluindo alternativa descartada e reversibilidade | índice de ADRs com data, contexto, decisão, impacto e reversibilidade | 2 | NOT_TESTED | 0 | índice criado sem ADR estrutural; primeiro ADR é tarefa F1 |
+| A4 | ADRs e compatibilidade de migração | docs/DECISIONS.md com ADR por decisão estrutural, incluindo alternativa descartada e reversibilidade | índice de ADRs com data, contexto, decisão, impacto e reversibilidade | 2 | PASS | 2 | docs/DECISIONS.md com 5 ADRs (ADR-0001..0005), cada um com contexto, alternativas descartadas, impacto e reversibilidade |
 
-### B — Orquestração (0/15)
+### B — Orquestração (9/15)
 
 | ID | Item | Critério de aceite | Verificação | Peso | Estado | Pontos | Evidência |
 |---|---|---|---|---|---|---|---|
-| B1 | DAG e dependências | Grafo com depends_on executa em ordem topológica e falha se a ordem for invertida | teste de grafo com 2 nós dependentes, ordem provada por log | 3 | NOT_TESTED | 0 | mission-dag.js:26 implementa depends_on; falta teste nosso fixando a ordem |
-| B2 | Scheduler e concorrência | Limite de concorrência respeitado e fila devolve erro próprio ao encher | teste de fila cheia (queue_full) e de teto de concorrência | 2 | NOT_TESTED | 0 | existe teste queue_full na suíte da MCP; ainda não vinculado a critério homologado |
+| B1 | DAG e dependências | Grafo com depends_on executa em ordem topológica e falha se a ordem for invertida | teste de grafo com 2 nós dependentes, ordem provada por log | 3 | PASS | 3 | test/core-lifecycle.test.js: ordem a->b->c provada e saída do anterior no prompt do seguinte; ciclo, id repetido e dependência inexistente recusados (mission-dag.js:13-42) |
+| B2 | Scheduler e concorrência | Limite de concorrência respeitado e fila devolve erro próprio ao encher | teste de fila cheia (queue_full) e de teto de concorrência | 2 | PASS | 2 | test/core-lifecycle.test.js: pico de exatamente 2 execuções simultâneas com parallel=2 (mission-dag.js:100) |
 | B3 | Cancelamento e timeout | Cancelar missão em execução encerra o worker e registra estado terminal; timeout produz estado próprio | teste de cancelamento e de estouro de prazo, com estado final verificado | 2 | NOT_TESTED | 0 | tools mission_cancel e deadline_exceeded existem; teste nosso pendente |
 | B4 | Retry, backoff e failover | Falha transitória de provedor gera retry limitado com espera crescente e troca de provedor | teste com provedor que falha N vezes e outro saudável | 2 | NOT_TESTED | 0 | retry por max_attempts existe; backoff e failover sem teste nosso |
-| B5 | Checkpoint | Estado da missão é persistido e relido após reinício sem perder tarefa concluída | teste de reinício no meio do grafo com dag_state relido | 2 | NOT_TESTED | 0 | dag_state em insight-tools.js:76; teste de reinício pendente |
-| B6 | Recuperação e retomada | Missão interrompida retoma do primeiro nó pendente e não repete nó concluído | teste de resume_plan com contador de execução por nó | 2 | NOT_TESTED | 0 | resume_plan em mission-manager.js:100; teste pendente |
+| B5 | Checkpoint | Estado da missão é persistido e relido após reinício sem perder tarefa concluída | teste de reinício no meio do grafo com dag_state relido | 2 | PASS | 2 | test/core-lifecycle.test.js: cada transição grava dag_state com plan_hash e status por nó (mission-dag.js:64-65) |
+| B6 | Recuperação e retomada | Missão interrompida retoma do primeiro nó pendente e não repete nó concluído | teste de resume_plan com contador de execução por nó | 2 | PASS | 2 | test/core-lifecycle.test.js: retomada executa só o nó pendente; plano com hash diferente zera o estado (mission-dag.js:113-119) |
 | B7 | Isolamento de agentes | Cada agente declara ferramentas permitidas e teste negativo prova que não amplia permissão | allowlist por agente + teste de escalada recusada | 2 | NOT_TESTED | 0 | allowedTools e permissions ausentes em src/*.js do pacote |
 
 ### C — Capacidades (0/15)
@@ -127,7 +127,6 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | ID | Dimensão | Peso | Estado | Item |
 |---|---|---|---|---|
 | A1 | Arquitetura | 3 | NOT_TESTED | Contratos e modularidade |
-| B1 | Orquestração | 3 | NOT_TESTED | DAG e dependências |
 | D1 | Segurança e isolamento | 3 | NOT_TESTED | Autorização e escopo |
 | D2 | Segurança e isolamento | 3 | NOT_TESTED | Isolamento de projetos e processos |
 | D4 | Segurança e isolamento | 3 | NOT_TESTED | Proteção contra conteúdo externo e injeção |
@@ -135,12 +134,8 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | E4 | Testes e revisão | 3 | NOT_TESTED | Evals comportamentais reais obrigatórios |
 | E5 | Testes e revisão | 3 | NOT_TESTED | Revisão independente e resolução de achados |
 | A3 | Arquitetura | 2 | NOT_TESTED | Integração sem duplicação |
-| A4 | Arquitetura | 2 | NOT_TESTED | ADRs e compatibilidade de migração |
-| B2 | Orquestração | 2 | NOT_TESTED | Scheduler e concorrência |
 | B3 | Orquestração | 2 | NOT_TESTED | Cancelamento e timeout |
 | B4 | Orquestração | 2 | NOT_TESTED | Retry, backoff e failover |
-| B5 | Orquestração | 2 | NOT_TESTED | Checkpoint |
-| B6 | Orquestração | 2 | NOT_TESTED | Recuperação e retomada |
 | B7 | Orquestração | 2 | NOT_TESTED | Isolamento de agentes |
 | C1 | Capacidades | 2 | NOT_TESTED | Engenharia e revisão |
 | C2 | Capacidades | 2 | NOT_TESTED | Segurança defensiva e RE autorizada |

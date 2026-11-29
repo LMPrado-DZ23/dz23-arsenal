@@ -2,7 +2,7 @@
   "schema": 1,
   "projeto": "dz23-arsenal",
   "goal_master": "C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt",
-  "atualizado_em": "2026-11-28T22:45:00-03:00",
+  "atualizado_em": "2026-11-29T00:05:00-03:00",
   "sessao": {
     "harness": "DeepSeek Harness",
     "agente": "lead",
@@ -18,30 +18,88 @@
     "git": "2.56.0.windows.4",
     "node": "v26.13.1",
     "ram_gb": 63.8,
-    "gpu": ["Intel UHD Graphics 630", "NVIDIA T600 4 GB"]
+    "gpu": [
+      "Intel UHD Graphics 630",
+      "NVIDIA T600 4 GB"
+    ]
   },
   "baseline": {
-    "commit": "9555046",
-    "gate": {"checks": 118, "passaram": 118, "exit": 0, "log": "docs/evidence/2026-11-28-gate-baseline-F0.log"},
+    "commit": "7a1cd62",
+    "gate": {
+      "checks": 118,
+      "passaram": 118,
+      "exit": 0,
+      "log": "docs/evidence/2026-11-28-gate-baseline-F0.log"
+    },
     "skills": 20,
     "mcp": 2,
     "bundles": 1,
     "fontes_catalogo": 39,
     "evals_declarados": 162,
     "evals_executados": 73,
-    "certificacao": "18/100 (MATRIX-v2.0, 47 itens binários)"
+    "certificacao": "29/100 (MATRIX-v2.0)"
   },
   "fases": [
-    {"id": "F0", "nome": "Inventário e baseline", "estado": "CONCLUIDA", "relatorio": "docs/PHASE-0-REPORT.md"},
-    {"id": "F1", "nome": "Core e orquestração", "estado": "PENDENTE", "relatorio": "docs/PHASE-1-REPORT.md"},
-    {"id": "F2", "nome": "Segurança defensiva e RE", "estado": "PENDENTE", "relatorio": "docs/PHASE-2-REPORT.md"},
-    {"id": "F3", "nome": "Engenharia e code quality", "estado": "PENDENTE", "relatorio": "docs/PHASE-3-REPORT.md"},
-    {"id": "F4", "nome": "Computer use e mobile", "estado": "PENDENTE", "relatorio": "docs/PHASE-4-REPORT.md"},
-    {"id": "F5", "nome": "Web e dados", "estado": "PENDENTE", "relatorio": "docs/PHASE-5-REPORT.md"},
-    {"id": "F6", "nome": "Design, 3D e multimídia", "estado": "PENDENTE", "relatorio": "docs/PHASE-6-REPORT.md"},
-    {"id": "F7", "nome": "Compliance, learning e robótica", "estado": "PENDENTE", "relatorio": "docs/PHASE-7-REPORT.md"},
-    {"id": "F8", "nome": "Distribuição e compatibilidade", "estado": "PENDENTE", "relatorio": "docs/PHASE-8-REPORT.md"},
-    {"id": "F9", "nome": "Certificação", "estado": "PENDENTE", "relatorio": "docs/CERTIFICATION-REPORT.md"}
+    {
+      "id": "F0",
+      "nome": "Inventário e baseline",
+      "estado": "CONCLUIDA",
+      "relatorio": "docs/PHASE-0-REPORT.md"
+    },
+    {
+      "id": "F1",
+      "nome": "Core e orquestração",
+      "estado": "EM_ANDAMENTO",
+      "relatorio": "docs/PHASE-1-REPORT.md"
+    },
+    {
+      "id": "F2",
+      "nome": "Segurança defensiva e RE",
+      "estado": "PENDENTE",
+      "relatorio": "docs/PHASE-2-REPORT.md"
+    },
+    {
+      "id": "F3",
+      "nome": "Engenharia e code quality",
+      "estado": "PENDENTE",
+      "relatorio": "docs/PHASE-3-REPORT.md"
+    },
+    {
+      "id": "F4",
+      "nome": "Computer use e mobile",
+      "estado": "PENDENTE",
+      "relatorio": "docs/PHASE-4-REPORT.md"
+    },
+    {
+      "id": "F5",
+      "nome": "Web e dados",
+      "estado": "PENDENTE",
+      "relatorio": "docs/PHASE-5-REPORT.md"
+    },
+    {
+      "id": "F6",
+      "nome": "Design, 3D e multimídia",
+      "estado": "PENDENTE",
+      "relatorio": "docs/PHASE-6-REPORT.md"
+    },
+    {
+      "id": "F7",
+      "nome": "Compliance, learning e robótica",
+      "estado": "PENDENTE",
+      "relatorio": "docs/PHASE-7-REPORT.md"
+    },
+    {
+      "id": "F8",
+      "nome": "Distribuição e compatibilidade",
+      "estado": "PENDENTE",
+      "relatorio": "docs/PHASE-8-REPORT.md"
+    },
+    {
+      "id": "F9",
+      "nome": "Certificação",
+      "estado": "PENDENTE",
+      "relatorio": "docs/CERTIFICATION-REPORT.md"
+    }
   ],
   "tarefas": [
     {
@@ -75,7 +133,9 @@
       "fase": "F0",
       "titulo": "Reproduzir o quality gate com .venv, log persistente e exit code",
       "estado": "CONCLUIDA",
-      "depende_de": ["T0.2"],
+      "depende_de": [
+        "T0.2"
+      ],
       "aceite": "exit 0 e log versionado em docs/evidence/",
       "evidencia": "docs/evidence/2026-11-28-gate-baseline-F0.log · 118/118 · exit 0",
       "ultimo_comando": ".venv\\Scripts\\python.exe scripts/quality-gate.py",
@@ -88,7 +148,9 @@
       "fase": "F0",
       "titulo": "Corrigir bloqueio comprovado: suíte da MCP herdava DZ23_* da máquina",
       "estado": "CONCLUIDA",
-      "depende_de": ["T0.3"],
+      "depende_de": [
+        "T0.3"
+      ],
       "aceite": "gate verde com a variável presente no ambiente; regressão automatizada",
       "evidencia": "commit 8ed9244; test/isolation.test.js; 295 pass · 0 fail com ambiente hostil",
       "ultimo_comando": ".venv\\Scripts\\python.exe scripts/quality-gate.py",
@@ -101,7 +163,9 @@
       "fase": "F0",
       "titulo": "Commitar baseline da skill dz23-penteste que estava sem commit",
       "estado": "CONCLUIDA",
-      "depende_de": ["T0.4"],
+      "depende_de": [
+        "T0.4"
+      ],
       "aceite": "árvore limpa e gate ainda verde",
       "evidencia": "commit 9555046 (29 arquivos, +1191/−41)",
       "ultimo_comando": "git add -A; git commit -F <mensagem>",
@@ -114,7 +178,9 @@
       "fase": "F0",
       "titulo": "Decompor a matriz de certificação de 100 pontos em requisitos verificáveis",
       "estado": "CONCLUIDA",
-      "depende_de": ["T0.3"],
+      "depende_de": [
+        "T0.3"
+      ],
       "aceite": "pesos somam 100; cada requisito tem critério, verificação, peso e evidência; estado medido",
       "evidencia": "docs/certification.json + docs/CERTIFICATION-MATRIX.md gerados; placar 57/100",
       "ultimo_comando": ".venv\\Scripts\\python.exe scripts/gera-certificacao.py --check",
@@ -127,7 +193,9 @@
       "fase": "F0",
       "titulo": "Criar estado de execução estruturado e sua vista humana",
       "estado": "CONCLUIDA",
-      "depende_de": ["T0.6"],
+      "depende_de": [
+        "T0.6"
+      ],
       "aceite": "JSON com fase, tarefa, dependência, aceite, evidência, comando, resultado, bloqueio e próxima ação; MD derivado",
       "evidencia": "docs/execution-state.json + docs/EXECUTION-STATE.md gerados por scripts/gera-estado.py",
       "ultimo_comando": ".venv\\Scripts\\python.exe scripts/gera-estado.py --check",
@@ -140,7 +208,10 @@
       "fase": "F0",
       "titulo": "Relatório de fase F0 com baseline, mapa de dependências e bloqueios",
       "estado": "CONCLUIDA",
-      "depende_de": ["T0.3", "T0.6"],
+      "depende_de": [
+        "T0.3",
+        "T0.6"
+      ],
       "aceite": "docs/PHASE-0-REPORT.md com problema/causa/arquivo/linha/correção/impacto/resultado e mapa de dependências",
       "evidencia": "docs/PHASE-0-REPORT.md (11 seções, incluindo placar 57/100 e o que a fase não prova)",
       "ultimo_comando": "Get-Content docs\\PHASE-0-REPORT.md",
@@ -153,7 +224,9 @@
       "fase": "F0",
       "titulo": "Corrigir números defasados do ARCHITECTURE.md",
       "estado": "CONCLUIDA",
-      "depende_de": ["T0.3"],
+      "depende_de": [
+        "T0.3"
+      ],
       "aceite": "ARCHITECTURE.md sem 109 checks, 18 skills e 35 fontes; coerente com o disco",
       "evidencia": "ARCHITECTURE.md:9,10,14,20,24 agora dizem 118 verificadores, 20 skills e 39 fontes",
       "ultimo_comando": "Select-String -Path ARCHITECTURE.md -Pattern '118|20 skills|39 fontes'",
@@ -179,7 +252,9 @@
       "fase": "F0",
       "titulo": "Matriz de absorção das 28 fontes com commit e licença verificados",
       "estado": "CONCLUIDA",
-      "depende_de": ["T0.8"],
+      "depende_de": [
+        "T0.8"
+      ],
       "aceite": "docs/TECHNOLOGY-ABSORPTION-MATRIX.md com fonte, commit, data, licença, manutenção, estratégia, testes e estado",
       "evidencia": "28 fontes medidas (27 ATIVO, 1 ARQUIVADO); 4 conflitos registrados; 0 VENDORED; docs/fontes-externas.json + docs/absorcao-decisoes.json",
       "ultimo_comando": ".venv\\Scripts\\python.exe scripts/verifica-fontes.py --reusar-api; .venv\\Scripts\\python.exe scripts/gera-absorcao.py --check",
@@ -192,7 +267,9 @@
       "fase": "F0",
       "titulo": "Congelar a matriz de certificação MATRIX-v2.0",
       "estado": "CONCLUIDA",
-      "depende_de": ["T0.11"],
+      "depende_de": [
+        "T0.11"
+      ],
       "aceite": "decomposição fixa do §25 (47 itens), binária, com hash de congelamento",
       "evidencia": "docs/certification.json validado contra a decomposição fixa; docs/matriz-congelada.json com sha256; placar 18/100",
       "ultimo_comando": ".venv\\Scripts\\python.exe scripts/gera-certificacao.py --check",
@@ -205,7 +282,9 @@
       "fase": "F0",
       "titulo": "Índice de ADRs e perfil de recursos",
       "estado": "CONCLUIDA",
-      "depende_de": ["T0.12"],
+      "depende_de": [
+        "T0.12"
+      ],
       "aceite": "docs/DECISIONS.md com 5 ADRs (contexto, alternativas, impacto, reversibilidade) e docs/RESOURCE-PROFILE.md medido",
       "evidencia": "docs/DECISIONS.md (ADR-0001..0005) e docs/RESOURCE-PROFILE.md (i5-9500T, 63,8 GB, T600 4 GB, limites do §28)",
       "ultimo_comando": "Get-CimInstance Win32_Processor; Get-PSDrive C",
@@ -217,27 +296,91 @@
       "id": "T1.1",
       "fase": "F1",
       "titulo": "ADR do reuso do dz23-subagents como núcleo de orquestração",
-      "estado": "PENDENTE",
-      "depende_de": ["T0.8"],
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T0.8"
+      ],
       "aceite": "docs/adr/0001 com contexto, decisão, alternativas descartadas e consequências",
-      "evidencia": null,
-      "ultimo_comando": null,
-      "resultado": null,
+      "evidencia": "docs/DECISIONS.md ADR-0001 (contexto, alternativas descartadas, impacto, reversibilidade)",
+      "ultimo_comando": "Get-Content docs/DECISIONS.md",
+      "resultado": "ADR registrado; item A4 da matriz fechado",
       "bloqueio": null,
-      "proxima_acao": "escrever ADR citando mission-dag.js e mission-manager.js inspecionados"
+      "proxima_acao": null
     },
     {
       "id": "T1.2",
       "fase": "F1",
-      "titulo": "Mapear os 11 estados do §7 sobre os estados reais do pacote de orquestração",
+      "titulo": "Provar DAG, concorrência, cancelamento, checkpoint e retomada no núcleo",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T1.1"
+      ],
+      "aceite": "testes determinísticos no módulo de missão cobrindo B1, B2, B3, B5 e B6",
+      "evidencia": "mcp/.../test/core-lifecycle.test.js: 7 testes, 7 verdes (ordem, ciclo recusado, pico=2, abort, retry, dag_state, retomada)",
+      "ultimo_comando": "node --import ./test/ambient-guard.js --test test/core-lifecycle.test.js",
+      "resultado": "B1, B2, B5, B6 da matriz fechados; cancelamento provado, timeout pendente",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T1.3",
+      "fase": "F1",
+      "titulo": "Timeout de missão com estado terminal próprio",
       "estado": "PENDENTE",
-      "depende_de": ["T1.1"],
-      "aceite": "tabela de transição com teste negativo de transição inválida",
+      "depende_de": [
+        "T1.2"
+      ],
+      "aceite": "missão com deadline estourado termina em deadline_exceeded com teste do estado final",
       "evidencia": null,
       "ultimo_comando": null,
       "resultado": null,
       "bloqueio": null,
-      "proxima_acao": "implementar adapter de estados sem duplicar orquestrador"
+      "proxima_acao": "item B3 exige cancelamento E timeout; só o cancelamento está provado"
+    },
+    {
+      "id": "T1.4",
+      "fase": "F1",
+      "titulo": "Backoff exponencial e failover entre provedores",
+      "estado": "PENDENTE",
+      "depende_de": [
+        "T1.2"
+      ],
+      "aceite": "retry com espera crescente e teto; falha de provedor troca de alvo com teste",
+      "evidencia": null,
+      "ultimo_comando": null,
+      "resultado": null,
+      "bloqueio": null,
+      "proxima_acao": "hoje o retry repete imediatamente e não há failover provado"
+    },
+    {
+      "id": "T1.5",
+      "fase": "F1",
+      "titulo": "Allowlist de ferramentas por agente com teste negativo de escalada",
+      "estado": "PENDENTE",
+      "depende_de": [
+        "T1.2"
+      ],
+      "aceite": "papel declara ferramentas permitidas e chamada fora da lista é recusada",
+      "evidencia": null,
+      "ultimo_comando": null,
+      "resultado": null,
+      "bloqueio": null,
+      "proxima_acao": "allowedTools e permissions ausentes em src/*.js do pacote"
+    },
+    {
+      "id": "T1.6",
+      "fase": "F1",
+      "titulo": "Contrato tipado por módulo do núcleo com validador de schema",
+      "estado": "PENDENTE",
+      "depende_de": [
+        "T1.2"
+      ],
+      "aceite": "schema por contrato de missão e teste que rejeita contrato inválido",
+      "evidencia": null,
+      "ultimo_comando": null,
+      "resultado": null,
+      "bloqueio": null,
+      "proxima_acao": "item A1; hoje não existe camada de contrato"
     }
   ],
   "bloqueios": [
@@ -277,5 +420,5 @@
       "impacto": "ponte PentAGI não executável; não afeta dz23-subagents (zero dependências)"
     }
   ],
-  "proxima_acao": "F1: mapear os 11 estados do §7 sobre os estados reais do núcleo, allowlist de ferramentas por agente (B7) e teste de DAG com ordem provada (B1)."
+  "proxima_acao": "F1 (2o lote): T1.3 timeout de missão, T1.4 backoff/failover e T1.5 allowlist por agente; F2 não é liberada até B3/B4/B7 fecharem."
 }

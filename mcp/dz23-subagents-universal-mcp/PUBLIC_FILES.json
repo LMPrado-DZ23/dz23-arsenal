@@ -503,6 +503,10 @@
       "sha256": "029e04596e6ba57b9a0fc115ac2655c83b8482ece882540cf2ffc5307b83163c"
     },
     {
+      "path": "test/core-lifecycle.test.js",
+      "sha256": "f3ce516e05be556e9a5ce0f669ac70bfefb50645fa215a96bc0c9eabf3cac157"
+    },
+    {
       "path": "test/dashboard-sandbox-420.test.js",
       "sha256": "1a81aacb21b4ce87a6e9daecf3976370a1a9f2526152d55706ab421ea1fa4d14"
     },

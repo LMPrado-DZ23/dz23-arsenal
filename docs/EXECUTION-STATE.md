@@ -3,9 +3,9 @@
 > Gerado por `scripts/gera-estado.py` a partir de `docs/execution-state.json`.
 > **Não editar à mão** — edite o JSON e rode o script.
 
-**Fase atual:** F1 · **Progresso:** 13/15 tarefas concluídas · atualizado em 2026-11-28T22:45:00-03:00
+**Fase atual:** F1 · **Progresso:** 15/19 tarefas concluídas · atualizado em 2026-11-29T00:05:00-03:00
 
-**Próxima ação:** F1: mapear os 11 estados do §7 sobre os estados reais do núcleo, allowlist de ferramentas por agente (B7) e teste de DAG com ordem provada (B1).
+**Próxima ação:** F1 (2o lote): T1.3 timeout de missão, T1.4 backoff/failover e T1.5 allowlist por agente; F2 não é liberada até B3/B4/B7 fecharem.
 
 Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt`
 
@@ -29,7 +29,7 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 
 | Item | Valor |
 |---|---|
-| Commit | 9555046 |
+| Commit | 7a1cd62 |
 | Gate | 118/118, exit 0 |
 | Log do gate | docs/evidence/2026-11-28-gate-baseline-F0.log |
 | Skills | 20 |
@@ -38,14 +38,14 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 | Fontes de catálogo | 39 |
 | Evals declarados | 162 |
 | Evals executados | 73 |
-| Certificação | 18/100 (MATRIX-v2.0, 47 itens binários) |
+| Certificação | 29/100 (MATRIX-v2.0) |
 
 ## Fases
 
 | Fase | Nome | Estado | Tarefas | Relatório |
 |---|---|---|---|---|
 | F0 | Inventário e baseline | CONCLUIDA | 13/13 | docs/PHASE-0-REPORT.md |
-| F1 | Core e orquestração | PENDENTE | 0/2 | docs/PHASE-1-REPORT.md |
+| F1 | Core e orquestração | EM_ANDAMENTO | 2/6 | docs/PHASE-1-REPORT.md |
 | F2 | Segurança defensiva e RE | PENDENTE | 0/0 | docs/PHASE-2-REPORT.md |
 | F3 | Engenharia e code quality | PENDENTE | 0/0 | docs/PHASE-3-REPORT.md |
 | F4 | Computer use e mobile | PENDENTE | 0/0 | docs/PHASE-4-REPORT.md |
@@ -77,8 +77,12 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 
 | ID | Tarefa | Estado | Aceite | Evidência |
 |---|---|---|---|---|
-| T1.1 | ADR do reuso do dz23-subagents como núcleo de orquestração | PENDENTE | docs/adr/0001 com contexto, decisão, alternativas descartadas e consequências | — |
-| T1.2 | Mapear os 11 estados do §7 sobre os estados reais do pacote de orquestração | PENDENTE | tabela de transição com teste negativo de transição inválida | — |
+| T1.1 | ADR do reuso do dz23-subagents como núcleo de orquestração | CONCLUIDA | docs/adr/0001 com contexto, decisão, alternativas descartadas e consequências | docs/DECISIONS.md ADR-0001 (contexto, alternativas descartadas, impacto, reversibilidade) |
+| T1.2 | Provar DAG, concorrência, cancelamento, checkpoint e retomada no núcleo | CONCLUIDA | testes determinísticos no módulo de missão cobrindo B1, B2, B3, B5 e B6 | mcp/.../test/core-lifecycle.test.js: 7 testes, 7 verdes (ordem, ciclo recusado, pico=2, abort, retry, dag_state, retomada) |
+| T1.3 | Timeout de missão com estado terminal próprio | PENDENTE | missão com deadline estourado termina em deadline_exceeded com teste do estado final | — |
+| T1.4 | Backoff exponencial e failover entre provedores | PENDENTE | retry com espera crescente e teto; falha de provedor troca de alvo com teste | — |
+| T1.5 | Allowlist de ferramentas por agente com teste negativo de escalada | PENDENTE | papel declara ferramentas permitidas e chamada fora da lista é recusada | — |
+| T1.6 | Contrato tipado por módulo do núcleo com validador de schema | PENDENTE | schema por contrato de missão e teste que rejeita contrato inválido | — |
 
 ## Bloqueios abertos
 

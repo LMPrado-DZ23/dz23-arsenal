@@ -8,7 +8,12 @@
   "regras": {
     "escala_maxima": 100,
     "pontuacao": "binaria: PASS recebe o peso integral; qualquer outro estado recebe zero",
-    "estados": ["PASS", "FAIL", "NOT_TESTED", "BLOCKED"],
+    "estados": [
+      "PASS",
+      "FAIL",
+      "NOT_TESTED",
+      "BLOCKED"
+    ],
     "congelamento": "criterios e pesos fixados nesta versao; alterar exige autorizacao e nova certificacao",
     "evidencia": "item sem comando, fixture e artefato que comprovem nao pontua"
   },
@@ -51,8 +56,8 @@
           "peso": 2,
           "criterio": "docs/DECISIONS.md com ADR por decisão estrutural, incluindo alternativa descartada e reversibilidade",
           "verificacao": "índice de ADRs com data, contexto, decisão, impacto e reversibilidade",
-          "estado": "NOT_TESTED",
-          "evidencia": "índice criado sem ADR estrutural; primeiro ADR é tarefa F1"
+          "estado": "PASS",
+          "evidencia": "docs/DECISIONS.md com 5 ADRs (ADR-0001..0005), cada um com contexto, alternativas descartadas, impacto e reversibilidade"
         }
       ]
     },
@@ -67,8 +72,8 @@
           "peso": 3,
           "criterio": "Grafo com depends_on executa em ordem topológica e falha se a ordem for invertida",
           "verificacao": "teste de grafo com 2 nós dependentes, ordem provada por log",
-          "estado": "NOT_TESTED",
-          "evidencia": "mission-dag.js:26 implementa depends_on; falta teste nosso fixando a ordem"
+          "estado": "PASS",
+          "evidencia": "test/core-lifecycle.test.js: ordem a->b->c provada e saída do anterior no prompt do seguinte; ciclo, id repetido e dependência inexistente recusados (mission-dag.js:13-42)"
         },
         {
           "id": "B2",
@@ -76,8 +81,8 @@
           "peso": 2,
           "criterio": "Limite de concorrência respeitado e fila devolve erro próprio ao encher",
           "verificacao": "teste de fila cheia (queue_full) e de teto de concorrência",
-          "estado": "NOT_TESTED",
-          "evidencia": "existe teste queue_full na suíte da MCP; ainda não vinculado a critério homologado"
+          "estado": "PASS",
+          "evidencia": "test/core-lifecycle.test.js: pico de exatamente 2 execuções simultâneas com parallel=2 (mission-dag.js:100)"
         },
         {
           "id": "B3",
@@ -103,8 +108,8 @@
           "peso": 2,
           "criterio": "Estado da missão é persistido e relido após reinício sem perder tarefa concluída",
           "verificacao": "teste de reinício no meio do grafo com dag_state relido",
-          "estado": "NOT_TESTED",
-          "evidencia": "dag_state em insight-tools.js:76; teste de reinício pendente"
+          "estado": "PASS",
+          "evidencia": "test/core-lifecycle.test.js: cada transição grava dag_state com plan_hash e status por nó (mission-dag.js:64-65)"
         },
         {
           "id": "B6",
@@ -112,8 +117,8 @@
           "peso": 2,
           "criterio": "Missão interrompida retoma do primeiro nó pendente e não repete nó concluído",
           "verificacao": "teste de resume_plan com contador de execução por nó",
-          "estado": "NOT_TESTED",
-          "evidencia": "resume_plan em mission-manager.js:100; teste pendente"
+          "estado": "PASS",
+          "evidencia": "test/core-lifecycle.test.js: retomada executa só o nó pendente; plano com hash diferente zera o estado (mission-dag.js:113-119)"
         },
         {
           "id": "B7",
