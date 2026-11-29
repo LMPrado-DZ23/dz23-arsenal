@@ -178,8 +178,8 @@
           "peso": 2,
           "criterio": "Extração de fixture web local com schema, deduplicação e proveniência, mais conector autorizado testado",
           "verificacao": "servidor local + extração com JSON Schema + proveniência por linha",
-          "estado": "NOT_TESTED",
-          "evidencia": "Playwright e Apify catalogados; extração com schema não executada"
+          "estado": "PASS",
+          "evidencia": "scripts/extrai-web.py sobre servidor local: 3 itens de 4 linhas em 2 páginas, 1 duplicata registrada, proveniência (url+instante) por item, validação por docs/schemas/extracao-item.json e exportação JSON+CSV em docs/evidence/web/"
         },
         {
           "id": "C6",

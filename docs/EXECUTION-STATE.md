@@ -3,9 +3,9 @@
 > Gerado por `scripts/gera-estado.py` a partir de `docs/execution-state.json`.
 > **Não editar à mão** — edite o JSON e rode o script.
 
-**Fase atual:** F5 · **Progresso:** 35/36 tarefas concluídas · atualizado em 2026-11-29T04:20:00-03:00
+**Fase atual:** F5 · **Progresso:** 36/38 tarefas concluídas · atualizado em 2026-11-29T04:25:00-03:00
 
-**Próxima ação:** F4 CONCLUIDA (perfil Android). F5: extração web com schema, deduplicação e proveniência (C5).
+**Próxima ação:** F5: T5.2 (conector autorizado + reconstrução visual) para fechar a fase; depois F6 design/3D.
 
 Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt`
 
@@ -49,7 +49,7 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 | F2 | Segurança defensiva e RE | CONCLUIDA | 5/5 | docs/PHASE-2-REPORT.md |
 | F3 | Engenharia e code quality | CONCLUIDA | 4/5 | docs/PHASE-3-REPORT.md |
 | F4 | Computer use e mobile | CONCLUIDA | 3/3 | docs/PHASE-4-REPORT.md |
-| F5 | Web e dados | EM_ANDAMENTO | 0/0 | docs/PHASE-5-REPORT.md |
+| F5 | Web e dados | EM_ANDAMENTO | 1/2 | docs/PHASE-5-REPORT.md |
 | F6 | Design, 3D e multimídia | PENDENTE | 0/0 | docs/PHASE-6-REPORT.md |
 | F7 | Compliance, learning e robótica | PENDENTE | 0/0 | docs/PHASE-7-REPORT.md |
 | F8 | Distribuição e compatibilidade | PENDENTE | 0/0 | docs/PHASE-8-REPORT.md |
@@ -115,6 +115,13 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 | T4.1 | Cenário mobile Android com evidência completa (C4) | CONCLUIDA | device real ou emulador + contrato do §12 preenchido + screenshot/acessibilidade/log | emulador medium_phone (Android 16/SDK 36) via scripts/cenario-mobile.py: PASS com 3 artefatos em docs/evidence/mobile/ |
 | T4.2 | iOS: simulação impossível sem macOS — declarar NOT_TESTED | CONCLUIDA | declaração explícita de NOT_TESTED com causa e sem redução silenciosa de escopo | host é Windows (Win32NT); sem Xcode/simulador. Item permanece NOT_TESTED no inventário universal |
 | T4.3 | Computer use controlado com limite de diretório (C3) | CONCLUIDA | operação local permitida dentro da raiz e recusada fora, com laudo | docs/evidence/computer-use/laudo-*.json: 2 permissões e 3 recusas; test/workspace.test.js:17 no gate |
+
+### F5 — Web e dados
+
+| ID | Tarefa | Estado | Aceite | Evidência |
+|---|---|---|---|---|
+| T5.1 | Extração web local com schema, dedup e proveniência (C5) | CONCLUIDA | fixture local, schema validado, duplicata registrada, proveniência e export JSON/CSV | docs/evidence/web/extracao.json\|csv; --autoteste com controle negativo de item fora do schema |
+| T5.2 | Conector autorizado e reconstrução visual (resto do DoD de F5) | PENDENTE | conector autorizado testado e reconstrução de interface própria com diff de layout | — |
 
 ## Bloqueios abertos
 

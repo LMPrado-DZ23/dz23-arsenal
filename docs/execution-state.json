@@ -2,7 +2,7 @@
   "schema": 1,
   "projeto": "dz23-arsenal",
   "goal_master": "C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt",
-  "atualizado_em": "2026-11-29T04:20:00-03:00",
+  "atualizado_em": "2026-11-29T04:25:00-03:00",
   "sessao": {
     "harness": "DeepSeek Harness",
     "agente": "lead",
@@ -637,6 +637,36 @@
       "resultado": "C3 fechado",
       "bloqueio": null,
       "proxima_acao": null
+    },
+    {
+      "id": "T5.1",
+      "fase": "F5",
+      "titulo": "Extração web local com schema, dedup e proveniência (C5)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T4.3"
+      ],
+      "aceite": "fixture local, schema validado, duplicata registrada, proveniência e export JSON/CSV",
+      "evidencia": "docs/evidence/web/extracao.json|csv; --autoteste com controle negativo de item fora do schema",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/extrai-web.py --fixture docs/fixtures/web --saida docs/evidence/web",
+      "resultado": "C5 fechado",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T5.2",
+      "fase": "F5",
+      "titulo": "Conector autorizado e reconstrução visual (resto do DoD de F5)",
+      "estado": "PENDENTE",
+      "depende_de": [
+        "T5.1"
+      ],
+      "aceite": "conector autorizado testado e reconstrução de interface própria com diff de layout",
+      "evidencia": null,
+      "ultimo_comando": null,
+      "resultado": null,
+      "bloqueio": null,
+      "proxima_acao": "as skills replica-* existem; falta execução com artefato e diff medido"
     }
   ],
   "bloqueios": [
@@ -676,5 +706,5 @@
       "impacto": "ponte PentAGI não executável; não afeta dz23-subagents (zero dependências)"
     }
   ],
-  "proxima_acao": "F4 CONCLUIDA (perfil Android). F5: extração web com schema, deduplicação e proveniência (C5)."
+  "proxima_acao": "F5: T5.2 (conector autorizado + reconstrução visual) para fechar a fase; depois F6 design/3D."
 }
