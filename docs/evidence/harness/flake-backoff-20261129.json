@@ -22,11 +22,11 @@
     "conclusao": "o teste ainda sabe ficar vermelho; nao foi afrouxado para passar"
   },
   "estabilidade_pos_correcao": {
-    "runs": [
-      "2 sequenciais",
-      "2 concorrentes"
-    ],
-    "resultado": "4/4 com tests 337 · pass 337 · fail 0"
+    "runs_sequenciais": 14,
+    "runs_concorrentes": 2,
+    "total": 16,
+    "resultado": "16/16 com tests 337 · pass 337 · fail 0",
+    "observacao": "12 sequenciais adicionais rodados em 2026-11-29 apos a correcao, somados aos 2 sequenciais e 2 concorrentes da rodada anterior"
   },
   "veredito": "RESOLVIDO — causa raiz identificada, correcao deterministica, controle negativo provado"
 }

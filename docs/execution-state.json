@@ -27,17 +27,17 @@
     "commit": "1f83d35",
     "gate": {
       "schema": 1,
-      "log": "docs/evidence/gate-20261129T194049Z.log",
-      "sha256": "f05b015ef196c76001d89a16a415b81a056b1db7e4f15f8e0e1054e6cdf1116e",
-      "executado_em_utc": "2026-11-29T19:40:49+00:00",
-      "commit": "43969f9f6ede26f60a0cf6700ac9a8f6b4f5eb96",
+      "log": "docs/evidence/gate-20261129T203216Z.log",
+      "sha256": "ead06d4f686dd7d1a25750cf937aea7b2213e1def2ff6793837defcae5af7eba",
+      "executado_em_utc": "2026-11-29T20:32:16+00:00",
+      "commit": "2270a907c3cebb7120f443c4575ff5e172e5a82a",
       "arvore_suja": false,
       "comando": "python scripts/quality-gate.py",
       "ambiente": "Windows 11 · Python 3.12.10",
       "passaram": 138,
       "checks": 138,
       "exit_code": 0,
-      "duracao_s": 637.2
+      "duracao_s": 600.5
     },
     "skills": 20,
     "mcp": 2,
@@ -1420,7 +1420,7 @@
         "id": "R-FLAKE-1",
         "descricao": "mcp:subagents-selftest intermitente (1/337 em um run; passou com a mesma árvore)",
         "mitigacao": "gate imprime o nome do teste que falhou; LIMITATIONS registra o risco",
-        "estado": "RESOLVIDO em 2026-11-29",
+        "estado": "RESOLVIDO e medido: 16 execucoes limpas apos a correcao",
         "causa_raiz": "asserção de backoff por relógio de parede em core-backoff.test.js",
         "correcao": "agendamento determinístico + pisos observados; controle negativo provado",
         "evidencia": "docs/evidence/harness/flake-backoff-20261129.json"
@@ -1431,6 +1431,52 @@
         "mitigacao": "imagem dz23-xtool:1 e fixture prontas",
         "estado": "bloqueado por credencial externa"
       }
-    ]
+    ],
+    "fechamento_fila": {
+      "executado_em": "2026-11-29T17:45:00-03:00",
+      "prs_fechados": [
+        {
+          "numero": 7,
+          "motivo": "superado; fichas uteis portadas (023da16) e scripts antigos NAO portados"
+        },
+        {
+          "numero": 4,
+          "motivo": "zod 3 -> 4 e major; gate vermelho; retomada documentada"
+        }
+      ],
+      "prs_mesclados": [
+        {
+          "numero": 5,
+          "item": "actions/setup-python 5 -> 7"
+        },
+        {
+          "numero": 6,
+          "item": "actions/checkout 4 -> 7"
+        },
+        {
+          "numero": 1,
+          "item": "gitleaks-action 2 -> 3"
+        },
+        {
+          "numero": 2,
+          "item": "upload-artifact 4 -> 7"
+        },
+        {
+          "numero": 3,
+          "item": "codeql-action 3 -> 4"
+        }
+      ],
+      "branches_remotas": [
+        "main (apenas)"
+      ],
+      "prs_abertos": 0,
+      "gate_no_commit_integrado": {
+        "commit": "2270a90",
+        "checks": 138,
+        "passaram": 138,
+        "exit": 0,
+        "log": "docs/evidence/gate-20261129T203216Z.log"
+      }
+    }
   }
 }
