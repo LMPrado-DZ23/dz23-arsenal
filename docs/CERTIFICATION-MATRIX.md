@@ -5,7 +5,7 @@
 > Congelada em 2026-11-28 · commit base `9555046` ·
 > decomposição fixa do §25 do Goal Master v2.0 (47 itens binários).
 
-**Placar: 52/100** · 23/47 itens aprovados.
+**Placar: 54/100** · 24/47 itens aprovados.
 
 Item é binário: recebe o peso integral só com todos os testes e evidências aprovados.
 PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zero pontos.
@@ -17,7 +17,7 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | C — Capacidades | 15 | 2 | 1/8 |
 | D — Segurança e isolamento | 15 | 12 | 5/6 |
 | E — Testes e revisão | 15 | 6 | 2/5 |
-| F — Qualidade | 10 | 4 | 2/5 |
+| F — Qualidade | 10 | 6 | 3/5 |
 | G — Performance | 5 | 0 | 0/3 |
 | H — Memória | 5 | 0 | 0/3 |
 | I — Compatibilidade | 5 | 0 | 0/3 |
@@ -80,7 +80,7 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | E4 | Evals comportamentais reais obrigatórios | Evals obrigatórios do perfil executados por LLM real, com commit, modelo e resultado registrados | ledger de execução por LLM + relatório de cobertura | 3 | NOT_TESTED | 0 | 73 de 162 registros; execução real por LLM não executada |
 | E5 | Revisão independente e resolução de achados | Revisor identificado (modelo/versão ou humano) emite achados classificados e cada um é resolvido ou aceito com justificativa | relatório de revisão com revisor, achados e resolução | 3 | NOT_TESTED | 0 | nenhuma revisão independente executada ainda |
 
-### F — Qualidade (4/10)
+### F — Qualidade (6/10)
 
 | ID | Item | Critério de aceite | Verificação | Peso | Estado | Pontos | Evidência |
 |---|---|---|---|---|---|---|---|
@@ -88,7 +88,7 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | F2 | Manutenção e complexidade | Módulos acima do limite de complexidade identificados e justificados, com teto declarado | medidor de complexidade por arquivo com baseline congelado | 2 | NOT_TESTED | 0 | nenhum medidor de complexidade no repo |
 | F3 | Contratos e ausência de regressão | Contrato de ferramenta não muda sem teste de compatibilidade que falhe antes | teste de contrato + verificação de cópias de lógica | 2 | NOT_TESTED | 0 | check-copies cobre cópias de consultor; contrato de ferramenta sem teste de compatibilidade |
 | F4 | Revisão determinística e contextual | Revisão automática de diff com regra, severidade e arquivo:linha, sem falso positivo alto | execução sobre diff real com contagem de falsos positivos | 2 | PASS | 2 | scripts/revisa-diff.py: 6 regras sobre linhas adicionadas, com regra/severidade/arquivo:linha; autoteste exige diff limpo com 0 achados; diff real do último commit deu 0 achados |
-| F5 | Dependências e código morto | Dependência não usada e código morto detectados por verificador, com teste negativo | medidor com fixture que precisa ser pega | 2 | NOT_TESTED | 0 | check-doc-hygiene cobre resíduo de prosa, não código morto |
+| F5 | Dependências e código morto | Dependência não usada e código morto detectados por verificador, com teste negativo | medidor com fixture que precisa ser pega | 2 | PASS | 2 | scripts/checa-codigo-morto.py: dependência declarada nunca importada e export sem uso (contando uso em teste como uso, entrada isenta); autoteste detecta e a fixture limpa dá 0; varredura real levantou 26 achados para triagem |
 
 ### G — Performance (0/5)
 
@@ -138,7 +138,6 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | C7 | Capacidades | 2 | NOT_TESTED | Compliance, aprendizado e robótica/simulação |
 | F2 | Qualidade | 2 | NOT_TESTED | Manutenção e complexidade |
 | F3 | Qualidade | 2 | NOT_TESTED | Contratos e ausência de regressão |
-| F5 | Qualidade | 2 | NOT_TESTED | Dependências e código morto |
 | G1 | Performance | 2 | NOT_TESTED | Benchmark reproduzível |
 | G2 | Performance | 2 | NOT_TESTED | Limites de recursos |
 | H1 | Memória | 2 | NOT_TESTED | Persistência e isolamento |

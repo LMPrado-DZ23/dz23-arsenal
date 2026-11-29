@@ -370,8 +370,8 @@
           "peso": 2,
           "criterio": "Dependência não usada e código morto detectados por verificador, com teste negativo",
           "verificacao": "medidor com fixture que precisa ser pega",
-          "estado": "NOT_TESTED",
-          "evidencia": "check-doc-hygiene cobre resíduo de prosa, não código morto"
+          "estado": "PASS",
+          "evidencia": "scripts/checa-codigo-morto.py: dependência declarada nunca importada e export sem uso (contando uso em teste como uso, entrada isenta); autoteste detecta e a fixture limpa dá 0; varredura real levantou 26 achados para triagem"
         }
       ]
     },

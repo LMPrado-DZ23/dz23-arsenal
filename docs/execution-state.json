@@ -2,7 +2,7 @@
   "schema": 1,
   "projeto": "dz23-arsenal",
   "goal_master": "C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt",
-  "atualizado_em": "2026-11-29T02:10:00-03:00",
+  "atualizado_em": "2026-11-29T02:25:00-03:00",
   "sessao": {
     "harness": "DeepSeek Harness",
     "agente": "lead",
@@ -532,6 +532,36 @@
       "resultado": "F4 fechado: revisão de diff determinística com baixo falso positivo",
       "bloqueio": null,
       "proxima_acao": null
+    },
+    {
+      "id": "T3.2",
+      "fase": "F3",
+      "titulo": "Dependência não usada e export sem uso com teste negativo (F5)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T3.1"
+      ],
+      "aceite": "detector com autoteste (detecta e não gera falso positivo em fixture limpa)",
+      "evidencia": "scripts/checa-codigo-morto.py --autoteste OK; varredura real: 26 achados (1 dependência, 25 exports) para triagem",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/checa-codigo-morto.py --autoteste",
+      "resultado": "F5 fechado; achados reais ficam como backlog de triagem, não como gate",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T3.3",
+      "fase": "F3",
+      "titulo": "Triar os 26 achados de código morto",
+      "estado": "PENDENTE",
+      "depende_de": [
+        "T3.2"
+      ],
+      "aceite": "cada achado classificado em falso positivo, export necessário ou remoção aplicada com teste",
+      "evidencia": null,
+      "ultimo_comando": null,
+      "resultado": null,
+      "bloqueio": null,
+      "proxima_acao": "os 26 achados existem desde já; triagem antes de ligar o verificador ao gate"
     }
   ],
   "bloqueios": [
@@ -571,5 +601,5 @@
       "impacto": "ponte PentAGI não executável; não afeta dz23-subagents (zero dependências)"
     }
   ],
-  "proxima_acao": "F3: F2 (complexidade com teto), F5 (dependência não usada/código morto) e F3 (contrato com teste de compatibilidade)."
+  "proxima_acao": "F3: F2 (complexidade com teto) e F3 (contrato com teste de compatibilidade); triagem T3.3 antes de gate."
 }
