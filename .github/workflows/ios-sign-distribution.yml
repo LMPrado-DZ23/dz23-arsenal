@@ -1,0 +1,147 @@
+name: ios sign distribution
+
+# Assinatura de DISTRIBUIÇÃO do fixture iOS com certificado da conta Apple do proprietário.
+#
+# Só roda por disparo manual: sem os secrets configurados, este workflow não afeta o CI de main.
+# Secrets necessários (Settings → Secrets and variables → Actions):
+#   BUILD_CERTIFICATE_BASE64     .p12 exportado do certificado "Apple Distribution"
+#   P12_PASSWORD                 senha do .p12
+#   KEYCHAIN_PASSWORD            senha qualquer do keychain temporário
+#   PROVISIONING_PROFILE_BASE64  .mobileprovision de distribuição do bundle id abaixo
+#   APPLE_TEAM_ID                Team ID (10 caracteres)
+#
+# O que ele produz: .ipa ASSINADO (Apple Distribution) com provisioning embutido, verificado por
+# codesign e por leitura do perfil. Continua não publicando na App Store — upload exige App Store
+# Connect API key e é passo separado.
+
+on:
+  workflow_dispatch:
+    inputs:
+      bundle_id:
+        description: "Bundle ID do fixture (precisa existir no portal e ter profile)"
+        default: "com.dz23.fixture.iosproof"
+        required: true
+      metodo:
+        description: "Método de distribuição do profile"
+        type: choice
+        options: [ad-hoc, app-store, development]
+        default: ad-hoc
+
+permissions:
+  contents: read
+
+jobs:
+  sign:
+    runs-on: macos-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Confere secrets (falha clara, não silenciosa)
+        env:
+          CERT: ${{ secrets.BUILD_CERTIFICATE_BASE64 }}
+          PROFILE: ${{ secrets.PROVISIONING_PROFILE_BASE64 }}
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          set -euo pipefail
+          falta=0
+          [ -n "${CERT:-}" ] || { echo "::error::BUILD_CERTIFICATE_BASE64 ausente"; falta=1; }
+          [ -n "${PROFILE:-}" ] || { echo "::error::PROVISIONING_PROFILE_BASE64 ausente"; falta=1; }
+          [ -n "${TEAM:-}" ] || { echo "::error::APPLE_TEAM_ID ausente"; falta=1; }
+          [ "$falta" -eq 0 ] || { echo "::error::configure os secrets antes de disparar"; exit 1; }
+          echo "secrets presentes (valores não são impressos)"
+
+      - name: Prepara keychain e certificado
+        env:
+          CERT: ${{ secrets.BUILD_CERTIFICATE_BASE64 }}
+          P12: ${{ secrets.P12_PASSWORD }}
+          KC: ${{ secrets.KEYCHAIN_PASSWORD }}
+        run: |
+          set -euo pipefail
+          CERT_PATH="$RUNNER_TEMP/dist.p12"
+          KEYCHAIN="$RUNNER_TEMP/app-signing.keychain-db"
+          echo -n "$CERT" | base64 --decode -o "$CERT_PATH"
+          security create-keychain -p "$KC" "$KEYCHAIN"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p "$KC" "$KEYCHAIN"
+          security import "$CERT_PATH" -P "$P12" -A -t cert -f pkcs12 -k "$KEYCHAIN"
+          security list-keychain -d user -s "$KEYCHAIN"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KC" "$KEYCHAIN" >/dev/null
+          echo "--- identidades disponíveis ---"
+          security find-identity -v -p codesigning "$KEYCHAIN"
+          security find-identity -v -p codesigning "$KEYCHAIN" | grep -q "Apple Distribution\|Apple Development" \
+            || { echo "::error::nenhuma identidade de assinatura válida no .p12"; exit 1; }
+
+      - name: Instala o provisioning profile
+        env:
+          PROFILE: ${{ secrets.PROVISIONING_PROFILE_BASE64 }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+          echo -n "$PROFILE" | base64 --decode -o "$RUNNER_TEMP/profile.mobileprovision"
+          cp "$RUNNER_TEMP/profile.mobileprovision" \
+             "$HOME/Library/MobileDevice/Provisioning Profiles/dz23-fixture.mobileprovision"
+          security cms -D -i "$RUNNER_TEMP/profile.mobileprovision" > "$RUNNER_TEMP/profile.plist"
+          plutil -lint "$RUNNER_TEMP/profile.plist"
+          echo "--- profile ---"
+          /usr/libexec/PlistBuddy -c "Print :Name" "$RUNNER_TEMP/profile.plist" || true
+          /usr/libexec/PlistBuddy -c "Print :TeamIdentifier:0" "$RUNNER_TEMP/profile.plist" || true
+          /usr/libexec/PlistBuddy -c "Print :Entitlements:application-identifier" "$RUNNER_TEMP/profile.plist" || true
+
+      - name: Compila, empacota e assina com a identidade de distribuição
+        env:
+          BUNDLE_ID: ${{ inputs.bundle_id }}
+          TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          set -euo pipefail
+          APP="out/Payload/Dz23Fixture.app"
+          mkdir -p "$APP"
+          SDK_SIM="$(xcrun --sdk iphonesimulator --show-sdk-path)"
+          swiftc -target arm64-apple-ios17.0-simulator -sdk "$SDK_SIM" -parse-as-library -O \
+            docs/evidence/ios/fixture-app/Sources/Dz23FixtureApp/App.swift -o "$APP/Dz23Fixture"
+          cp docs/evidence/ios/fixture-app/Info.plist "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier $BUNDLE_ID" "$APP/Info.plist"
+          cp "$RUNNER_TEMP/profile.mobileprovision" "$APP/embedded.mobileprovision"
+
+          # entitlements mínimos exigidos pelo profile (application-identifier + team)
+          cat > "$RUNNER_TEMP/ent.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+          <key>application-identifier</key><string>$TEAM_ID.$BUNDLE_ID</string>
+          <key>com.apple.developer.team-identifier</key><string>$TEAM_ID</string>
+          <key>get-task-allow</key><false/>
+          </dict></plist>
+          PLIST
+
+          IDENTIDADE="$(security find-identity -v -p codesigning | grep -E "Apple Distribution|Apple Development" | head -1 | sed -E 's/.*"(.*)"/\1/')"
+          echo "identidade: $IDENTIDADE"
+          codesign --force --sign "$IDENTIDADE" --entitlements "$RUNNER_TEMP/ent.plist" --timestamp "$APP"
+          codesign --verify --deep --strict --verbose=2 "$APP"
+          codesign -dv --verbose=4 "$APP" 2>&1 | tee out/codesign-dist.txt
+          ( cd out && zip -qry Dz23Fixture-distribution.ipa Payload )
+          shasum -a 256 out/Dz23Fixture-distribution.ipa | tee out/hash-dist.txt
+
+      - name: Verifica assinatura e perfil embutido
+        run: |
+          set -euo pipefail
+          APP="out/Payload/Dz23Fixture.app"
+          codesign -d --entitlements :- "$APP" > out/entitlements.plist 2>/dev/null || true
+          plutil -lint out/entitlements.plist || true
+          grep -q "Authority=Apple Distribution\|Authority=Apple Development" out/codesign-dist.txt \
+            || { echo "::error::assinatura não é de conta Apple (Authority ausente)"; exit 1; }
+          grep -qi "TeamIdentifier=${{ secrets.APPLE_TEAM_ID }}" out/codesign-dist.txt \
+            || { echo "::error::TeamIdentifier não confere com APPLE_TEAM_ID"; exit 1; }
+          echo "OK: .ipa assinado por identidade Apple, team confere, perfil embutido"
+
+      - name: Publica artefatos assinados
+        uses: actions/upload-artifact@v7
+        with:
+          name: ios-signed-distribution
+          path: |
+            out/Dz23Fixture-distribution.ipa
+            out/hash-dist.txt
+            out/codesign-dist.txt
+            out/entitlements.plist
+          if-no-files-found: error
+          retention-days: 30
