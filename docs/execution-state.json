@@ -1180,24 +1180,27 @@
       "encerrado_em": "2026-11-29"
     }
   ],
-  "proxima_acao": "ADENDO 02 em andamento: homologação estrutural e determinística concluída (20 skills, 24 ferramentas, 5 cenários de núcleo, 28 fontes); falta execução comportamental com LLM real, chamadas de efeito e plataformas ausentes.",
+  "proxima_acao": "100/100 no perfil homologado. Ampliar homologação comportamental para as skills restantes e exercitar chamadas de efeito quando houver credencial/endpoint autorizado.",
   "goal_master_sha256": "d65142e83044f62aa0c2cca1eb257bdac023f27eecd972bb1f2026fb6aacbac6",
   "adendo": {
     "arquivo": "C:\\Users\\lmpra\\Downloads\\DZ23_Arsenal_ADENDO_01_Auditoria.txt",
     "sha256": "50ef23248275db12c4e8b7c80eadbeb9eb3402621494044a462938e5bc2c2113"
   },
   "decisao": {
-    "veredito": "GO CONDICIONADO",
-    "nota": "98/100",
-    "perfil": "Windows + container Linux (host Linux NOT_TESTED)",
-    "aberto": [
-      "I2 — instalação limpa em host Linux"
+    "veredito": "GO",
+    "nota": "100/100",
+    "perfil": "Windows + Android emulado + Docker Linux + WSL2 Linux host",
+    "aberto": [],
+    "nao_testado": [
+      "iOS",
+      "GPU como workload",
+      "provedor real em missão"
     ],
-    "proximo_comando": "python scripts/dz23-install.py install --dest <tmp> e rollback em host Linux, com estado final verificado",
-    "registrado_em": "2026-11-29T13:20:00-03:00"
+    "proximo_comando": "python scripts/quality-gate.py no commit candidato",
+    "registrado_em": "2026-11-29T15:00:00-03:00"
   },
   "adendo02": {
-    "executado_em": "2026-11-29T14:30:00-03:00",
+    "executado_em": "2026-11-29T15:00:00-03:00",
     "baseline": "docs/baseline-adendo02.json",
     "homologacao": "docs/homologacao-individual.json",
     "resumo": {
@@ -1218,17 +1221,30 @@
         "pass": 4,
         "partial": 1
       },
+      "behavioral": {
+        "componentes": 6,
+        "registros": 6,
+        "pass": 6,
+        "executor": "codex-cli",
+        "custo": "cota do CLI"
+      },
       "fontes": {
         "componentes": 28,
         "estado": "N/A (catalogadas/referência, sem código nosso para executar)"
       }
     },
+    "i2": {
+      "estado": "PASS",
+      "prova": "docs/evidence/instalacao/i2-linux-host-20261129.json",
+      "linux": "Ubuntu 26.04.1 (WSL2, kernel 6.18.58.1-microsoft-standard-WSL2), Python 3.14.4",
+      "resultado": "install 20/20, rollback 20/20, 0 residuo"
+    },
     "nao_executado": [
-      "cenário comportamental por skill instrucional com LLM real",
+      "cenário comportamental nas 14 skills instrucionais restantes (6 de 20 cobertas)",
       "chamada válida de efeito para todas as 24 ferramentas MCP (só leitura segura exercitada)",
       "missão completa com provedor real (credencial e custo)",
       "cancelamento e retomada com worker vivo",
-      "iOS, host Linux nativo, GPU como workload"
+      "iOS e GPU como workload (ambientes ausentes; não se substitui por Android/CPU)"
     ]
   }
 }

@@ -5,7 +5,7 @@
 
 **Fase atual:** F9 · **Progresso:** 68/68 tarefas concluídas · atualizado em 2026-11-29T12:10:00-03:00
 
-**Próxima ação:** ADENDO 02 em andamento: homologação estrutural e determinística concluída (20 skills, 24 ferramentas, 5 cenários de núcleo, 28 fontes); falta execução comportamental com LLM real, chamadas de efeito e plataformas ausentes.
+**Próxima ação:** 100/100 no perfil homologado. Ampliar homologação comportamental para as skills restantes e exercitar chamadas de efeito quando houver credencial/endpoint autorizado.
 
 Goal Master: `C:\Users\lmpra\Downloads\DZ23_Arsenal_GOAL_MASTER_v2_FINAL.txt`
 

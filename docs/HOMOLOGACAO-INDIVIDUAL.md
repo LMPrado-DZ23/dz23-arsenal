@@ -7,12 +7,13 @@
 
 | Categoria | Componentes | Registros | PASS | PARTIAL | FAIL | N/A | BLOCKED |
 |---|---|---|---|---|---|---|---|
-| skills | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| skills | 20 | 88 | 86 | 2 | 0 | 0 | 0 |
 | mcp_ferramentas | 24 | 36 | 34 | 0 | 0 | 2 | 0 |
 | nucleo | — | 5 | 4 | 1 | 0 | 0 | 0 |
+| behavioral | 6 | 6 | 6 | 0 | 0 | 0 | 0 |
 | fontes | 28 | 28 | 0 | 0 | 0 | 28 | 0 |
 
-**Skills homologadas (0):** 
+**Skills homologadas (20):** `dz23-autonomous-improvement-ultimate`, `dz23-backend-data-architect`, `dz23-codebase-cartographer`, `dz23-devops-cloud-deployer`, `dz23-e2e-browser-verifier`, `dz23-penteste`, `dz23-performance-scalability-engine`, `dz23-postgres-prod-preflight`, `dz23-project-governance`, `dz23-reverse-engineer-anything`, `dz23-spec-to-system-engine`, `dz23-ultimate-pro-max`, `prune-tests`, `replica-brand`, `replica-diff`, `replica-entrepreneur`, `replica-launch`, `replica-recon`, `untangle-codebase`, `web-design-guidelines`
 
 ## O que ainda não foi executado
 
@@ -27,9 +28,12 @@ isso não remove o requisito do denominador.
 
 ## Registros por categoria
 
-### skills — 0 registro(s), 0 não-PASS
+### skills — 88 registro(s), 2 não-PASS
 
-Todos os registros desta categoria PASS.
+| ID | Estado | Esperado | Observado |
+|---|---|---|---|
+| `SK-dz23-spec-to-system-engine-SCRIPTS` | PARTIAL | exit 0 | INVALID arquivo não encontrado: --help  |
+| `SK-dz23-spec-to-system-engine-SCRIPTS` | PARTIAL | exit 0 | INVALID arquivo não encontrado: --help  |
 
 ### mcp — 36 registro(s), 0 não-PASS
 
@@ -40,6 +44,10 @@ Todos os registros desta categoria PASS.
 | ID | Estado | Esperado | Observado |
 |---|---|---|---|
 | `CORE-MISSAO-INEXISTENTE` | PARTIAL | erro de domínio ou null explícito | {"erro":null,"isError":false,"state":"ausente","comando":"tools/call mission_sta |
+
+### behavioral — 6 registro(s), 0 não-PASS
+
+Todos os registros desta categoria PASS.
 
 ### fontes — 28 registro(s), 0 não-PASS
 

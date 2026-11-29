@@ -28,6 +28,7 @@ FONTES = RAIZ / "docs" / "fontes-externas.json"
 ABSORCAO = RAIZ / "docs" / "absorcao-decisoes.json"
 MCP = RAIZ / "docs" / "homologacao-mcp.json"
 CORE = RAIZ / "docs" / "homologacao-core.json"
+BEHAVIORAL = RAIZ / "docs" / "homologacao-behavioral.json"
 AUDITORIA = RAIZ / "docs" / "evidence" / "auditoria-tecnica.json"
 
 
@@ -87,9 +88,13 @@ def _resumo(registros: list[dict]) -> dict:
 
 def monta() -> dict:
     existente = _ler(SAIDA_JSON, {}) or {}
-    skills = (existente.get("skills") or {}).get("registros", [])
+    # A primeira consolidação sobrescreve o arquivo: os registros brutos passam a viver em
+    # `registros.skills`. Ler só a chave antiga apagava as 20 skills do consolidado.
+    skills = ((existente.get("skills") or {}).get("registros")
+              or (existente.get("registros") or {}).get("skills") or [])
     mcp = (_ler(MCP, {}) or {}).get("registros", [])
     core = (_ler(CORE, {}) or {}).get("registros", [])
+    behavioral = (_ler(BEHAVIORAL, {}) or {}).get("registros", [])
     fontes = registros_das_fontes()
 
     skills_nomes = sorted({r["componente"].split(":", 1)[1] for r in skills})
@@ -103,9 +108,11 @@ def monta() -> dict:
             "skills": {"componentes": len(skills_nomes), "registros": len(skills), "resumo": _resumo(skills)},
             "mcp_ferramentas": {"componentes": len(mcp_tools), "registros": len(mcp), "resumo": _resumo(mcp)},
             "nucleo": {"registros": len(core), "resumo": _resumo(core)},
+            "behavioral": {"componentes": len({r["componente"] for r in behavioral}), "registros": len(behavioral),
+                           "resumo": _resumo(behavioral)},
             "fontes": {"componentes": len(fontes), "registros": len(fontes), "resumo": _resumo(fontes)},
         },
-        "registros": {"skills": skills, "mcp": mcp, "core": core, "fontes": fontes},
+        "registros": {"skills": skills, "mcp": mcp, "core": core, "behavioral": behavioral, "fontes": fontes},
         "inventario": {
             "skills": skills_nomes,
             "mcp_ferramentas": mcp_tools,
@@ -148,7 +155,7 @@ def markdown(doc: dict) -> str:
     linhas += ["", "Fonte catalogada entra como `N/A` com justificativa — não há código nosso para rodar, e",
                "isso não remove o requisito do denominador.", "",
                "## Registros por categoria", ""]
-    for nome in ("skills", "mcp", "core", "fontes"):
+    for nome in ("skills", "mcp", "core", "behavioral", "fontes"):
         regs = doc["registros"][nome]
         falhas = [r for r in regs if r["estado"] in {"FAIL", "PARTIAL", "BLOCKED"}]
         linhas.append(f"### {nome} — {len(regs)} registro(s), {len(falhas)} não-PASS")

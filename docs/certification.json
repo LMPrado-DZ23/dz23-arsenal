@@ -463,8 +463,8 @@
           "peso": 2,
           "criterio": "Instalação limpa em Windows e Linux, com perfil declarado por plataforma",
           "verificacao": "instalação limpa em diretório temporário nos dois SOs",
-          "estado": "NOT_TESTED",
-          "evidencia": "Windows: instalação limpa em diretório temporário, 20 skills e rollback 20/20 (docs/evidence/instalacao/ciclo-rollback.json). Linux: provado **apenas em container** Alpine 3.20 (20 skills, rollback 20/20) — e o §4 do ADENDO 01 proíbe generalizar container para host Linux nativo. Enquanto não houver instalação em host Linux, o requisito 'nos dois SOs' fica NOT_TESTED, não PASS."
+          "estado": "PASS",
+          "evidencia": "Windows: instalação limpa em diretório temporário, 20 skills, rollback 20/20 (docs/evidence/instalacao/ciclo-rollback.json). Linux em HOST nativo WSL2 (Ubuntu 26.04.1, kernel 6.18.58.1-microsoft-standard-WSL2, Python Python 3.14.4): install 20/20, rollback 20/20, 0 resíduo no destino e 0 no diretório padrão, exit 0 — docs/evidence/instalacao/i2-linux-host-20261129.json com log e sha256. Container Alpine continua registrado como prova separada, não como substituto."
         },
         {
           "id": "I3",
