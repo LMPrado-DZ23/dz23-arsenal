@@ -47,5 +47,28 @@
       ".release-please-manifest.json"
     ],
     "por_que_nao_manter_vermelho": "workflow vermelho em main e pendencia visivel; a publicacao em si nao depende do release-please"
+  },
+  "segunda_publicacao": {
+    "versao": "1.7.1",
+    "run": "https://github.com/LMPrado-DZ23/dz23-arsenal/actions/runs/46322879103",
+    "fluxo": "disp da release (parte=patch) -> bump nas quatro fontes -> commit+tag v1.7.1 -> GitHub release -> publish por OIDC do commit da tag",
+    "arquivos": [
+      {
+        "nome": "dz23arsenal-1.7.1-py3-none-any.whl",
+        "bytes": 2150854,
+        "sha256": "6ae19f048413d2bbd4a2fd67ca003da7fd7d2b8d0b250bfcce8ae18824cf3428"
+      }
+    ],
+    "release_automation": {
+      "ferramenta": "scripts/dz23-release.py (substitui release-please-action)",
+      "motivo": "a action de terceiro reprovava em main com erro de parser GraphQL",
+      "comandos": [
+        "verificar",
+        "bump {patch|minor|major}",
+        "notas",
+        "--autoteste"
+      ],
+      "garantia": "mantem a versao em pyproject, manifest, __init__ e CHANGELOG; autoteste prova bump e reprova divergencia"
+    }
   }
 }

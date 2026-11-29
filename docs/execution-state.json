@@ -1491,12 +1491,13 @@
     ],
     "distribuicao_pypi": {
       "pacote": "dz23arsenal",
-      "versao": "1.7.0",
-      "estado": "PUBLICADO",
+      "versao": "1.7.1",
+      "estado": "PUBLICADO (1.7.0 e 1.7.1) com pipeline de release funcional",
       "metodo": "Trusted Publishing (OIDC) no workflow release-please.yml, environment pypi, com attestations",
-      "prova": "run 46321014054; pip install em venv limpo; dz23 doctor e capabilities respondem",
+      "prova": "runs 46321014054 (1.7.0) e 46322879103 (1.7.1, release+publish success); pip install dz23arsenal",
       "evidencia": "docs/evidence/pypi/publicacao-20261129.json",
-      "limite": "publica o mesmo codigo do repo; homologacao das skills segue a do repositorio"
+      "limite": "publica o mesmo codigo do repo; homologacao das skills segue a do repositorio",
+      "release": "scripts/dz23-release.py + workflow dispatch; bump commit tag e GitHub release automaticos"
     }
   }
 }

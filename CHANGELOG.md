@@ -1,6 +1,14 @@
 > Lacuna conhecida: as releases **1.5.0 – 1.6.0** foram publicadas no GitHub sem entrada aqui. O registro
 > delas está em `gh release list`. A partir da 1.6.1 o changelog volta a ser a fonte.
 
+### Release automatizado próprio (2026-11-29)
+- `scripts/dz23-release.py` substitui o `release-please-action` (que reprovava em main com erro de
+  parser GraphQL). Mantém a versão em **quatro fontes** — `pyproject.toml`, `.release-please-manifest.json`,
+  `src/dz23arsenal/__init__.py` e `CHANGELOG.md` — com `verificar`, `bump {patch|minor|major}`, `notas`
+  e `--autoteste` (prova o bump e reprova divergência).
+- Workflow `release-please.yml` (nome preservado por causa do Trusted Publisher) agora: bump → commit →
+  tag → GitHub release → publish por OIDC. Versão **1.7.1** publicada no run 46322879103.
+
 ### Publicação no PyPI (2026-11-29)
 - Pacote **`dz23arsenal` 1.7.0** publicado por **Trusted Publishing** (OIDC, sem token) no workflow
   `release-please.yml`, environment `pypi`, com attestations. Run 46321014054.
