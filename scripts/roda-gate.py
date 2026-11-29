@@ -93,8 +93,9 @@ def main(argv: list[str] | None = None) -> int:
     ESTADO.write_text(json.dumps(estado, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     if not args.skip_regenerar:
-        for script in ("gera-relatorio-certificacao.py", "gera-estado.py"):
-            r = subprocess.run([sys.executable, f"scripts/{script}"], cwd=str(RAIZ),
+        for script in ("gera-relatorio-certificacao.py", "gera-estado.py", "dz23-evidence.py"):
+            extra = ["gerar"] if script == "dz23-evidence.py" else []
+            r = subprocess.run([sys.executable, f"scripts/{script}", *extra], cwd=str(RAIZ),
                                capture_output=True, text=True, encoding="utf-8", errors="replace")
             if r.returncode != 0:
                 print(f"AVISO: {script} saiu {r.returncode}", file=sys.stderr)

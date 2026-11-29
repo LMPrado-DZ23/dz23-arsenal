@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "gerado_em_utc": "2026-11-29T16:39:34+00:00",
+  "commit": "19d491fe6905f8702a827fa587380eb8ce725ba1",
+  "ambiente": "Windows 11 · Python 3.12.10",
+  "itens": [
+    {
+      "nome": "gate",
+      "caminho": "docs/evidence/gate-20261129T151658Z.log",
+      "bytes": 14220,
+      "sha256": "1b3561e863eae5aafbc1c8b47dab65550363353d681d6a4df1e04bbb126a0b7a",
+      "estado": "OK"
+    },
+    {
+      "nome": "certificacao",
+      "caminho": "docs/certification.json",
+      "bytes": 29016,
+      "sha256": "d55af7119fa65ad7ca731187ec3444bc34663f0841d9b315c62e04e56f96cd0d",
+      "estado": "OK"
+    },
+    {
+      "nome": "homologacao_individual",
+      "caminho": "docs/homologacao-individual.json",
+      "bytes": 181374,
+      "sha256": "006e68a042134dbcc20f3c3447743dbbbce517c08ea680bb5a77af9908c565a5",
+      "estado": "OK"
+    },
+    {
+      "nome": "homologacao_mcp",
+      "caminho": "docs/homologacao-mcp.json",
+      "bytes": 33181,
+      "sha256": "93f6f88e2a4f510f2f8d3ab880f76614f17cbc4aecaef7bad05c26389b8ef8ad",
+      "estado": "OK"
+    },
+    {
+      "nome": "homologacao_core",
+      "caminho": "docs/homologacao-core.json",
+      "bytes": 5128,
+      "sha256": "7b19b6eb24f68ad5b0b944d9e9931ae92800884960647ff596bf5a53b7541f10",
+      "estado": "OK"
+    },
+    {
+      "nome": "homologacao_comportamental",
+      "caminho": "docs/homologacao-behavioral.json",
+      "bytes": 15800,
+      "sha256": "c0a2937cd6c30ca319425e101284400af05370ab936af32cdd9e7b8ceb8a7812",
+      "estado": "OK"
+    },
+    {
+      "nome": "inventario",
+      "caminho": "docs/inventario-publico.json",
+      "bytes": 5684,
+      "sha256": "17398eae3fcf36ab8f5c9c018852377314c38c497c9684525b3379f3334dad1c",
+      "estado": "OK"
+    },
+    {
+      "nome": "capacidades",
+      "caminho": "docs/capacidades.json",
+      "bytes": 24726,
+      "sha256": "bf28b38d8bb44b475a87b9e6a0119db6425841b3b9d203e6f6d5afb2a1cebad1",
+      "estado": "OK"
+    },
+    {
+      "nome": "instalacao_linux",
+      "caminho": "docs/evidence/instalacao/i2-linux-host-20261129.json",
+      "bytes": 1154,
+      "sha256": "2279e63ded1e29fbf733eee26df4dab8b408c77e6ec52907191110a82eda3812",
+      "estado": "OK"
+    },
+    {
+      "nome": "instalacao_windows",
+      "caminho": "docs/evidence/instalacao/ciclo-rollback.json",
+      "bytes": 885,
+      "sha256": "bc4f62b89466cf6ba2b122bf761f7b7c98a142748ef8be4a780dace594479efa",
+      "estado": "OK"
+    },
+    {
+      "nome": "ios",
+      "caminho": "docs/evidence/ios/resultado-20261129.json",
+      "bytes": 2258,
+      "sha256": "3429439c582653fc26e46465afd5e2e0e56ef91747e2f15d0156b47001faa5f5",
+      "estado": "OK"
+    },
+    {
+      "nome": "auditoria_tecnica",
+      "caminho": "docs/evidence/auditoria-tecnica.json",
+      "bytes": 6381,
+      "sha256": "92c5358b11aa7e024e9d04caca9e7c1e8f4c134f9b34b0bfee558bc463e89592",
+      "estado": "OK"
+    }
+  ],
+  "resumo": {
+    "fontes": 12,
+    "ok": 12,
+    "pendentes": 0
+  },
+  "veredito": "COMPLETO",
+  "nota": "hash de cada prova; conteúdo não é copiado para não duplicar verdade"
+}

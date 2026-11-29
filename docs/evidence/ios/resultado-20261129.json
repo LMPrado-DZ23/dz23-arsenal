@@ -39,5 +39,26 @@
     "build de .ipa",
     "instalação em dispositivo (exige conta Apple)"
   ],
-  "estado_ios": "NOT_TESTED (toolchain provada; app iOS não construído nem instalado)"
+  "estado_ios": "BLOCKED (SDK do Xcode indisponível sem conta Apple); toolchain Linux compila e roda",
+  "tentativa_sdk": {
+    "comando": "xtool sdk install",
+    "resultado": "exige <path> para Xcode.xip / Xcode.app / darwin.xtoolsdk",
+    "mensagem": "Please download Xcode from developer.apple.com/download/all/?q=Xcode",
+    "consequencia": "o xtool NÃO baixa o SDK sozinho: o Darwin SDK vem do Xcode, que exige login de conta Apple no site e download de ~15 GB. Sem macOS e sem essa conta, não há SDK.",
+    "bloqueio_real": "Xcode SDK + conta Apple (não é a ausência de Mac)"
+  },
+  "fixture_app": {
+    "arquivo": "docs/evidence/ios/fixture-app/",
+    "propósito": "app SwiftUI mínimo para provar build quando houver SDK",
+    "estado": "não construído"
+  },
+  "imagem": {
+    "tag": "dz23-xtool:1",
+    "dockerfile": "docs/evidence/ios/Dockerfile",
+    "contem": [
+      "pilha libimobiledevice do fonte",
+      "xtool compilado",
+      "/usr/local/bin/xtool"
+    ]
+  }
 }

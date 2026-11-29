@@ -19,6 +19,13 @@
   (hash em `prompts/BASE_MASTER_v2.meta.json`).
 - **`scripts/gera-inventario-publico.py`**, **`gera-readme.py`**, **`gera-llms.py`**,
   **`gera-dependencias.py`**: números publicados passam a ser derivados, com `--check`.
+- **`scripts/dz23-evidence.py`**: bundle `docs/evidence/BUNDLE.json` com caminho, bytes e sha256 de
+  cada prova, mais `verificar` que reprova arquivo desaparecido ou alterado. Fonte ausente vira
+  `PENDENTE` e o veredito cai para `INCOMPLETO` — não há "bundle verde por omissão". Gate 135 → 137;
+  `roda-gate.py` regenera o bundle a cada execução.
+- **Causa raiz do bloqueio iOS fechada**: `xtool sdk install` exige **Xcode.xip** baixado do site da
+  Apple (conta autenticada, ~15 GB); o xtool não baixa o Darwin SDK. O impedimento não é "sem Mac", é
+  **sem SDK do Xcode**. Fixture de app e imagem `dz23-xtool:1` ficam prontas para quando houver SDK.
 - **Toolchain iOS sem macOS provada**: `libplist` → `libimobiledevice-glue` → `libtatsu` →
   `libusbmuxd` → `libimobiledevice` compilados do fonte em container Swift 6.2 e `xtool` compilado com
   patch de uma linha (Swift 6.2 proíbe `async` em `defer`). `xtool --help` responde com `setup`, `auth`

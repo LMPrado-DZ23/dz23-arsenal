@@ -22,6 +22,7 @@
 | `scripts/dz23-capabilities.py` | skills + MCP + scripts → `docs/capacidades.json` | **local** — `--autoteste` e `gerar --check` no gate |
 | `scripts/dz23-context.py` | lockfiles, docs locais, cache | **local** — `--autoteste` |
 | `scripts/dz23-github.py` | GitHub via `gh` | **OAuth** — `--autoteste` + consulta real a `prs` |
+| `scripts/dz23-evidence.py` | `docs/evidence/BUNDLE.json` (hashes das provas) | **local** — `verificar` no gate |
 | `scripts/dz23-memory.py` | `~/.dz23-subagents` (projetos/missões) | **local** — autoteste com fixture; export com hash |
 | `scripts/dz23-gateway.py` | servidores MCP da allowlist (`docs/mcp-servers.json`) | **protocolo** — handshake real no núcleo, 24 ferramentas |
 | `scripts/dz23-sandbox.py` | Docker local | **local** — 10 casos reais em container; no gate roda o **contrato** (sem Docker) |
@@ -54,9 +55,18 @@ patch de uma linha para a regra do Swift 6.2 (`async` em `defer`), o **xtool com
 `xtool --help` mostra `setup`, `auth` e `sdk`. Evidência: `docs/evidence/ios/resultado-20261129.json`,
 script reproduzível e patch com sha256.
 
-O que isso muda — e o que não muda: a **toolchain** está provada; o **app iOS** não foi construído nem
-instalado. Faltam `xtool setup` (download do Darwin SDK, ordem de grandeza de GB) e uma conta Apple para
-assinar. Portanto iOS segue `NOT_TESTED` como capacidade de produto, agora com caminho aberto e medido.
+O que isso muda — e o que não muda: a **toolchain** está provada; o **app iOS** não foi construído.
+
+**O bloqueio real foi encontrado na rodada seguinte:** `xtool sdk install` exige o caminho de um
+**Xcode.xip** baixado à mão do site da Apple (login de conta Apple, ~15 GB). O xtool **não** baixa o
+Darwin SDK sozinho. Ou seja, o impedimento não é "não ter Mac": é **não ter o SDK do Xcode**, que a
+Apple só entrega para conta autenticada. Sem isso, `xtool dev build` pergunta o caminho do Xcode e
+aborta (`Input ended before a response was received`).
+
+Imagem reutilizável com a toolchain: `docs/evidence/ios/Dockerfile` (`dz23-xtool:1`). Fixture de app
+pronta para o dia em que houver SDK: `docs/evidence/ios/fixture-app/`.
+
+iOS segue **`BLOCKED`** — não `NOT_TESTED` por omissão, e não `PASS` por toolchain.
 
 ## Integrações externas candidatas (não instaladas)
 
