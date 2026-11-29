@@ -21,7 +21,9 @@ Mapa honesto das camadas do mandato contra o que **existe de fato** no repositó
 
 ## Princípio de verificação
 
-Nada é "pronto" sem um verificador no gate. `scripts/quality-gate.py` roda **122 checks** (um comando,
+Nada é "pronto" sem um verificador no gate. O MCP monta **28 ferramentas**, mas expõe **24** por padrão: `workspace_read`, `workspace_search`, `git_readonly` e `patch_validate` só são habilitadas com workspace/sandbox configurados (`mcp/dz23-subagents-universal-mcp/src/tools.js:51,54`). Contrato montado ≠ superfície padrão.
+
+ `scripts/quality-gate.py` roda **125 checks** (um comando,
 um veredito) e é o umbrella de: validação de cada skill, coerência e citações de evals, estrutura,
 links, higiene de docs, números, licenças, segredos, cópias embutidas, SBOM, catálogo, permissões,
 instalador, replay de eval, e os selftests (controle negativo) de cada verificador novo. O gate roda

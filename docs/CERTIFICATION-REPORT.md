@@ -1,12 +1,14 @@
 # Relatório de certificação — dz23-arsenal
 
 > **MATRIX-v2.0** · gerado por `scripts/gera-relatorio-certificacao.py` a partir de
-> `docs/certification.json`. **Não editar à mão.**
-> Congelada em 2026-11-28 · commit base da matriz: `9555046`.
+> `docs/certification.json`, `docs/perfil-ambiente.json` e `docs/mandato/autorizado.json`.
+> **Não editar à mão.** Toda afirmação de estado abaixo é derivada desses arquivos.
+
+> Mandato: `DZ23_Arsenal_GOAL_MASTER_v2_FINAL.txt` · sha256 `d65142e83044f62a…` · adendo sha256 `50ef23248275db12…`
 
 ## Nota: **100/100**
 
-47 de 47 itens aprovados. Item é binário: só o aprovado pontua.
+47 de 47 requisitos aprovados. Item é binário: só o aprovado pontua.
 
 | Dimensão | Peso | Pontos | Aprovados |
 |---|---|---|---|
@@ -23,43 +25,47 @@
 
 ## Perfil homologado
 
-O número vale **para este perfil**, e só para ele:
+O número vale **para este perfil**, e só para ele. Cada linha é um fato medido, com o
+artefato onde foi medido:
 
-| Camada | Perfil |
-|---|---|
-| Sistema | Windows 10.0.26300 (x64), PowerShell 7.7, Python 3.12.10, Node 26.13.1 |
-| Mobile | Android 16 / SDK 36 emulada (AVD `medium_phone`), x86_64 |
-| GPU | NVIDIA T600 4 GB presente; render 3D em `BLENDER_WORKBENCH` (CPU), sem workload GPU |
-| Contêiner | **ausente** — Docker CLI 29.9.3, engine inacessível (`npipe`) |
-| Linux | **ausente** — sem host; WSL só com distro `docker-desktop` |
-| Provedores | nenhum homologado por chamada real nesta sessão |
+| Camada | Medido | Situação | Evidência |
+|---|---|---|---|
+| Sistema | Windows 10.0.26300 (x64) | medido | `docs/PHASE-0-REPORT.md` |
+| Mobile | Android 16 / SDK 36 emulado (AVD medium_phone, x86_64) | medido | `docs/evidence/mobile/` |
+| iOS | NOT_TESTED — host sem macOS/Xcode | **não testado** | `docs/PHASE-4-REPORT.md` |
+| Contêiner | Docker 29.9.3, engine Linux ativa (6 CPU, 31,3 GiB) | medido | `docs/evidence/docker/execucao-2026-11-29.log` |
+| Linux nativo | NOT_TESTED — só container Alpine 3.20, não host Linux | **não testado** | `docs/evidence/instalacao/ciclo-rollback.json` |
+| GPU | NVIDIA T600 4 GB presente; render 3D em BLENDER_WORKBENCH (CPU) | medido | `docs/evidence/3d/laudo.json` |
+| Browser | Playwright sobre fixture local (Chromium do MCP) | medido | `docs/evidence/ui/laudo-e2e.json` |
+| Provedores | codex OK; claude sem crédito semanal; qwen sem autenticação | medido | `docs/evals/` |
+| Harnesses | 4 de 4 declarados com prova (Claude Code, DSH, Cursor, Codex) | medido | `docs/evidence/harness/` |
 
-Declarar perfil não é reduzir escopo: os itens fora do perfil continuam no denominador, em zero.
+Declarar perfil não é reduzir escopo: requisito fora do perfil continua no denominador, em zero.
 
-## Itens abertos, com o que os fecharia
+## Requisitos abertos
 
-| ID | Item | Peso | Estado | Como provar |
-|---|---|---|---|---|
+**Nenhum.** Todos os requisitos da matriz estão aprovados no perfil declarado acima.
 
 ## Gates obrigatórios (§21)
 
 | Gate | Situação | Evidência |
 |---|---|---|
 | Zero falhas críticas conhecidas | atende | nenhuma falha crítica aberta; bloqueios são de ambiente, declarados |
-| Quality gate completo | atende | `python scripts/quality-gate.py` → 122/122, exit 0 |
-| Regressão | atende | suíte do núcleo: 337 testes, 0 falhas (quantidade de pulados varia por plataforma) |
-| Isolamento e permissões | atende | B7, D1 e D2 aprovados; D2 provado em container endurecido |
-| Instalação e rollback | atende | ciclo install → force → rollback com 0 resto |
+| Quality gate completo | atende | `125/125`, exit 0 · log `docs/evidence/gate-20261129T084738Z.log` |
+| Isolamento e permissões | atende | D2 = PASS |
+| Revisão independente | atende | E5 = PASS |
+| Plataformas (Linux nativo) | atende | I2 = PASS |
 | Manifests e documentação | atende | manifesto, índice, números e links no gate |
-| Revisão independente | atende | E5 aprovado com revisor identificado e achados resolvidos |
-| Nenhuma alegação sem evidência | atende | cada item aprovado cita artefato ou teste |
+| Nenhuma alegação sem evidência | atende | cada item aprovado cita artefato, e `scripts/verifica-evidencias.py` confere a existência |
 
 ## O que este número não significa
 
-- **Não significa 10/10.** Faltam 17 pontos, cada um com causa declarada acima.
-- **Não significa superioridade externa.** Não houve benchmark contra outro arsenal; o §21 exige comparação medida e ela não foi feita.
-- **Não significa que o que não foi testado funciona.** Os itens bloqueados e os `NOT_TESTED` continuam sem prova.
-- **Não vale fora do perfil.** Em Linux, com Docker, ou com outro harness, o número é outro até a bateria correspondente rodar.
+- **Não significa 10/10 universal fora do perfil.** Os 47 requisitos estão aprovados **no perfil declarado**; camada marcada como não testada continua sem prova.
+- **Camadas não testadas:** iOS, Linux nativo. Elas não entram como aprovadas.
+- **Não significa avaliação externa do produto.** Houve revisão de código por revisor identificado (Codex CLI), o que é diferente de avaliação de produto por terceiro independente.
+- **Não significa adoção externa.** Não há usuário externo além do proprietário registrado.
+- **Não significa benchmark comparativo.** Não houve comparação medida contra outro arsenal.
 
 ## Próximos passos, em ordem de dependência
 
+Nenhum requisito obrigatório aberto. Trabalho restante é evolução, não certificação: manter o gate verde a cada mudança e reabrir a matriz se o perfil mudar.

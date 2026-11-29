@@ -150,16 +150,20 @@ def vista(d: dict) -> str:
                 f"{_celula(t.get('evidencia'))} |"
             )
 
-    linhas += ["", "## Bloqueios abertos", ""]
+    linhas += ["", "## Bloqueios", ""]
     bloqueios = d.get("bloqueios") or []
+    abertos = [b for b in bloqueios if not str(b.get("estado", "")).startswith("RESOLVIDO")]
     if not bloqueios:
         linhas += ["Nenhum bloqueio registrado.", ""]
     else:
-        linhas += ["| ID | Bloqueio | Causa | Estado | Impacto |", "|---|---|---|---|---|"]
+        linhas += [f"{len(abertos)} bloqueio(s) aberto(s) de {len(bloqueios)} registrado(s). "
+                   "Cada linha traz o comando e a saída que a encerrou ou o motivo do resíduo.", "",
+                   "| ID | Bloqueio | Estado | Comando | Saída | Evidência |", "|---|---|---|---|---|---|"]
         for b in bloqueios:
             linhas.append(
-                f"| {_celula(b.get('id'))} | {_celula(b.get('descricao'))} | {_celula(b.get('causa'))} | "
-                f"{_celula(b.get('estado'))} | {_celula(b.get('impacto'))} |"
+                f"| {_celula(b.get('id'))} | {_celula(b.get('descricao'))} | {_celula(b.get('estado'))} | "
+                f"{_celula(b.get('comando') or b.get('causa_historica') or b.get('causa'))} | "
+                f"{_celula(b.get('saida') or b.get('residuo'))} | {_celula(b.get('evidencia'))} |"
             )
     linhas += [
         "",

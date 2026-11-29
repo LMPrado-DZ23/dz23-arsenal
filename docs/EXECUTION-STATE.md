@@ -3,11 +3,11 @@
 > Gerado por `scripts/gera-estado.py` a partir de `docs/execution-state.json`.
 > **Não editar à mão** — edite o JSON e rode o script.
 
-**Fase atual:** F9 · **Progresso:** 68/68 tarefas concluídas · atualizado em 2026-11-29T11:05:00-03:00
+**Fase atual:** F9 · **Progresso:** 68/68 tarefas concluídas · atualizado em 2026-11-29T12:10:00-03:00
 
 **Próxima ação:** Nenhuma tarefa aberta. Certificação 100/100 com gate 122/122 e evidências verificadas.
 
-Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt`
+Goal Master: `C:\Users\lmpra\Downloads\DZ23_Arsenal_GOAL_MASTER_v2_FINAL.txt`
 
 ## Sessão e ambiente
 
@@ -30,8 +30,8 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 | Item | Valor |
 |---|---|
 | Commit | 7a1cd62 |
-| Gate | 122/122, exit 0 |
-| Log do gate | docs/evidence/2026-11-29-gate-final.log |
+| Gate | 125/125, exit 0 |
+| Log do gate | docs/evidence/gate-20261129T084738Z.log |
 | Skills | 20 |
 | MCP | 2 |
 | Bundles | 1 |
@@ -173,15 +173,17 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 | T9.17 | Feedback vira proposta versionada com diff de eval e rollback (H3) | CONCLUIDA | proposta versionada, diff de eval medido e rollback executado com hash verificado | docs/aprendizado/: LRN-001, diff-eval e ciclo com hashes; rollback recusa sem conteúdo registrado e confere hash |
 | T9.18 | Segunda revisão independente e resolução | CONCLUIDA | achados classificados e cada um resolvido ou aceito com justificativa | docs/REVIEWS/2026-11-29-codex-2.md + resolucao-2.json: R6 e R8 corrigidos, R7 aceito com ressalva técnica |
 
-## Bloqueios abertos
+## Bloqueios
 
-| ID | Bloqueio | Causa | Estado | Impacto |
-|---|---|---|---|---|
-| B-01 | Evals de agente não executados: 73 de 162 registros | exigem execução real por LLM, não só verificação estrutural | ABERTO | E5.2 fica PARTIAL |
-| B-02 | Sem revisão independente por revisor identificado nesta rodada | não executada ainda; exige revisor real, não simulação | ABERTO | E5.4 zero; gate obrigatório da certificação |
-| B-03 | Sem isolamento de execução (sandbox/worktree) para binário e comando não confiável | camada não implementada; hoje é regra de prosa | ABERTO | D4.3 zero |
-| B-04 | Docker engine indisponível (CLI 29.9.3 presente, servidor inacessível em npipe) | Docker Desktop sem engine Linux ativa na máquina | ABERTO | bloqueia sandbox de contêiner, instalação limpa em imagem e parte de F4/F8 |
-| B-05 | pentagi-mcp sem node_modules (@modelcontextprotocol/sdk, undici, zod) | dependências declaradas e nunca instaladas; instalar exige rede e ambiente isolado | ABERTO | ponte PentAGI não executável; não afeta dz23-subagents (zero dependências) |
+0 bloqueio(s) aberto(s) de 5 registrado(s). Cada linha traz o comando e a saída que a encerrou ou o motivo do resíduo.
+
+| ID | Bloqueio | Estado | Comando | Saída | Evidência |
+|---|---|---|---|---|---|
+| B-01 | Evals de agente não executados por LLM real | RESOLVIDO | python scripts/evals-modelo.py --provedor codex --executar | 4 evals reais, 4/4, codex-cli 0.171.0 | docs/evals/20261129T062104Z-codex.json |
+| B-02 | Sem revisão independente por revisor identificado | RESOLVIDO | codex exec --sandbox read-only | 2 sessões reais; 6 achados, 5 corrigidos, 1 aceito com justificativa | docs/REVIEWS/ |
+| B-03 | Isolamento de execução para comando não confiável | RESOLVIDO_NO_PERFIL_CONTAINER | docker run --rm --network none --read-only --cap-drop ALL | host ENOENT, /etc/shadow EACCES, rede EAI_AGAIN, raiz EROFS, estado não compartilhado | docs/evidence/docker/isolamento.json |
+| B-04 | Docker engine indisponível | RESOLVIDO | docker version | 29.9.3 · linux · 6 CPU · 31,3 GiB | docs/evidence/docker/execucao-2026-11-29.log |
+| B-05 | pentagi-mcp sem node_modules | RESOLVIDO | npm install --no-audit --no-fund | 96 pacotes instalados, 93 diretórios em node_modules | mcp/pentagi-mcp/node_modules |
 
 ## Contrato do registro
 

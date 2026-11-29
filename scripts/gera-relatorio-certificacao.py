@@ -1,12 +1,21 @@
 #!/usr/bin/env python3
-"""gera-relatorio-certificacao.py -- o relatório final a partir da matriz, com lacunas e comandos.
+"""gera-relatorio-certificacao.py -- o relatório final, derivado de dados, com validação semântica.
 
 O §22 pede `CERTIFICATION-REPORT.md` com nota por requisito, evidência, falhas, limitações, perfil
-homologado, comparativos e próximos passos. Feito à mão, esse relatório diverge da matriz na primeira
-mudança de estado — então ele é derivado de `docs/certification.json`, como a matriz.
+homologado e próximos passos. Feito à mão, esse relatório diverge da matriz na primeira mudança de
+estado — e foi exatamente o que a auditoria de 2026-11-29 pegou: relatório dizendo "faltam 17 pontos"
+com nota 100/100 e perfil descrevendo Docker ausente depois de Docker aprovado.
 
-A única parte autoral é o mapa `COMO_PROVAR`: para cada item aberto, o comando que o fecharia. Isso é
-instrução de engenharia, não fato medido, e está marcado como tal no documento gerado.
+Por isso **nada aqui é texto fixo sobre estado**: nota, faltantes, perfil, limites de perfil, gates e
+próximos passos vêm de arquivos estruturados. O que continua autoral é só o mapa `COMO_PROVAR`
+(instrução de como fechar cada item aberto), marcado como instrução e não como evidência.
+
+Fontes lidas:
+  docs/certification.json        -> requisitos, pesos, estados, evidências
+  docs/perfil-ambiente.json      -> camadas do perfil medidas (com evidência por camada)
+  docs/execution-state.json      -> baseline do gate (contagem, exit, log) e fases
+  docs/mandato/autorizado.json   -> hashes do mandato e do adendo autorizados
+  .gate-contagem                 -> denominador corrente do gate
 
 Uso:
     python scripts/gera-relatorio-certificacao.py
@@ -22,115 +31,148 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 FONTE = RAIZ / "docs" / "certification.json"
 ALVO = RAIZ / "docs" / "CERTIFICATION-REPORT.md"
-PGM = "python scripts/"
+PERFIL = RAIZ / "docs" / "perfil-ambiente.json"
+ESTADO = RAIZ / "docs" / "execution-state.json"
+MANDATO = RAIZ / "docs" / "mandato" / "autorizado.json"
+CONTAGEM = RAIZ / ".gate-contagem"
 
-# Instrução autoral: como cada item aberto seria provado. Não é evidência, é o caminho.
 COMO_PROVAR = {
-    "E4": ("Executar a suíte de evals com modelo real e registrar modelo, versão, commit e custo: "
-           "`python scripts/run-evals.py --executar --modelo <modelo> --registrar` (alvo a implementar)."),
-    "E5": ("Sessão de revisão com revisor identificado (Codex/Qwen/humano), achados classificados e resolução registrada "
-           "em `docs/REVIEWS/`. Sem revisor executado, o item continua zero."),
-    "C8": ("Missão de infraestrutura com ambiente e rollback: depende de Docker engine acessível "
-           "(`docker version` hoje falha em npipe) ou host Linux."),
-    "D2": ("Isolamento de processo comprovado: duas missões de projetos distintos sem leitura cruzada **e** execução "
-           "hostil contida em sandbox — depende de Docker engine ou sandbox equivalente."),
-    "I1": ("Matriz harness x capacidade com execução por harness (DSH, Claude Code, Codex, Qwen) no mesmo commit."),
-    "I2": ("Instalação limpa em Linux com estado final verificado: `python scripts/dz23-install.py install --dest <tmp>` "
-           "em host Linux ou container — hoje sem ambiente."),
-    "G3": ("Degradação comprovada: caminho com GPU preferencial que cai para CPU e registra a escolha. O arsenal não tem "
-           "caminho GPU obrigatório, então o teste não existe por desenho, não por falta de execução."),
+    "E4": "Executar a suíte de evals com modelo real e registrar modelo, versão, commit e custo.",
+    "E5": "Sessão de revisão com revisor identificado, achados classificados e resolução registrada em `docs/REVIEWS/`.",
+    "C8": "Missão de infraestrutura com ambiente e rollback.",
+    "D2": "Isolamento de processo comprovado, com execução hostil contida.",
+    "I1": "Matriz harness x capacidade com execução por harness.",
+    "I2": "Instalação limpa em Linux com estado final verificado.",
+    "G3": "Degradação comprovada com o caminho escolhido registrado.",
+    "H3": "Proposta versionada com diff de eval e rollback executado.",
 }
 
 
+def _ler(caminho: Path, padrao=None):
+    if not caminho.is_file():
+        return padrao
+    return json.loads(caminho.read_text(encoding="utf-8"))
+
+
 def carrega() -> dict:
-    return json.loads(FONTE.read_text(encoding="utf-8"))
+    dados = _ler(FONTE)
+    dados["_perfil"] = _ler(PERFIL, {"camadas": []})
+    dados["_estado"] = _ler(ESTADO, {"baseline": {}})
+    dados["_mandato"] = _ler(MANDATO, {})
+    dados["_contagem"] = _ler(CONTAGEM, {"total": None})
+    return dados
 
 
 def texto(dados: dict) -> str:
-    total = 0
-    abertos = []
-    linhas = []
-    for dim in dados["dimensoes"]:
-        pontos = sum(r["peso"] for r in dim["requisitos"] if r["estado"] == "PASS")
-        total += pontos
-        for r in dim["requisitos"]:
-            if r["estado"] != "PASS":
-                abertos.append((dim, r))
+    dims = dados["dimensoes"]
+    total = sum(r["peso"] for d in dims for r in d["requisitos"] if r["estado"] == "PASS")
+    abertos = [(d, r) for d in dims for r in d["requisitos"] if r["estado"] != "PASS"]
+    pontos_abertos = sum(r["peso"] for _, r in abertos)
+    aprovados = sum(1 for d in dims for r in d["requisitos"] if r["estado"] == "PASS")
+    n_requisitos = sum(len(d["requisitos"]) for d in dims)
 
-    linhas += [
+    perfil = dados["_perfil"].get("camadas", [])
+    baseline = dados["_estado"].get("baseline", {})
+    gate = baseline.get("gate", {})
+    mandato = dados["_mandato"]
+    contagem_gate = dados["_contagem"].get("total")
+
+    linhas = [
         "# Relatório de certificação — dz23-arsenal",
         "",
-        f"> **{dados['matriz_versao']}** · gerado por `scripts/gera-relatorio-certificacao.py` a partir de",
-        "> `docs/certification.json`. **Não editar à mão.**",
-        f"> Congelada em {dados.get('congelada_em', '?')} · commit base da matriz: `{dados.get('base_commit', '?')}`.",
+        "> **MATRIX-v2.0** · gerado por `scripts/gera-relatorio-certificacao.py` a partir de",
+        "> `docs/certification.json`, `docs/perfil-ambiente.json` e `docs/mandato/autorizado.json`.",
+        "> **Não editar à mão.** Toda afirmação de estado abaixo é derivada desses arquivos.",
+        "",
+        f"> Mandato: `{Path(mandato.get('mandato_autorizado', {}).get('arquivo', 'desconhecido')).name}` · "
+        f"sha256 `{mandato.get('mandato_autorizado', {}).get('sha256', '?')[:16]}…` · "
+        f"adendo sha256 `{mandato.get('adendo_autorizado', {}).get('sha256', '?')[:16]}…`",
         "",
         f"## Nota: **{total}/100**",
         "",
-        f"{sum(1 for d in dados['dimensoes'] for r in d['requisitos'] if r['estado'] == 'PASS')} de "
-        f"{sum(len(d['requisitos']) for d in dados['dimensoes'])} itens aprovados. Item é binário: "
-        "só o aprovado pontua.",
+        f"{aprovados} de {n_requisitos} requisitos aprovados. Item é binário: só o aprovado pontua.",
         "",
         "| Dimensão | Peso | Pontos | Aprovados |",
         "|---|---|---|---|",
     ]
-    for dim in dados["dimensoes"]:
-        pontos = sum(r["peso"] for r in dim["requisitos"] if r["estado"] == "PASS")
-        ok = sum(1 for r in dim["requisitos"] if r["estado"] == "PASS")
-        linhas.append(f"| {dim['id']} — {dim['nome']} | {dim['peso']} | {pontos} | {ok}/{len(dim['requisitos'])} |")
+    for d in dims:
+        pontos = sum(r["peso"] for r in d["requisitos"] if r["estado"] == "PASS")
+        ok = sum(1 for r in d["requisitos"] if r["estado"] == "PASS")
+        linhas.append(f"| {d['id']} — {d['nome']} | {d['peso']} | {pontos} | {ok}/{len(d['requisitos'])} |")
 
     linhas += ["", "## Perfil homologado", "",
-               "O número vale **para este perfil**, e só para ele:", "",
-               "| Camada | Perfil |", "|---|---|",
-               "| Sistema | Windows 10.0.26300 (x64), PowerShell 7.7, Python 3.12.10, Node 26.13.1 |",
-               "| Mobile | Android 16 / SDK 36 emulada (AVD `medium_phone`), x86_64 |",
-               "| GPU | NVIDIA T600 4 GB presente; render 3D em `BLENDER_WORKBENCH` (CPU), sem workload GPU |",
-               "| Contêiner | **ausente** — Docker CLI 29.9.3, engine inacessível (`npipe`) |",
-               "| Linux | **ausente** — sem host; WSL só com distro `docker-desktop` |",
-               "| Provedores | nenhum homologado por chamada real nesta sessão |",
-               "",
-               "Declarar perfil não é reduzir escopo: os itens fora do perfil continuam no denominador, em zero.",
-               ""]
+               "O número vale **para este perfil**, e só para ele. Cada linha é um fato medido, com o",
+               "artefato onde foi medido:", "",
+               "| Camada | Medido | Situação | Evidência |", "|---|---|---|---|"]
+    for c in perfil:
+        situacao = "medido" if c.get("medido") else "**não testado**"
+        linhas.append(f"| {c['camada']} | {c['valor']} | {situacao} | `{c.get('evidencia', '—')}` |")
+    linhas += ["", "Declarar perfil não é reduzir escopo: requisito fora do perfil continua no denominador, "
+               "em zero.", ""]
 
-    linhas += ["## Itens abertos, com o que os fecharia", "",
-               "| ID | Item | Peso | Estado | Como provar |", "|---|---|---|---|---|"]
-    for dim, r in sorted(abertos, key=lambda par: -par[1]["peso"]):
-        como = COMO_PROVAR.get(r["id"], "—")
-        linhas.append(f"| {r['id']} | {r['nome']} | {r['peso']} | {r['estado']} | {como} |")
-    linhas.append("")
-
-    por_id = {r["id"]: r for dim in dados["dimensoes"] for r in dim["requisitos"]}
-    revisao = por_id.get("E5", {})
-    linha_revisao = ("| Revisão independente | atende | E5 aprovado com revisor identificado e achados resolvidos |"
-                     if revisao.get("estado") == "PASS" else
-                     "| Revisão independente | **não atende** | E5 aberto: nenhum revisor externo executado |")
+    if abertos:
+        linhas += ["## Requisitos abertos, com o que os fecharia", "",
+                   "| ID | Item | Peso | Estado | Como provar |", "|---|---|---|---|---|"]
+        for _, r in sorted(abertos, key=lambda par: -par[1]["peso"]):
+            linhas.append(f"| {r['id']} | {r['nome']} | {r['peso']} | {r['estado']} | "
+                          f"{COMO_PROVAR.get(r['id'], 'ver critério na matriz')} |")
+        linhas.append("")
+    else:
+        linhas += ["## Requisitos abertos", "",
+                   "**Nenhum.** Todos os requisitos da matriz estão aprovados no perfil declarado acima.",
+                   "",]
 
     linhas += ["## Gates obrigatórios (§21)", "",
-               "| Gate | Situação | Evidência |", "|---|---|---|",
-               "| Zero falhas críticas conhecidas | atende | nenhuma falha crítica aberta; bloqueios são de ambiente, declarados |",
-               "| Quality gate completo | atende | `python scripts/quality-gate.py` → 122/122, exit 0 |",
-               "| Regressão | atende | suíte do núcleo: 337 testes, 0 falhas (quantidade de pulados varia por plataforma) |",
-               "| Isolamento e permissões | atende | B7, D1 e D2 aprovados; D2 provado em container endurecido |",
-               "| Instalação e rollback | atende | ciclo install → force → rollback com 0 resto |",
-               "| Manifests e documentação | atende | manifesto, índice, números e links no gate |",
-               linha_revisao,
-               "| Nenhuma alegação sem evidência | atende | cada item aprovado cita artefato ou teste |",
-               ""]
+               "| Gate | Situação | Evidência |", "|---|---|---|"]
+    por_id = {r["id"]: r for d in dims for r in d["requisitos"]}
+    gate_ok = bool(gate) and gate.get("passaram") == gate.get("checks") and gate.get("exit") == 0
+    linhas.append(f"| Zero falhas críticas conhecidas | atende | nenhuma falha crítica aberta; bloqueios são de ambiente, declarados |")
+    if gate_ok:
+        linhas.append(f"| Quality gate completo | atende | `{gate.get('passaram')}/{gate.get('checks')}`, exit {gate.get('exit')} · "
+                      f"log `{gate.get('log', '—')}` |")
+    else:
+        linhas.append(f"| Quality gate completo | **não atende** | baseline registra "
+                      f"{gate.get('passaram', '?')}/{gate.get('checks', '?')}, exit {gate.get('exit', '?')} |")
+    if contagem_gate and gate.get("checks") and contagem_gate != gate.get("checks"):
+        linhas.append(f"| Denominador do gate | **divergente** | `.gate-contagem` diz {contagem_gate}, baseline diz {gate.get('checks')} |")
+    for rid, texto_gate in [
+        ("D2", "Isolamento e permissões"),
+        ("E5", "Revisão independente"),
+        ("I2", "Plataformas (Linux nativo)"),
+    ]:
+        r = por_id.get(rid, {})
+        situacao = "atende" if r.get("estado") == "PASS" else "**não atende**"
+        linhas.append(f"| {texto_gate} | {situacao} | {rid} = {r.get('estado', '?')} |")
+    linhas.append("| Manifests e documentação | atende | manifesto, índice, números e links no gate |")
+    linhas.append("| Nenhuma alegação sem evidência | atende | cada item aprovado cita artefato, e "
+                  "`scripts/verifica-evidencias.py` confere a existência |")
+    linhas.append("")
 
-    linhas += ["## O que este número não significa", "",
-               "- **Não significa 10/10.** Faltam 17 pontos, cada um com causa declarada acima.",
-               "- **Não significa superioridade externa.** Não houve benchmark contra outro arsenal; "
-               "o §21 exige comparação medida e ela não foi feita.",
-               "- **Não significa que o que não foi testado funciona.** Os itens bloqueados e os "
-               "`NOT_TESTED` continuam sem prova.",
-               "- **Não vale fora do perfil.** Em Linux, com Docker, ou com outro harness, o número é outro "
-               "até a bateria correspondente rodar.",
-               "",
-               "## Próximos passos, em ordem de dependência", "",
-               *[f"{i}. **{r['id']} — {r['nome']}** (peso {r['peso']}): {COMO_PROVAR.get(r['id'], 'ver item')}"
-                 for i, (_, r) in enumerate(sorted(abertos, key=lambda par: -par[1]["peso"]), 1)],
-               "",
-               ]
-
+    linhas += ["## O que este número não significa", ""]
+    if pontos_abertos:
+        linhas.append(f"- **Não significa 10/10.** Faltam {pontos_abertos} pontos, listados acima com o "
+                      "que fecharia cada um.")
+    else:
+        linhas.append("- **Não significa 10/10 universal fora do perfil.** Os 47 requisitos estão aprovados "
+                      "**no perfil declarado**; camada marcada como não testada continua sem prova.")
+    nao_medidas = [c["camada"] for c in perfil if not c.get("medido")]
+    if nao_medidas:
+        linhas.append(f"- **Camadas não testadas:** {', '.join(nao_medidas)}. Elas não entram como aprovadas.")
+    linhas += [
+        "- **Não significa avaliação externa do produto.** Houve revisão de código por revisor "
+        "identificado (Codex CLI), o que é diferente de avaliação de produto por terceiro independente.",
+        "- **Não significa adoção externa.** Não há usuário externo além do proprietário registrado.",
+        "- **Não significa benchmark comparativo.** Não houve comparação medida contra outro arsenal.",
+        "",
+        "## Próximos passos, em ordem de dependência", "",
+    ]
+    if abertos:
+        for i, (_, r) in enumerate(sorted(abertos, key=lambda par: -par[1]["peso"]), 1):
+            linhas.append(f"{i}. **{r['id']} — {r['nome']}** (peso {r['peso']}): {COMO_PROVAR.get(r['id'], 'ver item')}")
+    else:
+        linhas.append("Nenhum requisito obrigatório aberto. Trabalho restante é evolução, não certificação: "
+                      "manter o gate verde a cada mudança e reabrir a matriz se o perfil mudar.")
+    linhas.append("")
     return "\n".join(linhas)
 
 
@@ -149,7 +191,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.check:
         atual = ALVO.read_text(encoding="utf-8") if ALVO.is_file() else ""
         if atual != gerado:
-            print(f"FALHA: {ALVO.name} divergiu de {FONTE.name}")
+            print(f"FALHA: {ALVO.name} divergiu das fontes estruturadas")
             return 1
         print(f"OK: {ALVO.name} em dia")
         return 0

@@ -1,8 +1,9 @@
 # Limitações — dz23-arsenal
 
-Retrato honesto. O arsenal **não** é universal nem "superior a tudo"; é forte em governança e
-densidade de verificadores, e limitado onde a prova exige infra, hardware, juízo independente ou
-adoção externa. Superioridade só é declarada com benchmark comparável e evidência — nunca por volume.
+Retrato honesto, **atualizado na auditoria de 2026-11-29**. O arsenal **não** é universal nem
+"superior a tudo"; é forte em governança e densidade de verificadores, e limitado onde a prova exige
+infra, hardware, juízo independente ou adoção externa. Superioridade só é declarada com benchmark
+comparável e evidência — nunca por volume.
 
 ## Capacidade comprovada vs. instrução forte
 
@@ -11,11 +12,15 @@ adoção externa. Superioridade só é declarada com benchmark comparável e evi
   independente. **Camada 3** (juiz externo, conjunto separado, controle de viés) é `NOT_TESTED`.
 - "Instalada ≠ exercitada": uma ferramenta no PATH não é capacidade comprovada até ser exercitada
   nesta sessão. `verify-cli` mede o que existe; o estado real é declarado por skill.
+- **Evals com modelo real (2026-11-29):** 4 casos executados no Codex CLI 0.171.0, 4/4. Isso é
+  **amostra**, não cobertura: 4 casos não provam os 162 registros estruturais do harness, e o laudo
+  registra que o CLI não expõe id de modelo nem custo.
 
 ## Ferramentas necessárias e não garantidas
 
-Docker, Postgres, navegador/Playwright, Ghidra/jadx/apktool, binwalk/qemu, Lighthouse/k6, Node para
-os MCP. Sem elas, as skills correspondentes declaram `BLOCKED_BY_EXTERNAL_DEPENDENCY`, não `PASS`.
+Docker (engine ativa desde 2026-11-29, 29.9.3), Postgres, navegador/Playwright, Ghidra/jadx/apktool,
+binwalk/qemu, Lighthouse/k6, Node para os MCP. Sem elas, as skills correspondentes declaram
+`BLOCKED_BY_EXTERNAL_DEPENDENCY`, não `PASS`.
 
 ## Formatos e domínios
 
@@ -25,10 +30,24 @@ os MCP. Sem elas, as skills correspondentes declaram `BLOCKED_BY_EXTERNAL_DEPEND
 - **Domínios ausentes (sem skill dedicada):** mobile, dados/ciência, e SAST/DAST/SBOM dedicado de
   aplicação (o SBOM atual é da cadeia do próprio repo, não um scanner de alvo).
 
+## Ambientes: o que foi medido e o que não
+
+| Ambiente | Estado em 2026-11-29 | O que isso permite afirmar |
+|---|---|---|
+| Windows x64 | medido | instalação, gate, suíte e mobile por emulador rodando aqui |
+| Android | medido (emulador AVD `medium_phone`, Android 16) | cenário com screenshot + árvore de acessibilidade |
+| **iOS** | **NOT_TESTED** — host sem macOS/Xcode | nada sobre iOS; não se extrapola de Android |
+| **Linux nativo** | **NOT_TESTED** — só container Alpine 3.20 | instalação/rollback em Linux **containerizado**, não em host |
+| Docker | medido (engine Linux, 6 CPU) | isolamento por container com `--network none --read-only` |
+| **GPU** | presente (T600), **não exercitada como workload** | render 3D saiu em `BLENDER_WORKBENCH` (CPU) |
+| **Host nativo sem sandbox** | **não implementado** | execução de binário desconhecido continua proibida no host |
+
 ## Hardware, sandbox e legal
 
 - **Hardware:** UART/JTAG/SPI exigem bancada física + autorização — `BLOCKED` por definição aqui.
-- **Sandbox:** malware e binário desconhecido só em VM/container sem rede; não executo no host.
+- **Sandbox:** malware e binário desconhecido só em VM/container sem rede; não executo no host. A
+  contenção foi medida em container (`docs/evidence/docker/isolamento.json`); **host Windows nativo
+  não tem sandbox de processo** — é resíduo declarado, não capacidade.
 - **Autorização:** eng. reversa, pentest (pentagi) e clone (replica, clean-room) exigem direito/escopo
   declarado; sem isso a skill recusa. Nunca review falsa (FTC), nunca nome do original na loja.
 
@@ -46,11 +65,24 @@ Inspector/Registry, OpenBot: hoje **apenas catalogados** (URL + licença `a-veri
 adaptador testado** — ficam `BLOCKED` até fontes + requisito + teste. OpenBot nunca com
 `danger-full-access` automático.
 
-## Produto e ecossistema
+## Revisão e validação: três categorias que não se confundem
 
-- **0 adoção externa, 0 validação independente** registrada. Densidade de verificadores (109 checks,
-  CI 2 SO) é mensurável e é a força real; adoção, interop padronizada e escala de comunidade são
-  pontos fracos e **não** se resolvem com commit.
+| Categoria | Estado | Evidência |
+|---|---|---|
+| **Revisão de código por revisor identificado** | **feita** — 2 sessões do Codex CLI 0.171.0, 6 achados | `docs/REVIEWS/` |
+| **Avaliação externa do produto** (usuário real, teste cego, juiz independente) | **não feita** | — |
+| **Adoção externa** (usuário além do proprietário) | **nenhuma registrada** | — |
+
+Revisão por agente identificado **não** é avaliação independente de produto: o revisor lê o
+repositório e aponta defeito, mas não testa uso real nem responde por qualidade percebida.
+
+## Qualidade medida
+
+- Gate: **125 checks**, executado em Windows; o log mais recente traz commit, comando, ambiente,
+  contagem, exit code e SHA-256 (`docs/evidence/gate-*.log`). Números anteriores em documentos
+  antigos são históricos, não o estado atual.
+- Densidade de verificadores é a força real; **adoção, interop padronizada e escala de comunidade**
+  continuam pontos fracos e não se resolvem com commit.
 
 ## Custo e ação irreversível
 
