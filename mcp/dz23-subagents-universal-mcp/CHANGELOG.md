@@ -1,5 +1,22 @@
 # Changelog
 
+## Não publicado — a suíte não mede mais a máquina do operador
+
+Correção **só de teste**: nenhum contrato de ferramenta muda e o pacote publicado
+não ganha arquivo novo (`test/` não está em `files`).
+
+- **`test/ambient-guard.js`**: remove `DZ23_*` herdado do processo antes dos testes.
+  Sem isso, um operador que declara `DZ23_PROVIDERS` na máquina (uso legítimo do
+  4.4.0) injeta provedores reais na suíte; o registro passa a exigir
+  `DZ23_<NOME>_BASE_URL` e estoura na construção. Medido: `DZ23_PROVIDERS`
+  declarado → 283 pass / **9 fail**; sem `DZ23_*` → 292 pass / 0 fail. PATH,
+  SystemRoot, HOME e TEMP continuam intactos porque os testes de CLI precisam deles.
+- **`npm test`, `test:contract`, `test:coverage`, `test:gate`**: carregam o guard via
+  `--import`, então a suíte é hermética em qualquer máquina.
+- **`test/isolation.test.js`**: regressão em dois níveis — denuncia `DZ23_*` visível
+  no processo e, num filho com valor hostil injetado, cobra que o guard o remova.
+- Mesma família do `53e64a0` (teste que vazava a `TOGETHER_API_KEY` real da máquina).
+
 ## [4.4.1] — 2026-11-08
 
 - Spec 2026-07-28: cache hints (`ttlMs`/`cacheScope`) em list/read

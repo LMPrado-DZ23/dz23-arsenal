@@ -40,7 +40,7 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "fc830635ac1656ea959e6c9c9da4e778742e8dd82ebb310d7d98977d5c711794"
+      "sha256": "ddf2d44022d42308eb5a3ae85234ea5ff55043c8cf9f9ce055e2e4401e3307cb"
     },
     {
       "path": "CODE_OF_CONDUCT.md",
@@ -184,7 +184,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "c8bb8cfb770e1c8b5222096c03c542ceba22a9c21eb9be2fa98a61758ff6ed88"
+      "sha256": "51c36873eea16df3fc0ae0b644e358c15682cc0b250b83383af5175e02eeff8f"
     },
     {
       "path": "scripts/audit-public-files.mjs",
@@ -440,11 +440,15 @@
     },
     {
       "path": "test/advanced.test.js",
-      "sha256": "b17147dee337b8ad18b05b6c3ce1dd9aff6d36a68407b372c2d7c87f34da5f2d"
+      "sha256": "073957f045d8207d37ffd66a8027e763925144341f13a10e6bbdcbcaf59b4819"
     },
     {
       "path": "test/adversarial-boundaries.test.js",
       "sha256": "46446a77ed39be65f556db0c024b215b6b24a299677186ec7bf2f87fa304a0bd"
+    },
+    {
+      "path": "test/ambient-guard.js",
+      "sha256": "f6e32ecc0b1f4a0830799f0501a1639494be0694ebdf6394a3cc7be1e0e72f3d"
     },
     {
       "path": "test/audit-410-missions.test.js",
@@ -529,6 +533,10 @@
     {
       "path": "test/installation.test.js",
       "sha256": "0e12f2c4de52bcdfc55d871ae3a3696ec3b3c2532534d4565d41f80359091e8d"
+    },
+    {
+      "path": "test/isolation.test.js",
+      "sha256": "1965837fc7311008683a63c23763a674f0eb575058612bc1ea1925deb602dcff"
     },
     {
       "path": "test/jsonrpc.test.js",
