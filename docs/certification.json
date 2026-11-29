@@ -291,8 +291,8 @@
           "peso": 3,
           "criterio": "Missão ponta a ponta com ferramenta real e E2E de interface quando houver interface",
           "verificacao": "execução de missão completa com artefatos e logs",
-          "estado": "NOT_TESTED",
-          "evidencia": "fase F1/F4"
+          "estado": "PASS",
+          "evidencia": "docs/evidence/ui/laudo-e2e.json + e2e-missao.png (sha256): Playwright sobre fixture local, tres cenarios de formulario e estrutura de acessibilidade verificada"
         },
         {
           "id": "E3",

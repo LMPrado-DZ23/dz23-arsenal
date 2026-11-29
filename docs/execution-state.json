@@ -2,7 +2,7 @@
   "schema": 1,
   "projeto": "dz23-arsenal",
   "goal_master": "C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt",
-  "atualizado_em": "2026-11-29T06:45:00-03:00",
+  "atualizado_em": "2026-11-29T07:05:00-03:00",
   "sessao": {
     "harness": "DeepSeek Harness",
     "agente": "lead",
@@ -907,6 +907,21 @@
       "resultado": "C1 fechado com ciclo TDD documentado",
       "bloqueio": null,
       "proxima_acao": null
+    },
+    {
+      "id": "T9.5",
+      "fase": "F9",
+      "titulo": "E2E de interface com Playwright (E2)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T9.4"
+      ],
+      "aceite": "interacao real, tres cenarios e acessibilidade verificada, com screenshot",
+      "evidencia": "docs/evidence/ui/laudo-e2e.json + e2e-missao.png",
+      "ultimo_comando": "playwright navigate/evaluate/screenshot",
+      "resultado": "E2 fechado",
+      "bloqueio": null,
+      "proxima_acao": null
     }
   ],
   "bloqueios": [
@@ -946,5 +961,5 @@
       "impacto": "ponte PentAGI não executável; não afeta dz23-subagents (zero dependências)"
     }
   ],
-  "proxima_acao": "F9: CERTIFICATION-REPORT com nota recalculável e lacunas; E4/E5 permanecem fora por falta de LLM real e revisor."
+  "proxima_acao": "F9: G2 (limites efetivos) e H2 (retencao/exportacao); depois CERTIFICATION-REPORT."
 }

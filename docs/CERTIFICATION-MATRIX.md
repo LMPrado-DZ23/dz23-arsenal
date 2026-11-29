@@ -5,7 +5,7 @@
 > Congelada em 2026-11-28 · commit base `9555046` ·
 > decomposição fixa do §25 do Goal Master v2.0 (47 itens binários).
 
-**Placar: 77/100** · 36/47 itens aprovados.
+**Placar: 80/100** · 37/47 itens aprovados.
 
 Item é binário: recebe o peso integral só com todos os testes e evidências aprovados.
 PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zero pontos.
@@ -16,7 +16,7 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | B — Orquestração | 15 | 15 | 7/7 |
 | C — Capacidades | 15 | 14 | 7/8 |
 | D — Segurança e isolamento | 15 | 12 | 5/6 |
-| E — Testes e revisão | 15 | 6 | 2/5 |
+| E — Testes e revisão | 15 | 9 | 3/5 |
 | F — Qualidade | 10 | 10 | 5/5 |
 | G — Performance | 5 | 2 | 1/3 |
 | H — Memória | 5 | 2 | 1/3 |
@@ -70,12 +70,12 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | D5 | Supply chain | SBOM coerente, licenças conferidas e integridade verificada em CI | checks sbom:verifica, sbom:drift, sbom:autoteste, licencas | 2 | PASS | 2 | SBOM CycloneDX com 3 dependências diretas e 5 mutações negativas |
 | D6 | Testes negativos e remediação | Cada verificador prova que fica vermelho; achado tem causa, correção e reteste | verificadores-sensiveis + registro de achado com reteste | 2 | PASS | 2 | scripts/analisa-defensiva.py: achado com causa, correção e reteste (autoteste CONFIRMED->FIXED), controle negativo limpo; falso positivo de .exec() corrigido e core com 0 achados após o ajuste |
 
-### E — Testes e revisão (6/15)
+### E — Testes e revisão (9/15)
 
 | ID | Item | Critério de aceite | Verificação | Peso | Estado | Pontos | Evidência |
 |---|---|---|---|---|---|---|---|
 | E1 | Unitários | Módulos do núcleo com testes unitários que passam no commit candidato | suíte do núcleo (296 testes) executada pelo gate | 3 | PASS | 3 | mcp:subagents-selftest 296 testes, 0 falhas, no gate 118/118 |
-| E2 | Integração e E2E | Missão ponta a ponta com ferramenta real e E2E de interface quando houver interface | execução de missão completa com artefatos e logs | 3 | NOT_TESTED | 0 | fase F1/F4 |
+| E2 | Integração e E2E | Missão ponta a ponta com ferramenta real e E2E de interface quando houver interface | execução de missão completa com artefatos e logs | 3 | PASS | 3 | docs/evidence/ui/laudo-e2e.json + e2e-missao.png (sha256): Playwright sobre fixture local, tres cenarios de formulario e estrutura de acessibilidade verificada |
 | E3 | Regressão | Suíte completa verde no commit candidato, sem afrouxar validador | python scripts/quality-gate.py com exit 0 | 3 | PASS | 3 | 118/118 exit 0 em 2026-11-28 (log com sha256) |
 | E4 | Evals comportamentais reais obrigatórios | Evals obrigatórios do perfil executados por LLM real, com commit, modelo e resultado registrados | ledger de execução por LLM + relatório de cobertura | 3 | NOT_TESTED | 0 | 73 de 162 registros; execução real por LLM não executada |
 | E5 | Revisão independente e resolução de achados | Revisor identificado (modelo/versão ou humano) emite achados classificados e cada um é resolvido ou aceito com justificativa | relatório de revisão com revisor, achados e resolução | 3 | NOT_TESTED | 0 | nenhuma revisão independente executada ainda |
@@ -127,7 +127,6 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | ID | Dimensão | Peso | Estado | Item |
 |---|---|---|---|---|
 | D2 | Segurança e isolamento | 3 | NOT_TESTED | Isolamento de projetos e processos |
-| E2 | Testes e revisão | 3 | NOT_TESTED | Integração e E2E |
 | E4 | Testes e revisão | 3 | NOT_TESTED | Evals comportamentais reais obrigatórios |
 | E5 | Testes e revisão | 3 | NOT_TESTED | Revisão independente e resolução de achados |
 | G2 | Performance | 2 | NOT_TESTED | Limites de recursos |
