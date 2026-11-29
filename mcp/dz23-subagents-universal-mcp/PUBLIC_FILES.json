@@ -56,7 +56,7 @@
     },
     {
       "path": "Dockerfile",
-      "sha256": "f5d96958248bf8661e9bcbb36c1b41800ac49273e153139f3a6eff89389d0aa0"
+      "sha256": "30fe9efcb28d40ac27730c0b8a18f42ad789656b883eca7ee202a6230abff366"
     },
     {
       "path": "HERMES_SELF_INSTALL_PROMPT.txt",
@@ -356,7 +356,7 @@
     },
     {
       "path": "src/memory.js",
-      "sha256": "1f023d2162bde8098b38e425c6f06e4b8b6729954eaa39dcd38b8876f2a11d84"
+      "sha256": "2225c2d724e418d9210b438820f9abd691e8d27cd63656ec4e2170386db48de3"
     },
     {
       "path": "src/metrics.js",
@@ -600,7 +600,7 @@
     },
     {
       "path": "test/memory-retention.test.js",
-      "sha256": "de45e41aa591ab002ae0f78ea1188dfdd1b9c50565740f5d12ada3223899f0c9"
+      "sha256": "2d525905ef29cd28f71950191cd1ce0f3bc4c006819204fb3f18e160069f7ff8"
     },
     {
       "path": "test/memory-v2.test.js",

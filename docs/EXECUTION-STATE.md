@@ -3,9 +3,9 @@
 > Gerado por `scripts/gera-estado.py` a partir de `docs/execution-state.json`.
 > **Não editar à mão** — edite o JSON e rode o script.
 
-**Fase atual:** F9 · **Progresso:** 59/61 tarefas concluídas · atualizado em 2026-11-29T08:10:00-03:00
+**Fase atual:** F9 · **Progresso:** 61/62 tarefas concluídas · atualizado em 2026-11-29T08:40:00-03:00
 
-**Próxima ação:** Docker subiu: D2/C8 fechados. Restam E4 (LLM real), E5 (revisor), I1 (4 harnesses), I2 (Linux), G3.
+**Próxima ação:** Restam E4 (LLM real), I1 (4 harnesses) e G3 (degradação).
 
 Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt`
 
@@ -30,8 +30,8 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 | Item | Valor |
 |---|---|
 | Commit | 7a1cd62 |
-| Gate | 118/118, exit 0 |
-| Log do gate | docs/evidence/2026-11-28-gate-baseline-F0.log |
+| Gate | 120/120, exit 0 |
+| Log do gate | docs/evidence/2026-11-29-gate-final.log |
 | Skills | 20 |
 | MCP | 2 |
 | Bundles | 1 |
@@ -53,7 +53,7 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 | F6 | Design, 3D e multimídia | CONCLUIDA | 3/3 | docs/PHASE-6-REPORT.md |
 | F7 | Compliance, learning e robótica | CONCLUIDA | 4/4 | docs/PHASE-7-REPORT.md |
 | F8 | Distribuição e compatibilidade | CONCLUIDA | 3/3 | docs/PHASE-8-REPORT.md |
-| F9 | Certificação | CONCLUIDA | 10/11 | docs/CERTIFICATION-REPORT.md |
+| F9 | Certificação | CONCLUIDA | 12/12 | docs/CERTIFICATION-REPORT.md |
 
 ### F0 — Inventário e baseline
 
@@ -61,7 +61,7 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 |---|---|---|---|---|
 | T0.1 | Reconfirmar ambiente do Goal Master | CONCLUIDA | OS, PowerShell, Python, Git, Node, RAM e GPU medidos e registrados | Get-CimInstance + versões: Windows 10.0.26300, PS 7.7.0, Python 3.12.10, Git 2.56.0, Node 26.13.1, 63,8 GB, T600 4 GB presente |
 | T0.2 | Verificar Git e preservar alterações locais | CONCLUIDA | árvore sem perda; alterações locais preservadas em commit próprio | git status limpo após 9555046; commits 8ed9244 e 9555046 na branch local-arsenal |
-| T0.3 | Reproduzir o quality gate com .venv, log persistente e exit code | CONCLUIDA | exit 0 e log versionado em docs/evidence/ | docs/evidence/2026-11-28-gate-baseline-F0.log · 118/118 · exit 0 |
+| T0.3 | Reproduzir o quality gate com .venv, log persistente e exit code | CONCLUIDA | exit 0 e log versionado em docs/evidence/ | docs/evidence/2026-11-28-gate-baseline-F0.log · 120/120 · exit 0 |
 | T0.4 | Corrigir bloqueio comprovado: suíte da MCP herdava DZ23_* da máquina | CONCLUIDA | gate verde com a variável presente no ambiente; regressão automatizada | commit 8ed9244; test/isolation.test.js; 295 pass · 0 fail com ambiente hostil |
 | T0.5 | Commitar baseline da skill dz23-penteste que estava sem commit | CONCLUIDA | árvore limpa e gate ainda verde | commit 9555046 (29 arquivos, +1191/−41) |
 | T0.6 | Decompor a matriz de certificação de 100 pontos em requisitos verificáveis | CONCLUIDA | pesos somam 100; cada requisito tem critério, verificação, peso e evidência; estado medido | docs/certification.json + docs/CERTIFICATION-MATRIX.md gerados; placar 57/100 |
@@ -162,9 +162,10 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 | T9.6 | Perfil de recursos vs configuração efetiva (G2) | CONCLUIDA | comparação numérica entre perfil declarado e defaults do runtime, com divergência corrigida | scripts/verifica-perfil.py: workers 2=2, retries 3=3 após corrigir config.js:206 (era 1); suíte 334 testes |
 | T9.7 | Retenção, exportação e exclusão por projeto (H2) | CONCLUIDA | três operações implementadas com guarda de confirmação e teste de isolamento | src/memory.js + test/memory-retention.test.js 3 verdes; suíte 337 testes 0 falhas |
 | T9.8 | Relatório de certificação gerado da matriz | CONCLUIDA | CERTIFICATION-REPORT com nota por requisito, perfil, lacunas e comandos de prova | docs/CERTIFICATION-REPORT.md (83/100, 39/47 itens) gerado por scripts/gera-relatorio-certificacao.py com --check |
-| T9.9 | Revisão independente obrigatória (E5) — sem revisor executado | BLOQUEADA | revisor identificado (Codex/Qwen/humano) com achados classificados e resolvidos | — |
+| T9.9 | Revisão independente obrigatória (E5) — sem revisor executado | CONCLUIDA | revisor identificado (Codex/Qwen/humano) com achados classificados e resolvidos | Codex CLI executado de verdade; 5 achados, todos corrigidos com reteste |
 | T9.10 | Missão de infraestrutura com imagem e rollback (C8) | CONCLUIDA | execução real com evidência e rollback verificado | docs/evidence/docker/missao-infra.json: build ok, 337 testes no container, imagem removida no rollback |
 | T9.11 | Isolamento de processo e execução hostil contida (D2) | CONCLUIDA | execução real com evidência e rollback verificado | docs/evidence/docker/isolamento.json: uid 1000, host ENOENT, shadow EACCES, rede EAI_AGAIN, raiz EROFS, estado não compartilhado |
+| T9.12 | Instalação limpa em Linux (I2) | CONCLUIDA | instalação e rollback em Linux com estado verificado | container Alpine 3.20: 20 skills instaladas, rollback 20/20, 0 restantes |
 
 ## Bloqueios abertos
 

@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {ToolError} from './errors.js';
@@ -214,6 +215,33 @@ export class ProjectMemory {
     }
   }
 
+  /**
+   * Conteudo dos checkpoints para exportacao. Contar arquivos nao permite auditoria nem restauracao;
+   * o revisor independente apontou exatamente isso. Arquivo acima do limite vai como truncado, com
+   * bytes e hash, em vez de ser omitido em silencio.
+   */
+  async checkpointContents(projectId, missionId) {
+    const nomes = (await this.checkpointFiles(projectId, missionId)).sort().slice(0, this.maxCheckpoints);
+    const saida = [];
+    for (const nome of nomes) {
+      const caminho = path.join(this.checkpointDir(projectId, missionId), nome);
+      try {
+        const bruto = await fs.readFile(caminho, 'utf8');
+        const bytes = Buffer.byteLength(bruto, 'utf8');
+        const sha256 = createHash('sha256').update(bruto).digest('hex');
+        if (bytes > this.maxStoredOutputChars) {
+          saida.push({nome, bytes, sha256, truncado: true});
+        } else {
+          saida.push({nome, bytes, sha256, conteudo: bruto});
+        }
+      } catch (error) {
+        if (error.code === 'ENOENT') continue;
+        saida.push({nome, erro: error.code || 'erro'});
+      }
+    }
+    return saida;
+  }
+
   /** Exportacao por projeto: bundle auditavel com missoes e data. Projeto inexistente -> null. */
   async exportProject(projectId) {
     const projeto = await this.readRecord(this.projectFile(projectId), migrateProject);
@@ -222,8 +250,8 @@ export class ProjectMemory {
     for (const missionId of await this.missionIds(projectId)) {
       const estado = await this.readRecord(this.missionFile(projectId, missionId), migrateMission);
       if (!estado) continue;
-      const checkpoints = await this.checkpointFiles(projectId, missionId);
-      missoes.push({mission_id: missionId, estado, checkpoints: checkpoints.length});
+      const checkpoints = await this.checkpointContents(projectId, missionId);
+      missoes.push({mission_id: missionId, estado, checkpoints});
     }
     return {schema: 1, exportado_em: new Date().toISOString(), projeto, missoes};
   }
@@ -247,19 +275,23 @@ export class ProjectMemory {
   async pruneProject(projectId, {olderThanDays = 30, agora = Date.now()} = {}) {
     if (!(olderThanDays >= 0)) throw new ToolError('invalid_request', 'olderThanDays must be >= 0');
     const corte = agora - olderThanDays * 24 * 60 * 60 * 1000;
-    const removidas = [];
-    const mantidas = [];
-    for (const missionId of await this.missionIds(projectId)) {
-      const estado = await this.readRecord(this.missionFile(projectId, missionId), migrateMission);
-      const quando = Date.parse(estado?.updated_at || estado?.created_at || '');
-      if (Number.isFinite(quando) && quando < corte) {
-        await this.withLock(projectId, () => fs.rm(this.missionDir(projectId, missionId), {recursive: true, force: true}));
-        removidas.push(missionId);
-      } else {
-        mantidas.push(missionId);
+    // Uma unica secao critica: listar, ler, decidir e remover. Fora do lock, uma missao atualizada
+    // entre a leitura e o rm poderia ser classificada como antiga e apagada (achado do revisor).
+    return this.withLock(projectId, async () => {
+      const removidas = [];
+      const mantidas = [];
+      for (const missionId of await this.missionIds(projectId)) {
+        const estado = await this.readRecord(this.missionFile(projectId, missionId), migrateMission);
+        const quando = Date.parse(estado?.updated_at || estado?.created_at || '');
+        if (Number.isFinite(quando) && quando < corte) {
+          await fs.rm(this.missionDir(projectId, missionId), {recursive: true, force: true});
+          removidas.push(missionId);
+        } else {
+          mantidas.push(missionId);
+        }
       }
-    }
-    return {project_id: projectId, removidas, mantidas, corte: new Date(corte).toISOString()};
+      return {project_id: projectId, removidas, mantidas, corte: new Date(corte).toISOString()};
+    });
   }
 
   async mutateMission(projectId, missionId, mutate) {

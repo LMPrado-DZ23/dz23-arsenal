@@ -5,7 +5,7 @@
 > Congelada em 2026-11-28 · commit base `9555046` ·
 > decomposição fixa do §25 do Goal Master v2.0 (47 itens binários).
 
-**Placar: 87/100** · 41/47 itens aprovados.
+**Placar: 92/100** · 43/47 itens aprovados.
 
 Item é binário: recebe o peso integral só com todos os testes e evidências aprovados.
 PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zero pontos.
@@ -16,11 +16,11 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | B — Orquestração | 15 | 15 | 7/7 |
 | C — Capacidades | 15 | 15 | 8/8 |
 | D — Segurança e isolamento | 15 | 15 | 6/6 |
-| E — Testes e revisão | 15 | 9 | 3/5 |
+| E — Testes e revisão | 15 | 12 | 4/5 |
 | F — Qualidade | 10 | 10 | 5/5 |
 | G — Performance | 5 | 4 | 2/3 |
 | H — Memória | 5 | 3 | 2/3 |
-| I — Compatibilidade | 5 | 1 | 1/3 |
+| I — Compatibilidade | 5 | 3 | 2/3 |
 | J — Documentação e instalação | 5 | 5 | 3/3 |
 
 ## Requisitos por dimensão
@@ -70,7 +70,7 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | D5 | Supply chain | SBOM coerente, licenças conferidas e integridade verificada em CI | checks sbom:verifica, sbom:drift, sbom:autoteste, licencas | 2 | PASS | 2 | SBOM CycloneDX com 3 dependências diretas e 5 mutações negativas |
 | D6 | Testes negativos e remediação | Cada verificador prova que fica vermelho; achado tem causa, correção e reteste | verificadores-sensiveis + registro de achado com reteste | 2 | PASS | 2 | scripts/analisa-defensiva.py: achado com causa, correção e reteste (autoteste CONFIRMED->FIXED), controle negativo limpo; falso positivo de .exec() corrigido e core com 0 achados após o ajuste |
 
-### E — Testes e revisão (9/15)
+### E — Testes e revisão (12/15)
 
 | ID | Item | Critério de aceite | Verificação | Peso | Estado | Pontos | Evidência |
 |---|---|---|---|---|---|---|---|
@@ -78,7 +78,7 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | E2 | Integração e E2E | Missão ponta a ponta com ferramenta real e E2E de interface quando houver interface | execução de missão completa com artefatos e logs | 3 | PASS | 3 | docs/evidence/ui/laudo-e2e.json + e2e-missao.png (sha256): Playwright sobre fixture local, tres cenarios de formulario e estrutura de acessibilidade verificada |
 | E3 | Regressão | Suíte completa verde no commit candidato, sem afrouxar validador | python scripts/quality-gate.py com exit 0 | 3 | PASS | 3 | 118/118 exit 0 em 2026-11-28 (log com sha256) |
 | E4 | Evals comportamentais reais obrigatórios | Evals obrigatórios do perfil executados por LLM real, com commit, modelo e resultado registrados | ledger de execução por LLM + relatório de cobertura | 3 | NOT_TESTED | 0 | 73 de 162 registros; execução real por LLM não executada |
-| E5 | Revisão independente e resolução de achados | Revisor identificado (modelo/versão ou humano) emite achados classificados e cada um é resolvido ou aceito com justificativa | relatório de revisão com revisor, achados e resolução | 3 | NOT_TESTED | 0 | nenhuma revisão independente executada ainda |
+| E5 | Revisão independente e resolução de achados | Revisor identificado (modelo/versão ou humano) emite achados classificados e cada um é resolvido ou aceito com justificativa | relatório de revisão com revisor, achados e resolução | 3 | PASS | 3 | docs/REVIEWS/2026-11-29-codex.md (Codex CLI 0.171.0, execução real, nenhum arquivo alterado) com 3 achados (1 Bloqueador, 2 Obrigatórios) e 2 observações; todos corrigidos em docs/REVIEWS/2026-11-29-resolucao.json |
 
 ### F — Qualidade (10/10)
 
@@ -106,12 +106,12 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | H2 | Recuperação e retenção | Política de retenção e exportação/exclusão por projeto implementada e testada | comando de exportação e exclusão com efeito verificado | 1 | PASS | 1 | src/memory.js: exportProject (bundle com projeto, missões e checkpoints), deleteProject (exige confirm igual ao id e não toca projeto vizinho) e pruneProject (remove só fora da retenção e diz quais saíram); test/memory-retention.test.js 3 verdes |
 | H3 | Feedback versionado com aprovação e rollback | Feedback vira proposta versionada, com eval antes/depois, aprovação humana e rollback | proposta + diff de eval + rollback executado | 2 | NOT_TESTED | 0 | loop de aprendizado não implementado |
 
-### I — Compatibilidade (1/5)
+### I — Compatibilidade (3/5)
 
 | ID | Item | Critério de aceite | Verificação | Peso | Estado | Pontos | Evidência |
 |---|---|---|---|---|---|---|---|
 | I1 | Harnesses declarados | Cada harness declarado tem teste próprio de instalação e funcionamento no perfil | matriz harness × capacidade com execução por harness | 2 | NOT_TESTED | 0 | COMPATIBILITY.md descreve 4 harnesses; teste por harness não executado |
-| I2 | Plataformas e perfis | Instalação limpa em Windows e Linux, com perfil declarado por plataforma | instalação limpa em diretório temporário nos dois SOs | 2 | NOT_TESTED | 0 | CI cobre 2 SOs; instalação limpa local não executada nesta rodada |
+| I2 | Plataformas e perfis | Instalação limpa em Windows e Linux, com perfil declarado por plataforma | instalação limpa em diretório temporário nos dois SOs | 2 | PASS | 2 | Linux real em container Alpine 3.20 / Python 3.12.13: install 20 skills, rollback 20/20, 0 restantes — mesmo comportamento do Windows |
 | I3 | Contratos de provedores e fallback | Provedor declarado homologado só após teste de chamada; ausência de credencial produz erro claro | teste de provedor sem credencial e de provedor com resposta inválida | 1 | PASS | 1 | suíte do núcleo: generic-providers.test.js:96 (provedor sem base URL -> erro explícito), provider-errors.test.js:16 (taxonomia estável de falha HTTP), :70 (falha de adaptador sem expor corpo), :118-152 (retry com backoff, failover por tipo, Retry-After) |
 
 ### J — Documentação e instalação (5/5)
@@ -127,10 +127,8 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | ID | Dimensão | Peso | Estado | Item |
 |---|---|---|---|---|
 | E4 | Testes e revisão | 3 | NOT_TESTED | Evals comportamentais reais obrigatórios |
-| E5 | Testes e revisão | 3 | NOT_TESTED | Revisão independente e resolução de achados |
 | H3 | Memória | 2 | NOT_TESTED | Feedback versionado com aprovação e rollback |
 | I1 | Compatibilidade | 2 | NOT_TESTED | Harnesses declarados |
-| I2 | Compatibilidade | 2 | NOT_TESTED | Plataformas e perfis |
 | G3 | Performance | 1 | NOT_TESTED | Degradação e fallback |
 
 ## Gates obrigatórios (§21), independentes da nota

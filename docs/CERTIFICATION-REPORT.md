@@ -4,9 +4,9 @@
 > `docs/certification.json`. **Não editar à mão.**
 > Congelada em 2026-11-28 · commit base da matriz: `9555046`.
 
-## Nota: **87/100**
+## Nota: **92/100**
 
-41 de 47 itens aprovados. Item é binário: só o aprovado pontua.
+43 de 47 itens aprovados. Item é binário: só o aprovado pontua.
 
 | Dimensão | Peso | Pontos | Aprovados |
 |---|---|---|---|
@@ -14,11 +14,11 @@
 | B — Orquestração | 15 | 15 | 7/7 |
 | C — Capacidades | 15 | 15 | 8/8 |
 | D — Segurança e isolamento | 15 | 15 | 6/6 |
-| E — Testes e revisão | 15 | 9 | 3/5 |
+| E — Testes e revisão | 15 | 12 | 4/5 |
 | F — Qualidade | 10 | 10 | 5/5 |
 | G — Performance | 5 | 4 | 2/3 |
 | H — Memória | 5 | 3 | 2/3 |
-| I — Compatibilidade | 5 | 1 | 1/3 |
+| I — Compatibilidade | 5 | 3 | 2/3 |
 | J — Documentação e instalação | 5 | 5 | 3/3 |
 
 ## Perfil homologado
@@ -41,10 +41,8 @@ Declarar perfil não é reduzir escopo: os itens fora do perfil continuam no den
 | ID | Item | Peso | Estado | Como provar |
 |---|---|---|---|---|
 | E4 | Evals comportamentais reais obrigatórios | 3 | NOT_TESTED | Executar a suíte de evals com modelo real e registrar modelo, versão, commit e custo: `python scripts/run-evals.py --executar --modelo <modelo> --registrar` (alvo a implementar). |
-| E5 | Revisão independente e resolução de achados | 3 | NOT_TESTED | Sessão de revisão com revisor identificado (Codex/Qwen/humano), achados classificados e resolução registrada em `docs/REVIEWS/`. Sem revisor executado, o item continua zero. |
 | H3 | Feedback versionado com aprovação e rollback | 2 | NOT_TESTED | — |
 | I1 | Harnesses declarados | 2 | NOT_TESTED | Matriz harness x capacidade com execução por harness (DSH, Claude Code, Codex, Qwen) no mesmo commit. |
-| I2 | Plataformas e perfis | 2 | NOT_TESTED | Instalação limpa em Linux com estado final verificado: `python scripts/dz23-install.py install --dest <tmp>` em host Linux ou container — hoje sem ambiente. |
 | G3 | Degradação e fallback | 1 | NOT_TESTED | Degradação comprovada: caminho com GPU preferencial que cai para CPU e registra a escolha. O arsenal não tem caminho GPU obrigatório, então o teste não existe por desenho, não por falta de execução. |
 
 ## Gates obrigatórios (§21)
@@ -53,8 +51,8 @@ Declarar perfil não é reduzir escopo: os itens fora do perfil continuam no den
 |---|---|---|
 | Zero falhas críticas conhecidas | atende | nenhuma falha crítica aberta; bloqueios são de ambiente, declarados |
 | Quality gate completo | atende | `python scripts/quality-gate.py` → 120/120, exit 0 |
-| Regressão | atende | suíte do núcleo: 337 testes, 0 falhas |
-| Isolamento e permissões | parcial | B7 e D1 aprovados; D2 (processo) bloqueado por Docker |
+| Regressão | atende | suíte do núcleo: 337 testes, 0 falhas (quantidade de pulados varia por plataforma) |
+| Isolamento e permissões | atende | B7, D1 e D2 aprovados; D2 provado em container endurecido |
 | Instalação e rollback | atende | ciclo install → force → rollback com 0 resto |
 | Manifests e documentação | atende | manifesto, índice, números e links no gate |
 | Revisão independente | **não atende** | E5 aberto: nenhum revisor externo executado |
@@ -71,5 +69,5 @@ Declarar perfil não é reduzir escopo: os itens fora do perfil continuam no den
 
 1. **E4** — execução de evals por LLM real, com modelo e custo registrados.
 2. **E5** — revisão independente com revisor identificado e achados resolvidos.
-3. **D2/C8** — subir Docker engine e provar isolamento de processo e missão de infraestrutura.
+3. **I1/G3** — matriz de harnesses executada e caminho de degradação com fallback registrado.
 4. **I2/I1** — instalação limpa em Linux e matriz de harnesses executada.

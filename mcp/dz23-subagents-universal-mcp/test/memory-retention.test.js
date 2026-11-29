@@ -9,6 +9,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
+import fs from 'node:fs/promises';
 import {ProjectMemory} from '../src/memory.js';
 import {tempDir} from './helpers-410.js';
 
@@ -20,15 +21,21 @@ async function memoriaComProjeto(t, projeto = 'projeto-a') {
   return {pm, dir};
 }
 
-test('H2: exportação traz projeto, missões e contagem de checkpoints', async t => {
+test('H2: exportação traz projeto, missões e CONTEÚDO dos checkpoints', async t => {
   const {pm} = await memoriaComProjeto(t);
+  // revisor independente apontou que só contar checkpoints não permite auditoria nem restauração
+  const dirCkpt = pm.checkpointDir('projeto-a', 'm1');
+  await fs.mkdir(dirCkpt, {recursive: true});
+  await fs.writeFile(path.join(dirCkpt, 'ck1.json'), '{"passo":1}', 'utf8');
   const bundle = await pm.exportProject('projeto-a');
   assert.ok(bundle, 'bundle deveria existir');
   assert.equal(bundle.schema, 1);
   assert.equal(bundle.missoes.length, 1);
   assert.equal(bundle.missoes[0].mission_id, 'm1');
   assert.equal(bundle.missoes[0].estado.goal, 'meta 1');
-  assert.equal(typeof bundle.missoes[0].checkpoints, 'number');
+  assert.equal(bundle.missoes[0].checkpoints.length, 1);
+  assert.equal(bundle.missoes[0].checkpoints[0].conteudo, '{"passo":1}');
+  assert.match(bundle.missoes[0].checkpoints[0].sha256, /^[0-9a-f]{64}$/);
   // exportar projeto inexistente devolve null, não bundle vazio fingindo sucesso
   assert.equal(await pm.exportProject('projeto-fantasma'), null);
 });

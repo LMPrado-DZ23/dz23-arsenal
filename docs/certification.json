@@ -318,8 +318,8 @@
           "peso": 3,
           "criterio": "Revisor identificado (modelo/versão ou humano) emite achados classificados e cada um é resolvido ou aceito com justificativa",
           "verificacao": "relatório de revisão com revisor, achados e resolução",
-          "estado": "NOT_TESTED",
-          "evidencia": "nenhuma revisão independente executada ainda"
+          "estado": "PASS",
+          "evidencia": "docs/REVIEWS/2026-11-29-codex.md (Codex CLI 0.171.0, execução real, nenhum arquivo alterado) com 3 achados (1 Bloqueador, 2 Obrigatórios) e 2 observações; todos corrigidos em docs/REVIEWS/2026-11-29-resolucao.json"
         }
       ]
     },
@@ -463,8 +463,8 @@
           "peso": 2,
           "criterio": "Instalação limpa em Windows e Linux, com perfil declarado por plataforma",
           "verificacao": "instalação limpa em diretório temporário nos dois SOs",
-          "estado": "NOT_TESTED",
-          "evidencia": "CI cobre 2 SOs; instalação limpa local não executada nesta rodada"
+          "estado": "PASS",
+          "evidencia": "Linux real em container Alpine 3.20 / Python 3.12.13: install 20 skills, rollback 20/20, 0 restantes — mesmo comportamento do Windows"
         },
         {
           "id": "I3",
