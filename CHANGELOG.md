@@ -1,6 +1,14 @@
 > Lacuna conhecida: as releases **1.5.0 – 1.6.0** foram publicadas no GitHub sem entrada aqui. O registro
 > delas está em `gh release list`. A partir da 1.6.1 o changelog volta a ser a fonte.
 
+### Publicação no PyPI (2026-11-29)
+- Pacote **`dz23arsenal` 1.7.0** publicado por **Trusted Publishing** (OIDC, sem token) no workflow
+  `release-please.yml`, environment `pypi`, com attestations. Run 46321014054.
+- CLI `dz23` (casca fina sobre os verificadores empacotados, exit code preservado): `doctor`, `install`,
+  `verify`, `rollback`, `capabilities`, `sandbox`, `gateway`, `memory`, `version`.
+- Wheel carrega `skills/`, `prompts/`, `scripts/`, `mcp/` e `bundle/` via `force-include`; o build
+  publica **somente wheel** porque o sdist não carrega esses diretórios.
+
 ### iOS compila em macOS na nuvem (2026-11-29)
 - `.github/workflows/ios-macos-proof.yml`: roda em `macos-latest`, compila para `arm64-apple-ios17.0`
   (dispositivo) e `-simulator`, e **reprova** se o binário não for Mach-O arm64 com `platform 2` (iOS)

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "executado_em_utc": "2026-11-29T23:05:00+00:00",
+  "objetivo": "publicar o Arsenal como pacote Python dz23arsenal por Trusted Publishing (OIDC, sem token)",
+  "projeto": {
+    "nome": "dz23arsenal",
+    "versao": "1.7.0",
+    "pagina": "https://pypi.org/project/dz23arsenal/",
+    "resumo": "DZ23 Arsenal — skills, MCP e verificadores para agentes de IA, com evidência e limites declarados.",
+    "licenca": "MIT License\n        \n        Copyright (",
+    "requires_python": ">=3.10"
+  },
+  "arquivos": [
+    {
+      "nome": "dz23arsenal-1.7.0-py3-none-any.whl",
+      "bytes": 2146056,
+      "sha256": "d1ad5e3fb286ab3873fb61fab5dd90a316b2c9f1645906d5c7f83c056caeb103"
+    }
+  ],
+  "run": {
+    "url": "https://github.com/LMPrado-DZ23/dz23-arsenal/actions/runs/46321014054",
+    "workflow": ".github/workflows/release-please.yml",
+    "environment": "pypi",
+    "autenticacao": "OIDC trusted publishing (nenhum token armazenado)",
+    "attestations": true
+  },
+  "verificacao_instalacao": {
+    "comando": "pip install dz23arsenal (venv limpo)",
+    "resultado": "dz23arsenal 1.7.0 · 20 skills · dz23 doctor e dz23 capabilities rota responderam"
+  },
+  "o_que_prova": [
+    "o pacote existe no PyPI e instala em ambiente limpo",
+    "o wheel carrega skills/prompts/scripts/mcp/bundle e o CLI funciona",
+    "a publicação usou OIDC com environment pypi, sem token"
+  ],
+  "o_que_nao_prova": [
+    "que todo harness carrega o pacote automaticamente",
+    "que as 20 skills estão homologadas neste pacote — o estado é o mesmo do repo (ver docs/homologacao-individual.json)"
+  ],
+  "nota_seguranca": "token colado no chat NÃO foi usado; Trusted Publishing dispensa token e ele deve ser revogado"
+}

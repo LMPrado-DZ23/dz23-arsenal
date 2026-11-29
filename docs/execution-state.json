@@ -1488,6 +1488,15 @@
         "evidencia": "docs/evidence/integracoes/codemagic-probe-20261129.json",
         "acao_de_seguranca": "token colado no chat deve ser revogado pelo proprietario"
       }
-    ]
+    ],
+    "distribuicao_pypi": {
+      "pacote": "dz23arsenal",
+      "versao": "1.7.0",
+      "estado": "PUBLICADO",
+      "metodo": "Trusted Publishing (OIDC) no workflow release-please.yml, environment pypi, com attestations",
+      "prova": "run 46321014054; pip install em venv limpo; dz23 doctor e capabilities respondem",
+      "evidencia": "docs/evidence/pypi/publicacao-20261129.json",
+      "limite": "publica o mesmo codigo do repo; homologacao das skills segue a do repositorio"
+    }
   }
 }

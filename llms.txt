@@ -1,6 +1,6 @@
 # dz23-arsenal
 
-> 20 skills (12 próprias + 8 incorporadas), 2 MCPs e 1 bundle de 88 agentes para engenharia de software com agentes de IA. Quality gate com 128 checks offline.
+> 20 skills (12 próprias + 8 incorporadas), 2 MCPs e 1 bundle de 88 agentes para engenharia de software com agentes de IA. Quality gate com 138 checks offline.
 
 ## Comece por aqui
 
@@ -46,7 +46,7 @@
 
 ## Verificação
 
-- [Quality gate](https://github.com/LMPrado-DZ23/dz23-arsenal/blob/main/scripts/quality-gate.py): 128 checks, offline
+- [Quality gate](https://github.com/LMPrado-DZ23/dz23-arsenal/blob/main/scripts/quality-gate.py): 138 checks, offline
 - [Doctor](https://github.com/LMPrado-DZ23/dz23-arsenal/blob/main/scripts/dz23-doctor.py): diagnóstico somente leitura
 - [Certificação](https://github.com/LMPrado-DZ23/dz23-arsenal/blob/main/docs/CERTIFICATION-REPORT.md): nota e lacunas por requisito
 - [Homologação individual](https://github.com/LMPrado-DZ23/dz23-arsenal/blob/main/docs/HOMOLOGACAO-INDIVIDUAL.md): skills, ferramentas, núcleo, fontes
