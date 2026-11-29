@@ -1180,7 +1180,7 @@
       "encerrado_em": "2026-11-29"
     }
   ],
-  "proxima_acao": "I2 aberto: rodar install+rollback em HOST Linux (não container) e anexar laudo; depois recertificar. Nada mais pendente.",
+  "proxima_acao": "ADENDO 02 em andamento: homologação estrutural e determinística concluída (20 skills, 24 ferramentas, 5 cenários de núcleo, 28 fontes); falta execução comportamental com LLM real, chamadas de efeito e plataformas ausentes.",
   "goal_master_sha256": "d65142e83044f62aa0c2cca1eb257bdac023f27eecd972bb1f2026fb6aacbac6",
   "adendo": {
     "arquivo": "C:\\Users\\lmpra\\Downloads\\DZ23_Arsenal_ADENDO_01_Auditoria.txt",
@@ -1195,5 +1195,40 @@
     ],
     "proximo_comando": "python scripts/dz23-install.py install --dest <tmp> e rollback em host Linux, com estado final verificado",
     "registrado_em": "2026-11-29T13:20:00-03:00"
+  },
+  "adendo02": {
+    "executado_em": "2026-11-29T14:30:00-03:00",
+    "baseline": "docs/baseline-adendo02.json",
+    "homologacao": "docs/homologacao-individual.json",
+    "resumo": {
+      "skills": {
+        "componentes": 20,
+        "registros": 88,
+        "pass": 86,
+        "partial": 2
+      },
+      "mcp_ferramentas": {
+        "componentes": 24,
+        "registros": 36,
+        "pass": 34,
+        "na": 2
+      },
+      "nucleo": {
+        "registros": 5,
+        "pass": 4,
+        "partial": 1
+      },
+      "fontes": {
+        "componentes": 28,
+        "estado": "N/A (catalogadas/referência, sem código nosso para executar)"
+      }
+    },
+    "nao_executado": [
+      "cenário comportamental por skill instrucional com LLM real",
+      "chamada válida de efeito para todas as 24 ferramentas MCP (só leitura segura exercitada)",
+      "missão completa com provedor real (credencial e custo)",
+      "cancelamento e retomada com worker vivo",
+      "iOS, host Linux nativo, GPU como workload"
+    ]
   }
 }

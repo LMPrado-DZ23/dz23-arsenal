@@ -5,7 +5,7 @@
 
 **Fase atual:** F9 · **Progresso:** 68/68 tarefas concluídas · atualizado em 2026-11-29T12:10:00-03:00
 
-**Próxima ação:** I2 aberto: rodar install+rollback em HOST Linux (não container) e anexar laudo; depois recertificar. Nada mais pendente.
+**Próxima ação:** ADENDO 02 em andamento: homologação estrutural e determinística concluída (20 skills, 24 ferramentas, 5 cenários de núcleo, 28 fontes); falta execução comportamental com LLM real, chamadas de efeito e plataformas ausentes.
 
 Goal Master: `C:\Users\lmpra\Downloads\DZ23_Arsenal_GOAL_MASTER_v2_FINAL.txt`
 
