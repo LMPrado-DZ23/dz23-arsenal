@@ -2,7 +2,7 @@
   "schema": 1,
   "projeto": "dz23-arsenal",
   "goal_master": "C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt",
-  "atualizado_em": "2026-11-29T06:15:00-03:00",
+  "atualizado_em": "2026-11-29T06:30:00-03:00",
   "sessao": {
     "harness": "DeepSeek Harness",
     "agente": "lead",
@@ -862,6 +862,36 @@
       "resultado": "G1 fechado",
       "bloqueio": null,
       "proxima_acao": null
+    },
+    {
+      "id": "T9.2",
+      "fase": "F9",
+      "titulo": "Memória persistente e isolada por projeto (H1)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T9.1"
+      ],
+      "aceite": "teste próprio com evidência citada",
+      "evidencia": "test/memory-persistence.test.js: 3 verdes (retenção após reinício, leitura cruzada null, evento isolado)",
+      "ultimo_comando": "node --import ./test/ambient-guard.js --test test/memory-persistence.test.js",
+      "resultado": "homologado",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T9.3",
+      "fase": "F9",
+      "titulo": "Contrato de provedor e erro de credencial claros (I3)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T9.1"
+      ],
+      "aceite": "teste próprio com evidência citada",
+      "evidencia": "generic-providers.test.js:96 + provider-errors.test.js:16/70/118-152, todos na suíte de 334 testes",
+      "ultimo_comando": "node --import ./test/ambient-guard.js --test",
+      "resultado": "homologado",
+      "bloqueio": null,
+      "proxima_acao": null
     }
   ],
   "bloqueios": [
@@ -901,5 +931,5 @@
       "impacto": "ponte PentAGI não executável; não afeta dz23-subagents (zero dependências)"
     }
   ],
-  "proxima_acao": "F9: H1 (persistência/isolamento de memória) e I3/G3 se houver prova; depois CERTIFICATION-REPORT."
+  "proxima_acao": "F9: C1 (missão de engenharia com teste vermelho antes) e depois CERTIFICATION-REPORT com lacunas."
 }

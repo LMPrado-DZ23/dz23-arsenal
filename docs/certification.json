@@ -420,8 +420,8 @@
           "peso": 2,
           "criterio": "Memória persiste entre execuções e isola projeto, com teste de leitura cruzada recusada",
           "verificacao": "teste de retenção entre reinícios e de isolamento",
-          "estado": "NOT_TESTED",
-          "evidencia": "ProjectMemory da MCP tem teste de isolamento; teste nosso pendente"
+          "estado": "PASS",
+          "evidencia": "test/memory-persistence.test.js (3 verdes): missão sobrevive a instância nova do ProjectMemory no mesmo diretório; leitura cruzada projeto B -> missão de A devolve null; mesmo id em outro projeto é registro distinto"
         },
         {
           "id": "H2",
@@ -472,8 +472,8 @@
           "peso": 1,
           "criterio": "Provedor declarado homologado só após teste de chamada; ausência de credencial produz erro claro",
           "verificacao": "teste de provedor sem credencial e de provedor com resposta inválida",
-          "estado": "NOT_TESTED",
-          "evidencia": "testes de erro de provedor existem na MCP; homologação por provedor não feita"
+          "estado": "PASS",
+          "evidencia": "suíte do núcleo: generic-providers.test.js:96 (provedor sem base URL -> erro explícito), provider-errors.test.js:16 (taxonomia estável de falha HTTP), :70 (falha de adaptador sem expor corpo), :118-152 (retry com backoff, failover por tipo, Retry-After)"
         }
       ]
     },

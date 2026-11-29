@@ -595,6 +595,10 @@
       "sha256": "af6701f65bf762e38c56af3ca7a385598a00b262ed7be52b31ef3872cd8be6f2"
     },
     {
+      "path": "test/memory-persistence.test.js",
+      "sha256": "7d4a2bbd9aaceb839e99ca35486edc4e47bfe5b9d8d4a91561cc0c9170595bba"
+    },
+    {
       "path": "test/memory-v2.test.js",
       "sha256": "404cc0e572382b08b7d2c92bd5833e70b19f218834ed643ef9d4c5e1975f8fea"
     },

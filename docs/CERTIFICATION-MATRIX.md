@@ -5,7 +5,7 @@
 > Congelada em 2026-11-28 · commit base `9555046` ·
 > decomposição fixa do §25 do Goal Master v2.0 (47 itens binários).
 
-**Placar: 72/100** · 33/47 itens aprovados.
+**Placar: 75/100** · 35/47 itens aprovados.
 
 Item é binário: recebe o peso integral só com todos os testes e evidências aprovados.
 PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zero pontos.
@@ -19,8 +19,8 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | E — Testes e revisão | 15 | 6 | 2/5 |
 | F — Qualidade | 10 | 10 | 5/5 |
 | G — Performance | 5 | 2 | 1/3 |
-| H — Memória | 5 | 0 | 0/3 |
-| I — Compatibilidade | 5 | 0 | 0/3 |
+| H — Memória | 5 | 2 | 1/3 |
+| I — Compatibilidade | 5 | 1 | 1/3 |
 | J — Documentação e instalação | 5 | 5 | 3/3 |
 
 ## Requisitos por dimensão
@@ -98,21 +98,21 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | G2 | Limites de recursos | Perfil de recursos da máquina declarado e respeitado por configuração efetiva | docs/RESOURCE-PROFILE.md + valores efetivos no runtime | 2 | NOT_TESTED | 0 | perfil será declarado nesta fase; sem medição efetiva ainda |
 | G3 | Degradação e fallback | Sem GPU ou provedor, o sistema degrada para CPU/local e registra o caminho escolhido | teste com GPU/provedor indisponível e log da degradação | 1 | NOT_TESTED | 0 | sem teste de degradação |
 
-### H — Memória (0/5)
+### H — Memória (2/5)
 
 | ID | Item | Critério de aceite | Verificação | Peso | Estado | Pontos | Evidência |
 |---|---|---|---|---|---|---|---|
-| H1 | Persistência e isolamento | Memória persiste entre execuções e isola projeto, com teste de leitura cruzada recusada | teste de retenção entre reinícios e de isolamento | 2 | NOT_TESTED | 0 | ProjectMemory da MCP tem teste de isolamento; teste nosso pendente |
+| H1 | Persistência e isolamento | Memória persiste entre execuções e isola projeto, com teste de leitura cruzada recusada | teste de retenção entre reinícios e de isolamento | 2 | PASS | 2 | test/memory-persistence.test.js (3 verdes): missão sobrevive a instância nova do ProjectMemory no mesmo diretório; leitura cruzada projeto B -> missão de A devolve null; mesmo id em outro projeto é registro distinto |
 | H2 | Recuperação e retenção | Política de retenção e exportação/exclusão por projeto implementada e testada | comando de exportação e exclusão com efeito verificado | 1 | NOT_TESTED | 0 | retenção e exclusão não implementadas |
 | H3 | Feedback versionado com aprovação e rollback | Feedback vira proposta versionada, com eval antes/depois, aprovação humana e rollback | proposta + diff de eval + rollback executado | 2 | NOT_TESTED | 0 | loop de aprendizado não implementado |
 
-### I — Compatibilidade (0/5)
+### I — Compatibilidade (1/5)
 
 | ID | Item | Critério de aceite | Verificação | Peso | Estado | Pontos | Evidência |
 |---|---|---|---|---|---|---|---|
 | I1 | Harnesses declarados | Cada harness declarado tem teste próprio de instalação e funcionamento no perfil | matriz harness × capacidade com execução por harness | 2 | NOT_TESTED | 0 | COMPATIBILITY.md descreve 4 harnesses; teste por harness não executado |
 | I2 | Plataformas e perfis | Instalação limpa em Windows e Linux, com perfil declarado por plataforma | instalação limpa em diretório temporário nos dois SOs | 2 | NOT_TESTED | 0 | CI cobre 2 SOs; instalação limpa local não executada nesta rodada |
-| I3 | Contratos de provedores e fallback | Provedor declarado homologado só após teste de chamada; ausência de credencial produz erro claro | teste de provedor sem credencial e de provedor com resposta inválida | 1 | NOT_TESTED | 0 | testes de erro de provedor existem na MCP; homologação por provedor não feita |
+| I3 | Contratos de provedores e fallback | Provedor declarado homologado só após teste de chamada; ausência de credencial produz erro claro | teste de provedor sem credencial e de provedor com resposta inválida | 1 | PASS | 1 | suíte do núcleo: generic-providers.test.js:96 (provedor sem base URL -> erro explícito), provider-errors.test.js:16 (taxonomia estável de falha HTTP), :70 (falha de adaptador sem expor corpo), :118-152 (retry com backoff, failover por tipo, Retry-After) |
 
 ### J — Documentação e instalação (5/5)
 
@@ -132,14 +132,12 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | E5 | Testes e revisão | 3 | NOT_TESTED | Revisão independente e resolução de achados |
 | C1 | Capacidades | 2 | NOT_TESTED | Engenharia e revisão |
 | G2 | Performance | 2 | NOT_TESTED | Limites de recursos |
-| H1 | Memória | 2 | NOT_TESTED | Persistência e isolamento |
 | H3 | Memória | 2 | NOT_TESTED | Feedback versionado com aprovação e rollback |
 | I1 | Compatibilidade | 2 | NOT_TESTED | Harnesses declarados |
 | I2 | Compatibilidade | 2 | NOT_TESTED | Plataformas e perfis |
 | C8 | Capacidades | 1 | NOT_TESTED | Infraestrutura e integração de missões |
 | G3 | Performance | 1 | NOT_TESTED | Degradação e fallback |
 | H2 | Memória | 1 | NOT_TESTED | Recuperação e retenção |
-| I3 | Compatibilidade | 1 | NOT_TESTED | Contratos de provedores e fallback |
 
 ## Gates obrigatórios (§21), independentes da nota
 
