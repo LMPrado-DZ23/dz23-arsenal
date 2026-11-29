@@ -30,6 +30,7 @@ ASSINATURAS = [
     (b"\xca\xfe\xba\xbe", "Mach-O/Java", lambda d: "fat binary ou class Java (ambiguidade declarada)"),
     (b"PK\x03\x04", "ZIP", lambda d: "container ZIP"),
     (b"%PDF", "PDF", lambda d: "documento PDF"),
+    (b"glTF", "GLB", lambda d: "glTF binário v" + str(int.from_bytes(d[4:8], "little"))),
     (b"\x89PNG", "PNG", lambda d: "imagem PNG"),
     (b"\xff\xd8\xff", "JPEG", lambda d: "imagem JPEG"),
     (b"#!/", "script", lambda d: "shebang: script de texto"),
