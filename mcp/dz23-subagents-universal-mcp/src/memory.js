@@ -262,10 +262,14 @@ export class ProjectMemory {
    */
   async deleteProject(projectId, {confirm} = {}) {
     if (confirm !== projectId) throw new ToolError('invalid_request', 'deleteProject requires confirm equal to the project id', {project_id: projectId});
-    const projeto = await this.readRecord(this.projectFile(projectId), migrateProject);
-    if (!projeto) return null;
-    await this.withLock(projectId, () => fs.rm(this.projectDir(projectId), {recursive: true, force: true}));
-    return {project_id: projectId, removido: true};
+    // Existência e remoção na MESMA seção crítica: ler fora do lock e só depois rm permitia apagar
+    // um projeto recriado por outro processo entre a leitura e o withLock (achado da revisão nº 2).
+    return this.withLock(projectId, async () => {
+      const projeto = await this.readRecord(this.projectFile(projectId), migrateProject);
+      if (!projeto) return null;
+      await fs.rm(this.projectDir(projectId), {recursive: true, force: true});
+      return {project_id: projectId, removido: true};
+    });
   }
 
   /**

@@ -3,9 +3,9 @@
 > Gerado por `scripts/gera-estado.py` a partir de `docs/execution-state.json`.
 > **Não editar à mão** — edite o JSON e rode o script.
 
-**Fase atual:** F9 · **Progresso:** 65/67 tarefas concluídas · atualizado em 2026-11-29T09:40:00-03:00
+**Fase atual:** F9 · **Progresso:** 66/68 tarefas concluídas · atualizado em 2026-11-29T09:55:00-03:00
 
-**Próxima ação:** Resta I1: Cursor não instalado e Claude sem crédito. Nada mais pendente.
+**Próxima ação:** Resta I1: Cursor não instalado. Nada mais pendente.
 
 Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt`
 
@@ -53,7 +53,7 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 | F6 | Design, 3D e multimídia | CONCLUIDA | 3/3 | docs/PHASE-6-REPORT.md |
 | F7 | Compliance, learning e robótica | CONCLUIDA | 4/4 | docs/PHASE-7-REPORT.md |
 | F8 | Distribuição e compatibilidade | CONCLUIDA | 3/3 | docs/PHASE-8-REPORT.md |
-| F9 | Certificação | CONCLUIDA | 16/17 | docs/CERTIFICATION-REPORT.md |
+| F9 | Certificação | CONCLUIDA | 17/18 | docs/CERTIFICATION-REPORT.md |
 
 ### F0 — Inventário e baseline
 
@@ -171,6 +171,7 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 | T9.15 | Degradação com caminho registrado (G3) | CONCLUIDA | provedor indisponível e GPU ausente degradam com motivo gravado | docs/evidence/degradacao.json: claude pulado por limite e codex escolhido (4/4); engine de CPU escolhido sob --forcar-cpu |
 | T9.16 | Matriz harness implementada e medida | CONCLUIDA | lista declarada lida do README e cada harness medido em presença/instalação/funcionamento | scripts/matriz-harness.py com autoteste; 4 harnesses declarados, 2 OK e 2 parciais com motivo |
 | T9.17 | Feedback vira proposta versionada com diff de eval e rollback (H3) | CONCLUIDA | proposta versionada, diff de eval medido e rollback executado com hash verificado | docs/aprendizado/: LRN-001, diff-eval e ciclo com hashes; rollback recusa sem conteúdo registrado e confere hash |
+| T9.18 | Segunda revisão independente e resolução | CONCLUIDA | achados classificados e cada um resolvido ou aceito com justificativa | docs/REVIEWS/2026-11-29-codex-2.md + resolucao-2.json: R6 e R8 corrigidos, R7 aceito com ressalva técnica |
 
 ## Bloqueios abertos
 

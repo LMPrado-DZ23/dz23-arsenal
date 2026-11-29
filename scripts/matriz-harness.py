@@ -41,9 +41,11 @@ DECLARADOS = [
     {"id": "claude-code", "nome": "Claude Code", "cli": "claude", "dir": CASA / ".claude", "skills": CASA / ".claude" / "skills"},
     {"id": "dsh", "nome": "DeepSeek Harness", "cli": None, "dir": CASA / ".dsh",
      "app": APP_DO_USUARIO / "DeepSeek Harness" / "DeepSeek Harness.exe", "skills": CASA / ".agents" / "skills",
+     "skills_procedencia": "README.md:39-40 (caminho declarado, compartilhado)",
      "gui": "http://127.0.0.1:63959", "processo": "DeepSeek Harness.exe"},
     {"id": "cursor", "nome": "Cursor", "cli": "cursor", "dir": CASA / ".cursor",
-     "app": APP_DO_USUARIO / "cursor" / "Cursor.exe", "skills": CASA / ".agents" / "skills"},
+     "app": APP_DO_USUARIO / "cursor" / "Cursor.exe", "skills": CASA / ".agents" / "skills",
+     "skills_procedencia": "README.md:39-40 (caminho declarado, compartilhado)"},
     {"id": "codex", "nome": "Codex", "cli": "codex", "dir": CASA / ".codex", "skills": CASA / ".codex" / "skills"},
 ]
 
@@ -103,7 +105,7 @@ def monta() -> dict:
         if not presente:
             estado, motivo = "BLOQUEADO", "harness não instalado nesta máquina"
         elif skills == 0:
-            estado, motivo = "BLOQUEADO", "nenhuma skill dz23 no diretório de descoberta"
+            estado, motivo = "BLOQUEADO", "nenhuma skill dz23 no diretório de descoberta declarado"
         elif gui.get("ok") and rodando:
             estado, motivo = "OK", f"app em execução (pid ativo) e servidor local responde http {gui.get('http')}"
         elif not cli.get("ok") and app_instalado:
@@ -116,7 +118,8 @@ def monta() -> dict:
             estado, motivo = "OK", "CLI responde e skills instaladas"
         linhas.append({"harness": h["nome"], "id": h["id"], "presente": presente,
                        "app_instalado": app_instalado, "gui": gui, "processo_ativo": rodando,
-                       "cli": cli, "skills_dz23": skills, "estado": estado, "motivo": motivo})
+                       "cli": cli, "skills_dz23": skills, "skills_procedencia": h.get("skills_procedencia", "diretório próprio do harness"),
+                       "estado": estado, "motivo": motivo})
     ok = sum(1 for l in linhas if l["estado"] == "OK")
     return {"executado_em": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "declarados": [h["nome"] for h in DECLARADOS],

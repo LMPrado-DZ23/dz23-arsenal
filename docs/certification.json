@@ -319,7 +319,7 @@
           "criterio": "Revisor identificado (modelo/versão ou humano) emite achados classificados e cada um é resolvido ou aceito com justificativa",
           "verificacao": "relatório de revisão com revisor, achados e resolução",
           "estado": "PASS",
-          "evidencia": "docs/REVIEWS/2026-11-29-codex.md (Codex CLI 0.171.0, execução real, nenhum arquivo alterado) com 3 achados (1 Bloqueador, 2 Obrigatórios) e 2 observações; todos corrigidos em docs/REVIEWS/2026-11-29-resolucao.json"
+          "evidencia": "Duas sessões reais do Codex CLI 0.171.0: docs/REVIEWS/2026-11-29-codex.md (3 achados: 1 bloqueador, 2 obrigatórios) e 2026-11-29-codex-2.md (2 obrigatórios e 1 bloqueador); resoluções em 2026-11-29-resolucao.json e 2026-11-29-resolucao-2.json, com R7 aceito com justificativa"
         }
       ]
     },

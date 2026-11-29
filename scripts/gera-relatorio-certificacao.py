@@ -98,6 +98,12 @@ def texto(dados: dict) -> str:
         linhas.append(f"| {r['id']} | {r['nome']} | {r['peso']} | {r['estado']} | {como} |")
     linhas.append("")
 
+    por_id = {r["id"]: r for dim in dados["dimensoes"] for r in dim["requisitos"]}
+    revisao = por_id.get("E5", {})
+    linha_revisao = ("| Revisão independente | atende | E5 aprovado com revisor identificado e achados resolvidos |"
+                     if revisao.get("estado") == "PASS" else
+                     "| Revisão independente | **não atende** | E5 aberto: nenhum revisor externo executado |")
+
     linhas += ["## Gates obrigatórios (§21)", "",
                "| Gate | Situação | Evidência |", "|---|---|---|",
                "| Zero falhas críticas conhecidas | atende | nenhuma falha crítica aberta; bloqueios são de ambiente, declarados |",
@@ -106,7 +112,7 @@ def texto(dados: dict) -> str:
                "| Isolamento e permissões | atende | B7, D1 e D2 aprovados; D2 provado em container endurecido |",
                "| Instalação e rollback | atende | ciclo install → force → rollback com 0 resto |",
                "| Manifests e documentação | atende | manifesto, índice, números e links no gate |",
-               "| Revisão independente | **não atende** | E5 aberto: nenhum revisor externo executado |",
+               linha_revisao,
                "| Nenhuma alegação sem evidência | atende | cada item aprovado cita artefato ou teste |",
                ""]
 
@@ -120,10 +126,8 @@ def texto(dados: dict) -> str:
                "até a bateria correspondente rodar.",
                "",
                "## Próximos passos, em ordem de dependência", "",
-               "1. **E4** — execução de evals por LLM real, com modelo e custo registrados.",
-               "2. **E5** — revisão independente com revisor identificado e achados resolvidos.",
-               "3. **I1/G3** — matriz de harnesses executada e caminho de degradação com fallback registrado.",
-               "4. **I2/I1** — instalação limpa em Linux e matriz de harnesses executada.",
+               *[f"{i}. **{r['id']} — {r['nome']}** (peso {r['peso']}): {COMO_PROVAR.get(r['id'], 'ver item')}"
+                 for i, (_, r) in enumerate(sorted(abertos, key=lambda par: -par[1]["peso"]), 1)],
                "",
                ]
 

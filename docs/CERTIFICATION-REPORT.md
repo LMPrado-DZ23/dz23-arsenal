@@ -52,7 +52,7 @@ Declarar perfil não é reduzir escopo: os itens fora do perfil continuam no den
 | Isolamento e permissões | atende | B7, D1 e D2 aprovados; D2 provado em container endurecido |
 | Instalação e rollback | atende | ciclo install → force → rollback com 0 resto |
 | Manifests e documentação | atende | manifesto, índice, números e links no gate |
-| Revisão independente | **não atende** | E5 aberto: nenhum revisor externo executado |
+| Revisão independente | atende | E5 aprovado com revisor identificado e achados resolvidos |
 | Nenhuma alegação sem evidência | atende | cada item aprovado cita artefato ou teste |
 
 ## O que este número não significa
@@ -64,7 +64,4 @@ Declarar perfil não é reduzir escopo: os itens fora do perfil continuam no den
 
 ## Próximos passos, em ordem de dependência
 
-1. **E4** — execução de evals por LLM real, com modelo e custo registrados.
-2. **E5** — revisão independente com revisor identificado e achados resolvidos.
-3. **I1/G3** — matriz de harnesses executada e caminho de degradação com fallback registrado.
-4. **I2/I1** — instalação limpa em Linux e matriz de harnesses executada.
+1. **I1 — Harnesses declarados** (peso 2): Matriz harness x capacidade com execução por harness (DSH, Claude Code, Codex, Qwen) no mesmo commit.
