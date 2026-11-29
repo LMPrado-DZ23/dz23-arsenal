@@ -5,7 +5,7 @@
 
 **Fase atual:** F9 · **Progresso:** 68/68 tarefas concluídas · atualizado em 2026-11-29T12:10:00-03:00
 
-**Próxima ação:** Expansao avaliada e publicada; adocao dos itens de maior valor (GitHub MCP, context7, xtool) aguarda autorizacao de token/rede/instalacao. Arsenal segue 100/100 no perfil homologado.
+**Próxima ação:** V3.1 em andamento: 7 modulos com prova local, gate 134/134 e CI verde no commit 77d4fdb. Faltam memory engine completo, gateway remoto com guarda SSRF e integracoes que exigem conta de teste; iOS bloqueado por libimobiledevice.
 
 Goal Master: `<externo>/DZ23_Arsenal_GOAL_MASTER_v2_FINAL.txt`
 
@@ -30,8 +30,8 @@ Goal Master: `<externo>/DZ23_Arsenal_GOAL_MASTER_v2_FINAL.txt`
 | Item | Valor |
 |---|---|
 | Commit | 1f83d35 |
-| Gate | 132/134, exit ? |
-| Log do gate | docs/evidence/gate-20261129T141125Z.log |
+| Gate | 134/134, exit ? |
+| Log do gate | docs/evidence/gate-20261129T142906Z.log |
 | Skills | 20 |
 | MCP | 2 |
 | Bundles | 1 |

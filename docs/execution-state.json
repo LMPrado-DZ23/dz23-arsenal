@@ -27,17 +27,17 @@
     "commit": "1f83d35",
     "gate": {
       "schema": 1,
-      "log": "docs/evidence/gate-20261129T141125Z.log",
-      "sha256": "2c760ef0e143197fcdb0ed135c1d15882655a813259b8858e603e35d3e80eb4e",
-      "executado_em_utc": "2026-11-29T14:11:25+00:00",
-      "commit": "57df3744176b24e79e433aef034349231c85cd72",
+      "log": "docs/evidence/gate-20261129T142906Z.log",
+      "sha256": "cb9a33b2fd10d02909f30f8b26b6952f2103af5b9f7825fb2fe90905b8e59748",
+      "executado_em_utc": "2026-11-29T14:29:06+00:00",
+      "commit": "77d4fdb7dca3c9dac3277522f66488ba030fb412",
       "arvore_suja": false,
       "comando": "python scripts/quality-gate.py",
       "ambiente": "Windows 11 · Python 3.12.10",
-      "passaram": 132,
+      "passaram": 134,
       "checks": 134,
-      "exit_code": 1,
-      "duracao_s": 1054.8
+      "exit_code": 0,
+      "duracao_s": 786.0
     },
     "skills": 20,
     "mcp": 2,
@@ -1185,7 +1185,7 @@
       "encerrado_em": "2026-11-29"
     }
   ],
-  "proxima_acao": "Expansao avaliada e publicada; adocao dos itens de maior valor (GitHub MCP, context7, xtool) aguarda autorizacao de token/rede/instalacao. Arsenal segue 100/100 no perfil homologado.",
+  "proxima_acao": "V3.1 em andamento: 7 modulos com prova local, gate 134/134 e CI verde no commit 77d4fdb. Faltam memory engine completo, gateway remoto com guarda SSRF e integracoes que exigem conta de teste; iOS bloqueado por libimobiledevice.",
   "goal_master_sha256": "d65142e83044f62aa0c2cca1eb257bdac023f27eecd972bb1f2026fb6aacbac6",
   "adendo": {
     "arquivo": "<externo>/DZ23_Arsenal_ADENDO_01_Auditoria.txt",
@@ -1322,6 +1322,76 @@
       "token do GitHub MCP",
       "rede para context7/deepwiki",
       "instalacao do xtool (Swift)"
+    ]
+  },
+  "v31": {
+    "executado_em": "2026-11-29T11:50:00-03:00",
+    "modulos": {
+      "context_intelligence": {
+        "arquivo": "scripts/dz23-context.py",
+        "estado": "PASS local",
+        "prova": "versão por lockfile com proveniência, doc local, cache TTL, filtro de injeção; autoteste no gate",
+        "limite": "provedor remoto (Context7/DeepWiki) desligado: exige rede + credencial"
+      },
+      "mcp_gateway": {
+        "arquivo": "scripts/dz23-gateway.py",
+        "estado": "PASS local",
+        "prova": "handshake real no núcleo: 24 ferramentas em ~200-900 ms; recusa shell, cwd fora, script ausente, DZ23_* herdado",
+        "limite": "chamada de ferramenta de escrita não habilitada por padrão"
+      },
+      "sandbox": {
+        "arquivo": "scripts/dz23-sandbox.py",
+        "estado": "PASS local (10 casos) / contrato no gate",
+        "prova": "rede negada, raiz ro, uid 65534, caps removidas, memória mata, timeout limpa, socket recusado"
+      },
+      "memory": {
+        "arquivo": "mcp/dz23-subagents-universal-mcp",
+        "estado": "PARCIAL",
+        "prova": "memória por projeto com isolamento homologada (docs/homologacao-core.json)",
+        "limite": "TTL/exportação/deduplicação não implementados"
+      },
+      "capability_router": {
+        "arquivo": "scripts/dz23-capabilities.py + docs/capacidades.json",
+        "estado": "PASS local",
+        "prova": "28 capacidades, roteamento determinístico com apelidos PT/EN"
+      },
+      "doctor": {
+        "arquivo": "scripts/dz23-doctor.py",
+        "estado": "PASS local",
+        "prova": "10 perfis, RAM 63,8 GiB e VRAM 4,0 GiB medidos, plano sem executar"
+      },
+      "installer": {
+        "arquivo": "scripts/dz23-install.py",
+        "estado": "PASS local",
+        "prova": "11 casos de selftest: plan, --only, verify, repair, resume, lock, rollback"
+      }
+    },
+    "ios": {
+      "estado": "BLOCKED",
+      "tentativas": [
+        "swift 6.0: exige tools 6.2",
+        "swift 6.2 + lzma: falhou módulo C",
+        "swift 6.2 + libimobiledevice-dev: idevice_events_unsubscribe ausente"
+      ],
+      "proximo_passo": "compilar libimobiledevice >= 1.4 do fonte e repetir build do xtool"
+    },
+    "gate": {
+      "checks": 134,
+      "passaram": 134,
+      "exit": 0,
+      "commit": "77d4fdb",
+      "log": "docs/evidence/gate-20261129T142906Z.log"
+    },
+    "ci": {
+      "commit": "77d4fdb",
+      "quality": "success",
+      "gitleaks": "success",
+      "codeql": "success"
+    },
+    "nao_implementado": [
+      "MCP gateway com conexão remota/SSRF guard",
+      "memory engine com TTL/export",
+      "integrações Supabase/Figma/Linear/Notion/Stripe (sem conta de teste)"
     ]
   }
 }
