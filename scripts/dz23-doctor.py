@@ -57,6 +57,61 @@ PROGRAMAS = [
     ("qemu", "QEMU", ["qemu-system-x86_64", "--version"], (6, 0), False),
 ]
 
+# Perfis do GOAL V3.1 §16. Cada perfil resolve dependencias; nao instala nada.
+PERFIS = {
+    "minimal": ["python", "git"],
+    "developer": ["python", "git", "node", "npm", "rg", "jq", "curl"],
+    "enterprise": ["python", "git", "node", "npm", "pnpm", "docker", "docker_engine", "gh", "rg"],
+    "multiagent": ["python", "git", "node", "docker", "docker_engine", "gh"],
+    "design": ["python", "git", "node", "playwright", "blender"],
+    "mobile": ["python", "git", "node", "adb"],
+    "security-defensive": ["python", "git", "gh", "docker", "docker_engine", "rg", "jq"],
+    "research": ["python", "git", "curl", "gh"],
+    "local-ai": ["python", "git", "ollama"],
+    "full": [],  # resolvido como "todos os detectados", ver avalia_perfis
+}
+
+# Comando de instalacao por gerenciador NATIVO. Sao sugestoes para o plano; o doctor nunca executa.
+COMANDOS = {
+    "python": {"winget": "winget install Python.Python.3.12", "apt": "sudo apt install python3 python3-venv",
+               "brew": "brew install python"},
+    "git": {"winget": "winget install Git.Git", "apt": "sudo apt install git", "brew": "brew install git"},
+    "node": {"winget": "winget install OpenJS.NodeJS.LTS", "apt": "sudo apt install nodejs npm",
+             "brew": "brew install node"},
+    "npm": {"winget": "winget install OpenJS.NodeJS.LTS", "apt": "sudo apt install npm", "brew": "brew install node"},
+    "pnpm": {"winget": "corepack enable; corepack prepare pnpm@latest --activate",
+             "apt": "corepack enable; corepack prepare pnpm@latest --activate",
+             "brew": "brew install pnpm"},
+    "yarn": {"winget": "corepack enable; corepack prepare yarn@stable --activate",
+             "apt": "corepack enable; corepack prepare yarn@stable --activate", "brew": "brew install yarn"},
+    "uv": {"winget": "winget install astral-sh.uv", "apt": "pipx install uv", "brew": "brew install uv"},
+    "gh": {"winget": "winget install GitHub.cli", "apt": "sudo apt install gh", "brew": "brew install gh"},
+    "rg": {"winget": "winget install BurntSushi.ripgrep.MSVC", "apt": "sudo apt install ripgrep",
+           "brew": "brew install ripgrep"},
+    "jq": {"winget": "winget install jqlang.jq", "apt": "sudo apt install jq", "brew": "brew install jq"},
+    "curl": {"winget": "winget install cURL.cURL", "apt": "sudo apt install curl", "brew": "brew install curl"},
+    "docker": {"winget": "winget install Docker.DockerDesktop", "apt": "documentacao oficial do Docker Engine",
+               "brew": "brew install --cask docker"},
+    "docker_engine": {"winget": "iniciar Docker Desktop", "apt": "sudo systemctl start docker",
+                      "brew": "abrir Docker Desktop"},
+    "psql": {"winget": "winget install PostgreSQL.PostgreSQL.17", "apt": "sudo apt install postgresql-client",
+             "brew": "brew install postgresql@17"},
+    "blender": {"winget": "winget install BlenderFoundation.Blender", "apt": "sudo snap install blender --classic",
+                "brew": "brew install --cask blender"},
+    "ffmpeg": {"winget": "winget install Gyan.FFmpeg", "apt": "sudo apt install ffmpeg", "brew": "brew install ffmpeg"},
+    "adb": {"winget": "winget install Google.PlatformTools", "apt": "sudo apt install android-tools-adb",
+            "brew": "brew install --cask android-platform-tools"},
+    "playwright": {"winget": "npm i -g playwright; npx playwright install chromium",
+                   "apt": "npm i -g playwright; npx playwright install --with-deps chromium",
+                   "brew": "npm i -g playwright; npx playwright install chromium"},
+    "ollama": {"winget": "winget install Ollama.Ollama", "apt": "instalador oficial em ollama.com/install.sh",
+               "brew": "brew install --cask ollama"},
+    "qemu": {"winget": "winget install SoftwareFreedomConservancy.QEMU", "apt": "sudo apt install qemu-system-x86",
+             "brew": "brew install qemu"},
+    "cursor": {"winget": "winget install Anysphere.Cursor", "apt": "pacote oficial do fabricante",
+               "brew": "brew install --cask cursor"},
+}
+
 HARNESSES = [
     ("claude", "Claude Code", CASA / ".claude"),
     ("codex", "Codex", CASA / ".codex"),
@@ -200,19 +255,103 @@ def recursos() -> dict:
         dados["cpu_logicos"] = os.cpu_count()
     except Exception:  # noqa: BLE001
         dados["cpu_logicos"] = None
-    try:
-        if hasattr(os, "sysconf"):
-            dados["ram_gib"] = round(os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") / 1024 ** 3, 1)
-        else:
-            dados["ram_gib"] = None
-    except (ValueError, OSError):
-        dados["ram_gib"] = None
+    dados["ram_gib"] = _ram_gib()
+    dados["vram_gib"] = _vram_gib()
     try:
         uso = shutil.disk_usage(str(RAIZ))
         dados["disco_livre_gib"] = round(uso.free / 1024 ** 3, 1)
     except OSError:
         dados["disco_livre_gib"] = None
     return dados
+
+
+def _ram_gib() -> float | None:
+    """RAM total. `os.sysconf` não existe no Windows; lá usamos GlobalMemoryStatusEx via ctypes."""
+    try:
+        if hasattr(os, "sysconf"):
+            return round(os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") / 1024 ** 3, 1)
+    except (ValueError, OSError, AttributeError):
+        pass
+    if os.name == "nt":
+        try:
+            import ctypes
+
+            class MEMORYSTATUSEX(ctypes.Structure):
+                _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong),
+                            ("ullTotalPhys", ctypes.c_ulonglong), ("ullAvailPhys", ctypes.c_ulonglong),
+                            ("ullTotalPageFile", ctypes.c_ulonglong), ("ullAvailPageFile", ctypes.c_ulonglong),
+                            ("ullTotalVirtual", ctypes.c_ulonglong), ("ullAvailVirtual", ctypes.c_ulonglong),
+                            ("ullAvailExtendedVirtual", ctypes.c_ulonglong)]
+
+            estado = MEMORYSTATUSEX()
+            estado.dwLength = ctypes.sizeof(MEMORYSTATUSEX)
+            if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(estado)):
+                return round(estado.ullTotalPhys / 1024 ** 3, 1)
+        except (OSError, AttributeError, ValueError):
+            return None
+    return None
+
+
+def _vram_gib() -> float | None:
+    """VRAM da primeira GPU NVIDIA, quando nvidia-smi existe. Ausência é None, não zero."""
+    if not shutil.which("nvidia-smi"):
+        return None
+    r = _roda(["nvidia-smi", "--query-gpu=memory.total", "--format=csv,noheader,nounits"], timeout=15)
+    if r["exit"] != 0 or not r["saida"]:
+        return None
+    try:
+        primeira = r["saida"].splitlines()[0].strip().split()[0]
+        return round(int(primeira) / 1024, 1)
+    except (ValueError, IndexError):
+        return None
+
+
+def avalia_perfis(itens: list[dict]) -> dict:
+    """Diz, por perfil, o que falta. Não instala, não altera: só mede a distância."""
+    estado = {i["id"]: i["classificacao"] for i in itens}
+    saida = {}
+    for nome, exige in PERFIS.items():
+        alvo = exige or [i for i in estado if estado[i] != "MISSING"]
+        faltando = [d for d in alvo if estado.get(d) not in {"PRESENT_OK", "NOT_TESTED"}]
+        saida[nome] = {"exige": len(alvo), "faltando": faltando,
+                       "satisfeito": not faltando,
+                       "pode_rodar": [d for d in alvo if estado.get(d) == "PRESENT_OK"]}
+    return saida
+
+
+def plano_de(itens: list[dict], perfil: str = "minimal") -> dict:
+    """Plano de instalação do perfil: o que falta, comando nativo sugerido e privilégio. Nunca executa."""
+    gerenciador = {"Windows": "winget", "Darwin": "brew"}.get(platform.system(), "apt")
+    estado = {i["id"]: i for i in itens}
+    alvo = PERFIS.get(perfil) or list(estado)
+    acoes = []
+    for ident in alvo:
+        item = estado.get(ident)
+        if not item or item["classificacao"] == "PRESENT_OK":
+            continue
+        comando = COMANDOS.get(ident, {}).get(gerenciador)
+        acoes.append({
+            "id": ident,
+            "rotulo": item.get("rotulo", ident),
+            "classificacao": item["classificacao"],
+            "motivo": item.get("detalhe", ""),
+            "comando_sugerido": comando,
+            "privilegio": "elevado" if comando and ("sudo" in comando or "winget" in comando) else "usuario",
+            "rollback": "desinstalar pelo mesmo gerenciador; nenhum estado do Arsenal muda",
+            "requer_autorizacao": True,
+        })
+    return {
+        "schema": 1,
+        "perfil": perfil,
+        "gerenciador": gerenciador,
+        "somente_leitura": True,
+        "executa_nada": True,
+        "acoes": acoes,
+        "resumo": {"total": len(acoes),
+                   "elevadas": sum(1 for a in acoes if a["privilegio"] == "elevado"),
+                   "sem_comando_conhecido": sum(1 for a in acoes if not a["comando_sugerido"])},
+        "nota": "comandos são sugestão do gerenciador nativo; nada é executado sem aprovação explícita",
+    }
 
 
 def diagnostico(deep: bool = False) -> dict:
@@ -239,10 +378,7 @@ def diagnostico(deep: bool = False) -> dict:
             "BLOCKED": sum(1 for i in itens + harnesses if i["classificacao"] == "BLOCKED"),
         },
         "pendencias_obrigatorias": [p["id"] for p in pendencias],
-        "perfis": {
-            "minimal": {"exige": ["python", "git"], "satisfeito": not pendencias},
-            "standard": {"exige": ["python", "git", "node"], "satisfeito": not pendencias},
-        },
+        "perfis": avalia_perfis(itens),
         "nota": "presença não é funcionamento: Docker com CLI e engine morta sai como NEEDS_RESTART",
     }
     if deep:
@@ -303,7 +439,19 @@ def autoteste() -> int:
     if _versao_numerica("node v26.13.1") != (26, 13, 1):
         print("FALHA: extração de versão falhou")
         return 1
-    print("OK: autoteste — ausente sem PATH, versão antiga incompatível, versão ok presente; parsing de versão confere")
+    # plano: item MISSING vira ação com comando e exigência de autorização; PRESENT_OK não vira ação
+    falsos = [{"id": "pnpm", "rotulo": "pnpm", "classificacao": "MISSING", "detalhe": "não está no PATH"},
+              {"id": "python", "rotulo": "Python", "classificacao": "PRESENT_OK", "detalhe": ""}]
+    plano = plano_de(falsos, "enterprise")
+    ids = [a["id"] for a in plano["acoes"]]
+    if ids != ["pnpm"] or not plano["acoes"][0]["requer_autorizacao"]:
+        print(f"FALHA: plano deveria listar só pnpm e exigir autorização, veio {ids}")
+        return 1
+    if not plano["executa_nada"]:
+        print("FALHA: plano precisa declarar que não executa")
+        return 1
+    print("OK: autoteste — ausente sem PATH, versão antiga incompatível, versão ok presente; "
+          "parsing de versão e plano de perfil conferem")
     return 0
 
 
@@ -311,6 +459,8 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="diagnóstico somente leitura do ambiente")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--deep", action="store_true", help="inclui handshake do MCP (mais lento)")
+    ap.add_argument("--plan", action="store_true", help="plano de instalacao do perfil (nao executa)")
+    ap.add_argument("--perfil", default="minimal", choices=sorted(PERFIS))
     ap.add_argument("--autoteste", action="store_true")
     args = ap.parse_args(argv)
     for s in (sys.stdout, sys.stderr):
@@ -322,6 +472,10 @@ def main(argv: list[str] | None = None) -> int:
         return autoteste()
 
     doc = diagnostico(args.deep)
+    if args.plan:
+        itens = doc["programas"] + doc["extras"]
+        print(json.dumps(plano_de(itens, args.perfil), indent=2, ensure_ascii=False))
+        return 0
     if args.json:
         print(json.dumps(doc, indent=2, ensure_ascii=False))
     else:

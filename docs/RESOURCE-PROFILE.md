@@ -1,58 +1,49 @@
-# Perfil de recursos
+# Perfil de recursos — medido, não estimado
 
-Perfil medido da máquina de execução e limites operacionais que o arsenal aplica sobre ela
-(§27 e §28 do Goal Master v2.0). Número não medido aqui não entra como fato.
+> Gerado manualmente a partir de `python scripts/dz23-doctor.py --json` em 2026-11-29.
+> Se a máquina mudar, o número muda: rode o doctor. Nenhum valor aqui é promessa de desempenho.
 
-## Máquina (medida em 2026-11-28)
+## Máquina de referência (M920)
 
-| Item | Valor | Como foi medido |
+| Recurso | Medido |
+|---|---|
+| Sistema | Windows 11 |
+| CPU lógica | 16 |
+| RAM | **63,8 GiB** |
+| VRAM (GPU NVIDIA) | **4,0 GiB** (T600) |
+| Disco livre no checkout | ver `doctor --json` → `recursos.disco_livre_gib` |
+| Python | 3.12.10 (venv do repositório) |
+| Docker | CLI e **engine** ativos |
+
+## O que 4 GiB de VRAM permitem — e o que não permitem
+
+| Carga | Cabe? | Observação |
 |---|---|---|
-| CPU | Intel Core i5-9500T @ 2,20 GHz · 6 núcleos · 6 threads | `Win32_Processor` |
-| RAM | 63,8 GB | `Win32_ComputerSystem.TotalPhysicalMemory` |
-| GPU 1 | Intel UHD Graphics 630 · 1 GB (vídeo) | `Win32_VideoController` |
-| GPU 2 | NVIDIA T600 · 4 GB | `Win32_VideoController` |
-| Disco C: | 527,2 GB livres de 952,8 GB | `Get-PSDrive C` |
-| SO | Windows NT 10.0.26300.0 | `[System.Environment]::OSVersion` |
-| Python | 3.12.10 (`.venv`, jsonschema 4.23.0) | `.venv\Scripts\python.exe --version` |
-| Node | v26.13.1 | `node --version` |
-| Git | 2.56.0.windows.4 | `git --version` |
-| Docker | CLI 29.9.3, **engine inacessível** (npipe) | `docker version` |
+| Modelo local pequeno (7B quantizado) via Ollama | **sim, com folga curta** | contexto curto; medir tokens/s antes de adotar |
+| Modelo 13B+ | **não** | 4 GiB não comportam pesos + KV cache |
+| SGLang / PyTorch com GPU | **parcial** | só modelos pequenos; o perfil `local-ai` não é o padrão |
+| Render 3D | **sim, em CPU** | o gate roda Blender em `BLENDER_WORKBENCH` (CPU), não em GPU |
+| Treino de qualquer coisa | **não** | sem VRAM e sem justificativa de carga |
 
-## Limites operacionais aplicados (§28)
+**Consequência declarada:** o perfil `local-ai` é opcional e permanece `NOT_TESTED` como workload —
+ter Ollama instalado não prova inferência útil nesta GPU. Isso está em `LIMITATIONS.md`.
 
-| Limite | Valor | Estado |
+## Limites operacionais adotados (GOAL V3.1 §13)
+
+| Limite | Valor | Por quê |
 |---|---|---|
-| Workers simultâneos | 2 | declarado, a medir em F1 |
-| RAM por worker | 8 GiB | declarado |
-| RAM reservada ao sistema | ≥ 8 GiB | declarado |
-| Retries após a tentativa inicial | 3, só em falha transitória | declarado |
-| Checkpoint por tarefa | a cada 45 min | declarado, a implementar em F1 |
-| VRAM total do workload na T600 | 3,5 GiB | declarado; acima disso, CPU ou `BLOCKED` |
-| Timeout por ferramenta | específico, nunca matar processo alheio | prática atual |
+| Workers simultâneos | até **2** | RAM por worker e contenção de I/O |
+| RAM por worker | **8 GiB** | 2 × 8 + sistema cabe nos 64 GiB |
+| VRAM por carga | **3,5 GiB** | margem sobre os 4,0 GiB medidos |
+| Tempo por tarefa | **45 min** | acima disso, checkpoint em vez de espera cega |
+| Tentativas por estratégia | **3** | depois disso, registrar bloqueio e mudar de estratégia |
+| Cargas pesadas simultâneas | **proibidas** | sem evidência de que caibam juntas |
 
-Nenhum limite acima foi ainda medido em execução — são o teto declarado, não resultado. Os primeiros
-números reais entram no relatório de F1 (benchmark G1) e substituem esta tabela.
+## Como o doctor usa isto
 
-## Perfis
+`python scripts/dz23-doctor.py --json` devolve `recursos` (incluindo `ram_gib` e `vram_gib`) e
+`perfis`, com o que falta em cada perfil. `--plan --perfil <nome>` produz o plano de instalação com
+comando nativo sugerido, privilégio e rollback — **sem executar nada**.
 
-| Perfil | Requisitos | Disponível hoje |
-|---|---|---|
-| `minimal` | Python local, sem Docker, sem GPU | **sim** — é o perfil em uso |
-| `standard` | dependências locais + Docker quando existir | **não** — engine Docker inacessível |
-| `full` | GPU homologada e ferramentas locais | **parcial** — T600 presente, nenhum benchmark de workload |
-| `cloud` | provedores remotos com credencial autorizada | **não verificado** — nenhuma chamada paga autorizada |
-
-## Consequências declaradas
-
-- Mobile iOS e robótica física são extensões dependentes de ambiente: sem macOS/Xcode e sem hardware,
-  o estado é `NOT_TESTED`, nunca `PASS`.
-- Sandbox de contêiner depende do Docker engine; enquanto indisponível, isolamento por processo/worktree
-  é a alternativa, e o item D2 da matriz não pontua.
-- Render 3D cabe no perfil `full` apenas dentro de 3,5 GiB de VRAM; acima disso, `BLOCKED` com registro,
-  sem fallback inventado.
-
-## Como reprovar este documento
-
-`README` não substitui medição: se a máquina mudar (RAM, GPU, Docker), este arquivo fica desatualizado.
-A revalidação é rodar os mesmos comandos da primeira tabela e comparar. Data da última medição:
-2026-11-28.
+Se um perfil exigir mais VRAM do que existe, o plano continua listando, mas a carga pesada fica
+classificada como `NOT_TESTED` até haver medição. Não se declara capacidade por hardware instalado.

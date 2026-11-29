@@ -11,6 +11,7 @@ Contrato: **diagnóstico → plano → consentimento → instalação → verifi
 python scripts/dz23-install.py doctor          # relatório humano
 python scripts/dz23-install.py doctor --json   # saída de máquina (schema 1)
 python scripts/dz23-install.py doctor --deep   # + handshake do MCP (mais lento)
+python scripts/dz23-install.py doctor --plan --perfil enterprise   # plano, sem executar
 ```
 
 O doctor **não instala, não eleva, não abre rede por conta própria e não lê credencial**. Ele classifica
@@ -28,6 +29,15 @@ cada item:
 | `BLOCKED` | dependência externa impede a prova |
 
 Exit codes: `0` sem pendência obrigatória · `1` há pendência · `2` erro de execução.
+
+
+### Perfis
+
+`--perfil` aceita `minimal`, `developer`, `enterprise`, `multiagent`, `design`, `mobile`,
+`security-defensive`, `research`, `local-ai` e `full`. O doctor diz o que falta em cada um; o plano
+mostra o comando nativo sugerido, o privilégio e o rollback — e **não executa nada**.
+
+Recursos medidos desta máquina (RAM, VRAM, disco) ficam em [`docs/RESOURCE-PROFILE.md`](docs/RESOURCE-PROFILE.md).
 
 ## 2. Plano (sem efeito)
 

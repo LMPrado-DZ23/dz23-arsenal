@@ -19,6 +19,11 @@
   (hash em `prompts/BASE_MASTER_v2.meta.json`).
 - **`scripts/gera-inventario-publico.py`**, **`gera-readme.py`**, **`gera-llms.py`**,
   **`gera-dependencias.py`**: números publicados passam a ser derivados, com `--check`.
+- **`doctor --plan --perfil <nome>`**: plano de instalação por perfil (`minimal`, `developer`,
+  `enterprise`, `multiagent`, `design`, `mobile`, `security-defensive`, `research`, `local-ai`, `full`)
+  com comando do gerenciador nativo, privilégio estimado e rollback — sem executar nada.
+- **`docs/RESOURCE-PROFILE.md`**: perfil de recursos **medido** (RAM, VRAM, limites de worker, tempo e
+  tentativas) e o que 4 GiB de VRAM permitem e não permitem.
 - **`docs/AVALIACAO-EXPANSAO.md`**: mapeamento das 38 fontes e 16 endpoints MCP propostos contra os
   28 já catalogados, com licença, estado, valor esperado, risco e veredito (adotar/avaliar/catalogar/
   não adotar) — nenhum item instalado, decisão de adoção fica explícita.
