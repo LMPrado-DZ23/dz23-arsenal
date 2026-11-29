@@ -78,8 +78,11 @@ jobs:
           fi
           echo "versão livre no PyPI (HTTP $CODIGO)"
 
-      - name: Constrói wheel e sdist
-        run: python -m build
+      - name: Constrói o wheel
+        # Só wheel, de propósito: skills/scripts/mcp/bundle entram por `force-include` a partir do
+        # repositório. O sdist não carrega esses diretórios, e o wheel construído a partir dele
+        # falhava com "Forced include not found" — publicar um sdist quebrado seria pior que não ter.
+        run: python -m build --wheel
 
       - name: Confere o conteúdo do wheel (dados empacotados)
         run: |
