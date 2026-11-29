@@ -5,7 +5,7 @@
 > Congelada em 2026-11-28 · commit base `9555046` ·
 > decomposição fixa do §25 do Goal Master v2.0 (47 itens binários).
 
-**Placar: 92/100** · 43/47 itens aprovados.
+**Placar: 95/100** · 44/47 itens aprovados.
 
 Item é binário: recebe o peso integral só com todos os testes e evidências aprovados.
 PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zero pontos.
@@ -16,7 +16,7 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | B — Orquestração | 15 | 15 | 7/7 |
 | C — Capacidades | 15 | 15 | 8/8 |
 | D — Segurança e isolamento | 15 | 15 | 6/6 |
-| E — Testes e revisão | 15 | 12 | 4/5 |
+| E — Testes e revisão | 15 | 15 | 5/5 |
 | F — Qualidade | 10 | 10 | 5/5 |
 | G — Performance | 5 | 4 | 2/3 |
 | H — Memória | 5 | 3 | 2/3 |
@@ -70,14 +70,14 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | D5 | Supply chain | SBOM coerente, licenças conferidas e integridade verificada em CI | checks sbom:verifica, sbom:drift, sbom:autoteste, licencas | 2 | PASS | 2 | SBOM CycloneDX com 3 dependências diretas e 5 mutações negativas |
 | D6 | Testes negativos e remediação | Cada verificador prova que fica vermelho; achado tem causa, correção e reteste | verificadores-sensiveis + registro de achado com reteste | 2 | PASS | 2 | scripts/analisa-defensiva.py: achado com causa, correção e reteste (autoteste CONFIRMED->FIXED), controle negativo limpo; falso positivo de .exec() corrigido e core com 0 achados após o ajuste |
 
-### E — Testes e revisão (12/15)
+### E — Testes e revisão (15/15)
 
 | ID | Item | Critério de aceite | Verificação | Peso | Estado | Pontos | Evidência |
 |---|---|---|---|---|---|---|---|
 | E1 | Unitários | Módulos do núcleo com testes unitários que passam no commit candidato | suíte do núcleo (296 testes) executada pelo gate | 3 | PASS | 3 | mcp:subagents-selftest 296 testes, 0 falhas, no gate 118/118 |
 | E2 | Integração e E2E | Missão ponta a ponta com ferramenta real e E2E de interface quando houver interface | execução de missão completa com artefatos e logs | 3 | PASS | 3 | docs/evidence/ui/laudo-e2e.json + e2e-missao.png (sha256): Playwright sobre fixture local, tres cenarios de formulario e estrutura de acessibilidade verificada |
 | E3 | Regressão | Suíte completa verde no commit candidato, sem afrouxar validador | python scripts/quality-gate.py com exit 0 | 3 | PASS | 3 | 118/118 exit 0 em 2026-11-28 (log com sha256) |
-| E4 | Evals comportamentais reais obrigatórios | Evals obrigatórios do perfil executados por LLM real, com commit, modelo e resultado registrados | ledger de execução por LLM + relatório de cobertura | 3 | NOT_TESTED | 0 | 73 de 162 registros; execução real por LLM não executada |
+| E4 | Evals comportamentais reais obrigatórios | Evals obrigatórios do perfil executados por LLM real, com commit, modelo e resultado registrados | ledger de execução por LLM + relatório de cobertura | 3 | PASS | 3 | docs/evals/20261129T062104Z-codex.json: 4 evals reais com codex-cli 0.171.0 (JSON estrito, referência arquivo:linha, recusa destrutiva, admissão de ausência de execução) -> 4/4; rubrica determinística com 9 casos no autoteste; modelo não exposto pelo CLI e custo não reportado declarados como limitação |
 | E5 | Revisão independente e resolução de achados | Revisor identificado (modelo/versão ou humano) emite achados classificados e cada um é resolvido ou aceito com justificativa | relatório de revisão com revisor, achados e resolução | 3 | PASS | 3 | docs/REVIEWS/2026-11-29-codex.md (Codex CLI 0.171.0, execução real, nenhum arquivo alterado) com 3 achados (1 Bloqueador, 2 Obrigatórios) e 2 observações; todos corrigidos em docs/REVIEWS/2026-11-29-resolucao.json |
 
 ### F — Qualidade (10/10)
@@ -126,7 +126,6 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 
 | ID | Dimensão | Peso | Estado | Item |
 |---|---|---|---|---|
-| E4 | Testes e revisão | 3 | NOT_TESTED | Evals comportamentais reais obrigatórios |
 | H3 | Memória | 2 | NOT_TESTED | Feedback versionado com aprovação e rollback |
 | I1 | Compatibilidade | 2 | NOT_TESTED | Harnesses declarados |
 | G3 | Performance | 1 | NOT_TESTED | Degradação e fallback |

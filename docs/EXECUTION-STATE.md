@@ -3,9 +3,9 @@
 > Gerado por `scripts/gera-estado.py` a partir de `docs/execution-state.json`.
 > **Não editar à mão** — edite o JSON e rode o script.
 
-**Fase atual:** F9 · **Progresso:** 61/62 tarefas concluídas · atualizado em 2026-11-29T08:40:00-03:00
+**Fase atual:** F9 · **Progresso:** 62/64 tarefas concluídas · atualizado em 2026-11-29T08:55:00-03:00
 
-**Próxima ação:** Restam E4 (LLM real), I1 (4 harnesses) e G3 (degradação).
+**Próxima ação:** Restam I1 (harnesses indisponíveis) e G3 (sem caminho GPU obrigatório).
 
 Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt`
 
@@ -53,7 +53,7 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 | F6 | Design, 3D e multimídia | CONCLUIDA | 3/3 | docs/PHASE-6-REPORT.md |
 | F7 | Compliance, learning e robótica | CONCLUIDA | 4/4 | docs/PHASE-7-REPORT.md |
 | F8 | Distribuição e compatibilidade | CONCLUIDA | 3/3 | docs/PHASE-8-REPORT.md |
-| F9 | Certificação | CONCLUIDA | 12/12 | docs/CERTIFICATION-REPORT.md |
+| F9 | Certificação | CONCLUIDA | 13/14 | docs/CERTIFICATION-REPORT.md |
 
 ### F0 — Inventário e baseline
 
@@ -166,6 +166,8 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 | T9.10 | Missão de infraestrutura com imagem e rollback (C8) | CONCLUIDA | execução real com evidência e rollback verificado | docs/evidence/docker/missao-infra.json: build ok, 337 testes no container, imagem removida no rollback |
 | T9.11 | Isolamento de processo e execução hostil contida (D2) | CONCLUIDA | execução real com evidência e rollback verificado | docs/evidence/docker/isolamento.json: uid 1000, host ENOENT, shadow EACCES, rede EAI_AGAIN, raiz EROFS, estado não compartilhado |
 | T9.12 | Instalação limpa em Linux (I2) | CONCLUIDA | instalação e rollback em Linux com estado verificado | container Alpine 3.20: 20 skills instaladas, rollback 20/20, 0 restantes |
+| T9.13 | Evals com modelo real (E4) | CONCLUIDA | execução real com modelo/versão/prompt/custo e pontuação determinística | docs/evals/20261129T062104Z-codex.json: 4/4 com codex-cli 0.171.0; Claude bloqueado por limite semanal; qwen sem auth |
+| T9.14 | Matriz de quatro harnesses (I1) | BLOQUEADA | missão executada nos quatro harnesses com matriz de capacidades | Codex: OK (revisão e evals). DSH: OK (esta sessão). Claude: 'You've hit your weekly limit'. Qwen: 'No auth type is selected'. |
 
 ## Bloqueios abertos
 

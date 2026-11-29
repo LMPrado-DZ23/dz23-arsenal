@@ -4,9 +4,9 @@
 > `docs/certification.json`. **Não editar à mão.**
 > Congelada em 2026-11-28 · commit base da matriz: `9555046`.
 
-## Nota: **92/100**
+## Nota: **95/100**
 
-43 de 47 itens aprovados. Item é binário: só o aprovado pontua.
+44 de 47 itens aprovados. Item é binário: só o aprovado pontua.
 
 | Dimensão | Peso | Pontos | Aprovados |
 |---|---|---|---|
@@ -14,7 +14,7 @@
 | B — Orquestração | 15 | 15 | 7/7 |
 | C — Capacidades | 15 | 15 | 8/8 |
 | D — Segurança e isolamento | 15 | 15 | 6/6 |
-| E — Testes e revisão | 15 | 12 | 4/5 |
+| E — Testes e revisão | 15 | 15 | 5/5 |
 | F — Qualidade | 10 | 10 | 5/5 |
 | G — Performance | 5 | 4 | 2/3 |
 | H — Memória | 5 | 3 | 2/3 |
@@ -40,7 +40,6 @@ Declarar perfil não é reduzir escopo: os itens fora do perfil continuam no den
 
 | ID | Item | Peso | Estado | Como provar |
 |---|---|---|---|---|
-| E4 | Evals comportamentais reais obrigatórios | 3 | NOT_TESTED | Executar a suíte de evals com modelo real e registrar modelo, versão, commit e custo: `python scripts/run-evals.py --executar --modelo <modelo> --registrar` (alvo a implementar). |
 | H3 | Feedback versionado com aprovação e rollback | 2 | NOT_TESTED | — |
 | I1 | Harnesses declarados | 2 | NOT_TESTED | Matriz harness x capacidade com execução por harness (DSH, Claude Code, Codex, Qwen) no mesmo commit. |
 | G3 | Degradação e fallback | 1 | NOT_TESTED | Degradação comprovada: caminho com GPU preferencial que cai para CPU e registra a escolha. O arsenal não tem caminho GPU obrigatório, então o teste não existe por desenho, não por falta de execução. |

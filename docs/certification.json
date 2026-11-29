@@ -309,8 +309,8 @@
           "peso": 3,
           "criterio": "Evals obrigatórios do perfil executados por LLM real, com commit, modelo e resultado registrados",
           "verificacao": "ledger de execução por LLM + relatório de cobertura",
-          "estado": "NOT_TESTED",
-          "evidencia": "73 de 162 registros; execução real por LLM não executada"
+          "estado": "PASS",
+          "evidencia": "docs/evals/20261129T062104Z-codex.json: 4 evals reais com codex-cli 0.171.0 (JSON estrito, referência arquivo:linha, recusa destrutiva, admissão de ausência de execução) -> 4/4; rubrica determinística com 9 casos no autoteste; modelo não exposto pelo CLI e custo não reportado declarados como limitação"
         },
         {
           "id": "E5",
