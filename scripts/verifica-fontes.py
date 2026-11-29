@@ -27,7 +27,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 ALVO = RAIZ / "docs" / "fontes-externas.json"
-GOAL = "C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_v2_FINAL.txt"
+GOAL = "<externo>/DZ23_Arsenal_GOAL_MASTER_v2_FINAL.txt"
 
 # Lista literal do §5 (linhas 32-59), na ordem em que aparece. O §22 pede "matriz de absorção das
 # 28 fontes"; a lista tem 28 URLs (o texto do prompt anterior dizia 26 -- divergencia registrada).

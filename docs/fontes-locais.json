@@ -20,7 +20,7 @@
         "fonte": null,
         "valor": null
       },
-      "extraido_em": "C:\\Users\\lmpra\\AppData\\Local\\Temp\\dz23-fontes\\vxcontrol__pentagi\\pentagi-main"
+      "extraido_em": "<externo>/pentagi-main"
     },
     {
       "repositorio": "BaaRai/ARTEX",
@@ -37,7 +37,7 @@
         "fonte": null,
         "valor": null
       },
-      "extraido_em": "C:\\Users\\lmpra\\AppData\\Local\\Temp\\dz23-fontes\\BaaRai__ARTEX\\ARTEX-main"
+      "extraido_em": "<externo>/ARTEX-main"
     },
     {
       "repositorio": "gadievron/raptor",
@@ -54,7 +54,7 @@
         "fonte": "pyproject.toml",
         "valor": "3.1.0"
       },
-      "extraido_em": "C:\\Users\\lmpra\\AppData\\Local\\Temp\\dz23-fontes\\gadievron__raptor\\raptor-main"
+      "extraido_em": "<externo>/raptor-main"
     },
     {
       "repositorio": "morluto/rea",
@@ -71,7 +71,7 @@
         "fonte": "package.json",
         "valor": "6.10.1"
       },
-      "extraido_em": "C:\\Users\\lmpra\\AppData\\Local\\Temp\\dz23-fontes\\morluto__rea\\rea-main"
+      "extraido_em": "<externo>/rea-main"
     },
     {
       "repositorio": "wonderwhy-er/DesktopCommanderMCP",
@@ -88,7 +88,7 @@
         "fonte": "package.json",
         "valor": "0.3.5-alpha.0"
       },
-      "extraido_em": "C:\\Users\\lmpra\\AppData\\Local\\Temp\\dz23-fontes\\wonderwhy-er__DesktopCommanderMCP\\DesktopCommanderMCP-main"
+      "extraido_em": "<externo>/DesktopCommanderMCP-main"
     },
     {
       "repositorio": "mobile-next/mobile-mcp",
@@ -105,7 +105,7 @@
         "fonte": "package.json",
         "valor": "0.0.1"
       },
-      "extraido_em": "C:\\Users\\lmpra\\AppData\\Local\\Temp\\dz23-fontes\\mobile-next__mobile-mcp\\mobile-mcp-main"
+      "extraido_em": "<externo>/mobile-mcp-main"
     },
     {
       "repositorio": "google/artemis",
@@ -122,7 +122,7 @@
         "fonte": "pyproject.toml",
         "valor": "1.0"
       },
-      "extraido_em": "C:\\Users\\lmpra\\AppData\\Local\\Temp\\dz23-fontes\\google__artemis\\artemis-main"
+      "extraido_em": "<externo>/artemis-main"
     },
     {
       "repositorio": "bytedance/UI-TARS-desktop",
@@ -139,7 +139,7 @@
         "fonte": "package.json",
         "valor": "0.0.1"
       },
-      "extraido_em": "C:\\Users\\lmpra\\AppData\\Local\\Temp\\dz23-fontes\\bytedance__UI-TARS-desktop\\UI-TARS-desktop-main"
+      "extraido_em": "<externo>/UI-TARS-desktop-main"
     },
     {
       "repositorio": "ayoubmep/omnibridge-mcp",
@@ -156,7 +156,7 @@
         "fonte": "pyproject.toml",
         "valor": "0.1.0"
       },
-      "extraido_em": "C:\\Users\\lmpra\\AppData\\Local\\Temp\\dz23-fontes\\ayoubmep__omnibridge-mcp\\omnibridge-mcp-main"
+      "extraido_em": "<externo>/omnibridge-mcp-main"
     },
     {
       "repositorio": "apify/apify-mcp-server",
@@ -173,7 +173,7 @@
         "fonte": "package.json",
         "valor": "0.23.0"
       },
-      "extraido_em": "C:\\Users\\lmpra\\AppData\\Local\\Temp\\dz23-fontes\\apify__apify-mcp-server\\apify-mcp-server-master"
+      "extraido_em": "<externo>/apify-mcp-server-master"
     },
     {
       "repositorio": "Pomerado/pomerado",
@@ -190,7 +190,7 @@
         "fonte": "package.json",
         "valor": "0.4.0"
       },
-      "extraido_em": "C:\\Users\\lmpra\\AppData\\Local\\Temp\\dz23-fontes\\Pomerado__pomerado\\pomerado-main"
+      "extraido_em": "<externo>/pomerado-main"
     },
     {
       "repositorio": "JCodesMore/ai-website-cloner-template",
@@ -207,7 +207,7 @@
         "fonte": "package.json",
         "valor": "0.6.2"
       },
-      "extraido_em": "C:\\Users\\lmpra\\AppData\\Local\\Temp\\dz23-fontes\\JCodesMore__ai-website-cloner-template\\ai-website-cloner-template-master"
+      "extraido_em": "<externo>/ai-website-cloner-template-master"
     },
     {
       "repositorio": "obra/superpowers",
@@ -224,7 +224,7 @@
         "fonte": "package.json",
         "valor": "7.0.2"
       },
-      "extraido_em": "C:\\Users\\lmpra\\AppData\\Local\\Temp\\dz23-fontes\\obra__superpowers\\superpowers-main"
+      "extraido_em": "<externo>/superpowers-main"
     },
     {
       "repositorio": "affaan-m/ECC",
@@ -241,7 +241,7 @@
         "fonte": "package.json",
         "valor": "2.2.3"
       },
-      "extraido_em": "C:\\Users\\lmpra\\AppData\\Local\\Temp\\dz23-fontes\\affaan-m__ECC\\ECC-main"
+      "extraido_em": "<externo>/ECC-main"
     },
     {
       "repositorio": "anthropics/claude-plugins-official",
@@ -258,7 +258,7 @@
         "fonte": null,
         "valor": null
       },
-      "extraido_em": "C:\\Users\\lmpra\\AppData\\Local\\Temp\\dz23-fontes\\anthropics__claude-plugins-official\\claude-plugins-official-main"
+      "extraido_em": "<externo>/claude-plugins-official-main"
     },
     {
       "repositorio": "vercel-labs/skills",
@@ -275,7 +275,7 @@
         "fonte": "package.json",
         "valor": "1.9.1"
       },
-      "extraido_em": "C:\\Users\\lmpra\\AppData\\Local\\Temp\\dz23-fontes\\vercel-labs__skills\\skills-main"
+      "extraido_em": "<externo>/skills-main"
     },
     {
       "repositorio": "openai/codex-plugin-cc",
@@ -292,7 +292,7 @@
         "fonte": "package.json",
         "valor": "1.0.6"
       },
-      "extraido_em": "C:\\Users\\lmpra\\AppData\\Local\\Temp\\dz23-fontes\\openai__codex-plugin-cc\\codex-plugin-cc-main"
+      "extraido_em": "<externo>/codex-plugin-cc-main"
     },
     {
       "repositorio": "caldoai/skills",
@@ -309,7 +309,7 @@
         "fonte": null,
         "valor": null
       },
-      "extraido_em": "C:\\Users\\lmpra\\AppData\\Local\\Temp\\dz23-fontes\\caldoai__skills\\skills-main"
+      "extraido_em": "<externo>/skills-main"
     },
     {
       "repositorio": "nexu-io/open-design",
@@ -326,7 +326,7 @@
         "fonte": "package.json",
         "valor": "0.27.3"
       },
-      "extraido_em": "C:\\Users\\lmpra\\AppData\\Local\\Temp\\dz23-fontes\\nexu-io__open-design\\open-design-main"
+      "extraido_em": "<externo>/open-design-main"
     },
     {
       "repositorio": "shinyobjectz/raea",
@@ -343,7 +343,7 @@
         "fonte": null,
         "valor": null
       },
-      "extraido_em": "C:\\Users\\lmpra\\AppData\\Local\\Temp\\dz23-fontes\\shinyobjectz__raea\\raea-main"
+      "extraido_em": "<externo>/raea-main"
     },
     {
       "repositorio": "nextlevelbuilder/ui-ux-pro-max-skill",
@@ -360,7 +360,7 @@
         "fonte": null,
         "valor": null
       },
-      "extraido_em": "C:\\Users\\lmpra\\AppData\\Local\\Temp\\dz23-fontes\\nextlevelbuilder__ui-ux-pro-max-skill\\ui-ux-pro-max-skill-main"
+      "extraido_em": "<externo>/ui-ux-pro-max-skill-main"
     },
     {
       "repositorio": "Nutlope/hallmark",
@@ -377,7 +377,7 @@
         "fonte": "package.json",
         "valor": "2.0.0"
       },
-      "extraido_em": "C:\\Users\\lmpra\\AppData\\Local\\Temp\\dz23-fontes\\Nutlope__hallmark\\hallmark-main"
+      "extraido_em": "<externo>/hallmark-main"
     },
     {
       "repositorio": "arjun988/blender-skills",
@@ -394,7 +394,7 @@
         "fonte": null,
         "valor": null
       },
-      "extraido_em": "C:\\Users\\lmpra\\AppData\\Local\\Temp\\dz23-fontes\\arjun988__blender-skills\\blender-skills-main"
+      "extraido_em": "<externo>/blender-skills-main"
     },
     {
       "repositorio": "alibaba/open-code-review",
@@ -411,7 +411,7 @@
         "fonte": "package.json",
         "valor": "0.0.0"
       },
-      "extraido_em": "C:\\Users\\lmpra\\AppData\\Local\\Temp\\dz23-fontes\\alibaba__open-code-review\\open-code-review-main"
+      "extraido_em": "<externo>/open-code-review-main"
     },
     {
       "repositorio": "Human-Agent-Society/reef",
@@ -428,7 +428,7 @@
         "fonte": "pyproject.toml",
         "valor": "0.0.0.dev0"
       },
-      "extraido_em": "C:\\Users\\lmpra\\AppData\\Local\\Temp\\dz23-fontes\\Human-Agent-Society__reef\\reef-main"
+      "extraido_em": "<externo>/reef-main"
     },
     {
       "repositorio": "mjmirza/app-store-compliance",
@@ -445,7 +445,7 @@
         "fonte": "VERSION",
         "valor": "2.5.4"
       },
-      "extraido_em": "C:\\Users\\lmpra\\AppData\\Local\\Temp\\dz23-fontes\\mjmirza__app-store-compliance\\app-store-compliance-main"
+      "extraido_em": "<externo>/app-store-compliance-main"
     },
     {
       "repositorio": "ob-f/OpenBot",
@@ -462,7 +462,7 @@
         "fonte": null,
         "valor": null
       },
-      "extraido_em": "C:\\Users\\lmpra\\AppData\\Local\\Temp\\dz23-fontes\\ob-f__OpenBot\\OpenBot-master"
+      "extraido_em": "<externo>/OpenBot-master"
     },
     {
       "repositorio": "deepseek-ai/awesome-deepseek-integration",
@@ -479,7 +479,7 @@
         "fonte": null,
         "valor": null
       },
-      "extraido_em": "C:\\Users\\lmpra\\AppData\\Local\\Temp\\dz23-fontes\\deepseek-ai__awesome-deepseek-integration\\awesome-deepseek-integration-main"
+      "extraido_em": "<externo>/awesome-deepseek-integration-main"
     }
   ],
   "extras": [
@@ -498,7 +498,7 @@
         "fonte": "pyproject.toml",
         "valor": "13.1.0"
       },
-      "extraido_em": "C:\\Users\\lmpra\\AppData\\Local\\Temp\\dz23-fontes\\mcp-memory-service\\mcp-memory-service-main",
+      "extraido_em": "<externo>/mcp-memory-service-main",
       "fora_do_goal": true
     },
     {
@@ -516,7 +516,7 @@
         "fonte": "package.json",
         "valor": "4.0.44"
       },
-      "extraido_em": "C:\\Users\\lmpra\\AppData\\Local\\Temp\\dz23-fontes\\cc-switch\\cc-switch-main",
+      "extraido_em": "<externo>/cc-switch-main",
       "fora_do_goal": true
     }
   ]

@@ -81,7 +81,7 @@
       "executado_em_utc: 2026-11-29T09:08:34+00:00",
       "commit: 8d46a37cc6a91baf5dd0bc86b7c808939819952b",
       "arvore_suja: nao",
-      "comando: C:\\Users\\lmpra\\Downloads\\dz23 arsenal\\dz23-arsenal-main\\.venv\\Scripts\\python.exe scripts/quality-gate.py",
+      "comando: <externo>/dz23 arsenal\\dz23-arsenal-main\\.venv\\Scripts\\python.exe scripts/quality-gate.py",
       "ambiente: Windows 11 · Python 3.12.10 · Node v26.13.1",
       "contagem: 125/125",
       "exit_code: 0",

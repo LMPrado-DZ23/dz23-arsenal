@@ -10,6 +10,7 @@ remove o que o próprio install registrou no manifesto -- nunca apaga skill que 
 
 Subcomandos:
     python scripts/dz23-install.py detect                      # dependências AVAILABLE/UNAVAILABLE
+    python scripts/dz23-install.py doctor [--json] [--deep]    # diagnóstico somente leitura (doctor)
     python scripts/dz23-install.py install [--dry-run] [--force] [--dest DIR]
     python scripts/dz23-install.py rollback [--dry-run] [--dest DIR]
     python scripts/dz23-install.py --selftest                  # exercita install+rollback em tmp
@@ -220,6 +221,9 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--selftest", action="store_true", help="exercita install+rollback em tmp")
     sub = ap.add_subparsers(dest="cmd")
     sub.add_parser("detect")
+    pd = sub.add_parser("doctor")
+    pd.add_argument("--json", action="store_true")
+    pd.add_argument("--deep", action="store_true")
     pi = sub.add_parser("install")
     pi.add_argument("--dry-run", action="store_true")
     pi.add_argument("--force", action="store_true")
@@ -233,6 +237,15 @@ def main(argv: list[str]) -> int:
         return _selftest()
     if args.cmd == "detect":
         return detect()
+    if args.cmd == "doctor":
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("dz23_doctor", RAIZ / "scripts" / "dz23-doctor.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        argv_doctor = ["--json"] if args.json else []
+        if args.deep:
+            argv_doctor.append("--deep")
+        return mod.main(argv_doctor)
     if args.cmd == "install":
         return install(Path(args.dest) if args.dest else _dest_padrao(),
                        bool(args.dry_run), bool(args.force))

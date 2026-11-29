@@ -344,6 +344,9 @@ def main(argv: list[str]) -> int:
     resultados.append(rodar("evidencias:autoteste", [py, "scripts/verifica-evidencias.py", "--autoteste"]))
     resultados.append(rodar("consistencia:dados", [py, "scripts/valida-consistencia.py"]))
     resultados.append(rodar("consistencia:autoteste", [py, "scripts/valida-consistencia.py", "--autoteste"]))
+    resultados.append(rodar("doctor:autoteste", [py, "scripts/dz23-doctor.py", "--autoteste"]))
+    resultados.append(rodar("publicacao:varredura", [py, "scripts/checa-publicacao.py"]))
+    resultados.append(rodar("publicacao:autoteste", [py, "scripts/checa-publicacao.py", "--autoteste"]))
     # Referências citadas nos SKILL.md têm de existir. Roda sobre as 10 skills; --min 1.0
     # transforma o script em veredito: sem ele ele é relatório e sai 0 mesmo achando caminho
     # quebrado, o que faria este check parecer mais forte do que é (observado ao injetar uma

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "goal_master": "C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_v2_FINAL.txt",
+  "goal_master": "<externo>/DZ23_Arsenal_GOAL_MASTER_v2_FINAL.txt",
   "politica": "estado medido contra o que já existe no repositório; para licença vale o texto do LICENSE do pacote (§27), não o metadado da API; incorporar código exige licença OSI identificada e proveniência versionada",
   "decisoes": [
     {

@@ -1,9 +1,9 @@
 # Índice do arsenal
 
-> Gerado por `scripts/build-manifest.py` em 2026-11-28. **Não editar à mão** — rode o script.
+> Gerado por `scripts/build-manifest.py` em 2026-11-29. **Não editar à mão** — rode o script.
 > A data acima é informativa e não entra na comparação do `--check`.
 
-**20 skills · 18 externas · 9 prompt(s) · 2 MCP · 1 bundle(s)**
+**20 skills · 18 externas · 10 prompt(s) · 2 MCP · 1 bundle(s)**
 
 ## Skills
 
@@ -63,6 +63,7 @@
 
 ## Prompts de origem
 
+- [`BASE_MASTER_v2.md`](prompts/BASE_MASTER_v2.md)
 - [`agentes-skills-mcp.md`](prompts/agentes-skills-mcp.md)
 - [`arquitetura-escalabilidade.md`](prompts/arquitetura-escalabilidade.md)
 - [`banco-de-dados.md`](prompts/banco-de-dados.md)

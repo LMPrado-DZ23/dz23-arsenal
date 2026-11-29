@@ -104,7 +104,7 @@ processo exige.
 ### AUD-005 — Mandato divergente · **severidade: alta** · **RESOLVIDO**
 
 **Problema:** `docs/execution-state.json` apontava para
-`C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt` — arquivo **inexistente no
+`<externo>/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt` — arquivo **inexistente no
 disco**.
 
 **Causa raiz:** referência herdada de uma versão anterior do mandato, nunca reconciliada.

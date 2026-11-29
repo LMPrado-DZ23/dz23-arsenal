@@ -7,7 +7,7 @@
 
 **Próxima ação:** 100/100 no perfil homologado. Ampliar homologação comportamental para as skills restantes e exercitar chamadas de efeito quando houver credencial/endpoint autorizado.
 
-Goal Master: `C:\Users\lmpra\Downloads\DZ23_Arsenal_GOAL_MASTER_v2_FINAL.txt`
+Goal Master: `<externo>/DZ23_Arsenal_GOAL_MASTER_v2_FINAL.txt`
 
 ## Sessão e ambiente
 

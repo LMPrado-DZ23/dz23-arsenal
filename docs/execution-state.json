@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "projeto": "dz23-arsenal",
-  "goal_master": "C:\\Users\\lmpra\\Downloads\\DZ23_Arsenal_GOAL_MASTER_v2_FINAL.txt",
+  "goal_master": "<externo>/DZ23_Arsenal_GOAL_MASTER_v2_FINAL.txt",
   "atualizado_em": "2026-11-29T12:10:00-03:00",
   "sessao": {
     "harness": "DeepSeek Harness",
@@ -1183,7 +1183,7 @@
   "proxima_acao": "100/100 no perfil homologado. Ampliar homologação comportamental para as skills restantes e exercitar chamadas de efeito quando houver credencial/endpoint autorizado.",
   "goal_master_sha256": "d65142e83044f62aa0c2cca1eb257bdac023f27eecd972bb1f2026fb6aacbac6",
   "adendo": {
-    "arquivo": "C:\\Users\\lmpra\\Downloads\\DZ23_Arsenal_ADENDO_01_Auditoria.txt",
+    "arquivo": "<externo>/DZ23_Arsenal_ADENDO_01_Auditoria.txt",
     "sha256": "50ef23248275db12c4e8b7c80eadbeb9eb3402621494044a462938e5bc2c2113"
   },
   "decisao": {

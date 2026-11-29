@@ -2,7 +2,7 @@
   "schema": 2,
   "matriz_versao": "MATRIX-v2.0",
   "projeto": "dz23-arsenal",
-  "goal_master": "C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_v2_FINAL.txt",
+  "goal_master": "<externo>/DZ23_Arsenal_GOAL_MASTER_v2_FINAL.txt",
   "congelada_em": "2026-11-28",
   "base_commit": "9555046",
   "regras": {

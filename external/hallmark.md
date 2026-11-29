@@ -45,8 +45,8 @@ O instalador oficial detecta os harnesses presentes e copia o payload (`SKILL.md
 `references`, `scripts`, `agents`), validando antes:
 
 ```powershell
-git clone --depth 1 https://github.com/Nutlope/hallmark.git C:\Users\lmpra\projetos\hallmark
-cd C:\Users\lmpra\projetos\hallmark\skills\hallmark\scripts
+git clone --depth 1 https://github.com/Nutlope/hallmark.git <externo>/hallmark
+cd <externo>/scripts
 node install.mjs --claude --codex      # escreve em ~/.claude/skills e ~/.agents/skills
 node install-hook.mjs --global         # hook de lint no Claude Code
 ```
@@ -58,8 +58,8 @@ Saída real: `indexed 50 themes` → `Claude Code: installed -> ~/.claude/skills
 Qwen Code não é alvo do instalador; a cópia compartilhada foi ligada por junction:
 
 ```powershell
-New-Item -ItemType Junction -Path C:\Users\lmpra\.qwen\skills\hallmark `
-  -Target C:\Users\lmpra\.agents\skills\hallmark
+New-Item -ItemType Junction -Path <externo>/hallmark `
+  -Target <externo>/hallmark
 ```
 
 ### Onde cada harness lê
@@ -115,6 +115,6 @@ incomoda. `INSTALADO` e `FUNCIONAL` nos quatro harnesses; qualidade visual do qu
   CSS-art/placeholder — é o estado desta máquina. Não definir a chave sem decisão explícita do dono.
 - **Não é a única fonte de verdade de design**: em conflito com `dz23-ultimate-pro-max` ou
   `web-design-guidelines`, o dono do projeto decide; a skill só impõe o piso quando está ativa.
-- **Atualização**: `git -C C:\Users\lmpra\projetos\hallmark pull` e repetir `install.mjs` — o
+- **Atualização**: `git -C <externo>/hallmark pull` e repetir `install.mjs` — o
   instalador reescreve as cópias, então não editar arquivo dentro de `~/.claude/skills/hallmark` nem
   de `~/.agents/skills/hallmark`.
