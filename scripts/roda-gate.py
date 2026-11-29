@@ -78,7 +78,8 @@ def main(argv: list[str] | None = None) -> int:
         "executado_em_utc": inicio.isoformat(timespec="seconds"),
         "commit": commit,
         "arvore_suja": arvore_suja,
-        "comando": " ".join(comando),
+        # Comando portátil: o caminho do interpretador é da máquina, não da evidência pública.
+        "comando": "python scripts/quality-gate.py",
         "ambiente": f"{platform.system()} {platform.release()} · Python {platform.python_version()}",
         "passaram": passaram,
         "checks": total,

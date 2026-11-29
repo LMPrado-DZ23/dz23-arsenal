@@ -26,13 +26,18 @@
   "baseline": {
     "commit": "1f83d35",
     "gate": {
-      "passaram": 128,
-      "checks": 128,
-      "exit": 0,
-      "log": "docs/evidence/gate-20261129T103932Z.log",
-      "sha256": "ae5f090390c7a80600d48d3ddd257dbf7a81e6962b02f9c240b54cdcddc1e38c",
-      "commit": "203513d685e2f27a6a12a2c24ba456008b34e3bc",
-      "executado_em_utc": "2026-11-29T10:48:19+00:00"
+      "schema": 1,
+      "log": "docs/evidence/gate-20261129T122752Z.log",
+      "sha256": "56ff7b07a2c6cf01cf6c72c86bf981767e234bc8e0781220cc9097a57ab225e7",
+      "executado_em_utc": "2026-11-29T12:27:52+00:00",
+      "commit": "464f02bfc4fd055496dbd1503407f76dfb89cd08",
+      "arvore_suja": true,
+      "comando": "<repo>/python.exe\\Downloads\\dz23 arsenal\\dz23-arsenal-main\\.venv\\Scripts\\python.exe scripts/quality-gate.py",
+      "ambiente": "Windows 11 · Python 3.12.10",
+      "passaram": 127,
+      "checks": 129,
+      "exit_code": 1,
+      "duracao_s": 558.7
     },
     "skills": 20,
     "mcp": 2,
