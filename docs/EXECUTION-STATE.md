@@ -30,8 +30,8 @@ Goal Master: `<externo>/DZ23_Arsenal_GOAL_MASTER_v2_FINAL.txt`
 | Item | Valor |
 |---|---|
 | Commit | 1f83d35 |
-| Gate | 133/133, exit ? |
-| Log do gate | docs/evidence/gate-20261129T132858Z.log |
+| Gate | 132/134, exit ? |
+| Log do gate | docs/evidence/gate-20261129T141125Z.log |
 | Skills | 20 |
 | MCP | 2 |
 | Bundles | 1 |
