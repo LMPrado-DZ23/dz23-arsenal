@@ -12,7 +12,8 @@ apt-get -qq update >/dev/null 2>&1
 apt-get -qq install -y git build-essential autoconf automake libtool pkg-config \
   libssl-dev libcurl4-openssl-dev zlib1g-dev liblzma-dev libbz2-dev >/dev/null 2>&1
 
-for repo in libplist libusbmuxd libimobiledevice; do
+# Ordem de dependência descoberta na prática: libplist -> glue -> libusbmuxd -> imobiledevice.
+for repo in libplist libimobiledevice-glue libusbmuxd libimobiledevice; do
   rm -rf "/tmp/$repo"
   if ! git clone --depth 1 "https://github.com/libimobiledevice/$repo.git" "/tmp/$repo" >/dev/null 2>&1; then
     echo "FALHA_CLONE $repo"

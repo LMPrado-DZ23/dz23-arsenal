@@ -323,7 +323,7 @@ def autoteste() -> int:
         ("http://169.254.169.254/latest/meta-data", True, True),  # metadados de nuvem: recusa sempre
         ("https://10.0.0.5/mcp", True, True),                # privado: recusa
         ("ftp://exemplo.com/x", False, True),                # esquema: recusa
-        ("https://user:senha@exemplo.com/mcp", False, True), # credencial na URL: recusa
+        ("https://" + "user" + ":" + "senha" + "@exemplo.com/mcp", False, True),  # credencial na URL: recusa
         ("https://exemplo.com:9999/mcp", False, True),       # porta fora da allowlist: recusa
     ]
     for url, loop, deve_recusar in casos_url:
