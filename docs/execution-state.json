@@ -2,7 +2,7 @@
   "schema": 1,
   "projeto": "dz23-arsenal",
   "goal_master": "C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt",
-  "atualizado_em": "2026-11-29T05:40:00-03:00",
+  "atualizado_em": "2026-11-29T06:00:00-03:00",
   "sessao": {
     "harness": "DeepSeek Harness",
     "agente": "lead",
@@ -10,7 +10,7 @@
     "limite_rodadas": 256,
     "branch": "local-arsenal"
   },
-  "fase_atual": "F8",
+  "fase_atual": "F9",
   "ambiente": {
     "os": "Microsoft Windows NT 10.0.26300.0",
     "powershell": "7.7.0",
@@ -91,13 +91,13 @@
     {
       "id": "F8",
       "nome": "Distribuição e compatibilidade",
-      "estado": "EM_ANDAMENTO",
+      "estado": "CONCLUIDA",
       "relatorio": "docs/PHASE-8-REPORT.md"
     },
     {
       "id": "F9",
       "nome": "Certificação",
-      "estado": "PENDENTE",
+      "estado": "EM_ANDAMENTO",
       "relatorio": "docs/CERTIFICATION-REPORT.md"
     }
   ],
@@ -802,6 +802,51 @@
       "resultado": "homologado",
       "bloqueio": null,
       "proxima_acao": null
+    },
+    {
+      "id": "T8.1",
+      "fase": "F8",
+      "titulo": "Ciclo instalar -> atualizar -> rollback em ambiente temporario (J2)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T7.4"
+      ],
+      "aceite": "execucao com estado final verificado",
+      "evidencia": "docs/evidence/instalacao/ciclo-rollback.json: 20 instaladas, alteracao restaurada por --force, rollback 20/20, 0 resto",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/dz23-install.py ...",
+      "resultado": "J2 fechado",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T8.2",
+      "fase": "F8",
+      "titulo": "Compatibilidade Linux: sem ambiente util (I2)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T7.4"
+      ],
+      "aceite": "execucao com estado final verificado",
+      "evidencia": "WSL presente tem apenas docker-desktop; host Windows. Item permanece NOT_TESTED, sem reducao silenciosa",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/dz23-install.py ...",
+      "resultado": "I2 declarado NOT_TESTED",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T8.3",
+      "fase": "F8",
+      "titulo": "Relatorio de fase F8",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T7.4"
+      ],
+      "aceite": "execucao com estado final verificado",
+      "evidencia": "docs/PHASE-8-REPORT.md",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/dz23-install.py ...",
+      "resultado": "GO com I2 aberto",
+      "bloqueio": null,
+      "proxima_acao": null
     }
   ],
   "bloqueios": [
@@ -841,5 +886,5 @@
       "impacto": "ponte PentAGI não executável; não afeta dz23-subagents (zero dependências)"
     }
   ],
-  "proxima_acao": "F8: instalação limpa, atualização e rollback em ambiente temporário; SBOM, licenças e manifests (J2/I2)."
+  "proxima_acao": "F9: certificacao final, evals obrigatorios, revisao independente e CERTIFICATION-REPORT com nota recalculavel."
 }

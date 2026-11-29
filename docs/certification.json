@@ -497,8 +497,8 @@
           "peso": 2,
           "criterio": "Atualização e remoção/rollback executados com estado final verificado",
           "verificacao": "ciclo instalar → atualizar → remover em diretório temporário",
-          "estado": "NOT_TESTED",
-          "evidencia": "rollback não exercitado"
+          "estado": "PASS",
+          "evidencia": "docs/evidence/instalacao/ciclo-rollback.json: install 20/20, alteracao restaurada por install --force, rollback 20/20 com 0 diretorios e 0 manifesto restantes; Linux declarado NOT_TESTED"
         },
         {
           "id": "J3",

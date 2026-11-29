@@ -5,7 +5,7 @@
 > Congelada em 2026-11-28 · commit base `9555046` ·
 > decomposição fixa do §25 do Goal Master v2.0 (47 itens binários).
 
-**Placar: 68/100** · 31/47 itens aprovados.
+**Placar: 70/100** · 32/47 itens aprovados.
 
 Item é binário: recebe o peso integral só com todos os testes e evidências aprovados.
 PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zero pontos.
@@ -21,7 +21,7 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | G — Performance | 5 | 0 | 0/3 |
 | H — Memória | 5 | 0 | 0/3 |
 | I — Compatibilidade | 5 | 0 | 0/3 |
-| J — Documentação e instalação | 5 | 3 | 2/3 |
+| J — Documentação e instalação | 5 | 5 | 3/3 |
 
 ## Requisitos por dimensão
 
@@ -114,12 +114,12 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | I2 | Plataformas e perfis | Instalação limpa em Windows e Linux, com perfil declarado por plataforma | instalação limpa em diretório temporário nos dois SOs | 2 | NOT_TESTED | 0 | CI cobre 2 SOs; instalação limpa local não executada nesta rodada |
 | I3 | Contratos de provedores e fallback | Provedor declarado homologado só após teste de chamada; ausência de credencial produz erro claro | teste de provedor sem credencial e de provedor com resposta inválida | 1 | NOT_TESTED | 0 | testes de erro de provedor existem na MCP; homologação por provedor não feita |
 
-### J — Documentação e instalação (3/5)
+### J — Documentação e instalação (5/5)
 
 | ID | Item | Critério de aceite | Verificação | Peso | Estado | Pontos | Evidência |
 |---|---|---|---|---|---|---|---|
 | J1 | Instalação limpa | Instalação em diretório temporário a partir do repo, com log e exit code | install:autoteste com dry-run e instalação das 20 skills | 2 | PASS | 2 | gate install:autoteste (dry-run inócuo + instalação de 20 skills) |
-| J2 | Atualização e rollback | Atualização e remoção/rollback executados com estado final verificado | ciclo instalar → atualizar → remover em diretório temporário | 2 | NOT_TESTED | 0 | rollback não exercitado |
+| J2 | Atualização e rollback | Atualização e remoção/rollback executados com estado final verificado | ciclo instalar → atualizar → remover em diretório temporário | 2 | PASS | 2 | docs/evidence/instalacao/ciclo-rollback.json: install 20/20, alteracao restaurada por install --force, rollback 20/20 com 0 diretorios e 0 manifesto restantes; Linux declarado NOT_TESTED |
 | J3 | Documentação e rastreabilidade | Números, links e âncoras da documentação conferidos por verificador, com estado de execução atualizado | checks numeros, links, ancoras + docs/EXECUTION-STATE.md | 1 | PASS | 1 | 0 links quebrados, sem divergência numérica, estado gerado nesta fase |
 
 ## O que falta para os 100 pontos
@@ -137,7 +137,6 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | H3 | Memória | 2 | NOT_TESTED | Feedback versionado com aprovação e rollback |
 | I1 | Compatibilidade | 2 | NOT_TESTED | Harnesses declarados |
 | I2 | Compatibilidade | 2 | NOT_TESTED | Plataformas e perfis |
-| J2 | Documentação e instalação | 2 | NOT_TESTED | Atualização e rollback |
 | C8 | Capacidades | 1 | NOT_TESTED | Infraestrutura e integração de missões |
 | G3 | Performance | 1 | NOT_TESTED | Degradação e fallback |
 | H2 | Memória | 1 | NOT_TESTED | Recuperação e retenção |

@@ -3,9 +3,9 @@
 > Gerado por `scripts/gera-estado.py` a partir de `docs/execution-state.json`.
 > **Não editar à mão** — edite o JSON e rode o script.
 
-**Fase atual:** F8 · **Progresso:** 46/47 tarefas concluídas · atualizado em 2026-11-29T05:40:00-03:00
+**Fase atual:** F9 · **Progresso:** 49/50 tarefas concluídas · atualizado em 2026-11-29T06:00:00-03:00
 
-**Próxima ação:** F8: instalação limpa, atualização e rollback em ambiente temporário; SBOM, licenças e manifests (J2/I2).
+**Próxima ação:** F9: certificacao final, evals obrigatorios, revisao independente e CERTIFICATION-REPORT com nota recalculavel.
 
 Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt`
 
@@ -52,8 +52,8 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 | F5 | Web e dados | CONCLUIDA | 4/4 | docs/PHASE-5-REPORT.md |
 | F6 | Design, 3D e multimídia | CONCLUIDA | 3/3 | docs/PHASE-6-REPORT.md |
 | F7 | Compliance, learning e robótica | CONCLUIDA | 4/4 | docs/PHASE-7-REPORT.md |
-| F8 | Distribuição e compatibilidade | EM_ANDAMENTO | 0/0 | docs/PHASE-8-REPORT.md |
-| F9 | Certificação | PENDENTE | 0/0 | docs/CERTIFICATION-REPORT.md |
+| F8 | Distribuição e compatibilidade | CONCLUIDA | 3/3 | docs/PHASE-8-REPORT.md |
+| F9 | Certificação | EM_ANDAMENTO | 0/0 | docs/CERTIFICATION-REPORT.md |
 
 ### F0 — Inventário e baseline
 
@@ -141,6 +141,14 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 | T7.2 | Aprendizado versionado com rollback | CONCLUIDA | homologação individual com autoteste e controle negativo | scripts/proposta-aprendizado.py --autoteste: aplica, reverte e recusa rollback cego sobre trabalho alheio |
 | T7.3 | Robótica por simulação com telemetria e limites | CONCLUIDA | homologação individual com autoteste e controle negativo | scripts/simula-robo.py --autoteste: reta, limite de omega, parada de emergência, hardware NOT_TESTED |
 | T7.4 | Relatório de fase F7 | CONCLUIDA | homologação individual com autoteste e controle negativo | docs/PHASE-7-REPORT.md com as três homologações e o que ficou fora |
+
+### F8 — Distribuição e compatibilidade
+
+| ID | Tarefa | Estado | Aceite | Evidência |
+|---|---|---|---|---|
+| T8.1 | Ciclo instalar -> atualizar -> rollback em ambiente temporario (J2) | CONCLUIDA | execucao com estado final verificado | docs/evidence/instalacao/ciclo-rollback.json: 20 instaladas, alteracao restaurada por --force, rollback 20/20, 0 resto |
+| T8.2 | Compatibilidade Linux: sem ambiente util (I2) | CONCLUIDA | execucao com estado final verificado | WSL presente tem apenas docker-desktop; host Windows. Item permanece NOT_TESTED, sem reducao silenciosa |
+| T8.3 | Relatorio de fase F8 | CONCLUIDA | execucao com estado final verificado | docs/PHASE-8-REPORT.md |
 
 ## Bloqueios abertos
 
