@@ -146,6 +146,59 @@ def executa(provedor: str) -> dict:
     }
 
 
+ORDEM = ("codex", "claude", "qwen")
+PROVA = "Responda apenas: OK"
+
+
+def disponivel(provedor: str) -> dict:
+    """Uma chamada mínima decide. Não basta estar no PATH: Claude sem crédito e Qwen sem auth passam
+    pelo which e falham na primeira resposta — por isso a prova é uma chamada real e curta."""
+    if not shutil.which(provedor):
+        return {"disponivel": False, "motivo": "CLI ausente no PATH"}
+    try:
+        saida = roda(provedor, PROVA, timeout=90)
+    except subprocess.TimeoutExpired:
+        return {"disponivel": False, "motivo": "timeout na prova"}
+    texto = (saida["resposta"] + " " + saida["stderr_trecho"]).lower()
+    if saida["exit"] != 0:
+        if "limit" in texto or "credit" in texto:
+            return {"disponivel": False, "motivo": "sem crédito/limite do provedor", "amostra": texto[:120]}
+        if "auth" in texto:
+            return {"disponivel": False, "motivo": "sem autenticação configurada", "amostra": texto[:120]}
+        return {"disponivel": False, "motivo": f"exit {saida['exit']}", "amostra": texto[:120]}
+    if not saida["resposta"].strip():
+        return {"disponivel": False, "motivo": "resposta vazia"}
+    return {"disponivel": True, "duracao_s": saida["duracao_s"]}
+
+
+def executa_auto() -> int:
+    """Degradação explícita: tenta na ordem, usa o primeiro que responde e registra o caminho."""
+    pulados = []
+    for provedor in ORDEM:
+        estado = disponivel(provedor)
+        if estado["disponivel"]:
+            laudo = executa(provedor)
+            laudo["degradacao"] = {
+                "modo": "auto",
+                "ordem_preferida": list(ORDEM),
+                "escolhido": provedor,
+                "pulados": pulados,
+                "motivo_do_caminho": f"{provedor} respondeu à prova de disponibilidade",
+            }
+            SAIDA.mkdir(parents=True, exist_ok=True)
+            alvo = SAIDA / f"{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}-auto.json"
+            alvo.write_text(json.dumps(laudo, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            print(f"caminho escolhido: {provedor} · pulados: {[p['provedor'] for p in pulados]}")
+            for r in laudo["resultados"]:
+                print(f"{'OK ' if r['passou'] else 'NAO'} {r['id']} · {r['duracao_s']}s · {r['detalhe']}")
+            print(f"{laudo['veredito']} · {laudo['passaram']}/{laudo['evals']} · laudo: {alvo.name}")
+            return 0 if laudo["veredito"] == "PASS" else 1
+        pulados.append({"provedor": provedor, **estado})
+        print(f"pulado {provedor}: {estado['motivo']}")
+    print("FALHA: nenhum provedor disponível — degradação não tem para onde ir")
+    return 1
+
+
 def autoteste() -> int:
     casos = [
         ("json_uma_linha", '{"ok": true, "motivo": "curto"}', True),
@@ -169,8 +222,9 @@ def autoteste() -> int:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="evals com modelo real")
-    ap.add_argument("--provedor", default="claude", choices=["claude", "codex", "qwen"])
+    ap.add_argument("--provedor", default="claude", choices=["claude", "codex", "qwen", "auto"])
     ap.add_argument("--executar", action="store_true")
+    ap.add_argument("--ordem", help="ordem de degradação no modo auto, ex: claude,codex,qwen")
     ap.add_argument("--autoteste", action="store_true")
     args = ap.parse_args(argv)
 
@@ -186,6 +240,13 @@ def main(argv: list[str] | None = None) -> int:
     if not args.executar:
         print("FALHA: use --executar (ou --autoteste)")
         return 2
+
+    if args.provedor == "auto":
+        global ORDEM
+        if args.ordem:
+            ORDEM = tuple(p.strip() for p in args.ordem.split(",") if p.strip())
+        return executa_auto()
+
     if not shutil.which(args.provedor):
         print(f"FALHA: CLI '{args.provedor}' não encontrado no PATH")
         return 2

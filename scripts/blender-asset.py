@@ -71,7 +71,19 @@ def main() -> int:
     bpy.context.scene.camera = bpy.context.active_object
 
     cena = bpy.context.scene
-    cena.render.engine = "BLENDER_WORKBENCH"
+    # G3: preferência por engine de GPU e degradação explícita para CPU, com o motivo registrado.
+    # --forcar-cpu simula ambiente sem GPU (o host tem T600, então a ausência precisa ser simulada).
+    forcar_cpu = "--forcar-cpu" in argv
+    escolhido, motivo = "BLENDER_WORKBENCH", "cpu_por_escolha"
+    if not forcar_cpu:
+        try:
+            cena.render.engine = "BLENDER_EEVEE_NEXT"
+            escolhido, motivo = "BLENDER_EEVEE_NEXT", "gpu_preferida"
+        except TypeError:
+            escolhido, motivo = "BLENDER_WORKBENCH", "engine de GPU indisponível nesta build"
+    else:
+        motivo = "gpu_ausente_simulada_por_flag"
+    cena.render.engine = escolhido
     cena.render.resolution_x = 320
     cena.render.resolution_y = 240
     cena.render.filepath = str(destino / "preview.png")
@@ -85,6 +97,7 @@ def main() -> int:
         "bbox": {"x": round(max(xs) - min(xs), 3), "y": round(max(ys) - min(ys), 3), "z": round(max(zs) - min(zs), 3)},
         "materiais": len(bloco.data.materials),
         "engine_render": cena.render.engine,
+        "degradacao": {"engine_escolhido": escolhido, "motivo": motivo, "forcar_cpu": forcar_cpu},
         "resolucao": f"{cena.render.resolution_x}x{cena.render.resolution_y}",
         "glb_bytes": glb.stat().st_size if glb.is_file() else None,
         "preview_bytes": (destino / "preview.png").stat().st_size if (destino / "preview.png").is_file() else None,

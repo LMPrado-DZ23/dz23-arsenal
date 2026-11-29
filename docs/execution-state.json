@@ -2,7 +2,7 @@
   "schema": 1,
   "projeto": "dz23-arsenal",
   "goal_master": "C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt",
-  "atualizado_em": "2026-11-29T08:55:00-03:00",
+  "atualizado_em": "2026-11-29T09:05:00-03:00",
   "sessao": {
     "harness": "DeepSeek Harness",
     "agente": "lead",
@@ -1057,6 +1057,21 @@
       "resultado": null,
       "bloqueio": "2 de 4 harnesses indisponíveis: Claude Code sem crédito semanal (renova 1am) e Qwen sem autenticação configurada",
       "proxima_acao": "autenticar o qwen e aguardar a renovação do Claude Code para fechar I1"
+    },
+    {
+      "id": "T9.15",
+      "fase": "F9",
+      "titulo": "Degradação com caminho registrado (G3)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T9.13"
+      ],
+      "aceite": "provedor indisponível e GPU ausente degradam com motivo gravado",
+      "evidencia": "docs/evidence/degradacao.json: claude pulado por limite e codex escolhido (4/4); engine de CPU escolhido sob --forcar-cpu",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/evals-modelo.py --provedor auto --ordem claude,codex,qwen --executar",
+      "resultado": "G3 fechado",
+      "bloqueio": null,
+      "proxima_acao": null
     }
   ],
   "bloqueios": [
@@ -1096,5 +1111,5 @@
       "impacto": "ponte PentAGI não executável; não afeta dz23-subagents (zero dependências)"
     }
   ],
-  "proxima_acao": "Restam I1 (harnesses indisponíveis) e G3 (sem caminho GPU obrigatório)."
+  "proxima_acao": "Resta I1 (2 pts): Claude sem crédito e Qwen sem auth. Nenhum trabalho pendente além disso."
 }

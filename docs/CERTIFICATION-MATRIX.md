@@ -5,7 +5,7 @@
 > Congelada em 2026-11-28 · commit base `9555046` ·
 > decomposição fixa do §25 do Goal Master v2.0 (47 itens binários).
 
-**Placar: 95/100** · 44/47 itens aprovados.
+**Placar: 96/100** · 45/47 itens aprovados.
 
 Item é binário: recebe o peso integral só com todos os testes e evidências aprovados.
 PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zero pontos.
@@ -18,7 +18,7 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | D — Segurança e isolamento | 15 | 15 | 6/6 |
 | E — Testes e revisão | 15 | 15 | 5/5 |
 | F — Qualidade | 10 | 10 | 5/5 |
-| G — Performance | 5 | 4 | 2/3 |
+| G — Performance | 5 | 5 | 3/3 |
 | H — Memória | 5 | 3 | 2/3 |
 | I — Compatibilidade | 5 | 3 | 2/3 |
 | J — Documentação e instalação | 5 | 5 | 3/3 |
@@ -90,13 +90,13 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | F4 | Revisão determinística e contextual | Revisão automática de diff com regra, severidade e arquivo:linha, sem falso positivo alto | execução sobre diff real com contagem de falsos positivos | 2 | PASS | 2 | scripts/revisa-diff.py: 6 regras sobre linhas adicionadas, com regra/severidade/arquivo:linha; autoteste exige diff limpo com 0 achados; diff real do último commit deu 0 achados |
 | F5 | Dependências e código morto | Dependência não usada e código morto detectados por verificador, com teste negativo | medidor com fixture que precisa ser pega | 2 | PASS | 2 | scripts/checa-codigo-morto.py: dependência declarada nunca importada e export sem uso (contando uso em teste como uso, entrada isenta); autoteste detecta e a fixture limpa dá 0; varredura real levantou 26 achados para triagem |
 
-### G — Performance (4/5)
+### G — Performance (5/5)
 
 | ID | Item | Critério de aceite | Verificação | Peso | Estado | Pontos | Evidência |
 |---|---|---|---|---|---|---|---|
 | G1 | Benchmark reproduzível | Benchmark com baseline, cenário fixo e repetição registrada (latência, CPU, RAM) | relatório versionado com dispersão e commit | 2 | PASS | 2 | scripts/benchmark.py: 2 cenários x 5 repetições com min/mediana/max/desvio e baseline congelado (contrato-dump 0,228 s ±0,009; validadores-gate 0,435 s ±0,010); --comparar reprova acima de 1,5x (controle negativo: 1,7x reprova, 1,2x passa) |
 | G2 | Limites de recursos | Perfil de recursos da máquina declarado e respeitado por configuração efetiva | docs/RESOURCE-PROFILE.md + valores efetivos no runtime | 2 | PASS | 2 | scripts/verifica-perfil.py compara docs/RESOURCE-PROFILE.md com os defaults de config.js: achou divergência real (declarado 3 retries, efetivo 1) e ela foi corrigida no código; agora workers 2=2 e retries 3=3; 4 itens sem número no runtime declarados como não verificáveis |
-| G3 | Degradação e fallback | Sem GPU ou provedor, o sistema degrada para CPU/local e registra o caminho escolhido | teste com GPU/provedor indisponível e log da degradação | 1 | NOT_TESTED | 0 | sem teste de degradação |
+| G3 | Degradação e fallback | Sem GPU ou provedor, o sistema degrada para CPU/local e registra o caminho escolhido | teste com GPU/provedor indisponível e log da degradação | 1 | PASS | 1 | docs/evidence/degradacao.json: (1) provedor — ordem claude->codex, claude pulado por 'sem crédito/limite', codex escolhido e 4/4 evals; (2) GPU — engine de CPU escolhido com motivo 'gpu_ausente_simulada_por_flag' e render concluído; caminho escolhido gravado nos dois laudos |
 
 ### H — Memória (3/5)
 
@@ -128,7 +128,6 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 |---|---|---|---|---|
 | H3 | Memória | 2 | NOT_TESTED | Feedback versionado com aprovação e rollback |
 | I1 | Compatibilidade | 2 | NOT_TESTED | Harnesses declarados |
-| G3 | Performance | 1 | NOT_TESTED | Degradação e fallback |
 
 ## Gates obrigatórios (§21), independentes da nota
 

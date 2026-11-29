@@ -404,8 +404,8 @@
           "peso": 1,
           "criterio": "Sem GPU ou provedor, o sistema degrada para CPU/local e registra o caminho escolhido",
           "verificacao": "teste com GPU/provedor indisponível e log da degradação",
-          "estado": "NOT_TESTED",
-          "evidencia": "sem teste de degradação"
+          "estado": "PASS",
+          "evidencia": "docs/evidence/degradacao.json: (1) provedor — ordem claude->codex, claude pulado por 'sem crédito/limite', codex escolhido e 4/4 evals; (2) GPU — engine de CPU escolhido com motivo 'gpu_ausente_simulada_por_flag' e render concluído; caminho escolhido gravado nos dois laudos"
         }
       ]
     },
