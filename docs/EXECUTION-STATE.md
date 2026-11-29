@@ -3,9 +3,9 @@
 > Gerado por `scripts/gera-estado.py` a partir de `docs/execution-state.json`.
 > **Não editar à mão** — edite o JSON e rode o script.
 
-**Fase atual:** F2 · **Progresso:** 24/24 tarefas concluídas · atualizado em 2026-11-29T00:55:00-03:00
+**Fase atual:** F2 · **Progresso:** 25/25 tarefas concluídas · atualizado em 2026-11-29T01:10:00-03:00
 
-**Próxima ação:** F2: RE autorizada sobre artefato benigno (hash/formato/relatório) e análise estática com raptor (MIT).
+**Próxima ação:** F2: RE autorizada sobre artefato benigno (C2) e análise estática com raptor; depois D1 (escopo) e D2 (isolamento, travado por Docker).
 
 Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt`
 
@@ -46,7 +46,7 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 |---|---|---|---|---|
 | F0 | Inventário e baseline | CONCLUIDA | 13/13 | docs/PHASE-0-REPORT.md |
 | F1 | Core e orquestração | CONCLUIDA | 10/10 | docs/PHASE-1-REPORT.md |
-| F2 | Segurança defensiva e RE | EM_ANDAMENTO | 1/1 | docs/PHASE-2-REPORT.md |
+| F2 | Segurança defensiva e RE | EM_ANDAMENTO | 2/2 | docs/PHASE-2-REPORT.md |
 | F3 | Engenharia e code quality | PENDENTE | 0/0 | docs/PHASE-3-REPORT.md |
 | F4 | Computer use e mobile | PENDENTE | 0/0 | docs/PHASE-4-REPORT.md |
 | F5 | Web e dados | PENDENTE | 0/0 | docs/PHASE-5-REPORT.md |
@@ -93,6 +93,7 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 | ID | Tarefa | Estado | Aceite | Evidência |
 |---|---|---|---|---|
 | T2.1 | Análise defensiva com ciclo de achado (causa, correção, reteste) | CONCLUIDA | detector com prova redigida, causa, correção, reteste FIXED e controle negativo | scripts/analisa-defensiva.py --autoteste: 3 achados, FIXED após correção, fixture limpa sem achado; core 0 achados |
+| T2.2 | Defesa contra injeção de instrução em conteúdo externo (D4) | CONCLUIDA | detector com veredito, rótulo no prompt real e teste dedicado incluindo falso positivo citado | src/injection-guard.js + wire em mission-dag.js nodePrompt; test/injection-guard.test.js 4 verdes; suíte 326 testes 0 falhas |
 
 ## Bloqueios abertos
 

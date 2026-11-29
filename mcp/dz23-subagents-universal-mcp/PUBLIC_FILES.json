@@ -319,6 +319,10 @@
       "sha256": "fd1b2382547da4b2691eeb7e655432b74136d0c3960c1dd67bd1922987788a87"
     },
     {
+      "path": "src/injection-guard.js",
+      "sha256": "5c2c186cba774b2e3ecf68183833360478c2613c33003085fc2301f55bea29e9"
+    },
+    {
       "path": "src/insight-tools.js",
       "sha256": "d1493f861515c24b67d398d1c853d14ae9bd717ee51b99fc9c469b14f195e3ce"
     },
@@ -360,7 +364,7 @@
     },
     {
       "path": "src/mission-dag.js",
-      "sha256": "e98d3321ec6229c61e47ee582fe4bace7831991fa71538c7fc15922483c3847e"
+      "sha256": "20c26efb127d90628087b202ab7752e0ac6b68d5499801dedf104822a703a6f6"
     },
     {
       "path": "src/mission-manager.js",
@@ -561,6 +565,10 @@
     {
       "path": "test/http-security.test.js",
       "sha256": "745d52ee3ce9f8e2d9ae9fab2493dba7517af2f52bb2bb50c4a92237d8639a3c"
+    },
+    {
+      "path": "test/injection-guard.test.js",
+      "sha256": "83171bfb4127686ffc32143585308cea861c8e44101609c7d8fcb6b4ebd9721f"
     },
     {
       "path": "test/installation.test.js",

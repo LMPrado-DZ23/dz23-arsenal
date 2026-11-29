@@ -2,7 +2,7 @@
   "schema": 1,
   "projeto": "dz23-arsenal",
   "goal_master": "C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt",
-  "atualizado_em": "2026-11-29T00:55:00-03:00",
+  "atualizado_em": "2026-11-29T01:10:00-03:00",
   "sessao": {
     "harness": "DeepSeek Harness",
     "agente": "lead",
@@ -457,6 +457,21 @@
       "resultado": "D6 fechado; falso positivo de .exec() de child_process/regex corrigido com lookbehind",
       "bloqueio": null,
       "proxima_acao": null
+    },
+    {
+      "id": "T2.2",
+      "fase": "F2",
+      "titulo": "Defesa contra injeção de instrução em conteúdo externo (D4)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T2.1"
+      ],
+      "aceite": "detector com veredito, rótulo no prompt real e teste dedicado incluindo falso positivo citado",
+      "evidencia": "src/injection-guard.js + wire em mission-dag.js nodePrompt; test/injection-guard.test.js 4 verdes; suíte 326 testes 0 falhas",
+      "ultimo_comando": "node --import ./test/ambient-guard.js --test test/injection-guard.test.js",
+      "resultado": "D4 fechado; dado permanece no prompt, obediência é negada por construção",
+      "bloqueio": null,
+      "proxima_acao": null
     }
   ],
   "bloqueios": [
@@ -496,5 +511,5 @@
       "impacto": "ponte PentAGI não executável; não afeta dz23-subagents (zero dependências)"
     }
   ],
-  "proxima_acao": "F2: RE autorizada sobre artefato benigno (hash/formato/relatório) e análise estática com raptor (MIT)."
+  "proxima_acao": "F2: RE autorizada sobre artefato benigno (C2) e análise estática com raptor; depois D1 (escopo) e D2 (isolamento, travado por Docker)."
 }
