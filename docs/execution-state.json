@@ -27,17 +27,17 @@
     "commit": "1f83d35",
     "gate": {
       "schema": 1,
-      "log": "docs/evidence/gate-20261129T175307Z.log",
-      "sha256": "198fc572e7fb5bae75d9133c00a2bbf7a06237fa4d98a01f3e8e5e93b4ba583f",
-      "executado_em_utc": "2026-11-29T17:53:07+00:00",
-      "commit": "562a62ee6d3c69d02ed8f2e116b7e1515275c0b5",
+      "log": "docs/evidence/gate-20261129T180137Z.log",
+      "sha256": "c433ebf30b6373814b47cd873c14d1f29c405d4d1e338d519ccfe07df67d3f5f",
+      "executado_em_utc": "2026-11-29T18:01:37+00:00",
+      "commit": "d550d46dbde9efe7114090930b24ceed3a6770a1",
       "arvore_suja": false,
       "comando": "python scripts/quality-gate.py",
       "ambiente": "Windows 11 · Python 3.12.10",
-      "passaram": 136,
+      "passaram": 138,
       "checks": 138,
-      "exit_code": 1,
-      "duracao_s": 497.1
+      "exit_code": 0,
+      "duracao_s": 478.5
     },
     "skills": 20,
     "mcp": 2,
@@ -1335,8 +1335,8 @@
       },
       "mcp_gateway": {
         "arquivo": "scripts/dz23-gateway.py",
-        "estado": "PASS local (stdio + HTTP)",
-        "prova": "stdio: 24 ferramentas no núcleo; HTTP: transporte real contra fixture com guarda SSRF — loopback só com flag, rede privada e 169.254.169.254 recusados sempre, credencial na URL e redirecionamento recusados",
+        "estado": "PASS local (stdio, HTTP, chamada de ferramenta)",
+        "prova": "handshake e tools/list no núcleo (24 ferramentas); chamada real de `list_models` por stdio (gate 138); HTTP com guarda SSRF; interop com `@modelcontextprotocol/server-memory` 2.2.2 (9 ferramentas, `read_graph` OK, `create_entities` recusada)",
         "limite": "chamada de ferramenta de escrita não habilitada por padrão"
       },
       "sandbox": {
@@ -1380,9 +1380,9 @@
       },
       "integracoes_externas": {
         "arquivo": "docs/mcp-servers.json + docs/evidence/integracoes/",
-        "estado": "PASS (somente leitura) em 2 de 16 endpoints",
-        "prova": "DeepWiki read_wiki_structure devolveu páginas da wiki de modelcontextprotocol/servers; Context7 resolve-library-id devolveu 5 entradas de React; ambos sem credencial, via gateway com allowlist de ferramenta",
-        "limite": "14 endpoints seguem sem homologação (exigem conta/OAuth: Supabase, Figma, Linear, Notion, Stripe, Zapier, Vercel); escrita não habilitada em nenhum"
+        "estado": "PASS (somente leitura) em 3 de 16 endpoints/servidores",
+        "prova": "DeepWiki read_wiki_structure; Context7 resolve-library-id; server-memory read_graph por stdio",
+        "limite": "13 endpoints seguem sem homologação (contas/OAuth: Supabase, Figma, Linear, Notion, Stripe, Zapier, Vercel); escrita recusada por política em todos"
       }
     },
     "ios": {
@@ -1395,11 +1395,11 @@
       "proximo_passo": "compilar libimobiledevice >= 1.4 do fonte e repetir build do xtool"
     },
     "gate": {
-      "checks": 137,
-      "passaram": 137,
+      "checks": 138,
+      "passaram": 138,
       "exit": 0,
-      "commit": "2b55da7",
-      "log": "docs/evidence/gate-20261129T173414Z.log",
+      "commit": "d550d46",
+      "log": "docs/evidence/gate-20261129T180137Z.log",
       "arvore_suja": false
     },
     "ci": {
@@ -1413,6 +1413,6 @@
       "memory engine com TTL/export",
       "integrações Supabase/Figma/Linear/Notion/Stripe (sem conta de teste)"
     ],
-    "atualizado_em": "2026-11-29T14:45:00-03:00"
+    "atualizado_em": "2026-11-29T15:05:00-03:00"
   }
 }
