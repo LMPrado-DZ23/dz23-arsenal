@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "medido_em_utc": "2026-11-29T16:39:33+00:00",
-  "commit": "19d491fe6905f8702a827fa587380eb8ce725ba1",
+  "medido_em_utc": "2026-11-29T17:52:41+00:00",
+  "commit": "4e0c76e11cc3339dadb69fbee1fe5831421e4255",
   "skills": {
     "total": 20,
     "proprias": [
@@ -204,7 +204,7 @@
   "nucleo": {
     "versao_pacote": "4.4.1",
     "arquivos_de_teste": 51,
-    "gate_checks": 137,
+    "gate_checks": 138,
     "bundle_agentes": 88
   },
   "prompts": 10,

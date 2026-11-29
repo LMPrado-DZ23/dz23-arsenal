@@ -48,15 +48,28 @@ def _env_limpo() -> dict:
     return {k: v for k, v in os.environ.items() if not k.startswith("DZ23_")}
 
 
+def _expande(valor: str) -> str:
+    """Expande ${VAR} do ambiente. Permite allowlist sem caminho da máquina versionado."""
+    import re as _re
+
+    def troca(m):
+        return os.environ.get(m.group(1), "")
+
+    return _re.sub(r"\$\{([A-Za-z_][A-Za-z0-9_]*)\}", troca, valor)
+
+
 def _valida(servidor: dict) -> list[str]:
     erros = []
-    comando = servidor.get("comando") or []
+    comando = [_expande(str(c)) for c in (servidor.get("comando") or [])]
+    if any(not c for c in comando):
+        erros.append("variável de ambiente do comando não definida (ver docs/mcp-servers.json)")
     if not comando:
         erros.append("sem comando")
         return erros
     if any(x in c for c in comando for x in (";", "&&", "||", "|", ">")):
         erros.append("comando com metacaractere de shell")
-    if not (RAIZ / servidor.get("cwd", ".")).resolve().is_relative_to(RAIZ):
+    externo = bool(servidor.get("externo"))
+    if not externo and not (RAIZ / servidor.get("cwd", ".")).resolve().is_relative_to(RAIZ):
         erros.append("cwd fora do repositório")
     if servidor.get("cwd", "").startswith(".."):
         erros.append("cwd relativo para fora")
@@ -68,9 +81,18 @@ def _valida(servidor: dict) -> list[str]:
         if parte.startswith(("-", "/")) or "=" in parte:
             continue
         if Path(parte).suffix.lower() in {".js", ".mjs", ".cjs", ".py", ".ts"}:
-            alvo = (RAIZ / servidor.get("cwd", ".") / parte).resolve()
+            alvo = (Path(parte) if Path(parte).is_absolute()
+                    else (RAIZ / servidor.get("cwd", ".") / parte)).resolve()
             if not alvo.is_file():
                 erros.append(f"script ausente: {parte}")
+    if externo:
+        permitidas = servidor.get("ferramentas_permitidas") or []
+        if not permitidas:
+            erros.append("servidor externo exige ferramentas_permitidas explícitas")
+        escritas = [f for f in permitidas if any(x in f.lower() for x in
+                    ("create", "update", "delete", "write", "merge", "post", "put", "push"))]
+        if escritas:
+            erros.append(f"servidor externo só pode expor leitura: {escritas}")
     return erros
 
 
@@ -83,7 +105,8 @@ def _handshake(servidor: dict, timeout: int = 30) -> dict:
     inicio = time.perf_counter()
     proc = None
     try:
-        proc = subprocess.Popen(servidor["comando"], cwd=str(RAIZ / servidor.get("cwd", ".")),
+        proc = subprocess.Popen([_expande(str(c)) for c in servidor["comando"]],
+                                cwd=str(RAIZ / servidor.get("cwd", ".")),
                                 stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                 stderr=subprocess.DEVNULL, text=True, encoding="utf-8",
                                 errors="replace", env=env, bufsize=1)
@@ -232,8 +255,8 @@ def chamar(servidor: dict, ferramenta: str, argumentos: dict, permitir_loopback:
                                                      "put", "write", "push", "apply"))
     if escrita and not permitir_escrita:
         return {"estado": "RECUSADO", "motivo": "ferramenta de escrita exige --permitir-escrita"}
-    if (servidor.get("transporte") or "stdio") != "http":
-        return {"estado": "NAO_SUPORTADO", "motivo": "chamada implementada para transporte HTTP"}
+    if (servidor.get("transporte") or "stdio") == "stdio":
+        return _chamar_stdio(servidor, ferramenta, argumentos)
     url = servidor.get("url") or ""
     timeout = int(servidor.get("timeout_s", 30))
 
@@ -253,6 +276,49 @@ def chamar(servidor: dict, ferramenta: str, argumentos: dict, permitir_loopback:
     if resultado.get("isError"):
         return {"estado": "ERRO_FERRAMENTA", "resultado": resultado}
     return {"estado": "OK", "ferramenta": ferramenta, "resultado": resultado}
+
+
+def _chamar_stdio(servidor: dict, ferramenta: str, argumentos: dict, timeout: int | None = None) -> dict:
+    """Handshake + tools/call em stdio, com env limpo e encerramento garantido do processo filho."""
+    erros = _valida(servidor)
+    if erros:
+        return {"estado": "INVALIDO", "erros": erros}
+    env = _env_limpo() if servidor.get("limpar_env", True) else dict(os.environ)
+    env.update(servidor.get("env") or {})
+    limite = timeout or int(servidor.get("timeout_s", 30))
+    proc = None
+    try:
+        proc = subprocess.Popen([_expande(str(c)) for c in servidor["comando"]],
+                                cwd=str(RAIZ / servidor.get("cwd", ".")),
+                                stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                stderr=subprocess.DEVNULL, text=True, encoding="utf-8",
+                                errors="replace", env=env, bufsize=1)
+        proc.stdin.write(json.dumps({"jsonrpc": "2.0", "id": 1, "method": "initialize",
+                                     "params": {"protocolVersion": "2024-11-05", "capabilities": {},
+                                                "clientInfo": {"name": "dz23-gateway", "version": "1.0"}}}) + "\n")
+        proc.stdin.flush()
+        if not _le_resposta(proc, 1, limite):
+            return {"estado": "FALHOU", "motivo": "sem resposta ao initialize (stdio)"}
+        proc.stdin.write(json.dumps({"jsonrpc": "2.0", "method": "notifications/initialized"}) + "\n")
+        proc.stdin.write(json.dumps({"jsonrpc": "2.0", "id": 2, "method": "tools/call",
+                                     "params": {"name": ferramenta, "arguments": argumentos}}) + "\n")
+        proc.stdin.flush()
+        resposta = _le_resposta(proc, 2, limite)
+        if not resposta:
+            return {"estado": "FALHOU", "motivo": "sem resposta ao tools/call (stdio)"}
+        resultado = resposta.get("result") or {}
+        if resultado.get("isError"):
+            return {"estado": "ERRO_FERRAMENTA", "ferramenta": ferramenta, "resultado": resultado}
+        return {"estado": "OK", "ferramenta": ferramenta, "transporte": "stdio", "resultado": resultado}
+    except (OSError, ValueError, BrokenPipeError) as exc:
+        return {"estado": "FALHOU", "motivo": f"{exc.__class__.__name__}: {exc}"[:200]}
+    finally:
+        if proc and proc.poll() is None:
+            proc.terminate()
+            try:
+                proc.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                proc.kill()
 
 
 def probe_http(servidor: dict, permitir_loopback: bool = False) -> dict:

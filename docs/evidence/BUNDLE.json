@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "gerado_em_utc": "2026-11-29T17:43:57+00:00",
-  "commit": "2b55da7d7990e63847ce6c0304e64aab77a36fc3",
+  "gerado_em_utc": "2026-11-29T17:53:02+00:00",
+  "commit": "4e0c76e11cc3339dadb69fbee1fe5831421e4255",
   "ambiente": "Windows 11 · Python 3.12.10",
   "itens": [
     {
@@ -56,7 +56,7 @@
       "nome": "inventario",
       "caminho": "docs/inventario-publico.json",
       "bytes": 5684,
-      "sha256": "2939701a74686c47b11d5652586cad38ef2dab12c283dc6b3f265faa9a29e5ab",
+      "sha256": "1b0d962727419c7deb32eab614e85592185e169be396ca4aadcbce0593b18853",
       "eol_normalizado": true,
       "estado": "OK"
     },
@@ -102,9 +102,9 @@
     },
     {
       "nome": "integracoes_externas",
-      "caminho": "docs/evidence/integracoes/deepwiki-context7-20261129.json",
-      "bytes": 3314,
-      "sha256": "98008548d6d60edc36aac0225b37b25e96f6cbd9ff047ec4c387d020a1757a0c",
+      "caminho": "docs/evidence/integracoes/refsrv-memory-20261129.json",
+      "bytes": 1805,
+      "sha256": "eee10ed822e88e60c63069ba76509297775358625a151fa083a7f788f5d211b2",
       "eol_normalizado": true,
       "estado": "OK"
     }

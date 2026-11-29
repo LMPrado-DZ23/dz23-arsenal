@@ -15,7 +15,15 @@
       "limpar_env": true,
       "transporte": "stdio",
       "estado": "homologado",
-      "evidencia": "docs/homologacao-mcp.json"
+      "evidencia": "docs/homologacao-mcp.json",
+      "ferramentas_permitidas": [
+        "list_models",
+        "provider_inventory",
+        "account_status",
+        "mission_list",
+        "routing_explain",
+        "playbook_get"
+      ]
     },
     {
       "id": "pentagi",
@@ -56,6 +64,25 @@
         "resolve-library-id",
         "get-library-docs"
       ]
+    },
+    {
+      "id": "refsrv-memory",
+      "descricao": "Servidor de referência @modelcontextprotocol/server-memory 2.2.2 (terceiro, Apache-2.0). Somente leitura do grafo; caminho vem de DZ23_REFSRV_MEMORY para não versionar caminho da máquina.",
+      "transporte": "stdio",
+      "comando": [
+        "node",
+        "${DZ23_REFSRV_MEMORY}"
+      ],
+      "cwd": ".",
+      "externo": true,
+      "limpar_env": true,
+      "timeout_s": 40,
+      "ferramentas_permitidas": [
+        "read_graph",
+        "search_nodes",
+        "open_nodes"
+      ],
+      "estado": "homologado (leitura)"
     }
   ]
 }

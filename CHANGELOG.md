@@ -19,6 +19,10 @@
   (hash em `prompts/BASE_MASTER_v2.meta.json`).
 - **`scripts/gera-inventario-publico.py`**, **`gera-readme.py`**, **`gera-llms.py`**,
   **`gera-dependencias.py`**: números publicados passam a ser derivados, com `--check`.
+- **Interoperabilidade com MCP de terceiro**: `@modelcontextprotocol/server-memory` 2.2.2 (Apache-2.0)
+  rodou por stdio pelo gateway — `probe` achou **9 ferramentas**, `read_graph` respondeu e
+  `create_entities` foi **recusada** pela allowlist de leitura. Caminho do binário vem de
+  `DZ23_REFSRV_MEMORY`, nunca versionado. Gate 137 → 138 (`gateway:chamada`).
 - **Primeiras integrações externas homologadas por chamada real (somente leitura)**: **DeepWiki**
   (`read_wiki_structure` devolveu a wiki de `modelcontextprotocol/servers`) e **Context7**
   (`resolve-library-id` devolveu 5 entradas de React com score e snippets), via gateway HTTP com
