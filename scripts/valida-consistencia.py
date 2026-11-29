@@ -330,7 +330,11 @@ def main(argv: list[str] | None = None) -> int:
     else:
         for p in r["problemas"]:
             print(f"  {p}")
-        print(f"{r['veredito']} · {len(r['problemas'])} inconsistência(s)")
+        # O gate resume o check pela ÚLTIMA linha. Sem os IDs aqui, o CI mostrava "1 inconsistência(s)"
+    # e a investigação começava do zero (aconteceu em 2026-11-29 com o gate vermelho no Ubuntu).
+    codigos = sorted({str(p).split(":")[0] for p in r["problemas"]})
+    sufixo = (f": {'; '.join(codigos)}") if codigos else ""
+    print(f"{r['veredito']} · {len(r['problemas'])} inconsistência(s){sufixo}")
     return 0 if r["veredito"] == "PASS" else 1
 
 
