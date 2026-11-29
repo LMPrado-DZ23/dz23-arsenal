@@ -5,7 +5,7 @@
 
 **Fase atual:** F9 · **Progresso:** 68/68 tarefas concluídas · atualizado em 2026-11-29T12:10:00-03:00
 
-**Próxima ação:** Nenhuma tarefa aberta. Certificação 100/100 com gate 122/122 e evidências verificadas.
+**Próxima ação:** I2 aberto: rodar install+rollback em HOST Linux (não container) e anexar laudo; depois recertificar. Nada mais pendente.
 
 Goal Master: `C:\Users\lmpra\Downloads\DZ23_Arsenal_GOAL_MASTER_v2_FINAL.txt`
 
@@ -31,7 +31,7 @@ Goal Master: `C:\Users\lmpra\Downloads\DZ23_Arsenal_GOAL_MASTER_v2_FINAL.txt`
 |---|---|
 | Commit | 1f83d35 |
 | Gate | 125/125, exit 0 |
-| Log do gate | docs/evidence/gate-20261129T084738Z.log |
+| Log do gate | docs/evidence/gate-20261129T090025Z.log |
 | Skills | 20 |
 | MCP | 2 |
 | Bundles | 1 |

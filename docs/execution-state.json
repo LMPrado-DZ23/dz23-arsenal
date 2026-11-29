@@ -29,10 +29,10 @@
       "passaram": 125,
       "checks": 125,
       "exit": 0,
-      "log": "docs/evidence/gate-20261129T084738Z.log",
-      "sha256": "9d5cc2860cad4251e440c097912ebc4ec04f754df9a34a914f6920f23725152e",
-      "commit": "43e5641bee0c76cdd52992e8725b09a84bd013e1",
-      "executado_em_utc": "2026-11-29T08:55:43+00:00"
+      "log": "docs/evidence/gate-20261129T090025Z.log",
+      "sha256": "6d8d9b0ddc52fd4361aa2a5df6075f6e46c0d6a8f5c5c7e81b178f8bb84d250c",
+      "commit": "8d46a37cc6a91baf5dd0bc86b7c808939819952b",
+      "executado_em_utc": "2026-11-29T09:08:34+00:00"
     },
     "skills": 20,
     "mcp": 2,
@@ -1180,10 +1180,20 @@
       "encerrado_em": "2026-11-29"
     }
   ],
-  "proxima_acao": "Nenhuma tarefa aberta. Certificação 100/100 com gate 122/122 e evidências verificadas.",
+  "proxima_acao": "I2 aberto: rodar install+rollback em HOST Linux (não container) e anexar laudo; depois recertificar. Nada mais pendente.",
   "goal_master_sha256": "d65142e83044f62aa0c2cca1eb257bdac023f27eecd972bb1f2026fb6aacbac6",
   "adendo": {
     "arquivo": "C:\\Users\\lmpra\\Downloads\\DZ23_Arsenal_ADENDO_01_Auditoria.txt",
     "sha256": "50ef23248275db12c4e8b7c80eadbeb9eb3402621494044a462938e5bc2c2113"
+  },
+  "decisao": {
+    "veredito": "GO CONDICIONADO",
+    "nota": "98/100",
+    "perfil": "Windows + container Linux (host Linux NOT_TESTED)",
+    "aberto": [
+      "I2 — instalação limpa em host Linux"
+    ],
+    "proximo_comando": "python scripts/dz23-install.py install --dest <tmp> e rollback em host Linux, com estado final verificado",
+    "registrado_em": "2026-11-29T13:20:00-03:00"
   }
 }
