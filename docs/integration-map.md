@@ -72,6 +72,7 @@ iOS segue **`PARTIAL`**, com a distinção que importa:
 |---|---|---|
 | Toolchain Linux (xtool) | PASS | `docs/evidence/ios/resultado-20261129.json` |
 | **Compilação iOS em macOS na nuvem** | **PASS** | run 46310711087 · `docs/evidence/ios/resultado-macos-ci-20261129.json` |
+| **Empacotamento `.app` + assinatura ad-hoc + `.ipa`** | **PASS** | run 46318001900 · `docs/evidence/ios/resultado-pacote-20261129.json` |
 | Assinatura de distribuição | **BLOCKED** | exige Apple Developer Program (US$ 99/ano) + `.p12` + provisioning |
 | Instalação em iPhone físico / App Store | **BLOCKED** | depende da assinatura |
 

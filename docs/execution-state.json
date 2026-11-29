@@ -1369,9 +1369,9 @@
       },
       "ios_toolchain": {
         "arquivo": "docs/evidence/ios/ + .github/workflows/ios-macos-proof.yml",
-        "estado": "PARTIAL — compila em macOS na nuvem; nao assina",
-        "prova": "run 46310711087 (success): macOS 26.7.2, Xcode 26.6, SDK iOS 26.5; binarios Mach-O arm64 para dispositivo (platform 2) e simulador (platform 7), sha256 registrados",
-        "limite": "assinatura e instalacao exigem Apple Developer Program (US$ 99/ano) + certificado + provisioning",
+        "estado": "PARTIAL — compila, empacota e assina ad-hoc; distribuicao bloqueada",
+        "prova": "runs 46310711087 (compilacao) e 46318001900 (empacotamento + codesign ad-hoc + .ipa): macOS 26.7.2, Xcode 26.6, SDK iOS 26.5; .ipa adhoc sha256 be4f5270...",
+        "limite": "assinatura de distribuicao e instalacao exigem Apple Developer Program + certificado + provisioning",
         "workflow": ".github/workflows/ios-macos-proof.yml (macos-latest, gratis para repo publico)"
       },
       "evidencias": {

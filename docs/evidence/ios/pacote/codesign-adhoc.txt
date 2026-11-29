@@ -1,0 +1,9 @@
+Executable=/Users/runner/work/dz23-arsenal/dz23-arsenal/out/Payload/Dz23Fixture.app/Dz23Fixture
+Identifier=com.dz23.fixture.iosproof
+Format=app bundle with Mach-O thin (arm64)
+CodeDirectory v=20400 size=402 flags=0x2(adhoc) hashes=6+3 location=embedded
+Signature=adhoc
+Info.plist entries=14
+TeamIdentifier=not set
+Sealed Resources version=2 rules=10 files=0
+Internal requirements count=0 size=12

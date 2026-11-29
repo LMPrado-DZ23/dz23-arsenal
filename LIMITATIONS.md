@@ -109,7 +109,12 @@ A lacuna de iOS encolheu e ficou precisa. **Compilação** para iOS está provad
 Xcode 26.6, SDK iOS 26.5, binários Mach-O arm64 para dispositivo (`platform 2`) e simulador
 (`platform 7`), com sha256 e artefato em `docs/evidence/ios/`.
 
-O que **continua indisponível**: **assinatura** e **instalação**. Exigem Apple Developer Program
+O que também está provado: **empacotamento e assinatura ad-hoc**. O run 46318001900 montou
+`Payload/Dz23Fixture.app` (Info.plist + Mach-O arm64 + CodeResources), rodou `codesign --sign -`
+(flags `0x2(adhoc)`, `TeamIdentifier=not set`), validou com `codesign --verify` e gerou dois `.ipa`
+(`unsigned` e `adhoc`), com sha256 em `docs/evidence/ios/pacote/`.
+
+O que **continua indisponível**: **assinatura de distribuição** e **instalação**. Exigem Apple Developer Program
 (US$ 99/ano), certificado `.p12` e provisioning profile — credenciais do proprietário, não código.
 Nenhum passo do CI finge que assina: as identidades de assinatura do runner são listadas e, sem secret,
 o workflow declara isso.
