@@ -39,8 +39,8 @@ DESTINO = Path(tempfile.gettempdir()) / "dz23-fontes"
 
 # repositorio do §5 -> arquivo baixado. None = nao foi fornecido.
 ZIPS = {
-    "vxcontrol/pentagi": None,
-    "BaaRai/ARTEX": None,
+    "vxcontrol/pentagi": "pentagi-main.zip",
+    "BaaRai/ARTEX": "ARTEX-main.zip",
     "gadievron/raptor": "raptor-main.zip",
     "morluto/rea": "rea-main.zip",
     "wonderwhy-er/DesktopCommanderMCP": "DesktopCommanderMCP-main.zip",
@@ -56,7 +56,7 @@ ZIPS = {
     "anthropics/claude-plugins-official": "claude-plugins-official-main.zip",
     "vercel-labs/skills": "skills-main.zip",
     "openai/codex-plugin-cc": "codex-plugin-cc-main.zip",
-    "caldoai/skills": None,
+    "caldoai/skills": "skills-main (2).zip",
     "nexu-io/open-design": "open-design-main.zip",
     "shinyobjectz/raea": "raea-main.zip",
     "nextlevelbuilder/ui-ux-pro-max-skill": "ui-ux-pro-max-skill-main.zip",
@@ -71,6 +71,13 @@ ZIPS = {
 
 # Onde os pacotes foram baixados. Configuravel para nao fixar caminho de usuário no código.
 DOWNLOADS = Path(os.environ.get("DZ23_FONTES_DIR") or (Path.home() / "Downloads"))
+
+# Pacotes fora da lista do §5 que o proprietário forneceu. Entram separados para não inflar
+# o denominador de 28 nem fingir que são fonte obrigatória.
+EXTRAS = {
+    "mcp-memory-service": "mcp-memory-service-main.zip",
+    "cc-switch": "cc-switch-main.zip",
+}
 
 LICENCAS = [
     ("AGPL-3.0", [r"gnu affero general public license", r"version 3"]),
@@ -168,13 +175,24 @@ def inspeciona(repo: str, nome_zip: str | None) -> dict:
         return {**base, "inspecionado": False, "motivo": f"nao extraiu: {exc}", "sha256_zip": sha256(zip_path)}
 
     raiz = raiz_do_pacote(extraido)
-    licenca_arquivo = None
-    for p in sorted(raiz.rglob("*")):
-        if len(p.relative_to(raiz).parts) > 2:
-            continue
-        if p.is_file() and NOMES_LICENCA.match(p.name):
-            licenca_arquivo = p
-            break
+    # Prioridade explícita: LICENSE vale mais que NOTICE. Em Windows a comparação de Path é
+    # case-insensitive, então `sorted()` põe `knowledge/NOTICE` antes de `LICENSE` e o pacote ARTEX
+    # saía como UNKNOWN lendo um aviso de terceiros em vez da AGPL. O critério agora é o nome.
+    def prioridade(p: Path) -> tuple:
+        nome = p.name.upper()
+        if nome.startswith("LICENSE") or nome.startswith("LICENCE"):
+            ordem = 0
+        elif nome.startswith("COPYING"):
+            ordem = 1
+        elif nome.startswith("NOTICE"):
+            ordem = 3
+        else:
+            ordem = 2
+        return (ordem, len(p.relative_to(raiz).parts), str(p).lower())
+
+    candidatos = [p for p in raiz.rglob("*")
+                  if p.is_file() and len(p.relative_to(raiz).parts) <= 2 and NOMES_LICENCA.match(p.name)]
+    licenca_arquivo = min(candidatos, key=prioridade) if candidatos else None
 
     texto = licenca_arquivo.read_text(encoding="utf-8", errors="replace") if licenca_arquivo else ""
     detectada = classifica(texto) if texto else "AUSENTE"
@@ -207,6 +225,7 @@ def inspeciona(repo: str, nome_zip: str | None) -> dict:
 
 def mede() -> dict:
     itens = [inspeciona(repo, nome) for repo, nome in ZIPS.items()]
+    extras = [{**inspeciona(nome, zipname), "fora_do_goal": True} for nome, zipname in EXTRAS.items()]
     return {
         "schema": 1,
         "secao": "5 - inspecao local dos ZIPs fornecidos pelo proprietario",
@@ -214,6 +233,7 @@ def mede() -> dict:
         "total": len(itens),
         "inspecionados": sum(1 for i in itens if i["inspecionado"]),
         "itens": itens,
+        "extras": extras,
     }
 
 

@@ -8,8 +8,8 @@
       "estado": "OPTIONAL_ADAPTER",
       "estrategia": "manter a ponte MCP existente como adaptador opcional; não incorporar o serviço",
       "capacidades": "coordenação de fluxo, memória de missão, observabilidade de tarefas defensivas",
-      "lacunas": "node_modules ausente em mcp/pentagi-mcp; sem engine Docker; nenhuma execução validada",
-      "justificativa": "MIT, porém exige stack própria (Docker, Postgres, LLM); hoje é referência executável, não capacidade nossa",
+      "lacunas": "ZIP inspecionado (MIT, 1.727 arquivos, 194 de teste); node_modules da ponte continua ausente e o serviço exige Docker/Postgres",
+      "justificativa": "MIT confirmado no LICENSE do pacote; segue OPTIONAL_ADAPTER por dependência de stack, não por licença",
       "teste": "nenhum teste de execução; catálogo e README da ponte apenas",
       "componentes": "mcp/pentagi-mcp (ponte MIT já no repo)"
     },
@@ -18,8 +18,8 @@
       "estado": "REFERENCE_ONLY",
       "estrategia": "usar como referência de grafo de evidências e approval gate; não copiar código",
       "capacidades": "grafo de ativos, evidência HTTP/MITM, aprovação humana",
-      "lacunas": "AGPL-3.0 impede incorporação em repo MIT; serviço exige infraestrutura de teste autorizada",
-      "justificativa": "relato de remoção do enunciado não se confirma: repositório responde e recebeu push em 2026-11-28 (ver CONFLICT-01)",
+      "lacunas": "ZIP inspecionado: LICENSE raiz é AGPL-3.0 (34.523 bytes); web/LICENSE é MIT, mas o projeto como um todo é copyleft; 16 arquivos de teste",
+      "justificativa": "AGPL confirmada no texto do pacote, não só na API; copyleft impede incorporação ao repo MIT — segue REFERENCE_ONLY",
       "teste": "nenhum; nenhum artefato nosso depende dele",
       "componentes": "nenhum"
     },
@@ -178,8 +178,8 @@
       "estado": "ADAPTED",
       "estrategia": "prune-tests e untangle-codebase incorporados como skills próprias",
       "capacidades": "poda de testes sem valor, desemaranhamento de codebase",
-      "lacunas": "sem teste de integração com a fonte original",
-      "justificativa": "MIT; skills já existem com validador e evals próprios no gate",
+      "lacunas": "ZIP inspecionado: MIT, 5 arquivos, 0 testes — é acervo de skill, não biblioteca",
+      "justificativa": "licença confere; já absorvido como prune-tests e untangle-codebase com validador nosso",
       "teste": "gate validate:prune-tests, validate:untangle-codebase, consulta e autotestes",
       "componentes": "skills/prune-tests, skills/untangle-codebase"
     },
@@ -258,8 +258,8 @@
       "estado": "REFERENCE_ONLY",
       "estrategia": "referência para gates de publicação (C7/compliance mobile)",
       "capacidades": "checklist de submissão e políticas de loja",
-      "lacunas": "licença própria OpenRoots ORA-2.3: royalty de 0,5% acima de USD 20 mi de receita e licença separada para treino de IA; 0 arquivos de teste",
-      "justificativa": "texto do LICENSE é LicenseRef-OpenRoots-ORA-2.3, não OSI: consulta é livre no perfil pessoal, incorporação ao repo MIT fica bloqueada",
+      "lacunas": "OpenRoots ORA-2.3: uso pessoal é livre e sem royalty abaixo do limite; incorporação ao repo MIT continua bloqueada (licença não OSI)",
+      "justificativa": "uso pessoal autorizado pelo próprio texto (Root tier); o que não pode é copiar código para dentro do arsenal MIT",
       "teste": "nenhum",
       "componentes": "nenhum"
     },
@@ -316,6 +316,22 @@
       "medicao": "28 URLs distintas na lista do §5 (count verificado por regex)",
       "resolucao": "matriz cobre 28; divergência encerrada pela versão 2.0",
       "estado": "RESOLVIDO"
+    }
+  ],
+  "extras_inspecionados": [
+    {
+      "nome": "mcp-memory-service",
+      "licenca": "Apache-2.0",
+      "arquivos": 1843,
+      "testes": 692,
+      "nota": "fora da lista de 28; candidato natural a H1/H2 (memória com persistência), Apache permite adaptação com NOTICE"
+    },
+    {
+      "nome": "cc-switch",
+      "licenca": "MIT",
+      "arquivos": 2231,
+      "testes": 420,
+      "nota": "fora da lista de 28; trocador de configuração de harness, sem encaixe na matriz atual"
     }
   ]
 }

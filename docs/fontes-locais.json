@@ -3,19 +3,41 @@
   "secao": "5 - inspecao local dos ZIPs fornecidos pelo proprietario",
   "politica": "texto juridico do pacote prevalece sobre metadado da API (§27); extracao fora do repositorio",
   "total": 28,
-  "inspecionados": 25,
+  "inspecionados": 28,
   "itens": [
     {
       "repositorio": "vxcontrol/pentagi",
-      "zip_fornecido": null,
-      "inspecionado": false,
-      "motivo": "ZIP nao fornecido pelo proprietario"
+      "zip_fornecido": "pentagi-main.zip",
+      "inspecionado": true,
+      "sha256_zip": "529d4aefdc581c090180329cc86109303fbd6b08bd07691ee9f2ef057daa54a8",
+      "bytes_zip": 53596269,
+      "arquivos": 1727,
+      "arquivos_de_teste": 194,
+      "licenca_detectada": "MIT",
+      "licenca_arquivo": "LICENSE",
+      "licenca_sha256": "8faba2b47ad7f593df409ac0c145bb55421edd45b72324df868d2178d5c617c7",
+      "versao": {
+        "fonte": null,
+        "valor": null
+      },
+      "extraido_em": "C:\\Users\\lmpra\\AppData\\Local\\Temp\\dz23-fontes\\vxcontrol__pentagi\\pentagi-main"
     },
     {
       "repositorio": "BaaRai/ARTEX",
-      "zip_fornecido": null,
-      "inspecionado": false,
-      "motivo": "ZIP nao fornecido pelo proprietario"
+      "zip_fornecido": "ARTEX-main.zip",
+      "inspecionado": true,
+      "sha256_zip": "c78d58755f35e06894217fb432d5cf3866201ac8b61f3e78a1869d8f0a609a83",
+      "bytes_zip": 8743385,
+      "arquivos": 1242,
+      "arquivos_de_teste": 16,
+      "licenca_detectada": "AGPL-3.0",
+      "licenca_arquivo": "LICENSE",
+      "licenca_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+      "versao": {
+        "fonte": null,
+        "valor": null
+      },
+      "extraido_em": "C:\\Users\\lmpra\\AppData\\Local\\Temp\\dz23-fontes\\BaaRai__ARTEX\\ARTEX-main"
     },
     {
       "repositorio": "gadievron/raptor",
@@ -274,9 +296,20 @@
     },
     {
       "repositorio": "caldoai/skills",
-      "zip_fornecido": null,
-      "inspecionado": false,
-      "motivo": "ZIP nao fornecido pelo proprietario"
+      "zip_fornecido": "skills-main (2).zip",
+      "inspecionado": true,
+      "sha256_zip": "3acc2b6fa8ffc71438c7b0693264c2b5a041bbc015a2a63b12f244c59425a6a0",
+      "bytes_zip": 7707,
+      "arquivos": 5,
+      "arquivos_de_teste": 0,
+      "licenca_detectada": "MIT",
+      "licenca_arquivo": "LICENSE",
+      "licenca_sha256": "cbe11503c54a6eeecf65772e66fbbca7a37750bff9812c742b11dca47ceb539c",
+      "versao": {
+        "fonte": null,
+        "valor": null
+      },
+      "extraido_em": "C:\\Users\\lmpra\\AppData\\Local\\Temp\\dz23-fontes\\caldoai__skills\\skills-main"
     },
     {
       "repositorio": "nexu-io/open-design",
@@ -447,6 +480,44 @@
         "valor": null
       },
       "extraido_em": "C:\\Users\\lmpra\\AppData\\Local\\Temp\\dz23-fontes\\deepseek-ai__awesome-deepseek-integration\\awesome-deepseek-integration-main"
+    }
+  ],
+  "extras": [
+    {
+      "repositorio": "mcp-memory-service",
+      "zip_fornecido": "mcp-memory-service-main.zip",
+      "inspecionado": true,
+      "sha256_zip": "a2aeb0448573804f135f025dd7dc3b183b2cc6eabb6c3d40123169db537b7255",
+      "bytes_zip": 45888245,
+      "arquivos": 1843,
+      "arquivos_de_teste": 692,
+      "licenca_detectada": "Apache-2.0",
+      "licenca_arquivo": "LICENSE",
+      "licenca_sha256": "d92a71f96ad18b7e6c112e71f7586b24063d3ab60dc423680eda014043af8858",
+      "versao": {
+        "fonte": "pyproject.toml",
+        "valor": "13.1.0"
+      },
+      "extraido_em": "C:\\Users\\lmpra\\AppData\\Local\\Temp\\dz23-fontes\\mcp-memory-service\\mcp-memory-service-main",
+      "fora_do_goal": true
+    },
+    {
+      "repositorio": "cc-switch",
+      "zip_fornecido": "cc-switch-main.zip",
+      "inspecionado": true,
+      "sha256_zip": "415a99ebb64934c82b8821de049011195334ade7d1f9dea421824be5bde937af",
+      "bytes_zip": 43090043,
+      "arquivos": 2231,
+      "arquivos_de_teste": 420,
+      "licenca_detectada": "MIT",
+      "licenca_arquivo": "LICENSE",
+      "licenca_sha256": "912b6a597d10c43b40a0909349ed95b052b17efb6502b4898e1b35dafb896755",
+      "versao": {
+        "fonte": "package.json",
+        "valor": "4.0.44"
+      },
+      "extraido_em": "C:\\Users\\lmpra\\AppData\\Local\\Temp\\dz23-fontes\\cc-switch\\cc-switch-main",
+      "fora_do_goal": true
     }
   ]
 }

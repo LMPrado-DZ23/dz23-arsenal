@@ -50,8 +50,8 @@ validador no gate — não que o código da fonte foi copiado.
 
 | Fonte | Estado | Estratégia | Capacidades | Lacunas | Justificativa | Teste | Componentes nossos |
 |---|---|---|---|---|---|---|---|
-| vxcontrol/pentagi | OPTIONAL_ADAPTER | manter a ponte MCP existente como adaptador opcional; não incorporar o serviço | coordenação de fluxo, memória de missão, observabilidade de tarefas defensivas | node_modules ausente em mcp/pentagi-mcp; sem engine Docker; nenhuma execução validada | MIT, porém exige stack própria (Docker, Postgres, LLM); hoje é referência executável, não capacidade nossa | nenhum teste de execução; catálogo e README da ponte apenas | mcp/pentagi-mcp (ponte MIT já no repo) |
-| BaaRai/ARTEX | REFERENCE_ONLY | usar como referência de grafo de evidências e approval gate; não copiar código | grafo de ativos, evidência HTTP/MITM, aprovação humana | AGPL-3.0 impede incorporação em repo MIT; serviço exige infraestrutura de teste autorizada | relato de remoção do enunciado não se confirma: repositório responde e recebeu push em 2026-11-28 (ver CONFLICT-01) | nenhum; nenhum artefato nosso depende dele | nenhum |
+| vxcontrol/pentagi | OPTIONAL_ADAPTER | manter a ponte MCP existente como adaptador opcional; não incorporar o serviço | coordenação de fluxo, memória de missão, observabilidade de tarefas defensivas | ZIP inspecionado (MIT, 1.727 arquivos, 194 de teste); node_modules da ponte continua ausente e o serviço exige Docker/Postgres | MIT confirmado no LICENSE do pacote; segue OPTIONAL_ADAPTER por dependência de stack, não por licença | nenhum teste de execução; catálogo e README da ponte apenas | mcp/pentagi-mcp (ponte MIT já no repo) |
+| BaaRai/ARTEX | REFERENCE_ONLY | usar como referência de grafo de evidências e approval gate; não copiar código | grafo de ativos, evidência HTTP/MITM, aprovação humana | ZIP inspecionado: LICENSE raiz é AGPL-3.0 (34.523 bytes); web/LICENSE é MIT, mas o projeto como um todo é copyleft; 16 arquivos de teste | AGPL confirmada no texto do pacote, não só na API; copyleft impede incorporação ao repo MIT — segue REFERENCE_ONLY | nenhum; nenhum artefato nosso depende dele | nenhum |
 | gadievron/raptor | REFERENCE_ONLY | referência para análise estática e SCA; adaptar ideias, não código | análise estática, composição de dependências, testes isolados | 71% dos arquivos são de teste (7.196 de 10.544); nada executado por nós | o LICENSE do pacote é MIT (v3.1.0) — o NOASSERTION era falha de metadado da API, não restrição jurídica; segue REFERENCE_ONLY por não haver adaptação feita | nenhum | nenhum |
 
 ### engenharia-reversa
@@ -87,7 +87,7 @@ validador no gate — não que o código da fonte foi copiado.
 | anthropics/claude-plugins-official | REFERENCE_ONLY | catálogo de referência; instalar plugin só com necessidade e licença conferida | plugins oficiais de harness | cada plugin tem licença própria; instalação indiscriminada é anti-goal | Apache-2.0 no repositório, licenças por plugin variam | nenhum | nenhum |
 | vercel-labs/skills | REFERENCE_ONLY | referência de discovery/instalação; o instalador próprio é scripts/dz23-install.py | add/check/update de skills em múltiplos harnesses | não adotado: teria duas fontes de verdade de instalação | MIT ativo; instalador próprio já tem dry-run, rollout e autoteste no gate | gate install:autoteste | nenhum |
 | openai/codex-plugin-cc | REFERENCE_ONLY | referência de delegação cruzada; DSH já tem subagentes próprios | delegação e revisão cruzada entre modelos | último push 2026-07-08 (≈143 dias); sem teste | Apache-2.0; adoção criaria segunda camada de orquestração (anti-goal §24) | nenhum | nenhum |
-| caldoai/skills | ADAPTED | prune-tests e untangle-codebase incorporados como skills próprias | poda de testes sem valor, desemaranhamento de codebase | sem teste de integração com a fonte original | MIT; skills já existem com validador e evals próprios no gate | gate validate:prune-tests, validate:untangle-codebase, consulta e autotestes | skills/prune-tests, skills/untangle-codebase |
+| caldoai/skills | ADAPTED | prune-tests e untangle-codebase incorporados como skills próprias | poda de testes sem valor, desemaranhamento de codebase | ZIP inspecionado: MIT, 5 arquivos, 0 testes — é acervo de skill, não biblioteca | licença confere; já absorvido como prune-tests e untangle-codebase com validador nosso | gate validate:prune-tests, validate:untangle-codebase, consulta e autotestes | skills/prune-tests, skills/untangle-codebase |
 
 ### design-multimidia
 
@@ -105,7 +105,7 @@ validador no gate — não que o código da fonte foi copiado.
 |---|---|---|---|---|---|---|---|
 | alibaba/open-code-review | REFERENCE_ONLY | candidato a motor de revisão da F3/F4, após inspeção | revisão determinística e contextual | não inspecionado; F4 exige motor próprio com falso positivo medido | Apache-2.0 ativo e grande, mas adotar antes de medir falso positivo contraria §15 | nenhum | nenhum |
 | Human-Agent-Society/reef | REFERENCE_ONLY | referência para o loop de aprendizado versionado (H3) | feedback, evolução de prompts, avaliação de rollouts | nada executado; H3 exige proposta versionada com rollback | Apache-2.0 ativo; a capacidade é obrigatória em H3, então a fonte fica mapeada | nenhum | nenhum |
-| mjmirza/app-store-compliance | REFERENCE_ONLY | referência para gates de publicação (C7/compliance mobile) | checklist de submissão e políticas de loja | licença própria OpenRoots ORA-2.3: royalty de 0,5% acima de USD 20 mi de receita e licença separada para treino de IA; 0 arquivos de teste | texto do LICENSE é LicenseRef-OpenRoots-ORA-2.3, não OSI: consulta é livre no perfil pessoal, incorporação ao repo MIT fica bloqueada | nenhum | nenhum |
+| mjmirza/app-store-compliance | REFERENCE_ONLY | referência para gates de publicação (C7/compliance mobile) | checklist de submissão e políticas de loja | OpenRoots ORA-2.3: uso pessoal é livre e sem royalty abaixo do limite; incorporação ao repo MIT continua bloqueada (licença não OSI) | uso pessoal autorizado pelo próprio texto (Root tier); o que não pode é copiar código para dentro do arsenal MIT | nenhum | nenhum |
 
 ### robotica-provedores
 
@@ -121,8 +121,8 @@ Extração fora do repositório; nenhum arquivo de terceiro entra na árvore MIT
 
 | Fonte | Versão no pacote | Arquivos | Arquivos de teste | Licença no LICENSE | SHA-256 do ZIP |
 |---|---|---|---|---|---|
-| vxcontrol/pentagi | — | — | — | — | — |
-| BaaRai/ARTEX | — | — | — | — | — |
+| vxcontrol/pentagi | — | 1727 | 194 | MIT | `529d4aefdc581c09` |
+| BaaRai/ARTEX | — | 1242 | 16 | AGPL-3.0 | `c78d58755f35e068` |
 | gadievron/raptor | 3.1.0 | 10544 | 7196 | MIT | `8e1a5f8350981df7` |
 | morluto/rea | 6.10.1 | 9888 | 4964 | MIT | `e9937590067f6e70` |
 | wonderwhy-er/DesktopCommanderMCP | 0.3.5-alpha.0 | 672 | 395 | MIT | `fb1f6d9bf48cc145` |
@@ -138,7 +138,7 @@ Extração fora do repositório; nenhum arquivo de terceiro entra na árvore MIT
 | anthropics/claude-plugins-official | — | 938 | 100 | Apache-2.0 | `fad04d0846d9da64` |
 | vercel-labs/skills | 1.9.1 | 223 | 105 | MIT | `362686a6ab85cd4f` |
 | openai/codex-plugin-cc | 1.0.6 | 63 | 10 | Apache-2.0 | `7631cdbe535f6089` |
-| caldoai/skills | — | — | — | — | — |
+| caldoai/skills | — | 5 | 0 | MIT | `3acc2b6fa8ffc714` |
 | nexu-io/open-design | 0.27.3 | 14309 | 3248 | Apache-2.0 | `b99e87031b9fdde4` |
 | shinyobjectz/raea | — | 6803 | 358 | Apache-2.0 | `2d88c8784664cc7c` |
 | nextlevelbuilder/ui-ux-pro-max-skill | — | 758 | 142 | MIT | `936e41b33be287b0` |
@@ -149,8 +149,6 @@ Extração fora do repositório; nenhum arquivo de terceiro entra na árvore MIT
 | mjmirza/app-store-compliance | 2.5.4 | 147 | 0 | LicenseRef-OpenRoots-ORA-2.3 | `3b93c80884df2b72` |
 | ob-f/OpenBot | — | 2234 | 16 | MIT | `a4ece21cfc6d6f79` |
 | deepseek-ai/awesome-deepseek-integration | — | 327 | 0 | CC0-1.0 | `915dc917c70ab4ff` |
-
-Sem ZIP fornecido nesta rodada (medido só por API): vxcontrol/pentagi, BaaRai/ARTEX, caldoai/skills.
 
 ## Conflitos e alegações verificadas
 
