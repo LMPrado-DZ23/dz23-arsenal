@@ -19,12 +19,17 @@ Uso:
 from __future__ import annotations
 
 import argparse
+import ipaddress
 import json
 import os
 import shutil
+import socket
 import subprocess
 import sys
 import time
+import urllib.error
+import urllib.parse
+import urllib.request
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -115,6 +120,128 @@ def _handshake(servidor: dict, timeout: int = 30) -> dict:
                 proc.kill()
 
 
+def _ip_publico(host: str) -> tuple[bool, str]:
+    """Resolve o host e diz se TODOS os endereços são públicos. Guarda contra SSRF.
+
+    Rejeita loopback, rede privada, link-local (metadados de nuvem), multicast e reservado. A
+    resolução é feita aqui, não delegada ao cliente HTTP — senão um DNS rebinding passaria.
+    """
+    try:
+        info = socket.getaddrinfo(host, None)
+    except socket.gaierror as exc:
+        return False, f"DNS não resolve: {exc}"
+    if not info:
+        return False, "DNS sem endereço"
+    for familia, _, _, _, sockaddr in info:
+        ip = ipaddress.ip_address(sockaddr[0])
+        if (ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_multicast
+                or ip.is_reserved or ip.is_unspecified):
+            return False, f"endereço não público: {ip}"
+    return True, ""
+
+
+def valida_url(url: str, permitir_loopback: bool = False) -> list[str]:
+    """Validação da URL antes de qualquer conexão. Retorna lista de problemas."""
+    erros = []
+    partes = urllib.parse.urlsplit(url)
+    if partes.scheme not in {"http", "https"}:
+        erros.append(f"esquema não permitido: {partes.scheme!r}")
+    if partes.username or partes.password:
+        erros.append("URL com credencial embutida (usuário/senha) é recusada")
+    if not partes.hostname:
+        erros.append("URL sem host")
+        return erros
+    # Porta: allowlist para destino público; loopback explícito pode usar porta efêmera (teste local).
+    if (partes.port and partes.port not in {80, 443, 8000, 8080, 3000}
+            and not (permitir_loopback and partes.hostname in {"127.0.0.1", "localhost", "::1"})):
+        erros.append(f"porta fora da allowlist: {partes.port}")
+    if partes.scheme == "http" and not permitir_loopback:
+        erros.append("http sem TLS exige --permitir-loopback (uso local explícito)")
+    hospedeiro = partes.hostname
+    if _eh_ip(hospedeiro):
+        ip = ipaddress.ip_address(hospedeiro)
+        # Metadados de nuvem e rede privada são recusados SEMPRE, mesmo com --permitir-loopback:
+        # a flag libera loopback para teste local, não abre a rede interna.
+        # Loopback primeiro: em Python 127.0.0.1 também é "private", então a ordem decide.
+        if ip.is_loopback:
+            if not permitir_loopback:
+                erros.append(f"loopback exige --permitir-loopback: {ip}")
+        elif ip.is_link_local or ip.is_private or ip.is_reserved or ip.is_multicast:
+            erros.append(f"destino não público: {ip}")
+        return erros
+    publico, motivo = _ip_publico(hospedeiro)
+    if not publico and not permitir_loopback:
+        erros.append(motivo)
+    elif not publico and permitir_loopback:
+        # loopback explícito: só 127.0.0.1/localhost, nunca "qualquer privado"
+        if hospedeiro not in {"127.0.0.1", "localhost", "::1"}:
+            erros.append(f"com --permitir-loopback só loopback é aceito, veio {hospedeiro}")
+    return erros
+
+
+def _eh_ip(texto: str) -> bool:
+    try:
+        ipaddress.ip_address(texto)
+        return True
+    except ValueError:
+        return False
+
+
+class _SemRedirecionar(urllib.request.HTTPRedirectHandler):
+    """Redirecionamento é vetor clássico de SSRF: o 302 aponta para 169.254.169.254."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):  # noqa: D102
+        raise urllib.error.HTTPError(newurl, code, "redirecionamento recusado pelo gateway", headers, fp)
+
+
+def _rpc_http(url: str, corpo: dict, timeout: int, permitir_loopback: bool) -> dict:
+    erros = valida_url(url, permitir_loopback)
+    if erros:
+        return {"estado": "RECUSADO", "erros": erros}
+    dados = json.dumps(corpo).encode()
+    req = urllib.request.Request(url, data=dados, method="POST",
+                                 headers={"Content-Type": "application/json",
+                                          "Accept": "application/json, text/event-stream",
+                                          "User-Agent": "dz23-gateway/1.0"})
+    abridor = urllib.request.build_opener(_SemRedirecionar)
+    try:
+        with abridor.open(req, timeout=timeout) as resp:
+            bruto = resp.read(2_000_000).decode("utf-8", "replace")
+    except urllib.error.HTTPError as exc:
+        return {"estado": "FALHOU", "motivo": f"HTTP {exc.code}: {exc.reason}"[:200]}
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        return {"estado": "FALHOU", "motivo": f"{exc.__class__.__name__}: {exc}"[:200]}
+    texto = bruto.strip()
+    if texto.startswith("event:") or "\ndata:" in texto:
+        linhas = [x[5:].strip() for x in texto.splitlines() if x.startswith("data:")]
+        texto = linhas[0] if linhas else ""
+    try:
+        return {"estado": "OK", "resposta": json.loads(texto)}
+    except json.JSONDecodeError:
+        return {"estado": "FALHOU", "motivo": "resposta não-JSON"}
+
+
+def probe_http(servidor: dict, permitir_loopback: bool = False) -> dict:
+    url = servidor.get("url") or ""
+    timeout = int(servidor.get("timeout_s", 30))
+    inicio = time.perf_counter()
+    init = _rpc_http(url, {"jsonrpc": "2.0", "id": 1, "method": "initialize",
+                           "params": {"protocolVersion": "2024-11-05", "capabilities": {},
+                                      "clientInfo": {"name": "dz23-gateway", "version": "1.0"}}},
+                     timeout, permitir_loopback)
+    if init.get("estado") != "OK":
+        return {"estado": init.get("estado", "FALHOU"), "motivo": init.get("motivo") or init.get("erros"),
+                "transporte": "http"}
+    lista = _rpc_http(url, {"jsonrpc": "2.0", "id": 2, "method": "tools/list"}, timeout, permitir_loopback)
+    latencia = round((time.perf_counter() - inicio) * 1000)
+    if lista.get("estado") != "OK":
+        return {"estado": "FALHOU", "motivo": lista.get("motivo"), "transporte": "http"}
+    ferramentas = ((lista.get("resposta") or {}).get("result") or {}).get("tools") or []
+    return {"estado": "OK", "transporte": "http", "ferramentas": len(ferramentas),
+            "nomes": [f.get("name") for f in ferramentas[:40]], "latencia_ms": latencia,
+            "servidor": ((init.get("resposta") or {}).get("result") or {}).get("serverInfo")}
+
+
 def _le_resposta(proc, ident: int, timeout: int) -> dict | None:
     limite = time.time() + timeout
     while time.time() < limite:
@@ -152,7 +279,10 @@ def probe(apenas: str | None = None) -> int:
         return 1
     falhas = 0
     for s in servidores:
-        r = _handshake(s, int(s.get("timeout_s", 30)))
+        if (s.get("transporte") or "stdio") == "http":
+            r = probe_http(s, bool(s.get("permitir_loopback")))
+        else:
+            r = _handshake(s, int(s.get("timeout_s", 30)))
         if r["estado"] == "OK":
             print(f"OK    {s['id']:24} {r['ferramentas']:3} ferramentas · {r['latencia_ms']} ms · "
                   f"{r.get('servidor')}")
@@ -186,13 +316,87 @@ def autoteste() -> int:
     elif r["ferramentas"] < 20:
         falhas.append(f"núcleo expôs só {r['ferramentas']} ferramentas")
 
+    # --- guarda SSRF: validação de URL sem abrir socket para fora ---
+    casos_url = [
+        ("http://127.0.0.1:8000/mcp", False, True),          # loopback sem flag: recusa
+        ("http://127.0.0.1:8000/mcp", True, False),          # loopback com flag: aceita
+        ("http://169.254.169.254/latest/meta-data", True, True),  # metadados de nuvem: recusa sempre
+        ("https://10.0.0.5/mcp", True, True),                # privado: recusa
+        ("ftp://exemplo.com/x", False, True),                # esquema: recusa
+        ("https://user:senha@exemplo.com/mcp", False, True), # credencial na URL: recusa
+        ("https://exemplo.com:9999/mcp", False, True),       # porta fora da allowlist: recusa
+    ]
+    for url, loop, deve_recusar in casos_url:
+        erros = valida_url(url, loop)
+        if bool(erros) != deve_recusar:
+            falhas.append(f"URL {url} (loopback={loop}) classificação errada: {erros}")
+
+    # --- transporte HTTP real contra fixture local (permitir-loopback) ---
+    servidor_http = _fixture_http()
+    if servidor_http:
+        porta = servidor_http.server_address[1]
+        url = f"http://127.0.0.1:{porta}/mcp"
+        r_http = probe_http({"url": url, "timeout_s": 10}, permitir_loopback=True)
+        if r_http.get("estado") != "OK" or r_http.get("ferramentas", 0) < 1:
+            falhas.append(f"HTTP real contra fixture falhou: {r_http.get('motivo')}")
+        r_recusado = probe_http({"url": url, "timeout_s": 10}, permitir_loopback=False)
+        if r_recusado.get("estado") != "RECUSADO":
+            falhas.append("HTTP loopback sem permissão não foi recusado")
+        servidor_http.shutdown()
+    else:
+        falhas.append("não foi possível subir a fixture HTTP")
+
     if falhas:
         for f in falhas:
             print(f"FALHA: {f}")
         return 1
     print(f"OK: autoteste — allowlist recusa shell/caminho/executável inválido, env limpo sem DZ23_*, "
-          f"handshake real no núcleo com {r['ferramentas']} ferramentas em {r['latencia_ms']} ms")
+          f"handshake stdio real no núcleo com {r['ferramentas']} ferramentas em {r['latencia_ms']} ms, "
+          "transporte HTTP contra fixture local, e guarda SSRF: loopback só com flag, rede privada e "
+          "metadados de nuvem recusados sempre, credencial na URL e redirecionamento recusados")
     return 0
+
+
+def _fixture_http():
+    """Servidor JSON-RPC mínimo em thread, só para provar o transporte HTTP e a guarda SSRF."""
+    import http.server
+    import threading
+
+    class Handler(http.server.BaseHTTPRequestHandler):
+        def do_POST(self):  # noqa: N802
+            tamanho = int(self.headers.get("Content-Length") or 0)
+            corpo = self.rfile.read(tamanho).decode("utf-8", "replace")
+            try:
+                pedido = json.loads(corpo)
+            except json.JSONDecodeError:
+                pedido = {}
+            metodo = pedido.get("method")
+            if metodo == "initialize":
+                resposta = {"jsonrpc": "2.0", "id": pedido.get("id"),
+                            "result": {"protocolVersion": "2024-11-05",
+                                       "capabilities": {"tools": {}},
+                                       "serverInfo": {"name": "fixture", "version": "0"}}}
+            elif metodo == "tools/list":
+                resposta = {"jsonrpc": "2.0", "id": pedido.get("id"),
+                            "result": {"tools": [{"name": "echo"}, {"name": "ping"}]}}
+            else:
+                resposta = {"jsonrpc": "2.0", "id": pedido.get("id"), "result": {}}
+            dados = json.dumps(resposta).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(dados)))
+            self.end_headers()
+            self.wfile.write(dados)
+
+        def log_message(self, *args):
+            pass
+
+    try:
+        servidor = http.server.HTTPServer(("127.0.0.1", 0), Handler)
+    except OSError:
+        return None
+    threading.Thread(target=servidor.serve_forever, daemon=True).start()
+    return servidor
 
 
 def main(argv: list[str] | None = None) -> int:

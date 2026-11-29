@@ -4,7 +4,7 @@
     "skills/*/SKILL.md",
     "docs/homologacao-individual.json"
   ],
-  "total": 28,
+  "total": 29,
   "capacidades": [
     {
       "id": "dz23-autonomous-improvement-ultimate",
@@ -605,6 +605,31 @@
       "permissoes": "OAuth do gh; nenhuma escrita",
       "estado": "PASS",
       "evidencia": "scripts/dz23-github.py"
+    },
+    {
+      "id": "script.memoria",
+      "tipo": "script",
+      "versao": "1.0.0",
+      "descricao": "Memória do núcleo: listar, estatísticas, export com hash, TTL/purge e dedup exato.",
+      "apelidos": [
+        "memoria",
+        "exportar memoria",
+        "ttl",
+        "deduplicar",
+        "esquecer"
+      ],
+      "caminho": "scripts/dz23-memory.py",
+      "requisitos": [
+        "python"
+      ],
+      "plataformas": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "permissoes": "escreve/apaga em ~/.dz23-subagents com confirmação",
+      "estado": "PASS",
+      "evidencia": "scripts/dz23-memory.py"
     },
     {
       "id": "script.gateway",

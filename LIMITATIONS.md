@@ -78,7 +78,7 @@ repositório e aponta defeito, mas não testa uso real nem responde por qualidad
 
 ## Qualidade medida
 
-- Gate: **134 checks**, executado em Windows; o log mais recente traz commit, comando, ambiente,
+- Gate: **135 checks**, executado em Windows; o log mais recente traz commit, comando, ambiente,
   contagem, exit code e SHA-256 (`docs/evidence/gate-*.log`). Números anteriores em documentos
   antigos são históricos, não o estado atual.
 - Densidade de verificadores é a força real; **adoção, interop padronizada e escala de comunidade**

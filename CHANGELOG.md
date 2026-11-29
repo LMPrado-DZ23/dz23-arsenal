@@ -19,6 +19,13 @@
   (hash em `prompts/BASE_MASTER_v2.meta.json`).
 - **`scripts/gera-inventario-publico.py`**, **`gera-readme.py`**, **`gera-llms.py`**,
   **`gera-dependencias.py`**: números publicados passam a ser derivados, com `--check`.
+- **Gateway com transporte HTTP e guarda SSRF**: validação antes da conexão (esquema, credencial na
+  URL, porta, resolução de DNS), loopback só com `--permitir-loopback`, rede privada e metadados de
+  nuvem (169.254.169.254) recusados sempre, redirecionamento HTTP recusado. Teste real contra fixture
+  local sobe e é derrubado no autoteste.
+- **`scripts/dz23-memory.py`**: memória do núcleo com TTL (`purge --antes-de`), export com manifesto e
+  sha256, dedup **apenas byte-idêntico**, manifesto de auditoria antes de qualquer remoção e
+  confirmação obrigatória. Autoteste prova que dry-run não apaga e que o corte remove só o antigo.
 - **`scripts/dz23-gateway.py`** + **`docs/mcp-servers.json`**: gateway MCP por allowlist local —
   handshake stdio, `tools/list` e latência medidos, recusa de comando com metacaractere de shell, de
   `cwd` fora do repositório, de script inexistente e de ambiente com `DZ23_*` herdado. Handshake real

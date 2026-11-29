@@ -353,6 +353,7 @@ def main(argv: list[str]) -> int:
     resultados.append(rodar("github:autoteste", [py, "scripts/dz23-github.py", "--autoteste"]))
     resultados.append(rodar("contexto:autoteste", [py, "scripts/dz23-context.py", "--autoteste"]))
     resultados.append(rodar("gateway:autoteste", [py, "scripts/dz23-gateway.py", "--autoteste"]))
+    resultados.append(rodar("memoria:autoteste", [py, "scripts/dz23-memory.py", "--autoteste"]))
     # Referências citadas nos SKILL.md têm de existir. Roda sobre as 10 skills; --min 1.0
     # transforma o script em veredito: sem ele ele é relatório e sai 0 mesmo achando caminho
     # quebrado, o que faria este check parecer mais forte do que é (observado ao injetar uma

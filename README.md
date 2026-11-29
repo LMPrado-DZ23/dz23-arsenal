@@ -99,6 +99,7 @@ flowchart LR
 | `scripts/dz23-github.py` | GitHub somente leitura via OAuth do `gh` | `python scripts/dz23-github.py --autoteste` |
 | `scripts/dz23-context.py` | contexto de dependências offline-first, com cache e filtro de injeção | `python scripts/dz23-context.py --autoteste` |
 | `scripts/dz23-gateway.py` | gateway MCP por allowlist: handshake, ferramentas e latência | `python scripts/dz23-gateway.py --autoteste` |
+| `scripts/dz23-memory.py` | memória do núcleo: export com hash, TTL/purge e dedup exato | `python scripts/dz23-memory.py --autoteste` |
 
 ## Arsenal tools
 
@@ -110,6 +111,7 @@ flowchart LR
 | `scripts/dz23-github.py` | read-only GitHub through `gh` OAuth | `python scripts/dz23-github.py --autoteste` |
 | `scripts/dz23-context.py` | offline-first dependency context, cache and injection filter | `python scripts/dz23-context.py --autoteste` |
 | `scripts/dz23-gateway.py` | allowlisted MCP gateway: handshake, tools and latency | `python scripts/dz23-gateway.py --autoteste` |
+| `scripts/dz23-memory.py` | core memory: hashed export, TTL/purge and exact dedup | `python scripts/dz23-memory.py --autoteste` |
 
 ## Documentação
 
