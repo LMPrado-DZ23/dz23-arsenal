@@ -1,0 +1,69 @@
+{
+  "executado_em": "2026-11-29T06:49:46+00:00",
+  "declarados": [
+    "Claude Code",
+    "DeepSeek Harness",
+    "Cursor",
+    "Codex"
+  ],
+  "fonte_da_lista": "README.md:3-4,39-40",
+  "linhas": [
+    {
+      "harness": "Claude Code",
+      "id": "claude-code",
+      "presente": true,
+      "app_instalado": false,
+      "cli": {
+        "ok": true,
+        "versao": "2.1.332 (Claude Code)",
+        "exit": 0
+      },
+      "skills_dz23": 11,
+      "estado": "OK",
+      "motivo": "CLI responde e skills instaladas"
+    },
+    {
+      "harness": "DeepSeek Harness",
+      "id": "dsh",
+      "presente": true,
+      "app_instalado": true,
+      "cli": {
+        "ok": false,
+        "motivo": "harness sem CLI de linha de comando"
+      },
+      "skills_dz23": 12,
+      "estado": "PARCIAL",
+      "motivo": "app instalado; sem CLI, a prova funcional exige sessão gráfica"
+    },
+    {
+      "harness": "Cursor",
+      "id": "cursor",
+      "presente": true,
+      "app_instalado": false,
+      "cli": {
+        "ok": false,
+        "motivo": "CLI ausente no PATH"
+      },
+      "skills_dz23": 12,
+      "estado": "BLOQUEADO",
+      "motivo": "CLI ausente no PATH"
+    },
+    {
+      "harness": "Codex",
+      "id": "codex",
+      "presente": true,
+      "app_instalado": false,
+      "cli": {
+        "ok": true,
+        "versao": "codex-cli 0.171.0",
+        "exit": 0
+      },
+      "skills_dz23": 11,
+      "estado": "OK",
+      "motivo": "CLI responde e skills instaladas"
+    }
+  ],
+  "ok": 2,
+  "total": 4,
+  "veredito": "INCOMPLETO"
+}

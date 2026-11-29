@@ -3,9 +3,9 @@
 > Gerado por `scripts/gera-estado.py` a partir de `docs/execution-state.json`.
 > **Não editar à mão** — edite o JSON e rode o script.
 
-**Fase atual:** F9 · **Progresso:** 63/65 tarefas concluídas · atualizado em 2026-11-29T09:05:00-03:00
+**Fase atual:** F9 · **Progresso:** 64/66 tarefas concluídas · atualizado em 2026-11-29T09:20:00-03:00
 
-**Próxima ação:** Resta I1 (2 pts): Claude sem crédito e Qwen sem auth. Nenhum trabalho pendente além disso.
+**Próxima ação:** I1 exige prova funcional de DSH e Cursor em sessão gráfica e Claude com crédito; nada mais pendente.
 
 Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt`
 
@@ -53,7 +53,7 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 | F6 | Design, 3D e multimídia | CONCLUIDA | 3/3 | docs/PHASE-6-REPORT.md |
 | F7 | Compliance, learning e robótica | CONCLUIDA | 4/4 | docs/PHASE-7-REPORT.md |
 | F8 | Distribuição e compatibilidade | CONCLUIDA | 3/3 | docs/PHASE-8-REPORT.md |
-| F9 | Certificação | CONCLUIDA | 14/15 | docs/CERTIFICATION-REPORT.md |
+| F9 | Certificação | CONCLUIDA | 15/16 | docs/CERTIFICATION-REPORT.md |
 
 ### F0 — Inventário e baseline
 
@@ -167,8 +167,9 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 | T9.11 | Isolamento de processo e execução hostil contida (D2) | CONCLUIDA | execução real com evidência e rollback verificado | docs/evidence/docker/isolamento.json: uid 1000, host ENOENT, shadow EACCES, rede EAI_AGAIN, raiz EROFS, estado não compartilhado |
 | T9.12 | Instalação limpa em Linux (I2) | CONCLUIDA | instalação e rollback em Linux com estado verificado | container Alpine 3.20: 20 skills instaladas, rollback 20/20, 0 restantes |
 | T9.13 | Evals com modelo real (E4) | CONCLUIDA | execução real com modelo/versão/prompt/custo e pontuação determinística | docs/evals/20261129T062104Z-codex.json: 4/4 com codex-cli 0.171.0; Claude bloqueado por limite semanal; qwen sem auth |
-| T9.14 | Matriz de quatro harnesses (I1) | BLOQUEADA | missão executada nos quatro harnesses com matriz de capacidades | Codex: OK (revisão e evals). DSH: OK (esta sessão). Claude: 'You've hit your weekly limit'. Qwen: 'No auth type is selected'. |
+| T9.14 | Matriz harness x capacidade (I1) — 2 OK, 2 parciais | BLOQUEADA | missão executada nos quatro harnesses com matriz de capacidades | docs/evidence/harness\matriz-20261129T064953Z.json: Claude Code OK (CLI), Codex OK (CLI), DSH e Cursor PARCIAL (app sem CLI) |
 | T9.15 | Degradação com caminho registrado (G3) | CONCLUIDA | provedor indisponível e GPU ausente degradam com motivo gravado | docs/evidence/degradacao.json: claude pulado por limite e codex escolhido (4/4); engine de CPU escolhido sob --forcar-cpu |
+| T9.16 | Matriz harness implementada e medida | CONCLUIDA | lista declarada lida do README e cada harness medido em presença/instalação/funcionamento | scripts/matriz-harness.py com autoteste; 4 harnesses declarados, 2 OK e 2 parciais com motivo |
 
 ## Bloqueios abertos
 

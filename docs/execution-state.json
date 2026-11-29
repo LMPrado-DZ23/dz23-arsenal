@@ -2,7 +2,7 @@
   "schema": 1,
   "projeto": "dz23-arsenal",
   "goal_master": "C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt",
-  "atualizado_em": "2026-11-29T09:05:00-03:00",
+  "atualizado_em": "2026-11-29T09:20:00-03:00",
   "sessao": {
     "harness": "DeepSeek Harness",
     "agente": "lead",
@@ -1046,17 +1046,17 @@
     {
       "id": "T9.14",
       "fase": "F9",
-      "titulo": "Matriz de quatro harnesses (I1)",
+      "titulo": "Matriz harness x capacidade (I1) — 2 OK, 2 parciais",
       "estado": "BLOQUEADA",
       "depende_de": [
         "T9.13"
       ],
       "aceite": "missão executada nos quatro harnesses com matriz de capacidades",
-      "evidencia": "Codex: OK (revisão e evals). DSH: OK (esta sessão). Claude: 'You've hit your weekly limit'. Qwen: 'No auth type is selected'.",
-      "ultimo_comando": "claude -p / qwen -p",
+      "evidencia": "docs/evidence/harness\\matriz-20261129T064953Z.json: Claude Code OK (CLI), Codex OK (CLI), DSH e Cursor PARCIAL (app sem CLI)",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/matriz-harness.py",
       "resultado": null,
-      "bloqueio": "2 de 4 harnesses indisponíveis: Claude Code sem crédito semanal (renova 1am) e Qwen sem autenticação configurada",
-      "proxima_acao": "autenticar o qwen e aguardar a renovação do Claude Code para fechar I1"
+      "bloqueio": "prova funcional de DSH e Cursor exige sessão gráfica; Claude Code responde --version mas está sem crédito semanal para o teste funcional de modelo",
+      "proxima_acao": "rodar a matriz com sessões gráficas abertas e com o crédito do Claude renovado"
     },
     {
       "id": "T9.15",
@@ -1070,6 +1070,21 @@
       "evidencia": "docs/evidence/degradacao.json: claude pulado por limite e codex escolhido (4/4); engine de CPU escolhido sob --forcar-cpu",
       "ultimo_comando": ".venv\\Scripts\\python.exe scripts/evals-modelo.py --provedor auto --ordem claude,codex,qwen --executar",
       "resultado": "G3 fechado",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T9.16",
+      "fase": "F9",
+      "titulo": "Matriz harness implementada e medida",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T9.13"
+      ],
+      "aceite": "lista declarada lida do README e cada harness medido em presença/instalação/funcionamento",
+      "evidencia": "scripts/matriz-harness.py com autoteste; 4 harnesses declarados, 2 OK e 2 parciais com motivo",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/matriz-harness.py",
+      "resultado": "matriz existe e é honesta; I1 segue aberto só pela prova funcional gráfica",
       "bloqueio": null,
       "proxima_acao": null
     }
@@ -1111,5 +1126,5 @@
       "impacto": "ponte PentAGI não executável; não afeta dz23-subagents (zero dependências)"
     }
   ],
-  "proxima_acao": "Resta I1 (2 pts): Claude sem crédito e Qwen sem auth. Nenhum trabalho pendente além disso."
+  "proxima_acao": "I1 exige prova funcional de DSH e Cursor em sessão gráfica e Claude com crédito; nada mais pendente."
 }
