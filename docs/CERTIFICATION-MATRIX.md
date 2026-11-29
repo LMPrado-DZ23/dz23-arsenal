@@ -5,7 +5,7 @@
 > Congelada em 2026-11-28 · commit base `9555046` ·
 > decomposição fixa do §25 do Goal Master v2.0 (47 itens binários).
 
-**Placar: 75/100** · 35/47 itens aprovados.
+**Placar: 77/100** · 36/47 itens aprovados.
 
 Item é binário: recebe o peso integral só com todos os testes e evidências aprovados.
 PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zero pontos.
@@ -14,7 +14,7 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 |---|---|---|---|
 | A — Arquitetura | 10 | 10 | 4/4 |
 | B — Orquestração | 15 | 15 | 7/7 |
-| C — Capacidades | 15 | 12 | 6/8 |
+| C — Capacidades | 15 | 14 | 7/8 |
 | D — Segurança e isolamento | 15 | 12 | 5/6 |
 | E — Testes e revisão | 15 | 6 | 2/5 |
 | F — Qualidade | 10 | 10 | 5/5 |
@@ -46,11 +46,11 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | B6 | Recuperação e retomada | Missão interrompida retoma do primeiro nó pendente e não repete nó concluído | teste de resume_plan com contador de execução por nó | 2 | PASS | 2 | test/core-lifecycle.test.js: retomada executa só o nó pendente; plano com hash diferente zera o estado (mission-dag.js:113-119) |
 | B7 | Isolamento de agentes | Cada agente declara ferramentas permitidas e teste negativo prova que não amplia permissão | allowlist por agente + teste de escalada recusada | 2 | PASS | 2 | src/agent-scope.js: papel -> ctx.scopes ligado em mcp.js executeTool; test/agent-scope.test.js (6 testes) cruza ROLE_SCOPES com TOOL_POLICIES reais: worker recusado em mission_* e patch_validate, reviewer sem delegate, papel inventado recusado |
 
-### C — Capacidades (12/15)
+### C — Capacidades (14/15)
 
 | ID | Item | Critério de aceite | Verificação | Peso | Estado | Pontos | Evidência |
 |---|---|---|---|---|---|---|---|
-| C1 | Engenharia e revisão | Missão de engenharia ponta a ponta: requisito, teste que falha antes e passa depois, revisão e entrega | registro de missão com diff, teste vermelho e verde, revisão | 2 | NOT_TESTED | 0 | skills existem; missão ponta a ponta não executada |
+| C1 | Engenharia e revisão | Missão de engenharia ponta a ponta: requisito, teste que falha antes e passa depois, revisão e entrega | registro de missão com diff, teste vermelho e verde, revisão | 2 | PASS | 2 | docs/evidence/c1/missao-engenharia.json: defeito real (import() dinâmico tratado como dependência morta), teste vermelho antes ('fixture limpa gerou falso positivo'), correção em checa-codigo-morto.py, verde depois, efeito medido 26->25 achados, e revisão do diff por revisa-diff.py |
 | C2 | Segurança defensiva e RE autorizada | Análise defensiva de fixture benigna produz achado com estado próprio; análise estática identifica formato e hash | fixture benigna + relatório de achado + análise de artefato conhecido | 2 | PASS | 2 | scripts/analisa-defensiva.py (achado com estado em fixture benigna) + scripts/re-analisa.py (formato, SHA-256, confiança declarada e UNKNOWN em vez de chute); ambos com --autoteste verde |
 | C3 | Desktop e ferramentas profissionais | Operação local controlada (arquivo, processo, busca) com log redigido e limite de diretório | cenário real com evidência de permissão e recusa fora do escopo | 2 | PASS | 2 | workspace_* com workspaceRoots: test/workspace.test.js:17 (recusa fora da raiz e de arquivo protegido) e laudo ao vivo em docs/evidence/computer-use/ (dentro PERMITIDO 20.773 B; fora, .env e .git/config RECUSADOS) |
 | C4 | Mobile Android/iOS | Cenário Android executado com dispositivo real ou emulador e evidência completa; iOS declarado NOT_TESTED sem macOS | ADB/scrcpy ou emulador + screenshot + logcat + relatório | 2 | PASS | 2 | Emulador Android 16 (SDK 36, x86_64) executado: scripts/cenario-mobile.py capturou tela, árvore de acessibilidade e logcat com veredito PASS; iOS declarado NOT_TESTED (sem macOS) |
@@ -130,7 +130,6 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | E2 | Testes e revisão | 3 | NOT_TESTED | Integração e E2E |
 | E4 | Testes e revisão | 3 | NOT_TESTED | Evals comportamentais reais obrigatórios |
 | E5 | Testes e revisão | 3 | NOT_TESTED | Revisão independente e resolução de achados |
-| C1 | Capacidades | 2 | NOT_TESTED | Engenharia e revisão |
 | G2 | Performance | 2 | NOT_TESTED | Limites de recursos |
 | H3 | Memória | 2 | NOT_TESTED | Feedback versionado com aprovação e rollback |
 | I1 | Compatibilidade | 2 | NOT_TESTED | Harnesses declarados |

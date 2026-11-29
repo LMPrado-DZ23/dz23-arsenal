@@ -65,7 +65,7 @@ def dependencias_nao_usadas(pacote: Path) -> list[dict]:
     codigo = "\n".join(p.read_text(encoding="utf-8", errors="replace") for p in arquivos_js(pacote) if p.is_file())
     achados = []
     for nome in deps:
-        padrao = re.compile(r"(?:from|require\()\s*['\"]" + re.escape(nome) + r"(?:/[^'\"]*)?['\"]")
+        padrao = re.compile(r"(?:from|require\(|import\()\s*['\"]" + re.escape(nome) + r"(?:/[^'\"]*)?['\"]")
         if not padrao.search(codigo):
             achados.append({"tipo": "dependencia", "nome": nome, "arquivo": _rel(pj)})
     return achados
@@ -137,10 +137,11 @@ def autoteste() -> int:
 
         # controle negativo: tudo usado -> zero achados
         (pkg / "package.json").write_text(json.dumps({
-            "name": "fixture", "version": "0.0.0", "dependencies": {"usada": "1.0.0"},
+            "name": "fixture", "version": "0.0.0", "dependencies": {"usada": "1.0.0", "dinamica": "1.0.0"},
         }), encoding="utf-8")
         (pkg / "src" / "util.js").write_text(
-            "import x from 'usada';\nexport function viva() { return x; }\n", encoding="utf-8")
+            "import x from 'usada';\nexport function viva() { return x; }\n"
+            "async function dinamica() { return (await import('dinamica')).y; }\n", encoding="utf-8")
         if dependencias_nao_usadas(pkg) or exports_sem_uso(pkg):
             print("FALHA: fixture limpa gerou falso positivo")
             return 1

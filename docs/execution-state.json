@@ -2,7 +2,7 @@
   "schema": 1,
   "projeto": "dz23-arsenal",
   "goal_master": "C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt",
-  "atualizado_em": "2026-11-29T06:30:00-03:00",
+  "atualizado_em": "2026-11-29T06:45:00-03:00",
   "sessao": {
     "harness": "DeepSeek Harness",
     "agente": "lead",
@@ -892,6 +892,21 @@
       "resultado": "homologado",
       "bloqueio": null,
       "proxima_acao": null
+    },
+    {
+      "id": "T9.4",
+      "fase": "F9",
+      "titulo": "Missão de engenharia ponta a ponta com teste vermelho antes (C1)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T9.3"
+      ],
+      "aceite": "defeito real, teste falhando antes, correção, teste passando e revisão",
+      "evidencia": "docs/evidence/c1/missao-engenharia.json; 26 -> 25 achados; autoteste verde",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/checa-codigo-morto.py --autoteste",
+      "resultado": "C1 fechado com ciclo TDD documentado",
+      "bloqueio": null,
+      "proxima_acao": null
     }
   ],
   "bloqueios": [
@@ -931,5 +946,5 @@
       "impacto": "ponte PentAGI não executável; não afeta dz23-subagents (zero dependências)"
     }
   ],
-  "proxima_acao": "F9: C1 (missão de engenharia com teste vermelho antes) e depois CERTIFICATION-REPORT com lacunas."
+  "proxima_acao": "F9: CERTIFICATION-REPORT com nota recalculável e lacunas; E4/E5 permanecem fora por falta de LLM real e revisor."
 }
