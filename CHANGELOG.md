@@ -19,6 +19,10 @@
   (hash em `prompts/BASE_MASTER_v2.meta.json`).
 - **`scripts/gera-inventario-publico.py`**, **`gera-readme.py`**, **`gera-llms.py`**,
   **`gera-dependencias.py`**: números publicados passam a ser derivados, com `--check`.
+- **Instalador com ciclo completo**: `plan` (JSON, somente leitura, com gaps do perfil), `verify`
+  (hash por skill), `repair`/`update` (recopia só divergente), `install --only` (aprovação parcial) e
+  `install --resume` (retomada por journal, revalidando o diretório). Lock por destino contra cópia
+  concorrente, com assunção de lock órfão após 15 min.
 - **`doctor --plan --perfil <nome>`**: plano de instalação por perfil (`minimal`, `developer`,
   `enterprise`, `multiagent`, `design`, `mobile`, `security-defensive`, `research`, `local-ai`, `full`)
   com comando do gerenciador nativo, privilégio estimado e rollback — sem executar nada.

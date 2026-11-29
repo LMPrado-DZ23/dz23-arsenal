@@ -47,6 +47,22 @@ python scripts/dz23-install.py install --dry-run
 
 Mostra exatamente quais skills seriam copiadas para o destino e o que seria pulado. Nada é escrito.
 
+
+## 2.1 Plano, verificação, reparo e atualização
+
+```bash
+python scripts/dz23-install.py plan --perfil enterprise   # JSON: o que copiaria, bytes, gaps do perfil
+python scripts/dz23-install.py verify                     # hash do instalado contra o repo (exit 1 se divergir)
+python scripts/dz23-install.py verify --strict            # também falha se faltar skill
+python scripts/dz23-install.py repair                     # recopia só o ausente/divergente
+python scripts/dz23-install.py update                     # sinônimo de repair
+```
+
+**Aprovação parcial:** `install --only skill-a,skill-b` instala só o aprovado; o manifesto registra
+apenas isso. **Retomada:** `install --resume` continua pelo journal se a execução foi interrompida
+(e revalida o diretório — journal não é prova). **Concorrência:** um lock por destino impede duas
+cópias simultâneas; lock órfão (mais de 15 min) é assumido com aviso.
+
 ## 3. Consentimento
 
 Nenhuma instalação acontece sem aprovação explícita do dono da máquina. Ao usar um agente de IA, o
