@@ -2,7 +2,7 @@
   "schema": 1,
   "projeto": "dz23-arsenal",
   "goal_master": "C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt",
-  "atualizado_em": "2026-11-29T05:20:00-03:00",
+  "atualizado_em": "2026-11-29T05:40:00-03:00",
   "sessao": {
     "harness": "DeepSeek Harness",
     "agente": "lead",
@@ -10,7 +10,7 @@
     "limite_rodadas": 256,
     "branch": "local-arsenal"
   },
-  "fase_atual": "F7",
+  "fase_atual": "F8",
   "ambiente": {
     "os": "Microsoft Windows NT 10.0.26300.0",
     "powershell": "7.7.0",
@@ -85,13 +85,13 @@
     {
       "id": "F7",
       "nome": "Compliance, learning e robótica",
-      "estado": "EM_ANDAMENTO",
+      "estado": "CONCLUIDA",
       "relatorio": "docs/PHASE-7-REPORT.md"
     },
     {
       "id": "F8",
       "nome": "Distribuição e compatibilidade",
-      "estado": "PENDENTE",
+      "estado": "EM_ANDAMENTO",
       "relatorio": "docs/PHASE-8-REPORT.md"
     },
     {
@@ -742,6 +742,66 @@
       "resultado": "GO",
       "bloqueio": null,
       "proxima_acao": null
+    },
+    {
+      "id": "T7.1",
+      "fase": "F7",
+      "titulo": "Compliance mobile com casos positivos e negativos",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T6.3"
+      ],
+      "aceite": "homologação individual com autoteste e controle negativo",
+      "evidencia": "scripts/checklist-compliance.py --autoteste: bom PASS, ruim reprova 7 regras, condicional sem gatilho não pune",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/<script> --autoteste",
+      "resultado": "homologado",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T7.2",
+      "fase": "F7",
+      "titulo": "Aprendizado versionado com rollback",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T6.3"
+      ],
+      "aceite": "homologação individual com autoteste e controle negativo",
+      "evidencia": "scripts/proposta-aprendizado.py --autoteste: aplica, reverte e recusa rollback cego sobre trabalho alheio",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/<script> --autoteste",
+      "resultado": "homologado",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T7.3",
+      "fase": "F7",
+      "titulo": "Robótica por simulação com telemetria e limites",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T6.3"
+      ],
+      "aceite": "homologação individual com autoteste e controle negativo",
+      "evidencia": "scripts/simula-robo.py --autoteste: reta, limite de omega, parada de emergência, hardware NOT_TESTED",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/<script> --autoteste",
+      "resultado": "homologado",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T7.4",
+      "fase": "F7",
+      "titulo": "Relatório de fase F7",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T6.3"
+      ],
+      "aceite": "homologação individual com autoteste e controle negativo",
+      "evidencia": "docs/PHASE-7-REPORT.md com as três homologações e o que ficou fora",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/<script> --autoteste",
+      "resultado": "homologado",
+      "bloqueio": null,
+      "proxima_acao": null
     }
   ],
   "bloqueios": [
@@ -781,5 +841,5 @@
       "impacto": "ponte PentAGI não executável; não afeta dz23-subagents (zero dependências)"
     }
   ],
-  "proxima_acao": "F7: compliance (checklist App Store/Play), learning versionado e robótica simulada — três homologações separadas (C7)."
+  "proxima_acao": "F8: instalação limpa, atualização e rollback em ambiente temporário; SBOM, licenças e manifests (J2/I2)."
 }

@@ -196,8 +196,8 @@
           "peso": 2,
           "criterio": "Compliance com casos positivos e negativos, aprendizado versionado com rollback e simulação robótica segura, cada um homologado individualmente",
           "verificacao": "três homologações separadas com evidência própria",
-          "estado": "NOT_TESTED",
-          "evidencia": "exigência C7: os três precisam estar homologados; nenhum está"
+          "estado": "PASS",
+          "evidencia": "Três homologações separadas: compliance mobile (scripts/checklist-compliance.py, 7 regras, bom passa e ruim reprova todas); aprendizado versionado (scripts/proposta-aprendizado.py, antes/depois, aprovação, rollback e recusa de rollback cego); robótica simulada (scripts/simula-robo.py, cinemática, teto de comando, parada de emergência, hardware NOT_TESTED)"
         },
         {
           "id": "C8",

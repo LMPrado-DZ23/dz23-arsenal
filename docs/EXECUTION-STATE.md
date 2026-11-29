@@ -3,9 +3,9 @@
 > Gerado por `scripts/gera-estado.py` a partir de `docs/execution-state.json`.
 > **Não editar à mão** — edite o JSON e rode o script.
 
-**Fase atual:** F7 · **Progresso:** 42/43 tarefas concluídas · atualizado em 2026-11-29T05:20:00-03:00
+**Fase atual:** F8 · **Progresso:** 46/47 tarefas concluídas · atualizado em 2026-11-29T05:40:00-03:00
 
-**Próxima ação:** F7: compliance (checklist App Store/Play), learning versionado e robótica simulada — três homologações separadas (C7).
+**Próxima ação:** F8: instalação limpa, atualização e rollback em ambiente temporário; SBOM, licenças e manifests (J2/I2).
 
 Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt`
 
@@ -51,8 +51,8 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 | F4 | Computer use e mobile | CONCLUIDA | 3/3 | docs/PHASE-4-REPORT.md |
 | F5 | Web e dados | CONCLUIDA | 4/4 | docs/PHASE-5-REPORT.md |
 | F6 | Design, 3D e multimídia | CONCLUIDA | 3/3 | docs/PHASE-6-REPORT.md |
-| F7 | Compliance, learning e robótica | EM_ANDAMENTO | 0/0 | docs/PHASE-7-REPORT.md |
-| F8 | Distribuição e compatibilidade | PENDENTE | 0/0 | docs/PHASE-8-REPORT.md |
+| F7 | Compliance, learning e robótica | CONCLUIDA | 4/4 | docs/PHASE-7-REPORT.md |
+| F8 | Distribuição e compatibilidade | EM_ANDAMENTO | 0/0 | docs/PHASE-8-REPORT.md |
 | F9 | Certificação | PENDENTE | 0/0 | docs/CERTIFICATION-REPORT.md |
 
 ### F0 — Inventário e baseline
@@ -132,6 +132,15 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 | T6.1 | Tokens com contraste medido e artefato multimídia validado (C6) | CONCLUIDA | tokens utilizáveis + contraste WCAG medido + artefato de mídia com hash/metadados | design/tokens.json\|css (mínimo 5,04:1); docs/evidence/multimidia/comparacao.mp4 + probe.json |
 | T6.2 | Artefato 3D validado (Blender) e benchmark de recursos | CONCLUIDA | asset 3D gerado, validado (malha/bbox) e benchmark de VRAM/tempo dentro do limite do §28 | Blender 5.3 headless: 56 v/54 f/108 tri, bbox 1x1x1, GLB 8.736 B, preview 320x240; laudo com benchmark declarado |
 | T6.3 | Relatório de fase F6 | CONCLUIDA | PHASE-6-REPORT com tokens, acessibilidade, 3D e benchmark | docs/PHASE-6-REPORT.md |
+
+### F7 — Compliance, learning e robótica
+
+| ID | Tarefa | Estado | Aceite | Evidência |
+|---|---|---|---|---|
+| T7.1 | Compliance mobile com casos positivos e negativos | CONCLUIDA | homologação individual com autoteste e controle negativo | scripts/checklist-compliance.py --autoteste: bom PASS, ruim reprova 7 regras, condicional sem gatilho não pune |
+| T7.2 | Aprendizado versionado com rollback | CONCLUIDA | homologação individual com autoteste e controle negativo | scripts/proposta-aprendizado.py --autoteste: aplica, reverte e recusa rollback cego sobre trabalho alheio |
+| T7.3 | Robótica por simulação com telemetria e limites | CONCLUIDA | homologação individual com autoteste e controle negativo | scripts/simula-robo.py --autoteste: reta, limite de omega, parada de emergência, hardware NOT_TESTED |
+| T7.4 | Relatório de fase F7 | CONCLUIDA | homologação individual com autoteste e controle negativo | docs/PHASE-7-REPORT.md com as três homologações e o que ficou fora |
 
 ## Bloqueios abertos
 
