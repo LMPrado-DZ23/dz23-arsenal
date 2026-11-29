@@ -19,6 +19,11 @@
   (hash em `prompts/BASE_MASTER_v2.meta.json`).
 - **`scripts/gera-inventario-publico.py`**, **`gera-readme.py`**, **`gera-llms.py`**,
   **`gera-dependencias.py`**: números publicados passam a ser derivados, com `--check`.
+- **`docs/integration-map.md`**: o que está conectado, o que toca e como foi provado, incluindo a
+  tentativa de iOS por xtool com a causa raiz do bloqueio (Swift 6.2 e `libimobiledevice` com API de
+  eventos que o Ubuntu 24.04 não traz).
+- **`cli/install-windows.md`** e **`cli/install-linux.md`**: instalação por sistema com comandos que
+  existem, verificação, descoberta por harness e problemas comuns com correção.
 - **`scripts/dz23-capabilities.py`**: registro canônico `docs/capacidades.json` (24 capacidades,
   gerado do disco) e roteador determinístico tarefa→capacidade, com apelidos PT/EN, requisitos e
   estado de homologação; autoteste com 4 consultas, vazio e termo inexistente.

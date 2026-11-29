@@ -1,101 +1,63 @@
-# Mapa de integração
+# Mapa de integração — o que está conectado, como e com qual prova
 
-Como as skills se conectam, quem chama quem e onde a informação muda de mão.
+> Medido em 2026-11-29. Fonte das capacidades: `docs/capacidades.json` (gerado do disco).
+> Este mapa responde três perguntas por integração: **o que é**, **o que ela toca** e **o que foi
+> executado de verdade**. Integração registrada não é integração homologada.
 
-## Fluxo principal (feature nova)
+## Como ler a coluna "prova"
 
-```mermaid
-graph TD
-    A[spec-to-system-engine] -->|spec + fatias + Gherkin| B[backend-data-architect]
-    A -->|requisitos de UI| C[ultimate-pro-max]
-    B -->|imagem + pipeline| D[devops-cloud-deployer]
-    C -->|build de UI| E[e2e-browser-verifier]
-    D -->|ambiente no ar| E
-    E -->|fluxo verde| F[release]
-```
+| Estado | Significa |
+|---|---|
+| **local** | executa no repositório, sem rede, com autoteste no gate |
+| **protocolo** | exercitado pelo protocolo (JSON-RPC/HTTP), não por chamada interna |
+| **OAuth** | usa credencial OAuth já existente do CLI; nenhum token novo é criado |
+| **NOT_TESTED** | escrito e registrado, mas não exercitado neste ambiente |
+| **BLOCKED** | falta pré-requisito (credencial, serviço, plataforma) — com motivo registrado |
 
-O ponto de controle: **a spec é o contrato**. Se `backend` e `frontend` divergirem sobre o formato de um
-payload, o que vale é o que está na spec — não o que foi implementado primeiro.
+## Núcleo do Arsenal
 
-## Fluxo de mudança em código existente
+| Integração | O que toca | Prova |
+|---|---|---|
+| `mcp/dz23-subagents-universal-mcp` | DAG, deadline, retry/backoff, memória por projeto | **protocolo** — `docs/homologacao-mcp.json` (36 registros) |
+| `scripts/dz23-capabilities.py` | skills + MCP + scripts → `docs/capacidades.json` | **local** — `--autoteste` e `gerar --check` no gate |
+| `scripts/dz23-context.py` | lockfiles, docs locais, cache | **local** — `--autoteste` |
+| `scripts/dz23-github.py` | GitHub via `gh` | **OAuth** — `--autoteste` + consulta real a `prs` |
+| `scripts/dz23-sandbox.py` | Docker local | **local** — 10 casos reais em container |
+| `scripts/dz23-install.py` | `~/.agents/skills` | **local** — 11 casos de selftest |
 
-```mermaid
-graph TD
-    A[codebase-cartographer] -->|mapa + zonas de risco| B[decisão: mexer ou não]
-    B --> C[backend-data-architect]
-    B --> D[ultimate-pro-max]
-    C --> E[performance-scalability-engine]
-    D --> E
-    E -->|gargalo localizado| C
-    E -->|gargalo no render| D
-```
+## Plataformas e ferramentas externas
 
-O `cartographer` vem **antes** de qualquer mudança em código legado. Nenhuma skill deve "dar uma olhada
-no código" por conta própria quando o repo é desconhecido.
+| Integração | Estado | Evidência |
+|---|---|---|
+| Windows 11 (host) | **testado** | gate + instalação + emulador Android |
+| Linux WSL2 (kernel real) | **testado** | `docs/evidence/instalacao/i2-linux-host-20261129.json` |
+| Linux container (Alpine) | **testado** (prova separada) | `docs/evidence/instalacao/` |
+| macOS / Xcode | **NOT_TESTED** | sem hardware |
+| iOS (build por xtool) | **BLOCKED** | ver §iOS abaixo |
+| GPU como workload | **NOT_TESTED** | VRAM 4,0 GiB; só render em CPU |
 
-## Fluxo de otimização
+## iOS — o que foi tentado e onde parou
 
-```mermaid
-graph TD
-    A[performance-scalability-engine] -->|mede baseline| B[gargalo localizado]
-    B -->|camada 1: frontend| C[ultimate-pro-max]
-    B -->|camada 2: rede| D[backend-data-architect]
-    B -->|camada 3: banco| D
-    B -->|camada 4: infra| E[devops-cloud-deployer]
-    C --> F[mede de novo]
-    D --> F
-    E --> F
-```
+O caminho sem Mac é o `xtool` (Swift + SDK iOS). Execução real:
 
-Regra: **uma camada por vez.** Duas mudanças simultâneas = nenhuma conclusão sobre qual funcionou.
+1. `swift:6.0-noble` → **falhou**: pacote exige Swift tools 6.2.0.
+2. `swift:6.2-noble` + `liblzma-dev` → **falhou**: módulo C `lzma`.
+3. `swift:6.2-noble` + `liblzma-dev libbz2-dev libimobiledevice-dev libusbmuxd-dev libplist-dev` →
+   **falhou**: `idevice_events_unsubscribe` não encontrado (o binding Swift exige versão mais nova do
+   `libimobiledevice` que a do Ubuntu 24.04), e a compilação do binário não conclui.
 
-## Fluxo de análise de artefato fechado
+**Conclusão honesta:** iOS continua `NOT_TESTED`, agora com causa raiz registrada em vez de suposição.
+Para mudar isso é preciso compilar `libimobiledevice` a partir do fonte (≥ 1.4) e repetir o build —
+trabalho de toolchain, não de código do Arsenal.
 
-```mermaid
-graph TD
-    A[reverse-engineer-anything] -->|entende o binário| B[dossiê técnico]
-    B --> C[codebase-cartographer]
-    C -->|mapa do que foi descoberto| D[spec-to-system-engine]
-    D -->|reconstrução como especificação| E[implementação]
-```
+## Integrações externas candidatas (não instaladas)
 
-Usado quando o artefato é entregue sem fonte: app fechado, firmware, biblioteca sem código.
+Do inventário de 38 fontes e 16 endpoints (`docs/AVALIACAO-EXPANSAO.md`), nenhuma foi conectada
+nesta rodada. As que dependem de credencial ou rede continuam **candidatas**, com veredito individual:
 
-## Orquestração autônoma
-
-```mermaid
-graph TD
-    G[/goal/] --> H[autonomous-improvement-ultimate]
-    H -->|auditoria| A[skill de domínio]
-    H -->|correção| A
-    H -->|revisão adversarial| A
-    H -->|checkpoint| I[(estado persistido)]
-    H -.não implementa.-> A
-```
-
-`autonomous-improvement-ultimate` **não implementa**: ela decide o quê, delega para a skill de domínio,
-cobra evidência e persiste o estado. É a única que pode chamar todas as outras.
-
-## Regras de conexão
-
-1. **Nunca dois orquestradores.** Só `autonomous-improvement-ultimate` orquestra; as outras decidem
-   dentro do próprio domínio.
-2. **A execução de código pertence à skill do domínio.** Performance mede e localiza; quem altera o
-   código é backend ou frontend.
-3. **O artefato da anterior é a entrada da próxima.** Spec → código → imagem → verificação. Se falta o
-   artefato de entrada, a próxima skill declara `BLOCKED`, não improvisa.
-4. **Nenhuma skill instala ferramenta sozinha.** Falta de CLI é `BLOCKED_BY_EXTERNAL_DEPENDENCY` com a
-   dependência nomeada.
-
-## Tabela de handoff
-
-| De | Para | Artefato passado | Formato |
-|---|---|---|---|
-| spec | backend | requisitos + Gherkin + contrato | markdown |
-| spec | frontend | requisitos de UI + estados | markdown |
-| cartographer | qualquer | mapa + zonas de risco + ledger | markdown |
-| backend | devops | Dockerfile + pipeline + envs | arquivos |
-| frontend | e2e | rotas + fluxos críticos | lista |
-| devops | e2e | URL do ambiente | string |
-| performance | backend/frontend | gargalo + budget + evidência | markdown |
-| RE | cartographer | dossiê do binário | markdown |
+- **GitHub MCP** — coberto funcionalmente pelo `dz23-github.py` via OAuth do `gh`; o servidor MCP
+  oficial fica como opcional para quem quiser ferramentas MCP em vez de CLI.
+- **Context7 / DeepWiki** — o motor local (`dz23-context.py`) resolve versão e doc por lockfile e
+  devolve `FALLBACK_NECESSARIO` quando não há doc local. Ligar provedor remoto exige rede + credencial.
+- **Supabase, Figma, Linear, Notion, Stripe, Zapier** — `NOT_TESTED` por falta de conta de teste;
+  nenhum endpoint é tratado como oficial sem verificação.
