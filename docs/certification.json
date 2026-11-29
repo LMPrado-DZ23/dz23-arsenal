@@ -429,8 +429,8 @@
           "peso": 1,
           "criterio": "Política de retenção e exportação/exclusão por projeto implementada e testada",
           "verificacao": "comando de exportação e exclusão com efeito verificado",
-          "estado": "NOT_TESTED",
-          "evidencia": "retenção e exclusão não implementadas"
+          "estado": "PASS",
+          "evidencia": "src/memory.js: exportProject (bundle com projeto, missões e checkpoints), deleteProject (exige confirm igual ao id e não toca projeto vizinho) e pruneProject (remove só fora da retenção e diz quais saíram); test/memory-retention.test.js 3 verdes"
         },
         {
           "id": "H3",

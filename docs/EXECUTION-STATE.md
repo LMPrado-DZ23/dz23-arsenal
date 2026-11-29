@@ -3,9 +3,9 @@
 > Gerado por `scripts/gera-estado.py` a partir de `docs/execution-state.json`.
 > **Não editar à mão** — edite o JSON e rode o script.
 
-**Fase atual:** F9 · **Progresso:** 55/56 tarefas concluídas · atualizado em 2026-11-29T07:20:00-03:00
+**Fase atual:** F9 · **Progresso:** 56/57 tarefas concluídas · atualizado em 2026-11-29T07:35:00-03:00
 
-**Próxima ação:** F9: H2 (retenção/exportação por projeto) e depois CERTIFICATION-REPORT.
+**Próxima ação:** F9: CERTIFICATION-REPORT final com nota, lacunas por item e perfil homologado.
 
 Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt`
 
@@ -53,7 +53,7 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 | F6 | Design, 3D e multimídia | CONCLUIDA | 3/3 | docs/PHASE-6-REPORT.md |
 | F7 | Compliance, learning e robótica | CONCLUIDA | 4/4 | docs/PHASE-7-REPORT.md |
 | F8 | Distribuição e compatibilidade | CONCLUIDA | 3/3 | docs/PHASE-8-REPORT.md |
-| F9 | Certificação | EM_ANDAMENTO | 6/6 | docs/CERTIFICATION-REPORT.md |
+| F9 | Certificação | EM_ANDAMENTO | 7/7 | docs/CERTIFICATION-REPORT.md |
 
 ### F0 — Inventário e baseline
 
@@ -160,6 +160,7 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 | T9.4 | Missão de engenharia ponta a ponta com teste vermelho antes (C1) | CONCLUIDA | defeito real, teste falhando antes, correção, teste passando e revisão | docs/evidence/c1/missao-engenharia.json; 26 -> 25 achados; autoteste verde |
 | T9.5 | E2E de interface com Playwright (E2) | CONCLUIDA | interacao real, tres cenarios e acessibilidade verificada, com screenshot | docs/evidence/ui/laudo-e2e.json + e2e-missao.png |
 | T9.6 | Perfil de recursos vs configuração efetiva (G2) | CONCLUIDA | comparação numérica entre perfil declarado e defaults do runtime, com divergência corrigida | scripts/verifica-perfil.py: workers 2=2, retries 3=3 após corrigir config.js:206 (era 1); suíte 334 testes |
+| T9.7 | Retenção, exportação e exclusão por projeto (H2) | CONCLUIDA | três operações implementadas com guarda de confirmação e teste de isolamento | src/memory.js + test/memory-retention.test.js 3 verdes; suíte 337 testes 0 falhas |
 
 ## Bloqueios abertos
 

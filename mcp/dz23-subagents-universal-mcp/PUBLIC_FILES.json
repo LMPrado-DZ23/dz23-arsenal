@@ -256,7 +256,7 @@
     },
     {
       "path": "src/config.js",
-      "sha256": "c2d2a500890f9aa5a4a3ee79e66b29c9ac989f3130960474ff0d674da7152f65"
+      "sha256": "53c1cc8c5b41ea28a319b0cc1628841d5ebce0b599b5cc75aeff2d22b2fa1dca"
     },
     {
       "path": "src/consensus.js",
@@ -356,7 +356,7 @@
     },
     {
       "path": "src/memory.js",
-      "sha256": "53dea45d24583b9595cac88f57aded78457e10e0743f833103998f61e19d183e"
+      "sha256": "1f023d2162bde8098b38e425c6f06e4b8b6729954eaa39dcd38b8876f2a11d84"
     },
     {
       "path": "src/metrics.js",
@@ -597,6 +597,10 @@
     {
       "path": "test/memory-persistence.test.js",
       "sha256": "7d4a2bbd9aaceb839e99ca35486edc4e47bfe5b9d8d4a91561cc0c9170595bba"
+    },
+    {
+      "path": "test/memory-retention.test.js",
+      "sha256": "de45e41aa591ab002ae0f78ea1188dfdd1b9c50565740f5d12ada3223899f0c9"
     },
     {
       "path": "test/memory-v2.test.js",
