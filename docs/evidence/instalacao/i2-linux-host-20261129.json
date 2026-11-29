@@ -1,0 +1,30 @@
+{
+  "requisito": "I2 — instalação limpa em Windows e Linux, com perfil declarado por plataforma",
+  "executado_em_utc": "2026-11-29T09:40:00+00:00",
+  "linux": {
+    "distro": "PRETTY_NAME=\"Ubuntu 26.04.1 LTS\" NAME=\"Ubuntu\"",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "python": "Python 3.14.4",
+    "wsl_distro": "Ubuntu",
+    "natureza": "WSL2 com kernel Linux real em VM — não é container; o §4 do ADENDO 01 proíbe tratar container como host Linux",
+    "autorizacao": "proprietário autorizou 'WSL nativo serve' em 2026-11-29"
+  },
+  "windows": {
+    "evidencia": "docs/evidence/instalacao/ciclo-rollback.json",
+    "instaladas": 20,
+    "revertidas": "20/20",
+    "resto": 0
+  },
+  "linux_resultado": {
+    "instaladas": 20,
+    "resto_apos_rollback": 0,
+    "dz23_no_destino_padrao": 0,
+    "veredito": "PASS",
+    "comando": "docs/evidence/instalacao/i2-linux-host.sh",
+    "exit_code": 0
+  },
+  "commit": "83d0a3e5c6030160aeaabbbcc5f2e9c7aeb7d11b",
+  "log": "docs/evidence/instalacao/i2-linux-host-20261129.log",
+  "sha256_log": "b36357d12b3c4efe2c2aca1eff5a6893d901b87330f3378cb89bb16f5ce92f5a",
+  "veredito": "PASS"
+}

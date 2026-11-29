@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "arquivo": "prompts/BASE_MASTER_v3.md",
+  "origem": "anexo BASE MASTER v3 fornecido pelo proprietário (BASE_MASTER_v3.md / .txt, idênticos)",
+  "versao": "v3.0",
+  "bytes": 41029,
+  "sha256_anexo": "83158ff03a9afdf812e19cf768d5eeae098b1291748633e2968bde55603a2e80",
+  "sha256_publicado": "83158ff03a9afdf812e19cf768d5eeae098b1291748633e2968bde55603a2e80",
+  "identico": true,
+  "substitui": "prompts/BASE_MASTER_v2.md (mantido apenas no histórico Git)",
+  "preservado_em": "2026-11-29",
+  "nota": "prompt universal de engenharia enterprise; NÃO é o GOAL de construção do Arsenal"
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "executado_em_utc": "2026-11-29T18:40:00+00:00",
+  "objetivo": "provar que o gateway falha de forma limpa com servidor quebrado (GOAL V3.1 §6)",
+  "fixture": "docs/evidence/integracoes/fixtures/mcp-quebrado.mjs",
+  "modos": {
+    "sai_no_init": "processo encerra antes do initialize → FALHOU",
+    "sai_na_chamada": "encerra ao receber tools/call → FALHOU",
+    "pendura": "aceita conexão e nunca responde → FALHOU no prazo, sem pendurar o gateway",
+    "lixo": "escreve texto que não é JSON → FALHOU",
+    "sem_tools": "lista de ferramentas vazia → OK (resposta válida, não erro)"
+  },
+  "bug_encontrado_e_corrigido": {
+    "sintoma": "gateway pendurava para sempre no modo `pendura`",
+    "causa": "`proc.stdout.readline()` bloqueia e ignora o relógio; o timeout só era checado antes da leitura",
+    "correcao": "um leitor por processo em thread + fila, com prazo no `queue.get`; encerramento com SIGTERM, espera e SIGKILL",
+    "efeito_colateral_corrigido": "leitor por chamada roubava a resposta seguinte (handshake do núcleo falhava)"
+  },
+  "veredito": "PASS — 4 modos de falha detectados, nenhum pendurou, lista vazia tratada como válida",
+  "limites": [
+    "tempo medido no host Windows; em runner lento a margem muda",
+    "não cobre servidor que responde JSON válido com semântica errada"
+  ]
+}

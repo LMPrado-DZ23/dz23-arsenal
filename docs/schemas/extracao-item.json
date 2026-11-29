@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "titulo": "item de extração web",
+  "type": "object",
+  "required": ["id", "titulo", "origem", "proveniencia"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "titulo": {"type": "string", "minLength": 1},
+    "origem": {"type": "string", "minLength": 3},
+    "proveniencia": {"type": "object"}
+  }
+}

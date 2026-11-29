@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "descricao": "allowlist de origens que o arsenal pode alcançar. Sem entrada aqui, o conector recusa.",
+  "conectores": [
+    {
+      "id": "fixture-local",
+      "origem": "http://127.0.0.1",
+      "finalidade": "fixtures locais de extração e teste (porta efêmera, host local)",
+      "autorizado_por": "proprietário do arsenal",
+      "referencia": "C5/T5.3",
+      "expira_em": "2027-12-31T00:00:00Z"
+    }
+  ]
+}

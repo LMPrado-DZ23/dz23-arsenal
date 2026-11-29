@@ -1,0 +1,52 @@
+{
+  "revisor": "Codex CLI 0.171.0 (codex exec), sessão de 2026-11-29, sem alteração de arquivos",
+  "artefato": "docs/REVIEWS/2026-11-29-codex.md",
+  "achados": [
+    {
+      "id": "R1",
+      "classe": "Bloqueador",
+      "tema": "documentação de certificação contraditória",
+      "descricao": "relatório dizia D2 bloqueado por Docker e pedia subir Docker, enquanto D2 estava PASS; contagem de testes imprecisa",
+      "status": "CORRIGIDO",
+      "correcao": "gera-relatorio-certificacao.py: linha do gate de isolamento e próximos passos; contagem de testes explicitada"
+    },
+    {
+      "id": "R2",
+      "classe": "Obrigatório",
+      "tema": "exportação não trazia conteúdo dos checkpoints",
+      "descricao": "exportProject devolvia apenas a contagem, impedindo auditoria e restauração",
+      "status": "CORRIGIDO",
+      "correcao": "memory.js: checkpointContents() com conteúdo, bytes e sha256; teste exige conteúdo"
+    },
+    {
+      "id": "R3",
+      "classe": "Obrigatório",
+      "tema": "pruneProject decidia fora do lock do projeto",
+      "descricao": "listar/ler fora da seção crítica e remover em locks separados permitia apagar missão atualizada concorrentemente",
+      "status": "CORRIGIDO",
+      "correcao": "memory.js: pruneProject inteiro dentro de um único withLock(projectId)"
+    },
+    {
+      "id": "R4",
+      "classe": "Observação",
+      "tema": "EXECUTION-STATE ainda citava 118/118",
+      "descricao": "estado gerado mostrava gate antigo",
+      "status": "CORRIGIDO",
+      "correcao": "baseline.gate = 120/120 com log versionado em docs/evidence/2026-11-29-gate-final.log"
+    },
+    {
+      "id": "R5",
+      "classe": "Observação",
+      "tema": "evidência Docker sem log bruto",
+      "descricao": "só havia JSON declarativo, indistinguível de registro manual",
+      "status": "CORRIGIDO",
+      "correcao": "docs/evidence/docker/execucao-2026-11-29.log com build, suíte, isolamento e rollback"
+    }
+  ],
+  "nao_verificado_pelo_revisor": [
+    "alegação de gate 120/120 no commit atual (o revisor não executa o gate)",
+    "execução real de Docker a partir do JSON (resolvido com log bruto)"
+  ],
+  "posicao_do_repositorio": "todos os achados com correção aplicada e reteste; nenhuma correção foi mascarada por ajuste de teste",
+  "veredito": "E5 atendido: revisor externo real executado, achados classificados e resolvidos"
+}

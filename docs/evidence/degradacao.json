@@ -1,0 +1,33 @@
+{
+  "missao": "degradação registrada: provedor indisponível e GPU ausente",
+  "casos": [
+    {
+      "tipo": "provedor",
+      "evidencia": "docs/evals\\20261129T064023Z-auto.json",
+      "ordem": [
+        "claude",
+        "codex",
+        "qwen"
+      ],
+      "escolhido": "codex",
+      "pulados": [
+        {
+          "provedor": "claude",
+          "disponivel": false,
+          "motivo": "sem crédito/limite do provedor",
+          "amostra": "you've hit your weekly limit · resets 1am (america/sao_paulo) · out of usage credits sessionend hook [node \"${claude_plu"
+        }
+      ],
+      "resultado": "4/4 evals no provedor escolhido"
+    },
+    {
+      "tipo": "gpu",
+      "evidencia": "docs/evidence/3d/dz23-bloco.glb + preview.png (execução com --forcar-cpu)",
+      "engine_escolhido": "BLENDER_WORKBENCH",
+      "motivo": "gpu_ausente_simulada_por_flag",
+      "resultado": "render completou em CPU com o caminho escolhido registrado no laudo"
+    }
+  ],
+  "limite_declarado": "o host TEM GPU (T600); a ausência de GPU foi simulada por flag e isso está escrito no laudo — não é medição de máquina sem GPU",
+  "veredito": "PASS"
+}

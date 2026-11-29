@@ -1,0 +1,36 @@
+{
+  "revisor": "Codex CLI 0.171.0 — segunda sessão (codex exec --sandbox read-only), 2026-11-29",
+  "artefato": "docs/REVIEWS/2026-11-29-codex-2.md",
+  "escopo": "git diff 247353f..b59ae3f (trabalho novo: H3, matriz, evals, Docker, memória)",
+  "achados": [
+    {
+      "id": "R6",
+      "classe": "Obrigatório",
+      "tema": "relatório negava E5 aprovado",
+      "descricao": "gera-relatorio-certificacao.py mantinha texto fixo 'E5 aberto' e 'nenhum revisor externo' com E5 em PASS",
+      "status": "CORRIGIDO",
+      "correcao": "linha do gate e próximos passos passam a ser derivados do estado da matriz"
+    },
+    {
+      "id": "R7",
+      "classe": "Obrigatório",
+      "tema": "matriz usava diretório compartilhado como prova",
+      "descricao": "DSH e Cursor apontavam para ~/.agents/skills, e skills ali não provam descoberta pelo harness",
+      "status": "CORRIGIDO COM RESSALVA",
+      "correcao": "o caminho vem do README:39-40 (é o caminho declarado, compartilhado). Mantive o caminho e passei a registrar a procedência por harness; a prova funcional continua separada (processo+GUI para DSH, CLI para Claude/Codex). Cursor segue PARCIAL por não estar instalado"
+    },
+    {
+      "id": "R8",
+      "classe": "Bloqueador",
+      "tema": "deleteProject lia existência fora do lock",
+      "descricao": "leitura de project.json antes do withLock permitia apagar projeto recriado por outro processo",
+      "status": "CORRIGIDO",
+      "correcao": "leitura e rm na mesma seção crítica; testes de memória 6/6"
+    }
+  ],
+  "nao_verificado_pelo_revisor": [
+    "gate 120/120, 337 testes e isolamento do container (o revisor não executa os validadores)",
+    "estado dos CLIs e chamadas de modelo reais"
+  ],
+  "veredito": "3 achados, todos tratados; R7 aceito com justificativa técnica documentada"
+}

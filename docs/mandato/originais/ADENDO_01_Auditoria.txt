@@ -1,0 +1,65 @@
+ADENDO 01 — AUDITORIA INDEPENDENTE, SANEAMENTO E RECERTIFICAÇÃO DO DZ23 ARSENAL
+
+Complemento obrigatório ao GOAL MASTER V2 FINAL — MATRIX-v2.0.
+
+1. Mandato
+
+Atue como CTO, arquiteto, engenheiro sênior e QA. Execute, não apenas planeje. Trabalhe em C: arsenal-arsenal-main. Preserve o histórico, funcionalidades e alterações do proprietário. A certificação declarada de 100/100 é provisória até a reconciliação e homologação independente. Não altere pesos ou critérios para obter aprovação. Respeite os checkpoints humanos do GOAL MASTER.
+
+2. Baseline da auditoria
+
+Inspeção remota em 29/11/2026: HEAD 43e5641, árvore inicialmente limpa, 20 skills (12 próprias, 8 incorporadas), 2 MCPs, 1 bundle. Relatórios declaram 68/68 tarefas, 47/47 requisitos, 122/122 checks e 337 testes do núcleo. Esses números são alegações registradas, não resultados independentemente reproduzidos. O processo 22808 foi iniciado para repetir o gate; recupere seu resultado se disponível, verificando identidade e commit. Caso contrário execute novamente, sem encerrar processos alheios.
+
+3. Achados e correções obrigatórias
+
+AUD-001 — Relatório contraditório. docs/CERTIFICATION-REPORT.md declara 100/100 e simultaneamente que faltam 17 pontos. scripts/gera-relatorio-certificacao.py contém textos estáticos sobre nota, Docker, Linux e provedores. O –check retornou exit 0 apesar das contradições. Derive pontuação, perfil, limitações e bloqueios de dados estruturados atuais. Adicione validação semântica com testes negativos que reproduzam cada contradição.
+
+AUD-002 — Estado inconsistente. docs/EXECUTION-STATE.md declara 68/68 tarefas concluídas, mas mantém B-01 (evals), B-02 (revisão), B-03 (isolamento), B-04 (Docker), B-05 (dependências PentAGI) abertos. Investigue cada um. Registre estado atual, causa, comando, saída, impacto, evidência e histórico de encerramento. Não feche por mera declaração. Se persistir, marque BLOCKED e recalcule os requisitos afetados.
+
+AUD-003 — Evidência do gate divergente. docs/evidence/2026-11-29-gate-final.log registra 120/120, enquanto o relatório cita 122/122. Reexecute o gate no HEAD atual, preserve logs antigos, grave novo log com timestamp ISO 8601, commit, comando, ambiente, contagem, exit code e SHA-256. Vincule a certificação ao artefato correto. Não edite logs históricos para fazê-los coincidir.
+
+AUD-004 — Relatório de fase ausente. docs/PHASE-3-REPORT.md é referenciado mas Test-Path retornou False. Reconstrua a fase a partir de commits, código e testes reais. Gere relatório conforme DoD da F3. Valide existência e conteúdo de todos os relatórios F0–F9.
+
+AUD-005 — Mandato divergente. EXECUTION-STATE.md referencia GOAL MASTER_10-10_corrigido.txt, não V2 FINAL. Localize a versão efetivamente autorizada, registre hash e versão, compare requisitos e confirme cobertura dos 47 itens e 28 fontes. Não declare conformidade com documento não inspecionado.
+
+AUD-006 — Limitações desatualizadas. LIMITATIONS.md mantém 109 checks, afirma ausência de revisão independente e descreve domínios ausentes. Compare com evidências atuais. Distinga revisão por Codex, avaliação externa de produto e adoção externa; não confunda essas categorias. Atualize limitações sem apagar restrições reais.
+
+4. Auditoria técnica obrigatória
+
+-   Inspecione o núcleo dz23-subagents-universal-mcp: DAG, concorrência, cancelamento, timeout, retry, failover, checkpoint, retomada, contratos, memória e isolamento. Reproduza testes positivos e negativos. Diferencie simulação de chamada real de modelo.
+-   Verifique permissões por agente, fronteiras de workspace, proteção de segredos, injeção de instruções, isolamento entre projetos, execução de processos e contenção. Use apenas fixtures benignas e ambientes autorizados e isolados. Não execute exploração de sistemas reais ou binários desconhecidos no host.
+-   Audite individualmente as 20 skills: contrato, dependências, scripts, casos de uso, testes reais, erros e documentação. Validação estrutural não equivale a homologação comportamental.
+-   Audite os dois MCPs: inicialização, handshake, descoberta de ferramentas, contratos, erros e chamadas benignas autorizadas. Para PentAGI, verifique dependências e disponibilidade sem executar operações ofensivas. Registre bloqueios reais.
+-   Confira as 28 fontes da matriz de absorção: versão, licença, proveniência, estratégia, capacidade incorporada, arquivo e teste. Não confunda catálogo com integração executável. Não incorpore forks não auditados.
+-   Verifique Android, iOS, Linux, Docker, GPU, browser, design, multimídia, 3D, compliance, aprendizado e simulação. Declare explicitamente os ambientes indisponíveis. Não generalize resultados de CPU para GPU, Android para iOS, ou container para host Linux nativo.
+-   Audite os evals: denominador, casos únicos, modelo/versão, execução real, critérios, controles negativos, resultados e cobertura. Não trate 4 casos reais como prova de todos os casos declarados. Separe evals estruturais, determinísticos e comportamentais.
+-   Audite os harnesses e provedores: instalado, configurado, inicializado, exercitado e homologado são estados distintos. Não exponha credenciais nem faça chamadas pagas sem autorização aplicável.
+-   Confira a matriz congelada, os pesos binários, o hash, os critérios e as evidências dos 47 itens. C7 exige compliance, aprendizado e robótica/simulação individualmente homologados.
+
+5. Quality gate e evidências
+
+Crie verificadores de consistência entre certification.json, execution-state.json, matriz congelada, relatórios, limitações e logs. Detecte referências ausentes, contagens divergentes, evidências obsoletas, bloqueios incompatíveis com PASS, hashes incorretos e alegações sem teste. Inclua controles negativos para provar que o gate reprova dados contraditórios. Não remova checks, silencie falhas ou altere denominadores para obter verde.
+
+Cada evidência nova deve registrar requisito, commit ou hash do conteúdo testado, ambiente, comando, timestamp, exit code, resultado, caminho do artefato e limitações. Não confunda existência de arquivo com validade de seu conteúdo. Preserve a trilha histórica.
+
+6. Loop obrigatório
+
+Reproduzir → identificar causa raiz → mapear impacto → corrigir → executar teste específico → executar regressão → revisão independente → corrigir achados → retestar → aprovar somente com evidência. Use fix-forward ou rollback seguro em branch isolada; não use reset –hard nem sobrescreva trabalho alheio. Se um bloqueio externo impedir conclusão, documente e avance somente nas tarefas independentes.
+
+7. Recertificação
+
+Reexecute todos os gates obrigatórios no candidato final. Execute revisão independente real por revisor identificado; registre achados e resoluções. Não simule revisão. Aplique MATRIX-v2.0 sem alterar pesos. Requisitos não comprovados recebem zero conforme a matriz. Separe nota do perfil homologado da certificação universal; não retire requisitos universais do denominador. Registre explicitamente FAIL, PARTIAL, BLOCKED, NOT_TESTED e N/A com justificativa conforme contrato original.
+
+Falha crítica inclui perda/corrupção de dados, exposição de segredos, quebra de autenticação, autorização ou isolamento, execução não autorizada, regressão em gate obrigatório, corrupção de evidência ou impossibilidade de rollback seguro. Nenhuma falha crítica aberta permite aprovação.
+
+8. Entregáveis
+
+Produza docs/INDEPENDENT-AUDIT-REPORT.md com cada achado, severidade, problema, causa raiz, arquivo:linha, correção, impacto, teste antes/depois, evidência e resultado. Atualize relatórios gerados, estado de execução e limitações. Entregue log novo do gate, matriz recalculada, inventário de capacidades homologadas, bloqueios residuais, revisão independente e lista de commits. Registre decisão GO/NO-GO e próximo comando em EXECUTION-STATE.md.
+
+9. Critério de parada
+
+Somente declare 100/100 universal quando os 47 requisitos estiverem efetivamente aprovados, todos os gates obrigatórios passarem, as evidências forem coerentes e reproduzíveis, e não houver bloqueios obrigatórios nem falhas críticas. Se não atingir, informe a nota real e o que falta. Não invente resultados, não confunda certificação documental com funcionamento e não prometa execução contínua sem mecanismo real.
+
+Comece agora pela captura do estado Git, inspeção do resultado do gate anterior e reprodução dos seis achados. Execute as correções e a recertificação. Não entregue apenas uma resposta de intenção.
+
+FIM DO ADENDO 01

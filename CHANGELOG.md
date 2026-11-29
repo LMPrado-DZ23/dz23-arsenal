@@ -1,7 +1,233 @@
 > Lacuna conhecida: as releases **1.5.0 – 1.6.0** foram publicadas no GitHub sem entrada aqui. O registro
 > delas está em `gh release list`. A partir da 1.6.1 o changelog volta a ser a fonte.
 
-## [1.6.5] — 2026-11-18
+### Fechamento de fila (2026-11-29)
+- Duas fichas externas que estavam só no PR #7 (fechado como superado) foram portadas com
+  proveniência: **`external/app-store-compliance.md`** (licença ORA 2.3 — `REFERENCIA`, nunca
+  incorporação) e **`external/omnibridge.md`** (ponte CAD/BIM/3D por MCP). O que era script conflitante
+  naquele branch **não** foi portado: o gate de lá é anterior aos 138 checks atuais.
+
+## [1.7.0] — 2026-11-29
+
+**Documentação publicável, descoberta por IA e diagnóstico funcional — com números medidos do disco.**
+
+### Adicionado
+- **`scripts/dz23-doctor.py`** (+ `dz23-install.py doctor`): diagnóstico **somente leitura** que
+  classifica cada dependência como `PRESENT_OK`, `MISSING`, `INCOMPATIBLE`, `NEEDS_AUTH`,
+  `NEEDS_RESTART`, `NOT_TESTED`, `UNSUPPORTED` ou `BLOCKED`. Não instala, não eleva, não lê credencial.
+  Autoteste cobre ausente, versão antiga, timeout e versão OK.
+- **`AGENTS.md`**: mapa para agentes — identidade, arquivos, fluxo doctor→plano→consentimento→apply→
+  verify→rollback, regras de segurança e política de evidência.
+- **`llms.txt`** e **`README.en.md`**: descoberta e documentação em inglês, gerados.
+- **`QUICKSTART.md`** e **`TROUBLESHOOTING.md`**: caminho de 5 minutos e sintoma→causa→correção.
+- **`DEPENDENCIES.md`**: gerado do doctor, com estado medido por programa.
+- **`prompts/BASE_MASTER_v2.md`**: prompt universal de engenharia preservado **byte a byte** do anexo
+  (hash em `prompts/BASE_MASTER_v2.meta.json`).
+- **`scripts/gera-inventario-publico.py`**, **`gera-readme.py`**, **`gera-llms.py`**,
+  **`gera-dependencias.py`**: números publicados passam a ser derivados, com `--check`.
+- **Teste intermitente do núcleo resolvido (R-FLAKE-1)**: `core-backoff.test.js` afirmava o
+  crescimento do backoff pelo **relógio de parede**; sob carga o intervalo da primeira tentativa infla
+  e a asserção reprova sem defeito no código. `espera_backoff` foi exportada e o teste passou a
+  afirmar o **agendamento** (60 → 120 ms, exato), mantendo os pisos observados. Controle negativo:
+  removendo a dobragem, o teste reprova. Evidência em `docs/evidence/harness/flake-backoff-20261129.json`.
+- **Robustez do gateway contra servidor quebrado** (fixture real, não mock): processo que morre no
+  init, que morre na chamada, que **aceita conexão e nunca responde**, e que escreve lixo — os quatro
+  terminam em `FALHOU` sem pendurar; lista vazia de ferramentas é `OK`. O teste de "pendura" expôs um
+  bug real: `readline()` bloqueante ignorava o timeout. Corrigido com leitor único por processo em
+  thread + fila e encerramento SIGTERM→SIGKILL.
+- **Interoperabilidade com MCP de terceiro**: `@modelcontextprotocol/server-memory` 2.2.2 (Apache-2.0)
+  rodou por stdio pelo gateway — `probe` achou **9 ferramentas**, `read_graph` respondeu e
+  `create_entities` foi **recusada** pela allowlist de leitura. Caminho do binário vem de
+  `DZ23_REFSRV_MEMORY`, nunca versionado. Gate 137 → 138 (`gateway:chamada`).
+- **Primeiras integrações externas homologadas por chamada real (somente leitura)**: **DeepWiki**
+  (`read_wiki_structure` devolveu a wiki de `modelcontextprotocol/servers`) e **Context7**
+  (`resolve-library-id` devolveu 5 entradas de React com score e snippets), via gateway HTTP com
+  allowlist de ferramenta e **sem credencial**. Evidência com hashes em
+  `docs/evidence/integracoes/deepwiki-context7-20261129.json`.
+- **`dz23-memory.py resumo`**: resumo **extrativo e determinístico** (objetivo, estado, tarefas
+  concluídas/bloqueadas, próxima ação, últimas linhas do journal), com limite de caracteres,
+  proveniência dos arquivos lidos e marca explícita de truncamento. Sem modelo, sem paráfrase.
+- **`scripts/dz23-evidence.py`**: bundle `docs/evidence/BUNDLE.json` com caminho, bytes e sha256 de
+  cada prova, mais `verificar` que reprova arquivo desaparecido ou alterado. Fonte ausente vira
+  `PENDENTE` e o veredito cai para `INCOMPLETO` — não há "bundle verde por omissão". Gate 135 → 137;
+  `roda-gate.py` regenera o bundle a cada execução.
+- **Causa raiz do bloqueio iOS fechada**: `xtool sdk install` exige **Xcode.xip** baixado do site da
+  Apple (conta autenticada, ~15 GB); o xtool não baixa o Darwin SDK. O impedimento não é "sem Mac", é
+  **sem SDK do Xcode**. Fixture de app e imagem `dz23-xtool:1` ficam prontas para quando houver SDK.
+- **Toolchain iOS sem macOS provada**: `libplist` → `libimobiledevice-glue` → `libtatsu` →
+  `libusbmuxd` → `libimobiledevice` compilados do fonte em container Swift 6.2 e `xtool` compilado com
+  patch de uma linha (Swift 6.2 proíbe `async` em `defer`). `xtool --help` responde com `setup`, `auth`
+  e `sdk`. Script reproduzível e patch com sha256 em `docs/evidence/ios/`. **App iOS continua
+  `NOT_TESTED`** — falta SDK e conta Apple; toolchain não é produto.
+- **Gateway com transporte HTTP e guarda SSRF**: validação antes da conexão (esquema, credencial na
+  URL, porta, resolução de DNS), loopback só com `--permitir-loopback`, rede privada e metadados de
+  nuvem (169.254.169.254) recusados sempre, redirecionamento HTTP recusado. Teste real contra fixture
+  local sobe e é derrubado no autoteste.
+- **`scripts/dz23-memory.py`**: memória do núcleo com TTL (`purge --antes-de`), export com manifesto e
+  sha256, dedup **apenas byte-idêntico**, manifesto de auditoria antes de qualquer remoção e
+  confirmação obrigatória. Autoteste prova que dry-run não apaga e que o corte remove só o antigo.
+- **`scripts/dz23-gateway.py`** + **`docs/mcp-servers.json`**: gateway MCP por allowlist local —
+  handshake stdio, `tools/list` e latência medidos, recusa de comando com metacaractere de shell, de
+  `cwd` fora do repositório, de script inexistente e de ambiente com `DZ23_*` herdado. Handshake real
+  no núcleo: **24 ferramentas em ~200–900 ms**. Gate 133 → 134.
+- **`docs/integration-map.md`**: o que está conectado, o que toca e como foi provado, incluindo a
+  tentativa de iOS por xtool com a causa raiz do bloqueio (Swift 6.2 e `libimobiledevice` com API de
+  eventos que o Ubuntu 24.04 não traz).
+- **`cli/install-windows.md`** e **`cli/install-linux.md`**: instalação por sistema com comandos que
+  existem, verificação, descoberta por harness e problemas comuns com correção.
+- **`scripts/dz23-capabilities.py`**: registro canônico `docs/capacidades.json` (24 capacidades,
+  gerado do disco) e roteador determinístico tarefa→capacidade, com apelidos PT/EN, requisitos e
+  estado de homologação; autoteste com 4 consultas, vazio e termo inexistente.
+- **`scripts/dz23-github.py`**: leitura de repo/PR/checks/issues via **OAuth do `gh`** — nenhum token
+  é lido, colado ou gravado; validação de repositório, redação de campo sensível e sha inválido no
+  autoteste.
+- **`scripts/dz23-context.py`**: Context Intelligence offline-first — versão pelo lockfile com
+  proveniência, documentação local, cache por versão com TTL e filtro de injeção que marca e remove
+  instrução embutida em documentação; ausência devolve `FALLBACK_NECESSARIO`, nunca invenção.
+- Gate 129 → 133 (`capacidades:check`, `capacidades:autoteste`, `github:autoteste`,
+  `contexto:autoteste`); README PT/EN ganhou a tabela de ferramentas com o comando de verificação.
+- **`scripts/dz23-sandbox.py`**: execução isolada em container com fronteira **medida** — rede
+  negada, raiz somente leitura, usuário 65534, `cap-drop ALL`, `no-new-privileges`, limite de
+  memória/CPU/PIDs, timeout com limpeza e recusa de montar home inteiro, diretório de credenciais ou
+  socket do Docker. Autoteste com 10 casos reais executados em container. O gate usa `sandbox:contrato` (valida o argv e as recusas SEM Docker, para rodar em qualquer runner); a prova de contenção é homologação local, registrada em evidence, não um check de CI.
+- **Instalador com ciclo completo**: `plan` (JSON, somente leitura, com gaps do perfil), `verify`
+  (hash por skill), `repair`/`update` (recopia só divergente), `install --only` (aprovação parcial) e
+  `install --resume` (retomada por journal, revalidando o diretório). Lock por destino contra cópia
+  concorrente, com assunção de lock órfão após 15 min.
+- **`doctor --plan --perfil <nome>`**: plano de instalação por perfil (`minimal`, `developer`,
+  `enterprise`, `multiagent`, `design`, `mobile`, `security-defensive`, `research`, `local-ai`, `full`)
+  com comando do gerenciador nativo, privilégio estimado e rollback — sem executar nada.
+- **`docs/RESOURCE-PROFILE.md`**: perfil de recursos **medido** (RAM, VRAM, limites de worker, tempo e
+  tentativas) e o que 4 GiB de VRAM permitem e não permitem.
+- **`docs/AVALIACAO-EXPANSAO.md`**: mapeamento das 38 fontes e 16 endpoints MCP propostos contra os
+  28 já catalogados, com licença, estado, valor esperado, risco e veredito (adotar/avaliar/catalogar/
+  não adotar) — nenhum item instalado, decisão de adoção fica explícita.
+- `scripts/dz23-doctor.py`: detectores de **uv, yarn, gh, playwright, ollama e qemu** (diagnóstico
+  segue somente leitura).
+- **`scripts/checa-publicacao.py`**: varredura de segredo, caminho do proprietário e binário grande
+  antes de publicar; fixtures de teste com segredo falso são `INFO`, não bloqueio.
+
+### Alterado
+- **README PT e EN reescritos** com números medidos: 20 skills (12 próprias + 8 incorporadas), 2 MCPs,
+  1 bundle de 88 agentes, 28 fontes, 11 prompts — fim dos 20/10/18 e do 73/144 escritos à mão.
+- **Gate: 125 → 128 checks** (doctor, varredura de publicação e autoteste da varredura).
+- **Caminhos absolutos da máquina do proprietário sanitizados** nos documentos e dados publicados;
+  mandatos preservados em `docs/mandato/originais/` com hash verificável.
+- `COMPATIBILITY.md` e `INSTALL.md` reescritos com estado **medido** por plataforma, sem promessa.
+
+### Corrigido
+- `check-numbers.py`: regras alinhadas ao README gerado; regras órfãs do formato antigo removidas
+  com justificativa (badges e títulos que não existem mais).
+- `audita-sensibilidade.py` e `audita-alegacoes.py`: mutações de teste passaram a localizar o número
+  pelo formato atual, em vez de frase fixa — o teste não quebra a cada mudança de texto.
+- `check-licenses.py`: mojibake literal saiu do texto de exemplo do troubleshooting.
+
+## [1.6.9] — 2026-11-26
+
+**Hallmark instalado nos quatro harnesses e documentado — com a prova de que o linter funciona.**
+
+### Adicionado
+- **`external/hallmark.md`** — [`Nutlope/hallmark`](https://github.com/Nutlope/hallmark) (MIT, licença
+  verificada na API do GitHub e no `LICENSE` do pacote): skill de design **anti-AI-slop** com piso de
+  **48 regras** numeradas, **51 temas** com `tokens.css` + screenshot, e `sloplint.mjs` com gates por
+  camada (`floor`/`reflex`/`finish`). Estado real: **instalado** em `~/.agents/skills/hallmark` (DSH +
+  Codex) e `~/.claude/skills/hallmark` (Claude Code, com hook `PostToolUse` que aconselha e nunca
+  bloqueia), mais junction em `~/.qwen/skills/hallmark`. Instalador oficial: `node install.mjs
+  --claude --codex` (gates `refcheck` + `theme validate` passaram).
+- `catalog/catalog.json`: fonte `hallmark` com licença verificada e `sha256_zip` medido
+  (`eb5ae192c808a27b`, ZIP de 58,55 MB).
+- README raiz, `external/README.md`, `INDEX.md`, `arsenal.json`, `THIRD-PARTY.md` e `LICENSE-MATRIX.md`:
+  17 → **18** externas (regenerados por `gera-catalog.py` e `build-manifest.py`).
+
+### Registrado como evidência (não como opinião)
+- O hook de lint foi exercitado num projeto de teste com `.hallmark` e um `Hero.tsx` proposital:
+  devolveu **2 FAILs** — `gate 26a` (sem `:focus-visible`) e `gate 48` (cor literal `#7c3aed` fora do
+  bloco de tokens). Sem a pasta `.hallmark`, o mesmo arquivo devolve `{}` e exit 0.
+- **Codex lê `~/.agents/skills`**: sessão nova (`codex exec`) respondeu que a skill existe e citou a
+  descrição. Por isso **não** se cria junction em `~/.codex/skills` — faria o Codex listar Hallmark
+  duas vezes (o próprio instalador avisa).
+- Geração de imagem é **opt-in**: `scripts/imagegen.mjs` só chama `api.together.xyz` se
+  `TOGETHER_API_KEY` existir; sem a chave cai para CSS-art/placeholder (estado desta máquina).
+
+### Não testado
+- Qualidade visual do que a skill produz (`NOT_TESTED`): eleva o piso, não substitui direção de arte.
+- Leitura da skill por Claude Code e Qwen Code só acontece no início da sessão de cada um; o hook do
+  Claude dispara apenas ao escrever arquivo.
+
+## [1.6.8] — 2026-11-19
+
+**Paperclip instalado nesta máquina e documentado — com o bug de instalação no Windows e onde o onboarding
+parou.**
+
+### Adicionado
+- **`external/paperclip.md`** — [`paperclipai/paperclip`](https://github.com/paperclipai/paperclip) (MIT):
+  servidor Node + UI React que orquestra um **time de agentes** com organograma, metas, orçamento e
+  governança. Estado real: **instalado e rodando** em `http://127.0.0.1:3100`, Postgres embarcado na porta
+  `54329`, backup a cada 60 min, `doctor` **11 passed / 1 warning**.
+- README raiz e `external/README.md`: 16 → **17** externas.
+
+### Registrado como evidência (não como opinião)
+- `paperclipai install -y` **falha no Windows** com `spawn npm ENOENT` — o instalador chama `npm` sem shell e
+  no Windows o binário é `npm.cmd`. Caminho que funciona: `npm install -g paperclipai@latest` **com
+  `--allow-scripts`**, senão o Postgres embarcado e os assets não são baixados.
+- **Serviço de fundo não é suportado no win32** (o `doctor` diz explicitamente). Subir com `paperclipai run`.
+- Onboarding do painel parado no passo **3/5 (Connect a model)**: conectar modelo exige chave de API ou login
+  de assinatura — decisão do dono, não de um agente.
+
+### Não testado
+- Orquestração de agentes ponta a ponta (`NOT_TESTED`): depende de conectar modelo no painel.
+
+
+
+**Biblioteca de métodos de análise: 8 prompts verificáveis + `prompt.yaml`, e o prompt de performance
+corrigido na origem.**
+
+### Adicionado
+- `prompts/arquitetura-escalabilidade.md` · `seguranca-owasp.md` · `banco-de-dados.md` ·
+  `testes-qualidade.md` · `engenharia-reversa-autorizada.md` · `ui-ux-acessibilidade.md` ·
+  `agentes-skills-mcp.md` · `devops-supply-chain.md`
+- Um `prompt.yaml` ao lado de cada um (`name`, `version`, `risk`, `requires_evidence`, `requires_baseline`,
+  `destructive_actions`, `dominios`). Em todos: `destructive_actions: false` — prompt não concede permissão.
+- README raiz e `prompts/README.md`: índice dos nove prompts, com o que cada um pede e qual skill ele
+  alimenta.
+
+### Corrigido — `prompts/performance-4-camadas.md`
+| Antes | Depois |
+|---|---|
+| "Filas para Processamento **Assalariado**" | "**Assíncrono**" |
+| "**extremamente rápida**" | metas mensuráveis por p75 (LCP, INP, TTFB) + baseline |
+| "**obrigatoriamente** WebP ou AVIF" | "quando a medição mostrar ganho real" |
+| "Camada de Cache (**Redis**)" | cache se houver leitura repetida medida |
+| "**CDN global**" e "**balanceamento**" | quando latência/saturação medida justificar, com justificativa para a não adoção |
+
+### Verificado
+- Gate: **108/108** · links relativos: **308**, quebrados **0**
+- `build-manifest.py`: 18 skills · 16 externas · **9 prompts** · 2 MCP · 1 bundle
+
+
+
+**OpenBot + tabela de externas do README raiz sincronizada com `external/`.**
+
+### Adicionado
+- **`external/openbot.md`** — `nightly-labs/openbot`: workspace desktop local-first que hospeda Codex, Claude,
+  Grok, OpenCode, Gemini, Cursor, Cline, Kimi, Devin, Copilot, Mistral e Hermes via **ACP**, com fila FIFO,
+  mensagens agente-a-agente, browser embutido e computer use. Documenta a **licença PolyForm Noncommercial
+  1.0.0** e o aviso do próprio projeto: agentes rodam com `danger-full-access` e `approvalPolicy: never`.
+  Estado: **não instalado nesta máquina — `NOT_TESTED`**.
+
+### Corrigido
+- **README raiz**: a tabela "Skills e plataformas externas" dizia `(14)` e listava **13** linhas — faltavam
+  Skills CLI, Caldo Skills e OpenBot. Agora são **16** linhas para 16 referências, e o número do título confere.
+- **`build-manifest.py`**: notas de processo (`external/absorcao-*.md`) não são referência externa e deixam de
+  entrar no manifesto — antes inflavam a contagem.
+- Bloco "Estado verificado": gate **17/17** (dizia 16/16) e linha de release corrigida — a última publicada é
+  **v1.6.1**, enquanto este changelog já vai na 1.6.6 (1.6.2–1.6.5 têm entrada, mas não têm release).
+
+### Verificado
+- `build-manifest.py`: **18 skills, 16 externas**; `arsenal.json` e `INDEX.md` regenerados
+- README raiz × `external/`: 16 linhas de tabela para 16 referências
+
+
 
 ### Adicionado — quarto acervo consultável: code tour (`dz23-codebase-cartographer` 1.1.1 → 1.2.0)
 `dados/` com 18 decisões tabuladas da ECC `code-tour` (MIT lido no arquivo LICENSE): 8 personas com

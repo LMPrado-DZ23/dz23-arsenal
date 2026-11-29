@@ -49,6 +49,8 @@ desktop.ini
 
 # Logs e temporários
 *.log
+# Exceção: evidência de execução do gate é versionada (o resto de *.log continua fora)
+!docs/evidence/*.log
 tmp/
 temp/
 .cache/
@@ -69,7 +71,6 @@ _sources/
 *.dtb
 
 # Artefato do quality-gate: contagem da ultima execucao real
-.gate-contagem
 
 # Lockfiles npm nao sao versionados neste repo (precedente:
 # mcp/dz23-subagents-universal-mcp). O CI instala dependencias antes de testar,
