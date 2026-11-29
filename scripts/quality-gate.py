@@ -348,6 +348,10 @@ def main(argv: list[str]) -> int:
     resultados.append(rodar("publicacao:varredura", [py, "scripts/checa-publicacao.py"]))
     resultados.append(rodar("publicacao:autoteste", [py, "scripts/checa-publicacao.py", "--autoteste"]))
     resultados.append(rodar("sandbox:autoteste", [py, "scripts/dz23-sandbox.py", "--gate"]))
+    resultados.append(rodar("capacidades:check", [py, "scripts/dz23-capabilities.py", "gerar", "--check"]))
+    resultados.append(rodar("capacidades:autoteste", [py, "scripts/dz23-capabilities.py", "--autoteste"]))
+    resultados.append(rodar("github:autoteste", [py, "scripts/dz23-github.py", "--autoteste"]))
+    resultados.append(rodar("contexto:autoteste", [py, "scripts/dz23-context.py", "--autoteste"]))
     # Referências citadas nos SKILL.md têm de existir. Roda sobre as 10 skills; --min 1.0
     # transforma o script em veredito: sem ele ele é relatório e sai 0 mesmo achando caminho
     # quebrado, o que faria este check parecer mais forte do que é (observado ao injetar uma

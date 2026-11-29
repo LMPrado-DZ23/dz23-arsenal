@@ -19,6 +19,17 @@
   (hash em `prompts/BASE_MASTER_v2.meta.json`).
 - **`scripts/gera-inventario-publico.py`**, **`gera-readme.py`**, **`gera-llms.py`**,
   **`gera-dependencias.py`**: números publicados passam a ser derivados, com `--check`.
+- **`scripts/dz23-capabilities.py`**: registro canônico `docs/capacidades.json` (24 capacidades,
+  gerado do disco) e roteador determinístico tarefa→capacidade, com apelidos PT/EN, requisitos e
+  estado de homologação; autoteste com 4 consultas, vazio e termo inexistente.
+- **`scripts/dz23-github.py`**: leitura de repo/PR/checks/issues via **OAuth do `gh`** — nenhum token
+  é lido, colado ou gravado; validação de repositório, redação de campo sensível e sha inválido no
+  autoteste.
+- **`scripts/dz23-context.py`**: Context Intelligence offline-first — versão pelo lockfile com
+  proveniência, documentação local, cache por versão com TTL e filtro de injeção que marca e remove
+  instrução embutida em documentação; ausência devolve `FALLBACK_NECESSARIO`, nunca invenção.
+- Gate 129 → 133 (`capacidades:check`, `capacidades:autoteste`, `github:autoteste`,
+  `contexto:autoteste`); README PT/EN ganhou a tabela de ferramentas com o comando de verificação.
 - **`scripts/dz23-sandbox.py`**: execução isolada em container com fronteira **medida** — rede
   negada, raiz somente leitura, usuário 65534, `cap-drop ALL`, `no-new-privileges`, limite de
   memória/CPU/PIDs, timeout com limpeza e recusa de montar home inteiro, diretório de credenciais ou

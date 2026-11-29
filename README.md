@@ -2,7 +2,7 @@
 
 **20 skills (12 próprias + 8 incorporadas), 2 MCPs e 1 bundle de 88 agentes** para agentes de IA que trabalham em engenharia de software. Cada capacidade vem com verificador, evidência e limites declarados — não com promessa.
 
-`129 checks` no quality gate · `28` fontes catalogadas · `10` prompts · `210` casos de eval declarados
+`133 checks` no quality gate · `28` fontes catalogadas · `10` prompts · `210` casos de eval declarados
 
 ## O que é isto
 
@@ -88,6 +88,26 @@ flowchart LR
 | [`dz23-subagents-universal-mcp`](mcp/dz23-subagents-universal-mcp/) | Núcleo: DAG, deadline, retry/backoff, memória por projeto, 24 ferramentas expostas | `python scripts/dz23-doctor.py --deep` |
 | [`pentagi-mcp`](mcp/pentagi-mcp/) | Integração PentAGI — **não** é instalação padrão; exige endpoint e escopo autorizado | `python scripts/dz23-doctor.py` |
 | [`dz23-dsh-agency`](bundle/dz23-dsh-agency/) | 88 perfis de especialistas + Diretor | `python bundle/dz23-dsh-agency/build.py --check` |
+
+## Ferramentas do Arsenal
+
+| Ferramenta | Para que serve | Verificação |
+|---|---|---|
+| `scripts/dz23-install.py` | doctor, plan, install, verify, repair, rollback, lock e retomada | `python scripts/dz23-install.py --selftest` |
+| `scripts/dz23-sandbox.py` | execução isolada (sem rede, raiz ro, limites, limpeza) | `python scripts/dz23-sandbox.py --autoteste` |
+| `scripts/dz23-capabilities.py` | registro canônico + roteador de capacidade | `python scripts/dz23-capabilities.py --autoteste` |
+| `scripts/dz23-github.py` | GitHub somente leitura via OAuth do `gh` | `python scripts/dz23-github.py --autoteste` |
+| `scripts/dz23-context.py` | contexto de dependências offline-first, com cache e filtro de injeção | `python scripts/dz23-context.py --autoteste` |
+
+## Arsenal tools
+
+| Tool | What it does | Verification |
+|---|---|---|
+| `scripts/dz23-install.py` | doctor, plan, install, verify, repair, rollback, lock and resume | `python scripts/dz23-install.py --selftest` |
+| `scripts/dz23-sandbox.py` | isolated run (no network, read-only root, limits, cleanup) | `python scripts/dz23-sandbox.py --autoteste` |
+| `scripts/dz23-capabilities.py` | canonical registry + capability router | `python scripts/dz23-capabilities.py --autoteste` |
+| `scripts/dz23-github.py` | read-only GitHub through `gh` OAuth | `python scripts/dz23-github.py --autoteste` |
+| `scripts/dz23-context.py` | offline-first dependency context, cache and injection filter | `python scripts/dz23-context.py --autoteste` |
 
 ## Prompts
 
