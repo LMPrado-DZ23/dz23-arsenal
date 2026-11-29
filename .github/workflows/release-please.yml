@@ -1,36 +1,90 @@
 name: release-please
 
-# Publicação no PyPI por **Trusted Publishing** (OIDC, sem token).
+# Reserva de nome: o PyPI Trusted Publisher está configurado para ESTE arquivo
+# (`release-please.yml`) no environment `pypi`. Renomear quebra a publicação.
 #
-# Por que só disparo manual: o job do `release-please-action` reprovava em main com erro de parser
-# GraphQL (`unexpected token ' '`), e um workflow vermelho em main é pendência visível. Enquanto a
-# causa não é resolvida, a versão é bumpada de propósito (`pyproject.toml` + `.release-please-manifest.json`)
-# e a publicação é disparada aqui. O PyPI confia no par (repositório, este arquivo, environment `pypi`).
+# Fluxo:
+#   release (manual)  -> verifica as quatro fontes, opcionalmente bumpa, commita e cria a tag/release;
+#   publish (OIDC)    -> constrói o wheel do commit publicado e envia ao PyPI sem token.
 #
-# Passo a passo da versão nova:
-#   1. editar `version` em `pyproject.toml` e em `.release-please-manifest.json`;
-#   2. atualizar CHANGELOG.md e `src/dz23arsenal/__init__.py`;
-#   3. rodar o gate local (138 checks) e commitar em main;
-#   4. `gh workflow run release-please.yml -f publicar=true`.
+# O release-please-action foi substituído por `scripts/dz23-release.py`: a action reprovava em main
+# com erro de parser GraphQL, e um workflow vermelho é pendência visível. O script é determinístico,
+# testável offline (`--autoteste`) e mantém a versão em quatro lugares com uma única fonte de verdade.
 
 on:
   workflow_dispatch:
     inputs:
+      parte:
+        description: "parte da versão a incrementar (none = publicar só o que já está no pyproject)"
+        type: choice
+        options: [none, patch, minor, major]
+        default: none
       publicar:
-        description: "publicar a versão atual do pyproject no PyPI"
+        description: "publicar no PyPI ao final"
         type: boolean
         default: true
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
-  group: pypi-publish
+  group: release-please
   cancel-in-progress: false
 
 jobs:
+  release:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.parte != 'none' }}
+    runs-on: ubuntu-latest
+    outputs:
+      versao: ${{ steps.bump.outputs.versao }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Confere as quatro fontes antes de mexer em qualquer coisa
+        run: python scripts/dz23-release.py verificar --offline
+
+      - name: Bump + changelog
+        id: bump
+        run: |
+          set -euo pipefail
+          NOVA="$(python scripts/dz23-release.py bump ${{ inputs.parte }} | tail -1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')"
+          echo "versao=$NOVA" >> "$GITHUB_OUTPUT"
+          echo "nova versão: $NOVA"
+
+      - name: Commit e tag
+        run: |
+          set -euo pipefail
+          git config user.name "dz23-release"
+          git config user.email "release@dz23.local"
+          git add pyproject.toml .release-please-manifest.json src/dz23arsenal/__init__.py CHANGELOG.md
+          git commit -m "chore(release): v${{ steps.bump.outputs.versao }}"
+          git tag "v${{ steps.bump.outputs.versao }}"
+          git push origin HEAD:main
+          git push origin "v${{ steps.bump.outputs.versao }}"
+
+      - name: Cria a release com a nota gerada
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python scripts/dz23-release.py notas --versao "${{ steps.bump.outputs.versao }}" > /tmp/notas.md
+          gh release create "v${{ steps.bump.outputs.versao }}" \
+            --title "v${{ steps.bump.outputs.versao }}" \
+            --notes-file /tmp/notas.md
+
   publish:
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.publicar }}
+    needs: release
+    if: >-
+      always() &&
+      github.event_name == 'workflow_dispatch' &&
+      inputs.publicar &&
+      (needs.release.result == 'success' || needs.release.result == 'skipped')
     runs-on: ubuntu-latest
     environment: pypi
     permissions:
@@ -38,19 +92,22 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v7
+        with:
+          # Se o release rodou, o wheel tem de sair do commit que a release marcou.
+          ref: ${{ needs.release.outputs.versao != '' && format('v{0}', needs.release.outputs.versao) || github.ref }}
 
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
-      - name: Instala o build
-        run: python -m pip install --upgrade build
+      - name: Confere as quatro fontes
+        run: python scripts/dz23-release.py verificar --offline
 
-      - name: Confere a versão do pyproject contra o pacote publicado
+      - name: Confere a versão contra o PyPI
         run: |
           set -euo pipefail
           VERSAO="$(python -c "import tomllib,pathlib; print(tomllib.loads(pathlib.Path('pyproject.toml').read_text())['project']['version'])")"
-          echo "versão local: $VERSAO"
+          echo "versão: $VERSAO"
           CODIGO="$(curl -s -o /dev/null -w '%{http_code}' "https://pypi.org/pypi/dz23arsenal/$VERSAO/json")" || true
           if [ "$CODIGO" = "200" ]; then
             echo "::error::dz23arsenal $VERSAO já existe no PyPI; versão não pode ser reutilizada"
@@ -59,12 +116,13 @@ jobs:
           echo "versão livre no PyPI (HTTP $CODIGO)"
 
       - name: Constrói o wheel
-        # Só wheel, de propósito: skills/scripts/mcp/bundle entram por `force-include` a partir do
-        # repositório. O sdist não carrega esses diretórios, e o wheel construído a partir dele
-        # falhava com "Forced include not found" — publicar um sdist quebrado seria pior que não ter.
-        run: python -m build --wheel
+        # Só wheel: skills/scripts/mcp/bundle entram por `force-include` a partir do repositório.
+        # O sdist não carrega esses diretórios e o wheel montado a partir dele falha.
+        run: |
+          python -m pip install --upgrade build
+          python -m build --wheel
 
-      - name: Confere o conteúdo do wheel (dados empacotados)
+      - name: Confere o conteúdo do wheel
         run: |
           set -euo pipefail
           python - <<'PY'
@@ -92,7 +150,7 @@ jobs:
           d = json.load(open("/tmp/doctor.json"))
           assert d.get("somente_leitura") is True, "doctor deveria declarar somente_leitura"
           assert d.get("programas"), "doctor sem programas classificados"
-          print(f"doctor ok: {len(d['programas'])} programas, resumo presente: {bool(d.get('resumo'))}")
+          print(f"doctor ok: {len(d['programas'])} programas")
           PY
 
       - name: Publica no PyPI (OIDC, sem token)
