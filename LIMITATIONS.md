@@ -90,10 +90,14 @@ Chamadas pagas, geração de mídia e deploy não disparam sem pedido. Deletar p
 dinheiro, publicar e mudar credencial exigem revisão humana. Nunca automático: pagamento, envio em
 massa, destruição irreversível, review falsa.
 
-## Teste intermitente conhecido (2026-11-29)
+## Teste intermitente — resolvido (2026-11-29)
 
-`mcp:subagents-selftest` (337 testes do núcleo) falhou **1 teste** em um run de CI e passou no run
-seguinte **com a mesma árvore** (commit vazio, `0e90613` → `e8ff682`). Não é regressão: é
-intermitência. O gate agora imprime o **nome** do teste que falhou na própria linha de resumo, para
-que a próxima ocorrência seja diagnosticável sem arqueologia de log. Enquanto a causa raiz não for
-identificada, isto fica registrado como risco aberto — não como flake aceitável.
+`mcp:subagents-selftest` falhou **1 de 337** em um run de CI e passou no seguinte com a mesma árvore.
+Reproduzi sob concorrência: o teste `core-backoff.test.js` afirmava o crescimento do backoff pelo
+**relógio de parede** (`segunda > primeira`). Sob carga, o atraso de escalonamento infla o intervalo
+da primeira chamada e a asserção reprova — sem defeito no backoff.
+
+Correção: `espera_backoff` é exportada e o teste afirma o **agendamento** (60 ms → 120 ms, exato);
+os pisos observados (≥ 48 ms, ≥ 96 ms) continuam. Controle negativo: removendo a dobragem do cálculo,
+o teste **reprova** — ele não foi afrouxado. Estabilidade: 4 execuções pós-correção (2 sequenciais, 2
+concorrentes) com 337/337. Evidência em `docs/evidence/harness/flake-backoff-20261129.json`.

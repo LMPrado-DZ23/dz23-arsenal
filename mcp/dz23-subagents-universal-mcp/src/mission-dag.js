@@ -14,7 +14,7 @@ const BACKOFF_BASE_MS = 25;
 const BACKOFF_MAX_MS = 1000;
 
 /** Espera antes da próxima tentativa: base * 2^(tentativas-1), limitada pelo teto do job. */
-function espera_backoff(job, tentativas) {
+export function espera_backoff(job, tentativas) {
   const base = Number(job.retry_backoff_ms ?? BACKOFF_BASE_MS);
   const teto = Number(job.retry_max_backoff_ms ?? BACKOFF_MAX_MS);
   const bruto = base * Math.pow(2, Math.max(0, tentativas - 1));

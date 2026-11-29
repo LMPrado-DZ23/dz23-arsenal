@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "gerado_em_utc": "2026-11-29T18:42:07+00:00",
-  "commit": "3e0b64c0235373bc211b104c21fdffb770970fb6",
+  "gerado_em_utc": "2026-11-29T19:40:26+00:00",
+  "commit": "05347456590f54b749ae7aba99d99f67da4daa2c",
   "ambiente": "Windows 11 · Python 3.12.10",
   "itens": [
     {
@@ -107,11 +107,19 @@
       "sha256": "eee10ed822e88e60c63069ba76509297775358625a151fa083a7f788f5d211b2",
       "eol_normalizado": true,
       "estado": "OK"
+    },
+    {
+      "nome": "harness",
+      "caminho": "docs/evidence/harness/matriz-20261129T074843Z.json",
+      "bytes": 2368,
+      "sha256": "7ddea8c86f852cca7e12643550ef9156ea4806f96f61cb9c032d82eb499cc3ec",
+      "eol_normalizado": false,
+      "estado": "OK"
     }
   ],
   "resumo": {
-    "fontes": 13,
-    "ok": 13,
+    "fontes": 14,
+    "ok": 14,
     "pendentes": 0
   },
   "veredito": "COMPLETO",

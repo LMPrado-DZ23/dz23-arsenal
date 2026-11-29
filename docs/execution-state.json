@@ -1420,7 +1420,10 @@
         "id": "R-FLAKE-1",
         "descricao": "mcp:subagents-selftest intermitente (1/337 em um run; passou com a mesma árvore)",
         "mitigacao": "gate imprime o nome do teste que falhou; LIMITATIONS registra o risco",
-        "estado": "aberto, sem causa raiz identificada"
+        "estado": "RESOLVIDO em 2026-11-29",
+        "causa_raiz": "asserção de backoff por relógio de parede em core-backoff.test.js",
+        "correcao": "agendamento determinístico + pisos observados; controle negativo provado",
+        "evidencia": "docs/evidence/harness/flake-backoff-20261129.json"
       },
       {
         "id": "R-IOS-1",

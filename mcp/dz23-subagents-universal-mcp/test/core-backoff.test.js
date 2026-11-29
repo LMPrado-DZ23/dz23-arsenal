@@ -11,7 +11,7 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {validatePlan, initialDagState, runDag, planHash} from '../src/mission-dag.js';
+import {validatePlan, initialDagState, runDag, planHash, espera_backoff} from '../src/mission-dag.js';
 import {ToolError} from '../src/errors.js';
 
 const noStop = () => new ToolError('cancelled', 'parado pelo teste');
@@ -45,9 +45,20 @@ test('B4: a espera entre tentativas cresce e a segunda tentativa não sai colada
   assert.equal(marcas.length, 3, 'três tentativas');
   const primeira = marcas[1] - marcas[0];
   const segunda = marcas[2] - marcas[1];
+
+  // O CRESCIMENTO é afirmado no AGENDAMENTO (determinístico), não no relógio de parede.
+  // Motivo medido: sob carga concorrente (CI e execuções paralelas), o intervalo observado da
+  // primeira tentativa pode inflar — escalonamento atrasa a chamada — e ficar MAIOR que o da
+  // segunda, reprovando `segunda > primeira` sem nenhum defeito no backoff. Esse era o teste
+  // intermitente 1/337 registrado em LIMITATIONS.md (R-FLAKE-1).
+  assert.equal(espera_backoff(j, 1), 60, 'primeira espera agendada');
+  assert.equal(espera_backoff(j, 2), 120, 'segunda espera agendada (dobra)');
+  assert.ok(espera_backoff(j, 2) > espera_backoff(j, 1), 'o agendamento cresce entre tentativas');
+
+  // Os pisos observados continuam: setTimeout nunca dispara antes do prazo, então atraso só
+  // aumenta o intervalo. É o que garante que a segunda tentativa não saiu colada na primeira.
   assert.ok(primeira >= 48, `primeira espera deveria ser ~60ms, foi ${primeira}ms`);
   assert.ok(segunda >= 96, `segunda espera deveria ser ~120ms, foi ${segunda}ms`);
-  assert.ok(segunda > primeira, 'a espera cresce entre tentativas');
 });
 
 test('B4: o teto limita a espera e o grafo não fica preso', async () => {
