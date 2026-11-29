@@ -1404,7 +1404,7 @@
       "arvore_suja": false
     },
     "ci": {
-      "commit": "206874f",
+      "commit": "51cc65e",
       "quality": "success",
       "gitleaks": "success",
       "codeql": "success"
@@ -1414,6 +1414,20 @@
       "memory engine com TTL/export",
       "integrações Supabase/Figma/Linear/Notion/Stripe (sem conta de teste)"
     ],
-    "atualizado_em": "2026-11-29T15:45:00-03:00"
+    "atualizado_em": "2026-11-29T16:12:00-03:00",
+    "riscos_abertos": [
+      {
+        "id": "R-FLAKE-1",
+        "descricao": "mcp:subagents-selftest intermitente (1/337 em um run; passou com a mesma árvore)",
+        "mitigacao": "gate imprime o nome do teste que falhou; LIMITATIONS registra o risco",
+        "estado": "aberto, sem causa raiz identificada"
+      },
+      {
+        "id": "R-IOS-1",
+        "descricao": "app iOS exige Xcode.xip + conta Apple; toolchain Linux já compila",
+        "mitigacao": "imagem dz23-xtool:1 e fixture prontas",
+        "estado": "bloqueado por credencial externa"
+      }
+    ]
   }
 }
