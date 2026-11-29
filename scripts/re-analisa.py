@@ -37,6 +37,10 @@ ASSINATURAS = [
 
 # Ordem de confiança: assinatura + estrutura coerente = alta; assinatura isolada = média.
 def detecta(dados: bytes) -> dict:
+    # MP4/MOV: a assinatura e "ftyp" no offset 4, entao nao cabe em startswith.
+    if len(dados) >= 12 and dados[4:8] == b"ftyp":
+        marca = dados[8:12].decode("latin-1", "replace")
+        return {"formato": "MP4", "confianca": "alta", "detalhe": "container ISO-BMFF, marca " + marca}
     for magic, nome, detalhe in ASSINATURAS:
         if dados.startswith(magic):
             try:

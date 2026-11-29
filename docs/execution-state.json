@@ -2,7 +2,7 @@
   "schema": 1,
   "projeto": "dz23-arsenal",
   "goal_master": "C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt",
-  "atualizado_em": "2026-11-29T04:45:00-03:00",
+  "atualizado_em": "2026-11-29T05:00:00-03:00",
   "sessao": {
     "harness": "DeepSeek Harness",
     "agente": "lead",
@@ -697,6 +697,36 @@
       "resultado": "GO",
       "bloqueio": null,
       "proxima_acao": null
+    },
+    {
+      "id": "T6.1",
+      "fase": "F6",
+      "titulo": "Tokens com contraste medido e artefato multimídia validado (C6)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T5.4"
+      ],
+      "aceite": "tokens utilizáveis + contraste WCAG medido + artefato de mídia com hash/metadados",
+      "evidencia": "design/tokens.json|css (mínimo 5,04:1); docs/evidence/multimidia/comparacao.mp4 + probe.json",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/gera-tokens.py --gerar",
+      "resultado": "C6 fechado; artefato 3D segue pendente no DoD da fase",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T6.2",
+      "fase": "F6",
+      "titulo": "Artefato 3D validado (Blender) e benchmark de recursos",
+      "estado": "PENDENTE",
+      "depende_de": [
+        "T6.1"
+      ],
+      "aceite": "asset 3D gerado, validado (malha/bbox) e benchmark de VRAM/tempo dentro do limite do §28",
+      "evidencia": null,
+      "ultimo_comando": null,
+      "resultado": null,
+      "bloqueio": null,
+      "proxima_acao": "Blender via MCP; T600 4 GB com teto declarado de 3,5 GiB"
     }
   ],
   "bloqueios": [
@@ -736,5 +766,5 @@
       "impacto": "ponte PentAGI não executável; não afeta dz23-subagents (zero dependências)"
     }
   ],
-  "proxima_acao": "F6: tokens/componentes utilizáveis, auditoria de acessibilidade e artefato 3D/multimídia validado (C6)."
+  "proxima_acao": "F6: T6.2 (3D + benchmark) fecha a fase; depois F7 compliance/learning/robótica."
 }

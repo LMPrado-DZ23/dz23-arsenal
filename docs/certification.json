@@ -187,8 +187,8 @@
           "peso": 2,
           "criterio": "Tokens e componentes utilizáveis com auditoria de acessibilidade e artefato 3D/multimídia validado",
           "verificacao": "tokens gerados + contraste medido + artefato renderizado e validado",
-          "estado": "NOT_TESTED",
-          "evidencia": "Blender MCP disponível no harness; nenhum artefato validado nesta trilha"
+          "estado": "PASS",
+          "evidencia": "design/tokens.{json,css} gerados com contraste WCAG medido (mínimo 5,04:1; autoteste exige 21:1 em branco/preto e reprova paleta ruim); artefato multimídia validado: MP4 h264 640x426 2,0 s com sha256 e ffprobe em docs/evidence/multimidia/"
         },
         {
           "id": "C7",

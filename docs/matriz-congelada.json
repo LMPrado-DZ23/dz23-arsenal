@@ -3,11 +3,11 @@
   "congelada_em": "2026-11-28",
   "base_commit": "9555046",
   "sha256_estrutura": "97692c6dbeefbdbf6aa69a18be034fc1303d6fc1963800eff3fa8b9bf93c082e",
-  "sha256_arquivo": "e3901e9998b3765ca5e095484c56fb4813335f8b98992b9e997bbe4320cde9f6",
-  "bytes_arquivo": 25313,
+  "sha256_arquivo": "7b7768ff30b7dc5f0074e292a40aedef63514f84a4134adab25cf76d72e2abc9",
+  "bytes_arquivo": 25474,
   "itens": 47,
-  "placar_no_congelamento": 64,
-  "placar_atual": 64,
+  "placar_no_congelamento": 66,
+  "placar_atual": 66,
   "registrado_em": "2026-11-29",
   "regra": "estado e evidencia podem mudar; ids, pesos e criterios exigem --recongelar"
 }

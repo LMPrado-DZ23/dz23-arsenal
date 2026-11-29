@@ -3,9 +3,9 @@
 > Gerado por `scripts/gera-estado.py` a partir de `docs/execution-state.json`.
 > **Não editar à mão** — edite o JSON e rode o script.
 
-**Fase atual:** F6 · **Progresso:** 39/40 tarefas concluídas · atualizado em 2026-11-29T04:45:00-03:00
+**Fase atual:** F6 · **Progresso:** 40/42 tarefas concluídas · atualizado em 2026-11-29T05:00:00-03:00
 
-**Próxima ação:** F6: tokens/componentes utilizáveis, auditoria de acessibilidade e artefato 3D/multimídia validado (C6).
+**Próxima ação:** F6: T6.2 (3D + benchmark) fecha a fase; depois F7 compliance/learning/robótica.
 
 Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt`
 
@@ -50,7 +50,7 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 | F3 | Engenharia e code quality | CONCLUIDA | 4/5 | docs/PHASE-3-REPORT.md |
 | F4 | Computer use e mobile | CONCLUIDA | 3/3 | docs/PHASE-4-REPORT.md |
 | F5 | Web e dados | CONCLUIDA | 4/4 | docs/PHASE-5-REPORT.md |
-| F6 | Design, 3D e multimídia | EM_ANDAMENTO | 0/0 | docs/PHASE-6-REPORT.md |
+| F6 | Design, 3D e multimídia | EM_ANDAMENTO | 1/2 | docs/PHASE-6-REPORT.md |
 | F7 | Compliance, learning e robótica | PENDENTE | 0/0 | docs/PHASE-7-REPORT.md |
 | F8 | Distribuição e compatibilidade | PENDENTE | 0/0 | docs/PHASE-8-REPORT.md |
 | F9 | Certificação | PENDENTE | 0/0 | docs/CERTIFICATION-REPORT.md |
@@ -124,6 +124,13 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 | T5.2 | Reconstrução visual com diff de layout medido | CONCLUIDA | par original/reconstrução medido com localização da diferença | docs/evidence/visual/: par sintético 76,0 (diferença localizada em middle centre) e par de referência 88,5; imgdiff.py em modo layout ignora cor |
 | T5.3 | Conector autorizado com allowlist de origem | CONCLUIDA | conector que só alcança origens declaradas e recusa o resto, com teste negativo | scripts/conector-autorizado.py --autoteste: 5 casos (autorizada, não declarada, redirect fora, expirada, esquema file) |
 | T5.4 | Relatório de fase F5 | CONCLUIDA | PHASE-5-REPORT com os três itens do §26 | docs/PHASE-5-REPORT.md |
+
+### F6 — Design, 3D e multimídia
+
+| ID | Tarefa | Estado | Aceite | Evidência |
+|---|---|---|---|---|
+| T6.1 | Tokens com contraste medido e artefato multimídia validado (C6) | CONCLUIDA | tokens utilizáveis + contraste WCAG medido + artefato de mídia com hash/metadados | design/tokens.json\|css (mínimo 5,04:1); docs/evidence/multimidia/comparacao.mp4 + probe.json |
+| T6.2 | Artefato 3D validado (Blender) e benchmark de recursos | PENDENTE | asset 3D gerado, validado (malha/bbox) e benchmark de VRAM/tempo dentro do limite do §28 | — |
 
 ## Bloqueios abertos
 

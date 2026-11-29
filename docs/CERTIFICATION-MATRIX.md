@@ -5,7 +5,7 @@
 > Congelada em 2026-11-28 · commit base `9555046` ·
 > decomposição fixa do §25 do Goal Master v2.0 (47 itens binários).
 
-**Placar: 64/100** · 29/47 itens aprovados.
+**Placar: 66/100** · 30/47 itens aprovados.
 
 Item é binário: recebe o peso integral só com todos os testes e evidências aprovados.
 PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zero pontos.
@@ -14,7 +14,7 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 |---|---|---|---|
 | A — Arquitetura | 10 | 10 | 4/4 |
 | B — Orquestração | 15 | 15 | 7/7 |
-| C — Capacidades | 15 | 8 | 4/8 |
+| C — Capacidades | 15 | 10 | 5/8 |
 | D — Segurança e isolamento | 15 | 12 | 5/6 |
 | E — Testes e revisão | 15 | 6 | 2/5 |
 | F — Qualidade | 10 | 10 | 5/5 |
@@ -46,7 +46,7 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | B6 | Recuperação e retomada | Missão interrompida retoma do primeiro nó pendente e não repete nó concluído | teste de resume_plan com contador de execução por nó | 2 | PASS | 2 | test/core-lifecycle.test.js: retomada executa só o nó pendente; plano com hash diferente zera o estado (mission-dag.js:113-119) |
 | B7 | Isolamento de agentes | Cada agente declara ferramentas permitidas e teste negativo prova que não amplia permissão | allowlist por agente + teste de escalada recusada | 2 | PASS | 2 | src/agent-scope.js: papel -> ctx.scopes ligado em mcp.js executeTool; test/agent-scope.test.js (6 testes) cruza ROLE_SCOPES com TOOL_POLICIES reais: worker recusado em mission_* e patch_validate, reviewer sem delegate, papel inventado recusado |
 
-### C — Capacidades (8/15)
+### C — Capacidades (10/15)
 
 | ID | Item | Critério de aceite | Verificação | Peso | Estado | Pontos | Evidência |
 |---|---|---|---|---|---|---|---|
@@ -55,7 +55,7 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | C3 | Desktop e ferramentas profissionais | Operação local controlada (arquivo, processo, busca) com log redigido e limite de diretório | cenário real com evidência de permissão e recusa fora do escopo | 2 | PASS | 2 | workspace_* com workspaceRoots: test/workspace.test.js:17 (recusa fora da raiz e de arquivo protegido) e laudo ao vivo em docs/evidence/computer-use/ (dentro PERMITIDO 20.773 B; fora, .env e .git/config RECUSADOS) |
 | C4 | Mobile Android/iOS | Cenário Android executado com dispositivo real ou emulador e evidência completa; iOS declarado NOT_TESTED sem macOS | ADB/scrcpy ou emulador + screenshot + logcat + relatório | 2 | PASS | 2 | Emulador Android 16 (SDK 36, x86_64) executado: scripts/cenario-mobile.py capturou tela, árvore de acessibilidade e logcat com veredito PASS; iOS declarado NOT_TESTED (sem macOS) |
 | C5 | Web e dados | Extração de fixture web local com schema, deduplicação e proveniência, mais conector autorizado testado | servidor local + extração com JSON Schema + proveniência por linha | 2 | PASS | 2 | scripts/extrai-web.py sobre servidor local: 3 itens de 4 linhas em 2 páginas, 1 duplicata registrada, proveniência (url+instante) por item, validação por docs/schemas/extracao-item.json e exportação JSON+CSV em docs/evidence/web/ |
-| C6 | Design, 3D e multimídia | Tokens e componentes utilizáveis com auditoria de acessibilidade e artefato 3D/multimídia validado | tokens gerados + contraste medido + artefato renderizado e validado | 2 | NOT_TESTED | 0 | Blender MCP disponível no harness; nenhum artefato validado nesta trilha |
+| C6 | Design, 3D e multimídia | Tokens e componentes utilizáveis com auditoria de acessibilidade e artefato 3D/multimídia validado | tokens gerados + contraste medido + artefato renderizado e validado | 2 | PASS | 2 | design/tokens.{json,css} gerados com contraste WCAG medido (mínimo 5,04:1; autoteste exige 21:1 em branco/preto e reprova paleta ruim); artefato multimídia validado: MP4 h264 640x426 2,0 s com sha256 e ffprobe em docs/evidence/multimidia/ |
 | C7 | Compliance, aprendizado e robótica/simulação | Compliance com casos positivos e negativos, aprendizado versionado com rollback e simulação robótica segura, cada um homologado individualmente | três homologações separadas com evidência própria | 2 | NOT_TESTED | 0 | exigência C7: os três precisam estar homologados; nenhum está |
 | C8 | Infraestrutura e integração de missões | Missão de infraestrutura executada com evidência de ambiente e rollback | cenário de infraestrutura com log e rollback comprovado | 1 | NOT_TESTED | 0 | sem Docker engine; fase F8 |
 
@@ -131,7 +131,6 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | E4 | Testes e revisão | 3 | NOT_TESTED | Evals comportamentais reais obrigatórios |
 | E5 | Testes e revisão | 3 | NOT_TESTED | Revisão independente e resolução de achados |
 | C1 | Capacidades | 2 | NOT_TESTED | Engenharia e revisão |
-| C6 | Capacidades | 2 | NOT_TESTED | Design, 3D e multimídia |
 | C7 | Capacidades | 2 | NOT_TESTED | Compliance, aprendizado e robótica/simulação |
 | G1 | Performance | 2 | NOT_TESTED | Benchmark reproduzível |
 | G2 | Performance | 2 | NOT_TESTED | Limites de recursos |
