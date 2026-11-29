@@ -29,8 +29,8 @@
           "peso": 3,
           "criterio": "Todo módulo do core tem contrato tipado e versionado, com validador de schema",
           "verificacao": "schema por contrato + teste que rejeita contrato inválido",
-          "estado": "NOT_TESTED",
-          "evidencia": "não existe camada core/; contratos hoje são evals.schema.json e arsenal.json"
+          "estado": "PASS",
+          "evidencia": "mcp/.../src/contracts.js: contrato do retrato de missão v1.0.0 com validador próprio (sem dependência); test/contracts.test.js 6 verdes, inclui missionStatus recusando estado persistido fora do contrato"
         },
         {
           "id": "A2",

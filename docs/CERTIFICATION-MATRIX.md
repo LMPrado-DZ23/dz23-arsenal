@@ -5,14 +5,14 @@
 > Congelada em 2026-11-28 · commit base `9555046` ·
 > decomposição fixa do §25 do Goal Master v2.0 (47 itens binários).
 
-**Placar: 37/100** · 17/47 itens aprovados.
+**Placar: 40/100** · 18/47 itens aprovados.
 
 Item é binário: recebe o peso integral só com todos os testes e evidências aprovados.
 PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zero pontos.
 
 | Dimensão | Peso | Pontos | Aprovados |
 |---|---|---|---|
-| A — Arquitetura | 10 | 7 | 3/4 |
+| A — Arquitetura | 10 | 10 | 4/4 |
 | B — Orquestração | 15 | 15 | 7/7 |
 | C — Capacidades | 15 | 0 | 0/8 |
 | D — Segurança e isolamento | 15 | 4 | 2/6 |
@@ -25,11 +25,11 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 
 ## Requisitos por dimensão
 
-### A — Arquitetura (7/10)
+### A — Arquitetura (10/10)
 
 | ID | Item | Critério de aceite | Verificação | Peso | Estado | Pontos | Evidência |
 |---|---|---|---|---|---|---|---|
-| A1 | Contratos e modularidade | Todo módulo do core tem contrato tipado e versionado, com validador de schema | schema por contrato + teste que rejeita contrato inválido | 3 | NOT_TESTED | 0 | não existe camada core/; contratos hoje são evals.schema.json e arsenal.json |
+| A1 | Contratos e modularidade | Todo módulo do core tem contrato tipado e versionado, com validador de schema | schema por contrato + teste que rejeita contrato inválido | 3 | PASS | 3 | mcp/.../src/contracts.js: contrato do retrato de missão v1.0.0 com validador próprio (sem dependência); test/contracts.test.js 6 verdes, inclui missionStatus recusando estado persistido fora do contrato |
 | A2 | Registry e fontes únicas | Catálogo, permissões, SBOM, índice e manifesto gerados de fonte única e conferidos por --check | checks do gate: catalogo:*, permissoes:*, sbom:*, indice-skills:check, manifesto:check | 3 | PASS | 3 | gate 118/118 (docs/evidence/2026-11-28-gate-baseline-F0.log) |
 | A3 | Integração sem duplicação | Núcleo de orquestração reutiliza o dz23-subagents, com teste de integração provando que não há orquestrador concorrente | teste de integração + busca por construtor concorrente | 2 | PASS | 2 | scripts/checa-orquestrador-unico.py: varre definições de motor de missão fora de mcp/dz23-subagents-universal-mcp e reprova; autoteste prova que o detector fica vermelho com um motor concorrente injetado (scripts/motor-concorrente.js:1) |
 | A4 | ADRs e compatibilidade de migração | docs/DECISIONS.md com ADR por decisão estrutural, incluindo alternativa descartada e reversibilidade | índice de ADRs com data, contexto, decisão, impacto e reversibilidade | 2 | PASS | 2 | docs/DECISIONS.md com 5 ADRs (ADR-0001..0005), cada um com contexto, alternativas descartadas, impacto e reversibilidade |
@@ -126,7 +126,6 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 
 | ID | Dimensão | Peso | Estado | Item |
 |---|---|---|---|---|
-| A1 | Arquitetura | 3 | NOT_TESTED | Contratos e modularidade |
 | D1 | Segurança e isolamento | 3 | NOT_TESTED | Autorização e escopo |
 | D2 | Segurança e isolamento | 3 | NOT_TESTED | Isolamento de projetos e processos |
 | D4 | Segurança e isolamento | 3 | NOT_TESTED | Proteção contra conteúdo externo e injeção |

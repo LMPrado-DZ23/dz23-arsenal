@@ -275,6 +275,10 @@
       "sha256": "95a884a0825a287b33f3bc7867c8f8292fa8bd1ed0cee42dcc22db98c2385a8c"
     },
     {
+      "path": "src/contracts.js",
+      "sha256": "64e2d50d1232a65dc8397b5aba82f563005061de8d1249b0deb354c4a32f6582"
+    },
+    {
       "path": "src/coordination.js",
       "sha256": "138eaf4292fe0fbecb5235bd8fe1aa66bdac7dad79319b69e60448c10c42f1f9"
     },
@@ -360,7 +364,7 @@
     },
     {
       "path": "src/mission-manager.js",
-      "sha256": "b32cd0799f3306131bf5f022f5e2689c5a8c2eabe2ca6b6e81fc4093eb9d6a5c"
+      "sha256": "1de663715a0d9c362fd72497f7b7db987335c8a319e4991b174ad9869bd6a35e"
     },
     {
       "path": "src/orchestration.js",
@@ -505,6 +509,10 @@
     {
       "path": "test/cli.test.js",
       "sha256": "18544edec727c6241db1e5c3d6ee67dbb3b8f5e87dc0104497b23ee1c4ef309c"
+    },
+    {
+      "path": "test/contracts.test.js",
+      "sha256": "ad060488f27fb23b064ec16e50dcb0d016cb9742ee03f1bb547f3c6cb4b68491"
     },
     {
       "path": "test/coordination.test.js",
