@@ -113,15 +113,16 @@ def _handshake(servidor: dict, timeout: int = 30) -> dict:
         init = {"jsonrpc": "2.0", "id": 1, "method": "initialize",
                 "params": {"protocolVersion": "2024-11-05", "capabilities": {},
                            "clientInfo": {"name": "dz23-gateway", "version": "1.0"}}}
+        esperar = _abre_leitor(proc)
         proc.stdin.write(json.dumps(init) + "\n")
         proc.stdin.flush()
-        lido = _le_resposta(proc, 1, timeout)
+        lido = esperar(1, timeout)
         if not lido:
             return {"estado": "FALHOU", "motivo": "sem resposta ao initialize", "timeout_s": timeout}
         proc.stdin.write(json.dumps({"jsonrpc": "2.0", "method": "notifications/initialized"}) + "\n")
         proc.stdin.write(json.dumps({"jsonrpc": "2.0", "id": 2, "method": "tools/list"}) + "\n")
         proc.stdin.flush()
-        lista = _le_resposta(proc, 2, timeout)
+        lista = esperar(2, timeout)
         latencia = round((time.perf_counter() - inicio) * 1000)
         if not lista:
             return {"estado": "FALHOU", "motivo": "sem resposta ao tools/list", "latencia_ms": latencia}
@@ -138,9 +139,13 @@ def _handshake(servidor: dict, timeout: int = 30) -> dict:
         if proc and proc.poll() is None:
             proc.terminate()
             try:
-                proc.wait(timeout=5)
+                proc.wait(timeout=3)
             except subprocess.TimeoutExpired:
                 proc.kill()
+                try:
+                    proc.wait(timeout=3)
+                except subprocess.TimeoutExpired:
+                    pass  # último recurso: não bloqueia o chamador por um filho teimoso
 
 
 def _ip_publico(host: str) -> tuple[bool, str]:
@@ -293,17 +298,18 @@ def _chamar_stdio(servidor: dict, ferramenta: str, argumentos: dict, timeout: in
                                 stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                 stderr=subprocess.DEVNULL, text=True, encoding="utf-8",
                                 errors="replace", env=env, bufsize=1)
+        esperar = _abre_leitor(proc)
         proc.stdin.write(json.dumps({"jsonrpc": "2.0", "id": 1, "method": "initialize",
                                      "params": {"protocolVersion": "2024-11-05", "capabilities": {},
                                                 "clientInfo": {"name": "dz23-gateway", "version": "1.0"}}}) + "\n")
         proc.stdin.flush()
-        if not _le_resposta(proc, 1, limite):
+        if not esperar(1, limite):
             return {"estado": "FALHOU", "motivo": "sem resposta ao initialize (stdio)"}
         proc.stdin.write(json.dumps({"jsonrpc": "2.0", "method": "notifications/initialized"}) + "\n")
         proc.stdin.write(json.dumps({"jsonrpc": "2.0", "id": 2, "method": "tools/call",
                                      "params": {"name": ferramenta, "arguments": argumentos}}) + "\n")
         proc.stdin.flush()
-        resposta = _le_resposta(proc, 2, limite)
+        resposta = esperar(2, limite)
         if not resposta:
             return {"estado": "FALHOU", "motivo": "sem resposta ao tools/call (stdio)"}
         resultado = resposta.get("result") or {}
@@ -316,9 +322,13 @@ def _chamar_stdio(servidor: dict, ferramenta: str, argumentos: dict, timeout: in
         if proc and proc.poll() is None:
             proc.terminate()
             try:
-                proc.wait(timeout=5)
+                proc.wait(timeout=3)
             except subprocess.TimeoutExpired:
                 proc.kill()
+                try:
+                    proc.wait(timeout=3)
+                except subprocess.TimeoutExpired:
+                    pass  # último recurso: não bloqueia o chamador por um filho teimoso
 
 
 def probe_http(servidor: dict, permitir_loopback: bool = False) -> dict:
@@ -342,23 +352,53 @@ def probe_http(servidor: dict, permitir_loopback: bool = False) -> dict:
             "servidor": ((init.get("resposta") or {}).get("result") or {}).get("serverInfo")}
 
 
-def _le_resposta(proc, ident: int, timeout: int) -> dict | None:
-    limite = time.time() + timeout
-    while time.time() < limite:
-        linha = proc.stdout.readline()
-        if not linha:
-            return None
-        linha = linha.strip()
-        if not linha:
-            continue
-        try:
-            dados = json.loads(linha)
-        except json.JSONDecodeError:
-            continue
-        if dados.get("id") == ident:
-            return dados
-    return None
+def _abre_leitor(proc):
+    """Um leitor por processo, com fila e timeout real.
 
+    `proc.stdout.readline()` bloqueia e ignora o relógio — um servidor que aceita a conexão e nunca
+    responde pendurava o gateway para sempre. Um leitor por chamada também estava errado: a primeira
+    thread continuava consumindo o stdout e roubava a resposta seguinte. Aqui o leitor nasce uma vez
+    por processo e a espera é feita na fila, com prazo.
+    """
+    import queue
+    import threading
+
+    fila: "queue.Queue[object]" = queue.Queue()
+
+    def leitor() -> None:
+        try:
+            for linha in proc.stdout:
+                fila.put(linha)
+        except (ValueError, OSError):
+            pass
+        finally:
+            fila.put(None)
+
+    threading.Thread(target=leitor, daemon=True).start()
+
+    def esperar(ident: int, timeout: int) -> dict | None:
+        limite = time.time() + timeout
+        while True:
+            restante = limite - time.time()
+            if restante <= 0:
+                return None
+            try:
+                linha = fila.get(timeout=restante)
+            except queue.Empty:
+                return None
+            if linha is None:
+                return None
+            linha = str(linha).strip()
+            if not linha:
+                continue
+            try:
+                dados = json.loads(linha)
+            except json.JSONDecodeError:
+                continue
+            if dados.get("id") == ident:
+                return dados
+
+    return esperar
 
 def listar() -> int:
     dados = _allowlist()
@@ -446,14 +486,49 @@ def autoteste() -> int:
     else:
         falhas.append("não foi possível subir a fixture HTTP")
 
+    # --- chamada real de ferramenta por stdio no nosso núcleo (leitura, sem efeito externo) ---
+    nucleo = {"id": "dz23-subagents", "comando": ["node", "src/index.js", "--stdio"],
+              "cwd": "mcp/dz23-subagents-universal-mcp", "timeout_s": 40,
+              "ferramentas_permitidas": ["list_models"]}
+    res_chamada = _chamar_stdio(nucleo, "list_models", {})
+    if res_chamada.get("estado") != "OK":
+        falhas.append(f"chamada stdio no núcleo falhou: {res_chamada.get('motivo') or res_chamada.get('resultado')}")
+    recusa = chamar(nucleo, "delete_everything", {})
+    if recusa.get("estado") != "RECUSADO":
+        falhas.append("ferramenta fora da allowlist não foi recusada pela chamada")
+
+    # --- modos de falha contra processo real (fixture que quebra de propósito) ---
+    fixture = "docs/evidence/integracoes/fixtures/mcp-quebrado.mjs"
+    base = {"id": "quebrado", "comando": ["node", str(RAIZ / fixture)], "cwd": ".",
+            "timeout_s": 5, "ferramentas_permitidas": ["echo"]}
+    import time as _t
+    vistos = {}
+    for modo in ("sai_no_init", "sai_na_chamada", "pendura", "lixo"):
+        inicio = _t.perf_counter()
+        res_modo = _chamar_stdio({**base, "env": {"MODO": modo}}, "echo", {}, timeout=5)
+        durou = _t.perf_counter() - inicio
+        vistos[modo] = res_modo.get("estado")
+        if res_modo.get("estado") != "FALHOU":
+            falhas.append(f"modo {modo}: esperado FALHOU, veio {res_modo.get('estado')}")
+        if durou > 12:
+            falhas.append(f"modo {modo}: não encerrou a tempo ({durou:.1f}s)")
+    res_sem = _handshake({**base, "env": {"MODO": "sem_tools"}}, 5)
+    if res_sem.get("estado") != "OK" or res_sem.get("ferramentas") != 0:
+        falhas.append(f"sem_tools: esperado OK/0 ferramentas, veio {res_sem.get('estado')}/{res_sem.get('ferramentas')}")
+    nuke = chamar({**base, "ferramentas_permitidas": ["create_entities"]}, "create_entities", {})
+    if nuke.get("estado") != "RECUSADO":
+        falhas.append("servidor externo expôs ferramenta de escrita sem recusa")
+
     if falhas:
         for f in falhas:
             print(f"FALHA: {f}")
         return 1
-    print(f"OK: autoteste — allowlist recusa shell/caminho/executável inválido, env limpo sem DZ23_*, "
-          f"handshake stdio real no núcleo com {r['ferramentas']} ferramentas em {r['latencia_ms']} ms, "
-          "transporte HTTP contra fixture local, e guarda SSRF: loopback só com flag, rede privada e "
-          "metadados de nuvem recusados sempre, credencial na URL e redirecionamento recusados")
+    print(f"OK: autoteste — chamada real de list_models por stdio, recusa de ferramenta fora da allowlist, "
+          f"4 modos de falha detectados sem pendurar ({vistos}), lista vazia é OK, allowlist recusa "
+          f"shell/caminho/executável inválido, env limpo sem DZ23_*, handshake stdio real no núcleo com "
+          f"{r['ferramentas']} ferramentas em {r['latencia_ms']} ms, transporte HTTP contra fixture local, "
+          f"e guarda SSRF: loopback só com flag, rede privada e metadados de nuvem recusados sempre, "
+          f"credencial na URL e redirecionamento recusados")
     return 0
 
 
