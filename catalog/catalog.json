@@ -516,6 +516,34 @@
       "risco": "baixo — skill + scripts locais, sem servico; 6,6 MB por copia instalada",
       "fallback_local": "dz23-ultimate-pro-max (direcao de arte) + web-design-guidelines (104 regras de UI)",
       "doc": "external/hallmark.md"
+    },
+    {
+      "nome": "OmniBridge MCP",
+      "url": "https://github.com/ayoubmep/omnibridge-mcp",
+      "licenca": "MIT",
+      "licenca_verificada": false,
+      "sha256_zip": null,
+      "funcao": "Ponte MCP para apps CAD/BIM/3D instalados (scripts rodam dentro do app)",
+      "decisao": "INTEGRAR_POR_ADAPTADOR",
+      "dependencias": "App CAD instalado no Windows; Python/uv para o pacote",
+      "risco": "medio — executa scripts no app do usuario; exige allowlist e confirmacao",
+      "fallback_local": "nenhum: sem app CAD nao ha o que automatizar; declarar BLOCKED",
+      "doc": "external/omnibridge.md",
+      "observacao_licenca": "licenca lida no LICENSE/NOTICE do repositorio upstream; sem hash de pacote nesta rodada, por isso nao conta como verificada"
+    },
+    {
+      "nome": "App Store Compliance",
+      "url": "https://github.com/mjmirza/app-store-compliance",
+      "licenca": "LicenseRef-OpenRoots-ORA-2.3",
+      "licenca_verificada": false,
+      "sha256_zip": null,
+      "funcao": "Auditoria pre-submissao contra App Store Review Guidelines e Google Play Policies",
+      "decisao": "REFERENCIA",
+      "dependencias": "bash/PowerShell e Python; instalador proprio do projeto",
+      "risco": "alto — source-available (ORA 2.3): royalty acima de US$ 20 mi/ano e vedacao de treino de IA",
+      "fallback_local": "checklist proprio de publicacao mobile; nao copia conteudo do pacote",
+      "doc": "external/app-store-compliance.md",
+      "observacao_licenca": "licenca lida no LICENSE/NOTICE do repositorio upstream; sem hash de pacote nesta rodada, por isso nao conta como verificada"
     }
   ]
 }
