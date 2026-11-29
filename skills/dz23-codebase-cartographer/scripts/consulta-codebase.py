@@ -60,6 +60,11 @@ DATASETS = {
         "busca_em": ["instead_of_code_tour", "use"],
         "titulo": "Quando NAO fazer code tour e o que usar no lugar",
     },
+    "impacto": {
+        "arquivo": "dimensoes-de-impacto.csv",
+        "busca_em": ["dimensao", "o_que_verificar"],
+        "titulo": "Dimensoes de impacto antes de mudar (ECC change-impact, MIT)",
+    },
 }
 
 # Ponte PT->EN fechada. Cada valor abaixo foi COPIADO de uma celula que existe na tabela correspondente
@@ -98,6 +103,10 @@ TERMOS = {
                    "pergunta rapida": "a one-off explanation in chat is enough",
                    "simples": "a one-off explanation in chat is enough",
                    "onboarding amplo": "the task is broad codebase onboarding without a tour artifact"},
+    "impacto": {"blast radius": "codigo", "raio de impacto": "codigo", "chamadores": "codigo",
+                "migracao": "dados", "schema": "dados", "contrato": "interfaces",
+                "consumidores": "interfaces", "rollback": "release", "deploy": "release",
+                "regressao": "testes", "irreversivel": "release"},
 }
 
 
@@ -212,6 +221,30 @@ def cmd_consulta(chave: str):
     return fn
 
 
+def cmd_busca(args) -> int:
+    """Busca uma palavra em todo o acervo (todos os datasets). Alinhado aos consultores novos."""
+    termo = " ".join(args.termo)
+    achados = []
+    for chave, cfg in DATASETS.items():
+        try:
+            linhas = _ler(cfg["arquivo"])
+        except SystemExit:
+            continue
+        for r in linhas:
+            if any(_casa(termo, str(r.get(c, ""))) for c in cfg["busca_em"]):
+                achados.append((chave, r))
+    if not achados:
+        print(f"sem correspondencia para '{termo}' no acervo. Nao vou aproximar.")
+        return 1
+    for chave, r in achados[: args.top]:
+        print(f"[{chave}] " + "  |  ".join(
+            f"{k}: {str(v)[:90]}" for k, v in r.items()
+            if k not in ("No", "origem_arquivo", "origem_secao")))
+    if len(achados) > args.top:
+        print(f"-- {len(achados)} resultados, mostrando {args.top}")
+    return 0
+
+
 def main(argv=None) -> int:
     for s in (sys.stdout, sys.stderr):
         try:
@@ -226,6 +259,10 @@ def main(argv=None) -> int:
         p.add_argument("termo")
         p.add_argument("--top", type=int, default=3)
         p.set_defaults(fn=cmd_consulta(chave))
+    pb = sub.add_parser("busca", help="busca uma palavra em todo o acervo")
+    pb.add_argument("termo", nargs="+")
+    pb.add_argument("--top", type=int, default=8)
+    pb.set_defaults(fn=cmd_busca)
     args = ap.parse_args(argv)
     quebradas = _colunas_validas()
     if quebradas:

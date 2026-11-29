@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {ToolError} from './errors.js';
@@ -192,6 +193,109 @@ export class ProjectMemory {
   async getMission(projectId, missionId) {
     await this.checkIds(projectId, missionId);
     return this.readLocked(this.projectDir(projectId), () => this.readRecord(this.missionFile(projectId, missionId), migrateMission));
+  }
+
+  /** Lista ids de missao do projeto direto do disco (fonte de verdade, nao cache). */
+  async missionIds(projectId) {
+    try {
+      const entradas = await fs.readdir(path.join(this.projectDir(projectId), 'missions'), {withFileTypes: true});
+      return entradas.filter(e => e.isDirectory()).map(e => e.name).sort();
+    } catch (error) {
+      if (error.code === 'ENOENT') return [];
+      throw error;
+    }
+  }
+
+  async checkpointFiles(projectId, missionId) {
+    try {
+      return await fs.readdir(this.checkpointDir(projectId, missionId));
+    } catch (error) {
+      if (error.code === 'ENOENT') return [];
+      throw error;
+    }
+  }
+
+  /**
+   * Conteudo dos checkpoints para exportacao. Contar arquivos nao permite auditoria nem restauracao;
+   * o revisor independente apontou exatamente isso. Arquivo acima do limite vai como truncado, com
+   * bytes e hash, em vez de ser omitido em silencio.
+   */
+  async checkpointContents(projectId, missionId) {
+    const nomes = (await this.checkpointFiles(projectId, missionId)).sort().slice(0, this.maxCheckpoints);
+    const saida = [];
+    for (const nome of nomes) {
+      const caminho = path.join(this.checkpointDir(projectId, missionId), nome);
+      try {
+        const bruto = await fs.readFile(caminho, 'utf8');
+        const bytes = Buffer.byteLength(bruto, 'utf8');
+        const sha256 = createHash('sha256').update(bruto).digest('hex');
+        if (bytes > this.maxStoredOutputChars) {
+          saida.push({nome, bytes, sha256, truncado: true});
+        } else {
+          saida.push({nome, bytes, sha256, conteudo: bruto});
+        }
+      } catch (error) {
+        if (error.code === 'ENOENT') continue;
+        saida.push({nome, erro: error.code || 'erro'});
+      }
+    }
+    return saida;
+  }
+
+  /** Exportacao por projeto: bundle auditavel com missoes e data. Projeto inexistente -> null. */
+  async exportProject(projectId) {
+    const projeto = await this.readRecord(this.projectFile(projectId), migrateProject);
+    if (!projeto) return null;
+    const missoes = [];
+    for (const missionId of await this.missionIds(projectId)) {
+      const estado = await this.readRecord(this.missionFile(projectId, missionId), migrateMission);
+      if (!estado) continue;
+      const checkpoints = await this.checkpointContents(projectId, missionId);
+      missoes.push({mission_id: missionId, estado, checkpoints});
+    }
+    return {schema: 1, exportado_em: new Date().toISOString(), projeto, missoes};
+  }
+
+  /**
+   * Exclusao por projeto. Exige confirmar o id: apagar estado de missao por engano e irreversivel e
+   * nao pode depender de parametro opcional. Projeto inexistente -> null.
+   */
+  async deleteProject(projectId, {confirm} = {}) {
+    if (confirm !== projectId) throw new ToolError('invalid_request', 'deleteProject requires confirm equal to the project id', {project_id: projectId});
+    // Existência e remoção na MESMA seção crítica: ler fora do lock e só depois rm permitia apagar
+    // um projeto recriado por outro processo entre a leitura e o withLock (achado da revisão nº 2).
+    return this.withLock(projectId, async () => {
+      const projeto = await this.readRecord(this.projectFile(projectId), migrateProject);
+      if (!projeto) return null;
+      await fs.rm(this.projectDir(projectId), {recursive: true, force: true});
+      return {project_id: projectId, removido: true};
+    });
+  }
+
+  /**
+   * Retencao: remove missoes cujo updated_at e mais antigo que o corte. Devolve quais sairam —
+   * expurgo silencioso e indistinguivel de perda de dado.
+   */
+  async pruneProject(projectId, {olderThanDays = 30, agora = Date.now()} = {}) {
+    if (!(olderThanDays >= 0)) throw new ToolError('invalid_request', 'olderThanDays must be >= 0');
+    const corte = agora - olderThanDays * 24 * 60 * 60 * 1000;
+    // Uma unica secao critica: listar, ler, decidir e remover. Fora do lock, uma missao atualizada
+    // entre a leitura e o rm poderia ser classificada como antiga e apagada (achado do revisor).
+    return this.withLock(projectId, async () => {
+      const removidas = [];
+      const mantidas = [];
+      for (const missionId of await this.missionIds(projectId)) {
+        const estado = await this.readRecord(this.missionFile(projectId, missionId), migrateMission);
+        const quando = Date.parse(estado?.updated_at || estado?.created_at || '');
+        if (Number.isFinite(quando) && quando < corte) {
+          await fs.rm(this.missionDir(projectId, missionId), {recursive: true, force: true});
+          removidas.push(missionId);
+        } else {
+          mantidas.push(missionId);
+        }
+      }
+      return {project_id: projectId, removidas, mantidas, corte: new Date(corte).toISOString()};
+    });
   }
 
   async mutateMission(projectId, missionId, mutate) {

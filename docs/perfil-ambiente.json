@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "medido_em": "2026-11-29",
+  "camadas": [
+    {
+      "camada": "Sistema",
+      "valor": "Windows 10.0.26300 (x64)",
+      "medido": true,
+      "evidencia": "docs/PHASE-0-REPORT.md"
+    },
+    {
+      "camada": "Mobile",
+      "valor": "Android 16 / SDK 36 emulado (AVD medium_phone, x86_64)",
+      "medido": true,
+      "evidencia": "docs/evidence/mobile/"
+    },
+    {
+      "camada": "iOS",
+      "valor": "NOT_TESTED — host sem macOS/Xcode",
+      "medido": false,
+      "evidencia": "docs/PHASE-4-REPORT.md"
+    },
+    {
+      "camada": "Contêiner",
+      "valor": "Docker 29.9.3, engine Linux ativa (6 CPU, 31,3 GiB)",
+      "medido": true,
+      "evidencia": "docs/evidence/docker/execucao-2026-11-29.log"
+    },
+    {
+      "camada": "Linux nativo",
+      "valor": "NOT_TESTED — só container Alpine 3.20, não host Linux",
+      "medido": false,
+      "evidencia": "docs/evidence/instalacao/ciclo-rollback.json"
+    },
+    {
+      "camada": "GPU",
+      "valor": "NVIDIA T600 4 GB presente; render 3D em BLENDER_WORKBENCH (CPU)",
+      "medido": true,
+      "evidencia": "docs/evidence/3d/laudo.json"
+    },
+    {
+      "camada": "Browser",
+      "valor": "Playwright sobre fixture local (Chromium do MCP)",
+      "medido": true,
+      "evidencia": "docs/evidence/ui/laudo-e2e.json"
+    },
+    {
+      "camada": "Provedores",
+      "valor": "codex OK; claude sem crédito semanal; qwen sem autenticação",
+      "medido": true,
+      "evidencia": "docs/evals/"
+    },
+    {
+      "camada": "Harnesses",
+      "valor": "4 de 4 declarados com prova (Claude Code, DSH, Cursor, Codex)",
+      "medido": true,
+      "evidencia": "docs/evidence/harness/"
+    }
+  ],
+  "fora_do_perfil": {
+    "avaliacao_externa_de_produto": {
+      "feita": false,
+      "motivo": "revisão de código por agente identificado não é avaliação de produto por terceiro"
+    },
+    "adocao_externa": {
+      "usuarios_alem_do_proprietario": 0,
+      "motivo": "nenhum usuário externo registrado"
+    },
+    "benchmark_comparativo": {
+      "feito": false,
+      "motivo": "não houve comparação medida contra outro arsenal"
+    }
+  }
+}

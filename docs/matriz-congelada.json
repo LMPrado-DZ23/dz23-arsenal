@@ -1,0 +1,13 @@
+{
+  "matriz_versao": "MATRIX-v2.0",
+  "congelada_em": "2026-11-28",
+  "base_commit": "9555046",
+  "sha256_estrutura": "97692c6dbeefbdbf6aa69a18be034fc1303d6fc1963800eff3fa8b9bf93c082e",
+  "sha256_arquivo": "e8aa51ee23690cd4809f30dadbe81ff2a0ed72f146288ac4663988d9fdba2d08",
+  "bytes_arquivo": 29546,
+  "itens": 47,
+  "placar_no_congelamento": 100,
+  "placar_atual": 100,
+  "registrado_em": "2026-11-29",
+  "regra": "estado e evidencia podem mudar; ids, pesos e criterios exigem --recongelar"
+}

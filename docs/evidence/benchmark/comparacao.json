@@ -1,0 +1,40 @@
+{
+  "atual": {
+    "executado_em": "2026-11-29T04:50:02+00:00",
+    "repeticoes": 5,
+    "cenarios": {
+      "contrato-dump": {
+        "descricao": "node sobe, importa tools.js, monta 28 ferramentas e imprime JSON",
+        "min_s": 0.214,
+        "mediana_s": 0.221,
+        "max_s": 0.224,
+        "desvio_s": 0.004,
+        "repeticoes": 5,
+        "amostras_s": [
+          0.224,
+          0.214,
+          0.224,
+          0.221,
+          0.22
+        ]
+      },
+      "validadores-gate": {
+        "descricao": "tres validadores determinísticos do gate em sequencia",
+        "min_s": 0.43,
+        "mediana_s": 0.434,
+        "max_s": 0.437,
+        "desvio_s": 0.002,
+        "repeticoes": 5,
+        "amostras_s": [
+          0.437,
+          0.43,
+          0.434,
+          0.434,
+          0.433
+        ]
+      }
+    }
+  },
+  "regressoes": [],
+  "tolerancia": 1.5
+}

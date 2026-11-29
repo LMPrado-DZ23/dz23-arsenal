@@ -75,8 +75,12 @@ def _conta_disco() -> dict:
         if isinstance(cases, list):
             declarados += len([c for c in cases if isinstance(c, dict)])
 
+    # Notas de processo (external/absorcao-*.md) documentam uma triagem, não uma fonte externa:
+    # não entram na contagem de referências, igual ao que build-manifest.py já faz. Sem esta
+    # exclusão o README seria obrigado a anunciar uma "referência externa" que não existe.
     external = sorted(p for p in (RAIZ / "external").glob("*.md")
-                      if p.name != "README.md") if (RAIZ / "external").is_dir() else []
+                      if p.name != "README.md" and not p.name.startswith("absorcao-")) \
+        if (RAIZ / "external").is_dir() else []
     prompts = sorted(p for p in (RAIZ / "prompts").glob("*.md")
                      if p.name != "README.md") if (RAIZ / "prompts").is_dir() else []
 
@@ -187,16 +191,15 @@ def _qual_node() -> str | None:
 
 # Afirmações que a documentação faz. Cada regra é (arquivo, regex-com-captura, campo-esperado, descricao).
 REGRAS: list[tuple[str, str, str, str]] = [
-    ("README.md", r"Coleção de (\d+) skills", "skills", "abertura do README"),
-    ("README.md", r"badge/skills-(\d+)", "skills", "badge de skills"),
-    ("README.md", r"badge/mcp-(\d+)", "mcp", "badge de MCP"),
-    ("README.md", r"Skills DZ23 \((\d+)\)", "skills_dz23", "título do índice"),
-    ("README.md", r"(\d+) MCP", "mcp", "contagem de MCP"),
-    ("README.md", r"(\d+) bundle", "bundle", "contagem de bundles"),
-    ("README.md", r"(\d+) referências", "external", "referências externas"),
-    # Ferramentas do MCP: duas alegações diferentes na mesma linha do README, ambas medidas
-    # por tools/list real (uma com instalação mínima, outra não — ver _contar_ferramentas_mcp).
-    ("README.md", r"Sub-agentes com (\d+) tools expostas", "mcp_tools_padrao",
+    # README passou a ser GERADO por scripts/gera-readme.py com os números do inventário medido.
+    # As regras abaixo acompanham o texto gerado; badges e títulos antigos saíram junto com o
+    # formato antigo, e manter a regra seria exigir do README um texto que não existe mais.
+    ("README.md", r"\*\*(\d+) skills \(", "skills", "abertura do README (total)"),
+    ("README.md", r"\((\d+) próprias", "skills_dz23", "abertura do README (próprias)"),
+    ("README.md", r"(\d+) MCPs", "mcp", "contagem de MCP"),
+    ("README.md", r"(\d+) bundle de", "bundle", "contagem de bundles"),
+    # Ferramentas do MCP: medida por tools/list real (instalação mínima).
+    ("README.md", r"(\d+) ferramentas expostas", "mcp_tools_padrao",
      "ferramentas visíveis sem configuração extra"),
     # Sem regra para "N checks do gate": o README agora diz "o total sai da própria saída",
     # então não há número digitado a conferir. A regra existiu, ficou órfã quando o número

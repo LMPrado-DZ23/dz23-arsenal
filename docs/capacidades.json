@@ -1,0 +1,682 @@
+{
+  "schema": 1,
+  "gerado_de": [
+    "skills/*/SKILL.md",
+    "docs/homologacao-individual.json"
+  ],
+  "total": 29,
+  "capacidades": [
+    {
+      "id": "dz23-autonomous-improvement-ultimate",
+      "tipo": "skill",
+      "versao": "2.2.0",
+      "descricao": "Orquestra objetivos /goal em ciclos autônomos e verificáveis de auditoria, diagnóstico de causa raiz, implementação, testes, revisão adversarial, correção e reteste. Usar em desenvolvimento, depuração, refatoração, QA e melhorias contínuas; combinar com dz23-ultimate-pro-max em interfaces.",
+      "apelidos": [
+        "loop autonomo",
+        "melhoria continua",
+        "causa raiz"
+      ],
+      "caminho": "skills/dz23-autonomous-improvement-ultimate/SKILL.md",
+      "requisitos": [],
+      "plataformas": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "permissoes": "nenhuma elevacao; leitura do repositorio",
+      "estado": "PASS",
+      "evidencia": "docs/HOMOLOGACAO-INDIVIDUAL.md"
+    },
+    {
+      "id": "dz23-backend-data-architect",
+      "tipo": "skill",
+      "versao": "1.1.2",
+      "descricao": "Skill de engenharia de backend, banco de dados, contratos de API, migrações seguras, multi-tenancy, segurança de aplicação e observabilidade. Ative ao criar, revisar, refatorar ou depurar serviços, endpoints, schemas, migrações, integrações e pipelines de dados.",
+      "apelidos": [
+        "backend",
+        "api",
+        "schema",
+        "migracao",
+        "banco",
+        "multi-tenant"
+      ],
+      "caminho": "skills/dz23-backend-data-architect/SKILL.md",
+      "requisitos": [],
+      "plataformas": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "permissoes": "nenhuma elevacao; leitura do repositorio",
+      "estado": "PASS",
+      "evidencia": "docs/HOMOLOGACAO-INDIVIDUAL.md"
+    },
+    {
+      "id": "dz23-codebase-cartographer",
+      "tipo": "skill",
+      "versao": "1.2.0",
+      "descricao": "Engenharia de contexto e mapeamento de codebase: transforma um repositório desconhecido em mapa verificável antes de qualquer mudança — topologia, entry points, grafo real de dependências, fluxo de dados, convenções do repo, zonas de risco e dívida, e um context brief enxuto para agentes. Cada afirmação com arquivo:linha ou comando. Ative ao entrar em repositório novo, planejar mudança em código l",
+      "apelidos": [
+        "codebase",
+        "mapa",
+        "repositorio novo",
+        "contexto"
+      ],
+      "caminho": "skills/dz23-codebase-cartographer/SKILL.md",
+      "requisitos": [],
+      "plataformas": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "permissoes": "nenhuma elevacao; leitura do repositorio",
+      "estado": "NOT_TESTED",
+      "evidencia": "docs/HOMOLOGACAO-INDIVIDUAL.md"
+    },
+    {
+      "id": "dz23-devops-cloud-deployer",
+      "tipo": "skill",
+      "versao": "1.3.0",
+      "descricao": "DevSecOps, containers e deploy autônomo com evidência: imagem mínima e reproduzível, pipeline com gates, configuração e segredos por ambiente, identidade sem chave estática, deploy progressivo (blue-green/canary), rollback ensaiado e observabilidade. Ative ao containerizar, montar CI/CD, provisionar ambiente, publicar release, diagnosticar deploy ou preparar rollback.",
+      "apelidos": [
+        "deploy",
+        "docker",
+        "ci",
+        "kubernetes",
+        "rollback"
+      ],
+      "caminho": "skills/dz23-devops-cloud-deployer/SKILL.md",
+      "requisitos": [
+        "docker"
+      ],
+      "plataformas": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "permissoes": "nenhuma elevacao; leitura do repositorio",
+      "estado": "NOT_TESTED",
+      "evidencia": "docs/HOMOLOGACAO-INDIVIDUAL.md"
+    },
+    {
+      "id": "dz23-e2e-browser-verifier",
+      "tipo": "skill",
+      "versao": "1.2.0",
+      "descricao": "Automação de testes E2E com browser real (Playwright + cross-browser). Verifica fluxos críticos de UI, captura evidências (screenshot, vídeo, trace, network, console), audita acessibilidade (axe + WCAG 2.2 AA) e emite veredito PASS / PARTIAL / FAIL / BLOCKED com rastreabilidade. Integra com dz23-ultimate-pro-max (visual), dz23-backend-data-architect (contratos) e dz23-autonomous-improvement-ultima",
+      "apelidos": [
+        "e2e",
+        "browser",
+        "playwright",
+        "navegador",
+        "checkout",
+        "fluxo de compra",
+        "teste de ponta a ponta",
+        "tela quebrada"
+      ],
+      "caminho": "skills/dz23-e2e-browser-verifier/SKILL.md",
+      "requisitos": [
+        "playwright"
+      ],
+      "plataformas": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "permissoes": "nenhuma elevacao; leitura do repositorio",
+      "estado": "PASS",
+      "evidencia": "docs/HOMOLOGACAO-INDIVIDUAL.md"
+    },
+    {
+      "id": "dz23-penteste",
+      "tipo": "skill",
+      "versao": "0.1.0",
+      "descricao": "- Governança e triagem de avaliações de segurança autorizadas com seleção dos motores PentAGI, ARTEX, RAPTOR e REA; valida escopo, aprovações e evidências.",
+      "apelidos": [
+        "pentest",
+        "seguranca defensiva",
+        "escopo",
+        "vulnerabilidade"
+      ],
+      "caminho": "skills/dz23-penteste/SKILL.md",
+      "requisitos": [],
+      "plataformas": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "permissoes": "nenhuma elevacao; leitura do repositorio",
+      "estado": "NOT_TESTED",
+      "evidencia": "docs/HOMOLOGACAO-INDIVIDUAL.md"
+    },
+    {
+      "id": "dz23-performance-scalability-engine",
+      "tipo": "skill",
+      "versao": "1.3.4",
+      "descricao": "Plano cirúrgico de otimização de performance e escalabilidade em 4 camadas — Frontend/Interface (UX e renderização), Comunicação/Rede (APIs e fluxos), Backend/Banco (arquitetura) e Infraestrutura/Deploy (DevOps e observabilidade). Para cada item: problema que evita, como implementar na prática e diretriz técnica. Mede antes de otimizar, define budget, ataca o gargalo real e prova com antes/depois.",
+      "apelidos": [
+        "performance",
+        "lcp",
+        "latencia",
+        "escalabilidade",
+        "n+1"
+      ],
+      "caminho": "skills/dz23-performance-scalability-engine/SKILL.md",
+      "requisitos": [],
+      "plataformas": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "permissoes": "nenhuma elevacao; leitura do repositorio",
+      "estado": "NOT_TESTED",
+      "evidencia": "docs/HOMOLOGACAO-INDIVIDUAL.md"
+    },
+    {
+      "id": "dz23-postgres-prod-preflight",
+      "tipo": "skill",
+      "versao": "1.2.0",
+      "descricao": "- Auditoria de pré-produção para Postgres e Supabase: 10 gates de segurança e integridade que a IA costuma deixar passar (RLS sem FORCE, statement_timeout ausente, search_path mutável, constraints fora do banco, view expondo CPF/e-mail, CREATE no schema public, backup sem restore validado, ausência de trilha de auditoria, tabela nova sem RLS, service_role/anon key circulando no cliente). Faz o inv",
+      "apelidos": [
+        "postgres",
+        "supabase",
+        "rls",
+        "pre-producao",
+        "backup"
+      ],
+      "caminho": "skills/dz23-postgres-prod-preflight/SKILL.md",
+      "requisitos": [
+        "psql"
+      ],
+      "plataformas": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "permissoes": "nenhuma elevacao; leitura do repositorio",
+      "estado": "PASS",
+      "evidencia": "docs/HOMOLOGACAO-INDIVIDUAL.md"
+    },
+    {
+      "id": "dz23-project-governance",
+      "tipo": "skill",
+      "versao": "1.0.0",
+      "descricao": "Govern L1-L3 project work with a decision gate, evidence-based planning, architecture, execution, verification, and a panel derived from the canonical plan.",
+      "apelidos": [
+        "governanca",
+        "governance",
+        "portao de decisao",
+        "l1 l2 l3",
+        "plano"
+      ],
+      "caminho": "skills/dz23-project-governance/SKILL.md",
+      "requisitos": [],
+      "plataformas": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "permissoes": "nenhuma elevacao; leitura do repositorio",
+      "estado": "PASS",
+      "evidencia": "docs/HOMOLOGACAO-INDIVIDUAL.md"
+    },
+    {
+      "id": "dz23-reverse-engineer-anything",
+      "tipo": "skill",
+      "versao": "1.2.0",
+      "descricao": "Engenharia reversa de binários nativos e firmware com motor próprio em Python puro (zero dependências, offline): parser de U-Boot uImage com CRC, tabela de partição ESP com MD5, UF2 com reconstrução, FIT/Devicetree, Intel HEX/SREC com mapa de endereço, ELF (seções/segmentos/RWX) e squashfs. Triagem por magic + entropia, método para estática (Ghidra/objdump/Rizin), dinâmica isolada e emulação qemu,",
+      "apelidos": [
+        "engenharia reversa",
+        "firmware",
+        "binario",
+        "uimage",
+        "elf"
+      ],
+      "caminho": "skills/dz23-reverse-engineer-anything/SKILL.md",
+      "requisitos": [
+        "python"
+      ],
+      "plataformas": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "permissoes": "nenhuma elevacao; leitura do repositorio",
+      "estado": "NOT_TESTED",
+      "evidencia": "docs/HOMOLOGACAO-INDIVIDUAL.md"
+    },
+    {
+      "id": "dz23-spec-to-system-engine",
+      "tipo": "skill",
+      "versao": "1.3.0",
+      "descricao": "Transforma pedido, ideia ou documento em especificação executável e plano de construção: requisitos verificáveis, critério de aceite, decomposição em fatias verticais, contratos de interface antes de paralelizar, riscos/spikes, dependências e caminho crítico, rastreabilidade REQ → fatia → teste e reconciliação do plano com o que foi entregue. Ative ao especificar feature, quebrar épico, planejar r",
+      "apelidos": [
+        "especificacao",
+        "spec",
+        "gherkin",
+        "requisitos",
+        "fatiar"
+      ],
+      "caminho": "skills/dz23-spec-to-system-engine/SKILL.md",
+      "requisitos": [],
+      "plataformas": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "permissoes": "nenhuma elevacao; leitura do repositorio",
+      "estado": "NOT_TESTED",
+      "evidencia": "docs/HOMOLOGACAO-INDIVIDUAL.md"
+    },
+    {
+      "id": "dz23-ultimate-pro-max",
+      "tipo": "skill",
+      "versao": "2.2.6",
+      "descricao": "Skill de direção de arte premium, UX, frontend, arquitetura de interface, segurança, acessibilidade, performance, QA visual e entrega verificável para sites, SaaS, CRM, ERP, B-3PO, desktop e mobile. Ative ao criar, revisar, redesenhar ou implementar interfaces, fluxos e design systems.",
+      "apelidos": [
+        "ui",
+        "ux",
+        "design",
+        "frontend",
+        "acessibilidade",
+        "interface"
+      ],
+      "caminho": "skills/dz23-ultimate-pro-max/SKILL.md",
+      "requisitos": [],
+      "plataformas": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "permissoes": "nenhuma elevacao; leitura do repositorio",
+      "estado": "PASS",
+      "evidencia": "docs/HOMOLOGACAO-INDIVIDUAL.md"
+    },
+    {
+      "id": "prune-tests",
+      "tipo": "skill",
+      "versao": "1.0.0",
+      "descricao": "Poda todo teste que não guarda comportamento. Uma suíte cheia de testes que não falham numa regressão (ou que falham sem regressão) custa manutenção e dá falsa confiança: o agente confia num verde que não prova nada. Diagnóstico por dependência: mantenha um teste só se ele depende do comportamento intencional — muda quando o comportamento muda, falha quando ele regride. Poda o que depende do passa",
+      "apelidos": [
+        "poda de testes",
+        "testes inuteis",
+        "suite"
+      ],
+      "caminho": "skills/prune-tests/SKILL.md",
+      "requisitos": [],
+      "plataformas": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "permissoes": "nenhuma elevacao; leitura do repositorio",
+      "estado": "NOT_TESTED",
+      "evidencia": "docs/HOMOLOGACAO-INDIVIDUAL.md"
+    },
+    {
+      "id": "replica-brand",
+      "tipo": "skill",
+      "versao": "1.0.0",
+      "descricao": "Nomeia e rebranda um clone de app para ser o do próprio usuário: candidatos a nome com as checagens de trademark, domínio, loja e handle a rodar; uma paleta nova conferida para contraste; um brief de logo; um guia de voz; e uma ferramenta de sweep que acha qualquer coisa do original que sobrou no código. Use ao pedir \"dê um nome ao meu app\", \"rebranda o clone\", \"faça meu\", \"escolha nome e cores\", ",
+      "apelidos": [
+        "rebrand",
+        "nome",
+        "paleta",
+        "marca"
+      ],
+      "caminho": "skills/replica-brand/SKILL.md",
+      "requisitos": [],
+      "plataformas": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "permissoes": "nenhuma elevacao; leitura do repositorio",
+      "estado": "NOT_TESTED",
+      "evidencia": "docs/HOMOLOGACAO-INDIVIDUAL.md"
+    },
+    {
+      "id": "replica-diff",
+      "tipo": "skill",
+      "versao": "1.0.0",
+      "descricao": "Compara um clone contra o app original: um score de paridade de features a partir da matriz (pesado por must/should/could) com a lista do que falta em ordem de construção, mais um diff de layout por screenshot que ignora cor — para que o rebrand não conte contra você. Duas ferramentas Python stdlib. Use ao pedir \"quão perto está meu clone\", \"compara com o original\", \"o que falta\", \"parity check\", ",
+      "apelidos": [
+        "paridade",
+        "diff de telas",
+        "comparar com original"
+      ],
+      "caminho": "skills/replica-diff/SKILL.md",
+      "requisitos": [],
+      "plataformas": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "permissoes": "nenhuma elevacao; leitura do repositorio",
+      "estado": "NOT_TESTED",
+      "evidencia": "docs/HOMOLOGACAO-INDIVIDUAL.md"
+    },
+    {
+      "id": "replica-entrepreneur",
+      "tipo": "skill",
+      "versao": "1.0.0",
+      "descricao": "Pesquisa o app que está sendo clonado e lê o que os usuários reais dizem em avaliações públicas (App Store, Google Play, G2, Capterra, Trustpilot, Reddit, Hacker News, o board de feature-request dele), ranqueia o que odeiam, o que falta e o que fica sem solução, e vira um plano de correção para o clone e um ângulo de posicionamento para vender. Toda citação é real, verbatim e com link. Use ao pedi",
+      "apelidos": [
+        "avaliacoes",
+        "reclamacoes",
+        "posicionamento"
+      ],
+      "caminho": "skills/replica-entrepreneur/SKILL.md",
+      "requisitos": [],
+      "plataformas": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "permissoes": "nenhuma elevacao; leitura do repositorio",
+      "estado": "NOT_TESTED",
+      "evidencia": "docs/HOMOLOGACAO-INDIVIDUAL.md"
+    },
+    {
+      "id": "replica-launch",
+      "tipo": "skill",
+      "versao": "1.0.0",
+      "descricao": "Escreve o lançamento de um clone: a landing page construída sobre o ângulo de posicionamento, o preço fixado contra o preço público do original e as reclamações dos usuários, e a listagem de App Store e Google Play conferida contra os limites das lojas e as regras anti-cópia. Use ao pedir \"landing page\", \"preço\", \"quanto cobrar\", \"listagem da App Store\", \"screenshots da loja\", \"plano de lançamento",
+      "apelidos": [
+        "lancamento",
+        "landing",
+        "preco",
+        "app store"
+      ],
+      "caminho": "skills/replica-launch/SKILL.md",
+      "requisitos": [],
+      "plataformas": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "permissoes": "nenhuma elevacao; leitura do repositorio",
+      "estado": "NOT_TESTED",
+      "evidencia": "docs/HOMOLOGACAO-INDIVIDUAL.md"
+    },
+    {
+      "id": "replica-recon",
+      "tipo": "skill",
+      "versao": "1.0.0",
+      "descricao": "Engenharia reversa black-box de um app em um mapa de recon: inventário de telas, fluxos de usuário, lista de componentes, modelo de dados inferido e matriz de features — a partir de páginas públicas, screenshots, listagem de loja, docs de ajuda e a conta do próprio usuário. É a primeira etapa de \"clonar um app\": refaz o que o app FAZ e como o usuário se move, clean-room, nunca o que o app possui. ",
+      "apelidos": [
+        "clonar app",
+        "recon",
+        "telas",
+        "fluxos"
+      ],
+      "caminho": "skills/replica-recon/SKILL.md",
+      "requisitos": [],
+      "plataformas": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "permissoes": "nenhuma elevacao; leitura do repositorio",
+      "estado": "NOT_TESTED",
+      "evidencia": "docs/HOMOLOGACAO-INDIVIDUAL.md"
+    },
+    {
+      "id": "untangle-codebase",
+      "tipo": "skill",
+      "versao": "1.0.0",
+      "descricao": "Desembaraça um codebase inteiro num passe só, para que agentes que trabalham nele leiam menos por mudança, quebrem menos sem perceber e depurem mais rápido. Diagnóstico estrutural por \"estas peças mudam juntas?\": cataloga casos especiais, elos ocultos, elos desnecessários e sobra; redesenha dos primeiros princípios (uma correção atrás de vários problemas, não cada caso isolado); aplica e repete at",
+      "apelidos": [
+        "legado",
+        "desembaracar",
+        "refatorar"
+      ],
+      "caminho": "skills/untangle-codebase/SKILL.md",
+      "requisitos": [],
+      "plataformas": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "permissoes": "nenhuma elevacao; leitura do repositorio",
+      "estado": "NOT_TESTED",
+      "evidencia": "docs/HOMOLOGACAO-INDIVIDUAL.md"
+    },
+    {
+      "id": "web-design-guidelines",
+      "tipo": "skill",
+      "versao": "1.0.0",
+      "descricao": "Revisa código de UI contra as Web Interface Guidelines (104 regras em 17 categorias: acessibilidade, foco, formulários, animação, tipografia, performance, dark mode, i18n, hidratação, anti-padrões e mais). O conhecimento vive DENTRO da skill (dados/ + referência), não numa URL remota: revisa offline, sem WebFetch, sem depender de terceiro a cada uso. Saída concisa em `arquivo:linha`, alto sinal. U",
+      "apelidos": [
+        "guidelines web",
+        "revisar ui",
+        "a11y"
+      ],
+      "caminho": "skills/web-design-guidelines/SKILL.md",
+      "requisitos": [],
+      "plataformas": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "permissoes": "nenhuma elevacao; leitura do repositorio",
+      "estado": "NOT_TESTED",
+      "evidencia": "docs/HOMOLOGACAO-INDIVIDUAL.md"
+    },
+    {
+      "id": "mcp.dz23-subagents",
+      "tipo": "mcp",
+      "versao": "4.4.1",
+      "descricao": "Núcleo de orquestração: DAG, deadline, retry/backoff, memória por projeto.",
+      "apelidos": [
+        "orquestrador",
+        "missao",
+        "agente",
+        "delegar",
+        "consenso"
+      ],
+      "caminho": "mcp/dz23-subagents-universal-mcp/",
+      "requisitos": [
+        "node"
+      ],
+      "plataformas": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "permissoes": "escopo de memoria/delegacao",
+      "estado": "PASS",
+      "evidencia": "docs/homologacao-mcp.json"
+    },
+    {
+      "id": "script.doctor",
+      "tipo": "script",
+      "versao": "1.0.0",
+      "descricao": "Diagnóstico somente leitura do ambiente, com perfis e plano de instalação.",
+      "apelidos": [
+        "diagnostico",
+        "doctor",
+        "ambiente",
+        "dependencias"
+      ],
+      "caminho": "scripts/dz23-doctor.py",
+      "requisitos": [
+        "python"
+      ],
+      "plataformas": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "permissoes": "somente leitura",
+      "estado": "PASS",
+      "evidencia": "DEPENDENCIES.md"
+    },
+    {
+      "id": "script.instalador",
+      "tipo": "script",
+      "versao": "1.0.0",
+      "descricao": "Instalação com plan, verify, repair, rollback, lock e retomada.",
+      "apelidos": [
+        "instalar",
+        "instalacao",
+        "rollback",
+        "reparar"
+      ],
+      "caminho": "scripts/dz23-install.py",
+      "requisitos": [
+        "python"
+      ],
+      "plataformas": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "permissoes": "escreve em ~/.agents/skills",
+      "estado": "PASS",
+      "evidencia": "INSTALL.md"
+    },
+    {
+      "id": "script.sandbox",
+      "tipo": "script",
+      "versao": "1.0.0",
+      "descricao": "Execução isolada em container: sem rede, raiz ro, limites e limpeza.",
+      "apelidos": [
+        "sandbox",
+        "isolamento",
+        "executar isolado"
+      ],
+      "caminho": "scripts/dz23-sandbox.py",
+      "requisitos": [
+        "docker"
+      ],
+      "plataformas": [
+        "windows",
+        "linux"
+      ],
+      "permissoes": "docker local",
+      "estado": "PASS",
+      "evidencia": "docs/evidence/gate-*.log"
+    },
+    {
+      "id": "script.capacidades",
+      "tipo": "script",
+      "versao": "1.0.0",
+      "descricao": "Registro canônico de capacidades e roteador determinístico tarefa->capacidade.",
+      "apelidos": [
+        "capacidade",
+        "rotear",
+        "qual skill usar",
+        "catalogo"
+      ],
+      "caminho": "scripts/dz23-capabilities.py",
+      "requisitos": [
+        "python"
+      ],
+      "plataformas": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "permissoes": "somente leitura",
+      "estado": "PASS",
+      "evidencia": "docs/capacidades.json"
+    },
+    {
+      "id": "script.github",
+      "tipo": "script",
+      "versao": "1.0.0",
+      "descricao": "GitHub somente leitura via OAuth do gh: repo, PRs, checks e issues.",
+      "apelidos": [
+        "github",
+        "pull request",
+        "pr",
+        "issues",
+        "ci"
+      ],
+      "caminho": "scripts/dz23-github.py",
+      "requisitos": [
+        "gh"
+      ],
+      "plataformas": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "permissoes": "OAuth do gh; nenhuma escrita",
+      "estado": "PASS",
+      "evidencia": "scripts/dz23-github.py"
+    },
+    {
+      "id": "script.memoria",
+      "tipo": "script",
+      "versao": "1.0.0",
+      "descricao": "Memória do núcleo: listar, estatísticas, export com hash, TTL/purge e dedup exato.",
+      "apelidos": [
+        "memoria",
+        "exportar memoria",
+        "ttl",
+        "deduplicar",
+        "esquecer"
+      ],
+      "caminho": "scripts/dz23-memory.py",
+      "requisitos": [
+        "python"
+      ],
+      "plataformas": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "permissoes": "escreve/apaga em ~/.dz23-subagents com confirmação",
+      "estado": "PASS",
+      "evidencia": "scripts/dz23-memory.py"
+    },
+    {
+      "id": "script.gateway",
+      "tipo": "script",
+      "versao": "1.0.0",
+      "descricao": "Gateway MCP por allowlist: handshake stdio, contagem de ferramentas e latência.",
+      "apelidos": [
+        "mcp gateway",
+        "servidor mcp",
+        "descobrir ferramentas",
+        "handshake"
+      ],
+      "caminho": "scripts/dz23-gateway.py",
+      "requisitos": [
+        "node"
+      ],
+      "plataformas": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "permissoes": "inicia servidor local allowlisted",
+      "estado": "PASS",
+      "evidencia": "docs/mcp-servers.json"
+    },
+    {
+      "id": "script.contexto",
+      "tipo": "script",
+      "versao": "1.0.0",
+      "descricao": "Contexto de dependências offline-first: versão por lockfile, doc local, cache e filtro de injeção.",
+      "apelidos": [
+        "contexto",
+        "documentacao da lib",
+        "versao da dependencia"
+      ],
+      "caminho": "scripts/dz23-context.py",
+      "requisitos": [
+        "python"
+      ],
+      "plataformas": [
+        "windows",
+        "linux",
+        "macos"
+      ],
+      "permissoes": "somente leitura",
+      "estado": "PASS",
+      "evidencia": "scripts/dz23-context.py"
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "medido_em_utc": "2026-11-29T17:52:41+00:00",
+  "commit": "4e0c76e11cc3339dadb69fbee1fe5831421e4255",
+  "skills": {
+    "total": 20,
+    "proprias": [
+      {
+        "nome": "dz23-autonomous-improvement-ultimate",
+        "versao": "2.2.0",
+        "skill_md": true,
+        "referencias": 5,
+        "scripts": 4,
+        "evals": true
+      },
+      {
+        "nome": "dz23-backend-data-architect",
+        "versao": "1.1.2",
+        "skill_md": true,
+        "referencias": 11,
+        "scripts": 4,
+        "evals": true
+      },
+      {
+        "nome": "dz23-codebase-cartographer",
+        "versao": "1.2.0",
+        "skill_md": true,
+        "referencias": 15,
+        "scripts": 6,
+        "evals": true
+      },
+      {
+        "nome": "dz23-devops-cloud-deployer",
+        "versao": "1.3.0",
+        "skill_md": true,
+        "referencias": 17,
+        "scripts": 6,
+        "evals": true
+      },
+      {
+        "nome": "dz23-e2e-browser-verifier",
+        "versao": "1.2.0",
+        "skill_md": true,
+        "referencias": 10,
+        "scripts": 4,
+        "evals": true
+      },
+      {
+        "nome": "dz23-penteste",
+        "versao": "0.1.0",
+        "skill_md": true,
+        "referencias": 2,
+        "scripts": 5,
+        "evals": true
+      },
+      {
+        "nome": "dz23-performance-scalability-engine",
+        "versao": "1.3.4",
+        "skill_md": true,
+        "referencias": 11,
+        "scripts": 7,
+        "evals": true
+      },
+      {
+        "nome": "dz23-postgres-prod-preflight",
+        "versao": "1.2.0",
+        "skill_md": true,
+        "referencias": 5,
+        "scripts": 5,
+        "evals": true
+      },
+      {
+        "nome": "dz23-project-governance",
+        "versao": "1.0.0",
+        "skill_md": true,
+        "referencias": 1,
+        "scripts": 3,
+        "evals": true
+      },
+      {
+        "nome": "dz23-reverse-engineer-anything",
+        "versao": "1.2.0",
+        "skill_md": true,
+        "referencias": 12,
+        "scripts": 6,
+        "evals": true
+      },
+      {
+        "nome": "dz23-spec-to-system-engine",
+        "versao": "1.3.0",
+        "skill_md": true,
+        "referencias": 17,
+        "scripts": 6,
+        "evals": true
+      },
+      {
+        "nome": "dz23-ultimate-pro-max",
+        "versao": "2.2.6",
+        "skill_md": true,
+        "referencias": 10,
+        "scripts": 4,
+        "evals": true
+      }
+    ],
+    "incorporadas": [
+      {
+        "nome": "prune-tests",
+        "versao": "1.0.0",
+        "skill_md": true,
+        "referencias": 4,
+        "scripts": 4,
+        "evals": true
+      },
+      {
+        "nome": "replica-brand",
+        "versao": "1.0.0",
+        "skill_md": true,
+        "referencias": 2,
+        "scripts": 4,
+        "evals": true
+      },
+      {
+        "nome": "replica-diff",
+        "versao": "1.0.0",
+        "skill_md": true,
+        "referencias": 2,
+        "scripts": 5,
+        "evals": true
+      },
+      {
+        "nome": "replica-entrepreneur",
+        "versao": "1.0.0",
+        "skill_md": true,
+        "referencias": 2,
+        "scripts": 5,
+        "evals": true
+      },
+      {
+        "nome": "replica-launch",
+        "versao": "1.0.0",
+        "skill_md": true,
+        "referencias": 2,
+        "scripts": 4,
+        "evals": true
+      },
+      {
+        "nome": "replica-recon",
+        "versao": "1.0.0",
+        "skill_md": true,
+        "referencias": 3,
+        "scripts": 3,
+        "evals": true
+      },
+      {
+        "nome": "untangle-codebase",
+        "versao": "1.0.0",
+        "skill_md": true,
+        "referencias": 4,
+        "scripts": 4,
+        "evals": true
+      },
+      {
+        "nome": "web-design-guidelines",
+        "versao": "1.0.0",
+        "skill_md": true,
+        "referencias": 1,
+        "scripts": 4,
+        "evals": true
+      }
+    ]
+  },
+  "evals": {
+    "declarados": 210,
+    "por_skill": {
+      "dz23-autonomous-improvement-ultimate": 13,
+      "dz23-backend-data-architect": 12,
+      "dz23-codebase-cartographer": 15,
+      "dz23-devops-cloud-deployer": 16,
+      "dz23-e2e-browser-verifier": 16,
+      "dz23-penteste": 10,
+      "dz23-performance-scalability-engine": 16,
+      "dz23-postgres-prod-preflight": 13,
+      "dz23-project-governance": 8,
+      "dz23-reverse-engineer-anything": 15,
+      "dz23-spec-to-system-engine": 15,
+      "dz23-ultimate-pro-max": 13,
+      "prune-tests": 6,
+      "replica-brand": 6,
+      "replica-diff": 6,
+      "replica-entrepreneur": 6,
+      "replica-launch": 6,
+      "replica-recon": 6,
+      "untangle-codebase": 6,
+      "web-design-guidelines": 6
+    },
+    "relatorio_exit": 1,
+    "relatorio_trecho": "6           0     0        0     0        0\nreplica-recon                                       6           0     0        0     0        0\nuntangle-codebase                                   6           0     0        0     0        0\nweb-design-guidelines                               6           0     0        0     0        0\n\nTOTAL: 210 declarados · 73 registrados (34.8%) · 137 sem resultado\n"
+  },
+  "fontes": {
+    "fontes_externas_total": 28,
+    "fontes_itens": 28,
+    "catalog_arquivos": 1
+  },
+  "nucleo": {
+    "versao_pacote": "4.4.1",
+    "arquivos_de_teste": 51,
+    "gate_checks": 138,
+    "bundle_agentes": 88
+  },
+  "prompts": 10,
+  "scripts": 130,
+  "mcps": [
+    "dz23-subagents-universal-mcp",
+    "pentagi-mcp"
+  ],
+  "bundles": [
+    "dz23-dsh-agency"
+  ]
+}

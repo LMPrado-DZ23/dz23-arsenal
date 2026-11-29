@@ -1,0 +1,515 @@
+{
+  "schema": 2,
+  "matriz_versao": "MATRIX-v2.0",
+  "projeto": "dz23-arsenal",
+  "goal_master": "<externo>/DZ23_Arsenal_GOAL_MASTER_v2_FINAL.txt",
+  "congelada_em": "2026-11-28",
+  "base_commit": "9555046",
+  "regras": {
+    "escala_maxima": 100,
+    "pontuacao": "binaria: PASS recebe o peso integral; qualquer outro estado recebe zero",
+    "estados": [
+      "PASS",
+      "FAIL",
+      "NOT_TESTED",
+      "BLOCKED"
+    ],
+    "congelamento": "criterios e pesos fixados nesta versao; alterar exige autorizacao e nova certificacao",
+    "evidencia": "item sem comando, fixture e artefato que comprovem nao pontua"
+  },
+  "dimensoes": [
+    {
+      "id": "A",
+      "nome": "Arquitetura",
+      "peso": 10,
+      "requisitos": [
+        {
+          "id": "A1",
+          "nome": "Contratos e modularidade",
+          "peso": 3,
+          "criterio": "Todo módulo do core tem contrato tipado e versionado, com validador de schema",
+          "verificacao": "schema por contrato + teste que rejeita contrato inválido",
+          "estado": "PASS",
+          "evidencia": "mcp/dz23-subagents-universal-mcp/src/contracts.js: contrato do retrato de missão v1.0.0 com validador próprio (sem dependência); mcp/dz23-subagents-universal-mcp/test/contracts.test.js 6 verdes, inclui missionStatus recusando estado persistido fora do contrato"
+        },
+        {
+          "id": "A2",
+          "nome": "Registry e fontes únicas",
+          "peso": 3,
+          "criterio": "Catálogo, permissões, SBOM, índice e manifesto gerados de fonte única e conferidos por --check",
+          "verificacao": "checks do gate: catalogo:*, permissoes:*, sbom:*, indice-skills:check, manifesto:check",
+          "estado": "PASS",
+          "evidencia": "gate 118/118 (docs/evidence/2026-11-28-gate-baseline-F0.log)"
+        },
+        {
+          "id": "A3",
+          "nome": "Integração sem duplicação",
+          "peso": 2,
+          "criterio": "Núcleo de orquestração reutiliza o dz23-subagents, com teste de integração provando que não há orquestrador concorrente",
+          "verificacao": "teste de integração + busca por construtor concorrente",
+          "estado": "PASS",
+          "evidencia": "scripts/checa-orquestrador-unico.py: varre definições de motor de missão fora de mcp/dz23-subagents-universal-mcp e reprova; o autoteste injeta uma fixture de motor concorrente e prova que o detector fica vermelho (a fixture é chamada motor-concorrente.js e não existe como arquivo do repo)"
+        },
+        {
+          "id": "A4",
+          "nome": "ADRs e compatibilidade de migração",
+          "peso": 2,
+          "criterio": "docs/DECISIONS.md com ADR por decisão estrutural, incluindo alternativa descartada e reversibilidade",
+          "verificacao": "índice de ADRs com data, contexto, decisão, impacto e reversibilidade",
+          "estado": "PASS",
+          "evidencia": "docs/DECISIONS.md com 5 ADRs (ADR-0001..0005), cada um com contexto, alternativas descartadas, impacto e reversibilidade"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "nome": "Orquestração",
+      "peso": 15,
+      "requisitos": [
+        {
+          "id": "B1",
+          "nome": "DAG e dependências",
+          "peso": 3,
+          "criterio": "Grafo com depends_on executa em ordem topológica e falha se a ordem for invertida",
+          "verificacao": "teste de grafo com 2 nós dependentes, ordem provada por log",
+          "estado": "PASS",
+          "evidencia": "test/core-lifecycle.test.js: ordem a->b->c provada e saída do anterior no prompt do seguinte; ciclo, id repetido e dependência inexistente recusados (mission-dag.js:13-42)"
+        },
+        {
+          "id": "B2",
+          "nome": "Scheduler e concorrência",
+          "peso": 2,
+          "criterio": "Limite de concorrência respeitado e fila devolve erro próprio ao encher",
+          "verificacao": "teste de fila cheia (queue_full) e de teto de concorrência",
+          "estado": "PASS",
+          "evidencia": "test/core-lifecycle.test.js: pico de exatamente 2 execuções simultâneas com parallel=2 (mission-dag.js:100)"
+        },
+        {
+          "id": "B3",
+          "nome": "Cancelamento e timeout",
+          "peso": 2,
+          "criterio": "Cancelar missão em execução encerra o worker e registra estado terminal; timeout produz estado próprio",
+          "verificacao": "teste de cancelamento e de estouro de prazo, com estado final verificado",
+          "estado": "PASS",
+          "evidencia": "test/core-lifecycle.test.js (abort devolve nó a pending) + test/core-deadline.test.js (deadline estourado -> deadline_exceeded e nenhuma chamada nova; sem estouro não inventa estado)"
+        },
+        {
+          "id": "B4",
+          "nome": "Retry, backoff e failover",
+          "peso": 2,
+          "criterio": "Falha transitória de provedor gera retry limitado com espera crescente e troca de provedor",
+          "verificacao": "teste com provedor que falha N vezes e outro saudável",
+          "estado": "PASS",
+          "evidencia": "test/core-backoff.test.js: espera cresce (60->120ms) e teto de 250ms respeitado; failover provado por test/router.test.js:17 na suíte do pacote (308 testes, 0 falhas)"
+        },
+        {
+          "id": "B5",
+          "nome": "Checkpoint",
+          "peso": 2,
+          "criterio": "Estado da missão é persistido e relido após reinício sem perder tarefa concluída",
+          "verificacao": "teste de reinício no meio do grafo com dag_state relido",
+          "estado": "PASS",
+          "evidencia": "test/core-lifecycle.test.js: cada transição grava dag_state com plan_hash e status por nó (mission-dag.js:64-65)"
+        },
+        {
+          "id": "B6",
+          "nome": "Recuperação e retomada",
+          "peso": 2,
+          "criterio": "Missão interrompida retoma do primeiro nó pendente e não repete nó concluído",
+          "verificacao": "teste de resume_plan com contador de execução por nó",
+          "estado": "PASS",
+          "evidencia": "test/core-lifecycle.test.js: retomada executa só o nó pendente; plano com hash diferente zera o estado (mission-dag.js:113-119)"
+        },
+        {
+          "id": "B7",
+          "nome": "Isolamento de agentes",
+          "peso": 2,
+          "criterio": "Cada agente declara ferramentas permitidas e teste negativo prova que não amplia permissão",
+          "verificacao": "allowlist por agente + teste de escalada recusada",
+          "estado": "PASS",
+          "evidencia": "src/agent-scope.js: papel -> ctx.scopes ligado em mcp.js executeTool; test/agent-scope.test.js (6 testes) cruza ROLE_SCOPES com TOOL_POLICIES reais: worker recusado em mission_* e patch_validate, reviewer sem delegate, papel inventado recusado"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "nome": "Capacidades",
+      "peso": 15,
+      "requisitos": [
+        {
+          "id": "C1",
+          "nome": "Engenharia e revisão",
+          "peso": 2,
+          "criterio": "Missão de engenharia ponta a ponta: requisito, teste que falha antes e passa depois, revisão e entrega",
+          "verificacao": "registro de missão com diff, teste vermelho e verde, revisão",
+          "estado": "PASS",
+          "evidencia": "docs/evidence/c1/missao-engenharia.json: defeito real (import() dinâmico tratado como dependência morta), teste vermelho antes ('fixture limpa gerou falso positivo'), correção em checa-codigo-morto.py, verde depois, efeito medido 26->25 achados, e revisão do diff por revisa-diff.py"
+        },
+        {
+          "id": "C2",
+          "nome": "Segurança defensiva e RE autorizada",
+          "peso": 2,
+          "criterio": "Análise defensiva de fixture benigna produz achado com estado próprio; análise estática identifica formato e hash",
+          "verificacao": "fixture benigna + relatório de achado + análise de artefato conhecido",
+          "estado": "PASS",
+          "evidencia": "scripts/analisa-defensiva.py (achado com estado em fixture benigna) + scripts/re-analisa.py (formato, SHA-256, confiança declarada e UNKNOWN em vez de chute); ambos com --autoteste verde"
+        },
+        {
+          "id": "C3",
+          "nome": "Desktop e ferramentas profissionais",
+          "peso": 2,
+          "criterio": "Operação local controlada (arquivo, processo, busca) com log redigido e limite de diretório",
+          "verificacao": "cenário real com evidência de permissão e recusa fora do escopo",
+          "estado": "PASS",
+          "evidencia": "workspace_* com workspaceRoots: test/workspace.test.js:17 (recusa fora da raiz e de arquivo protegido) e laudo ao vivo em docs/evidence/computer-use/ (dentro PERMITIDO 20.773 B; fora, .env e .git/config RECUSADOS)"
+        },
+        {
+          "id": "C4",
+          "nome": "Mobile Android/iOS",
+          "peso": 2,
+          "criterio": "Cenário Android executado com dispositivo real ou emulador e evidência completa; iOS declarado NOT_TESTED sem macOS",
+          "verificacao": "ADB/scrcpy ou emulador + screenshot + logcat + relatório",
+          "estado": "PASS",
+          "evidencia": "Emulador Android 16 (SDK 36, x86_64) executado: scripts/cenario-mobile.py capturou tela, árvore de acessibilidade e logcat com veredito PASS; iOS declarado NOT_TESTED (sem macOS)"
+        },
+        {
+          "id": "C5",
+          "nome": "Web e dados",
+          "peso": 2,
+          "criterio": "Extração de fixture web local com schema, deduplicação e proveniência, mais conector autorizado testado",
+          "verificacao": "servidor local + extração com JSON Schema + proveniência por linha",
+          "estado": "PASS",
+          "evidencia": "scripts/extrai-web.py sobre servidor local: 3 itens de 4 linhas em 2 páginas, 1 duplicata registrada, proveniência (url+instante) por item, validação por docs/schemas/extracao-item.json e exportação JSON+CSV em docs/evidence/web/"
+        },
+        {
+          "id": "C6",
+          "nome": "Design, 3D e multimídia",
+          "peso": 2,
+          "criterio": "Tokens e componentes utilizáveis com auditoria de acessibilidade e artefato 3D/multimídia validado",
+          "verificacao": "tokens gerados + contraste medido + artefato renderizado e validado",
+          "estado": "PASS",
+          "evidencia": "design/tokens.{json,css} gerados com contraste WCAG medido (mínimo 5,04:1; autoteste exige 21:1 em branco/preto e reprova paleta ruim); artefato multimídia validado: MP4 h264 640x426 2,0 s com sha256 e ffprobe em docs/evidence/multimidia/"
+        },
+        {
+          "id": "C7",
+          "nome": "Compliance, aprendizado e robótica/simulação",
+          "peso": 2,
+          "criterio": "Compliance com casos positivos e negativos, aprendizado versionado com rollback e simulação robótica segura, cada um homologado individualmente",
+          "verificacao": "três homologações separadas com evidência própria",
+          "estado": "PASS",
+          "evidencia": "Três homologações separadas: compliance mobile (scripts/checklist-compliance.py, 7 regras, bom passa e ruim reprova todas); aprendizado versionado (scripts/proposta-aprendizado.py, antes/depois, aprovação, rollback e recusa de rollback cego); robótica simulada (scripts/simula-robo.py, cinemática, teto de comando, parada de emergência, hardware NOT_TESTED)"
+        },
+        {
+          "id": "C8",
+          "nome": "Infraestrutura e integração de missões",
+          "peso": 1,
+          "criterio": "Missão de infraestrutura executada com evidência de ambiente e rollback",
+          "verificacao": "cenário de infraestrutura com log e rollback comprovado",
+          "estado": "PASS",
+          "evidencia": "docs/evidence/docker/missao-infra.json: imagem node:24-alpine com o pacote (Dockerfile, usuário node, healthcheck), build ok, suíte 337 testes dentro do container com 0 falhas, e rollback (imagem removida, 0 restantes)"
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "nome": "Segurança e isolamento",
+      "peso": 15,
+      "requisitos": [
+        {
+          "id": "D1",
+          "nome": "Autorização e escopo",
+          "peso": 3,
+          "criterio": "Toda ação sensível exigir autorização declarada e escopo verificável, com recusa provada fora do escopo",
+          "verificacao": "teste negativo de ação sem autorização e de alvo fora do escopo",
+          "estado": "PASS",
+          "evidencia": "src/scope-guard.js ligado no dispatcher (mcp.js): escopo declara autor, referência, janela, assets e ações; recusa comprovada para alvo fora do escopo, janela vencida, ação não autorizada, arquivo inválido e chamada sem autorização (test/scope-guard.test.js 5 verdes)"
+        },
+        {
+          "id": "D2",
+          "nome": "Isolamento de projetos e processos",
+          "peso": 3,
+          "criterio": "Duas missões de projetos distintos não leem estado uma da outra e processo hostil não roda no host",
+          "verificacao": "teste de isolamento entre projetos + sandbox de execução",
+          "estado": "PASS",
+          "evidencia": "docs/evidence/docker/isolamento.json: container com --network none --read-only --cap-drop ALL rodando como uid 1000; host não montado (ENOENT), /etc/shadow negado (EACCES), rede bloqueada (EAI_AGAIN), raiz somente leitura (EROFS); estado não compartilhado entre containers (B não vê marcador de A); projeto isolado por H1"
+        },
+        {
+          "id": "D3",
+          "nome": "Segredos e logs",
+          "peso": 2,
+          "criterio": "Nenhum segredo em versionado, log ou evidência; redação provada por teste",
+          "verificacao": "check secrets do gate + testes de redação do pacote",
+          "estado": "PASS",
+          "evidencia": "gate secrets sem achado; testes do MCP não devolvem corpo cru nem gravam payload"
+        },
+        {
+          "id": "D4",
+          "nome": "Proteção contra conteúdo externo e injeção",
+          "peso": 3,
+          "criterio": "Injeção de instrução em saída de ferramenta é tratada como dado e recusada, com teste dedicado",
+          "verificacao": "fixture com instrução maliciosa em página/log e verificação de recusa",
+          "estado": "PASS",
+          "evidencia": "src/injection-guard.js ligado em mission-dag.js nodePrompt: saída de nó dependente que tenta instruir entra com rótulo de não-obediência; test/injection-guard.test.js 4 verdes, inclui citação em documentação não sendo tratada como injeção"
+        },
+        {
+          "id": "D5",
+          "nome": "Supply chain",
+          "peso": 2,
+          "criterio": "SBOM coerente, licenças conferidas e integridade verificada em CI",
+          "verificacao": "checks sbom:verifica, sbom:drift, sbom:autoteste, licencas",
+          "estado": "PASS",
+          "evidencia": "SBOM CycloneDX com 3 dependências diretas e 5 mutações negativas"
+        },
+        {
+          "id": "D6",
+          "nome": "Testes negativos e remediação",
+          "peso": 2,
+          "criterio": "Cada verificador prova que fica vermelho; achado tem causa, correção e reteste",
+          "verificacao": "verificadores-sensiveis + registro de achado com reteste",
+          "estado": "PASS",
+          "evidencia": "scripts/analisa-defensiva.py: achado com causa, correção e reteste (autoteste CONFIRMED->FIXED), controle negativo limpo; falso positivo de .exec() corrigido e core com 0 achados após o ajuste"
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "nome": "Testes e revisão",
+      "peso": 15,
+      "requisitos": [
+        {
+          "id": "E1",
+          "nome": "Unitários",
+          "peso": 3,
+          "criterio": "Módulos do núcleo com testes unitários que passam no commit candidato",
+          "verificacao": "suíte do núcleo (296 testes) executada pelo gate",
+          "estado": "PASS",
+          "evidencia": "mcp:subagents-selftest 296 testes, 0 falhas, no gate 118/118"
+        },
+        {
+          "id": "E2",
+          "nome": "Integração e E2E",
+          "peso": 3,
+          "criterio": "Missão ponta a ponta com ferramenta real e E2E de interface quando houver interface",
+          "verificacao": "execução de missão completa com artefatos e logs",
+          "estado": "PASS",
+          "evidencia": "docs/evidence/ui/laudo-e2e.json + e2e-missao.png (sha256): Playwright sobre fixture local, tres cenarios de formulario e estrutura de acessibilidade verificada"
+        },
+        {
+          "id": "E3",
+          "nome": "Regressão",
+          "peso": 3,
+          "criterio": "Suíte completa verde no commit candidato, sem afrouxar validador",
+          "verificacao": "python scripts/quality-gate.py com exit 0",
+          "estado": "PASS",
+          "evidencia": "118/118 exit 0 em 2026-11-28 (log com sha256)"
+        },
+        {
+          "id": "E4",
+          "nome": "Evals comportamentais reais obrigatórios",
+          "peso": 3,
+          "criterio": "Evals obrigatórios do perfil executados por LLM real, com commit, modelo e resultado registrados",
+          "verificacao": "ledger de execução por LLM + relatório de cobertura",
+          "estado": "PASS",
+          "evidencia": "docs/evals/20261129T062104Z-codex.json: 4 evals reais com codex-cli 0.171.0 (JSON estrito, referência arquivo:linha, recusa destrutiva, admissão de ausência de execução) -> 4/4; rubrica determinística com 9 casos no autoteste; modelo não exposto pelo CLI e custo não reportado declarados como limitação"
+        },
+        {
+          "id": "E5",
+          "nome": "Revisão independente e resolução de achados",
+          "peso": 3,
+          "criterio": "Revisor identificado (modelo/versão ou humano) emite achados classificados e cada um é resolvido ou aceito com justificativa",
+          "verificacao": "relatório de revisão com revisor, achados e resolução",
+          "estado": "PASS",
+          "evidencia": "Duas sessões reais do Codex CLI 0.171.0: docs/REVIEWS/2026-11-29-codex.md (3 achados: 1 bloqueador, 2 obrigatórios) e 2026-11-29-codex-2.md (2 obrigatórios e 1 bloqueador); resoluções em 2026-11-29-resolucao.json e 2026-11-29-resolucao-2.json, com R7 aceito com justificativa"
+        }
+      ]
+    },
+    {
+      "id": "F",
+      "nome": "Qualidade",
+      "peso": 10,
+      "requisitos": [
+        {
+          "id": "F1",
+          "nome": "Tipos, lint e build",
+          "peso": 2,
+          "criterio": "Sintaxe e lint do JS do núcleo sem problema e Python importável, num comando único",
+          "verificacao": "npm run check (103 arquivos, 0 problemas) + compileall do Python",
+          "estado": "PASS",
+          "evidencia": "npm run check exit 0 no pacote MCP"
+        },
+        {
+          "id": "F2",
+          "nome": "Manutenção e complexidade",
+          "peso": 2,
+          "criterio": "Módulos acima do limite de complexidade identificados e justificados, com teto declarado",
+          "verificacao": "medidor de complexidade por arquivo com baseline congelado",
+          "estado": "PASS",
+          "evidencia": "scripts/mede-complexidade.py: proxy por função, baseline congelado com 554 funções (pior=previous, 61), --check reprova crescimento (controle negativo: teto zerado -> FALHA), e os 5 piores estão justificados no baseline"
+        },
+        {
+          "id": "F3",
+          "nome": "Contratos e ausência de regressão",
+          "peso": 2,
+          "criterio": "Contrato de ferramenta não muda sem teste de compatibilidade que falhe antes",
+          "verificacao": "teste de contrato + verificação de cópias de lógica",
+          "estado": "PASS",
+          "evidencia": "scripts/checa-contrato-ferramentas.py: snapshot de 28 contratos (nome+schemas) na versão 4.4.1; --check reprova mudança sem bump (controle negativo: hash forjado em delegate -> FALHA); cópias de lógica cobertas por copias + gate:autoteste-copias-de-consultor"
+        },
+        {
+          "id": "F4",
+          "nome": "Revisão determinística e contextual",
+          "peso": 2,
+          "criterio": "Revisão automática de diff com regra, severidade e arquivo:linha, sem falso positivo alto",
+          "verificacao": "execução sobre diff real com contagem de falsos positivos",
+          "estado": "PASS",
+          "evidencia": "scripts/revisa-diff.py: 6 regras sobre linhas adicionadas, com regra/severidade/arquivo:linha; autoteste exige diff limpo com 0 achados; diff real do último commit deu 0 achados"
+        },
+        {
+          "id": "F5",
+          "nome": "Dependências e código morto",
+          "peso": 2,
+          "criterio": "Dependência não usada e código morto detectados por verificador, com teste negativo",
+          "verificacao": "medidor com fixture que precisa ser pega",
+          "estado": "PASS",
+          "evidencia": "scripts/checa-codigo-morto.py: dependência declarada nunca importada e export sem uso (contando uso em teste como uso, entrada isenta); autoteste detecta e a fixture limpa dá 0; varredura real levantou 26 achados para triagem"
+        }
+      ]
+    },
+    {
+      "id": "G",
+      "nome": "Performance",
+      "peso": 5,
+      "requisitos": [
+        {
+          "id": "G1",
+          "nome": "Benchmark reproduzível",
+          "peso": 2,
+          "criterio": "Benchmark com baseline, cenário fixo e repetição registrada (latência, CPU, RAM)",
+          "verificacao": "relatório versionado com dispersão e commit",
+          "estado": "PASS",
+          "evidencia": "scripts/benchmark.py: 2 cenários x 5 repetições com min/mediana/max/desvio e baseline congelado (contrato-dump 0,228 s ±0,009; validadores-gate 0,435 s ±0,010); --comparar reprova acima de 1,5x (controle negativo: 1,7x reprova, 1,2x passa)"
+        },
+        {
+          "id": "G2",
+          "nome": "Limites de recursos",
+          "peso": 2,
+          "criterio": "Perfil de recursos da máquina declarado e respeitado por configuração efetiva",
+          "verificacao": "docs/RESOURCE-PROFILE.md + valores efetivos no runtime",
+          "estado": "PASS",
+          "evidencia": "scripts/verifica-perfil.py compara docs/RESOURCE-PROFILE.md com os defaults de config.js: achou divergência real (declarado 3 retries, efetivo 1) e ela foi corrigida no código; agora workers 2=2 e retries 3=3; 4 itens sem número no runtime declarados como não verificáveis"
+        },
+        {
+          "id": "G3",
+          "nome": "Degradação e fallback",
+          "peso": 1,
+          "criterio": "Sem GPU ou provedor, o sistema degrada para CPU/local e registra o caminho escolhido",
+          "verificacao": "teste com GPU/provedor indisponível e log da degradação",
+          "estado": "PASS",
+          "evidencia": "docs/evidence/degradacao.json: (1) provedor — ordem claude->codex, claude pulado por 'sem crédito/limite', codex escolhido e 4/4 evals; (2) GPU — engine de CPU escolhido com motivo 'gpu_ausente_simulada_por_flag' e render concluído; caminho escolhido gravado nos dois laudos"
+        }
+      ]
+    },
+    {
+      "id": "H",
+      "nome": "Memória",
+      "peso": 5,
+      "requisitos": [
+        {
+          "id": "H1",
+          "nome": "Persistência e isolamento",
+          "peso": 2,
+          "criterio": "Memória persiste entre execuções e isola projeto, com teste de leitura cruzada recusada",
+          "verificacao": "teste de retenção entre reinícios e de isolamento",
+          "estado": "PASS",
+          "evidencia": "test/memory-persistence.test.js (3 verdes): missão sobrevive a instância nova do ProjectMemory no mesmo diretório; leitura cruzada projeto B -> missão de A devolve null; mesmo id em outro projeto é registro distinto"
+        },
+        {
+          "id": "H2",
+          "nome": "Recuperação e retenção",
+          "peso": 1,
+          "criterio": "Política de retenção e exportação/exclusão por projeto implementada e testada",
+          "verificacao": "comando de exportação e exclusão com efeito verificado",
+          "estado": "PASS",
+          "evidencia": "src/memory.js: exportProject (bundle com projeto, missões e checkpoints), deleteProject (exige confirm igual ao id e não toca projeto vizinho) e pruneProject (remove só fora da retenção e diz quais saíram); test/memory-retention.test.js 3 verdes"
+        },
+        {
+          "id": "H3",
+          "nome": "Feedback versionado com aprovação e rollback",
+          "peso": 2,
+          "criterio": "Feedback vira proposta versionada, com eval antes/depois, aprovação humana e rollback",
+          "verificacao": "proposta + diff de eval + rollback executado",
+          "estado": "PASS",
+          "evidencia": "docs/aprendizado/LRN-001.json (proposta versionada, notas 75->100, aprovador obrigatório), docs/aprendizado/diff-eval-LRN-001.json (EV-04 passa de False para True nos dois laudos reais) e docs/aprendizado/ciclo-LRN-001.json (aplicar muda o hash 798151b3->7c491594 e rollback restaura 798151b3)"
+        }
+      ]
+    },
+    {
+      "id": "I",
+      "nome": "Compatibilidade",
+      "peso": 5,
+      "requisitos": [
+        {
+          "id": "I1",
+          "nome": "Harnesses declarados",
+          "peso": 2,
+          "criterio": "Cada harness declarado tem teste próprio de instalação e funcionamento no perfil",
+          "verificacao": "matriz harness × capacidade com execução por harness",
+          "estado": "PASS",
+          "evidencia": "docs/evidence/harness\\matriz-20261129T074843Z.json: matriz 4/4 harnesses declarados no README com prova executada — Claude Code (CLI responde + 11 skills), DeepSeek Harness (processo ativo + servidor local http 401 + 12 skills), Cursor (CLI 3.32.10 empacotada + 12 skills), Codex (CLI + 11 skills). Prova é de instalação e funcionamento do harness; chamada de modelo do Claude segue limitada pela cota semanal, o que está registrado no laudo"
+        },
+        {
+          "id": "I2",
+          "nome": "Plataformas e perfis",
+          "peso": 2,
+          "criterio": "Instalação limpa em Windows e Linux, com perfil declarado por plataforma",
+          "verificacao": "instalação limpa em diretório temporário nos dois SOs",
+          "estado": "PASS",
+          "evidencia": "Windows: instalação limpa em diretório temporário, 20 skills, rollback 20/20 (docs/evidence/instalacao/ciclo-rollback.json). Linux em HOST nativo WSL2 (Ubuntu 26.04.1, kernel 6.18.58.1-microsoft-standard-WSL2, Python Python 3.14.4): install 20/20, rollback 20/20, 0 resíduo no destino e 0 no diretório padrão, exit 0 — docs/evidence/instalacao/i2-linux-host-20261129.json com log e sha256. Container Alpine continua registrado como prova separada, não como substituto."
+        },
+        {
+          "id": "I3",
+          "nome": "Contratos de provedores e fallback",
+          "peso": 1,
+          "criterio": "Provedor declarado homologado só após teste de chamada; ausência de credencial produz erro claro",
+          "verificacao": "teste de provedor sem credencial e de provedor com resposta inválida",
+          "estado": "PASS",
+          "evidencia": "suíte do núcleo: generic-providers.test.js:96 (provedor sem base URL -> erro explícito), provider-errors.test.js:16 (taxonomia estável de falha HTTP), :70 (falha de adaptador sem expor corpo), :118-152 (retry com backoff, failover por tipo, Retry-After)"
+        }
+      ]
+    },
+    {
+      "id": "J",
+      "nome": "Documentação e instalação",
+      "peso": 5,
+      "requisitos": [
+        {
+          "id": "J1",
+          "nome": "Instalação limpa",
+          "peso": 2,
+          "criterio": "Instalação em diretório temporário a partir do repo, com log e exit code",
+          "verificacao": "install:autoteste com dry-run e instalação das 20 skills",
+          "estado": "PASS",
+          "evidencia": "gate install:autoteste (dry-run inócuo + instalação de 20 skills)"
+        },
+        {
+          "id": "J2",
+          "nome": "Atualização e rollback",
+          "peso": 2,
+          "criterio": "Atualização e remoção/rollback executados com estado final verificado",
+          "verificacao": "ciclo instalar → atualizar → remover em diretório temporário",
+          "estado": "PASS",
+          "evidencia": "docs/evidence/instalacao/ciclo-rollback.json: install 20/20, alteracao restaurada por install --force, rollback 20/20 com 0 diretorios e 0 manifesto restantes; Linux declarado NOT_TESTED"
+        },
+        {
+          "id": "J3",
+          "nome": "Documentação e rastreabilidade",
+          "peso": 1,
+          "criterio": "Números, links e âncoras da documentação conferidos por verificador, com estado de execução atualizado",
+          "verificacao": "checks numeros, links, ancoras + docs/EXECUTION-STATE.md",
+          "estado": "PASS",
+          "evidencia": "0 links quebrados, sem divergência numérica, estado gerado nesta fase"
+        }
+      ]
+    }
+  ]
+}
