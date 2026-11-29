@@ -38,6 +38,10 @@
   e a asserção reprova sem defeito no código. `espera_backoff` foi exportada e o teste passou a
   afirmar o **agendamento** (60 → 120 ms, exato), mantendo os pisos observados. Controle negativo:
   removendo a dobragem, o teste reprova. Evidência em `docs/evidence/harness/flake-backoff-20261129.json`.
+- **Correção de isolamento do circuito**: o autoteste restaurava o arquivo real antes dos modos de
+  falha, e as falhas do teste iam para o estado de produção até abrir o circuito sozinho. Agora o
+  estado temporário vale por todo o teste, com a restauração no fim. Evidência em
+  `docs/evidence/integracoes/circuito-isolamento-20261129.json`.
 - **Circuit breaker no gateway**: 3 falhas seguidas abrem o circuito por 300 s; aberto **não sobe
   processo** e responde `CIRCUITO_ABERTO` com o tempo de reabertura; sucesso reseta. Estado em
   `~/.cache/dz23-gateway/circuito.json` (fora do repo) e isolado no autoteste. Teto de **64 KB** nos

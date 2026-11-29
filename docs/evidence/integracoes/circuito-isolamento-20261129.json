@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "executado_em_utc": "2026-11-29T21:40:00+00:00",
+  "objetivo": "provar que o circuito do gateway nao contamina o proprio teste",
+  "bug": {
+    "sintoma": "gateway:autoteste reprovou no gate com 'modo lixo: esperado FALHOU, veio CIRCUITO_ABERTO'",
+    "causa_raiz": "o autoteste restaurava o caminho do circuito REAL antes de rodar os modos de falha; essas falhas eram gravadas no arquivo real e, ao longo de varias execucoes, abriam o circuito de um servidor de teste — o teste envenenava o estado do produto",
+    "correcao": "o estado temporario vale por todo o autoteste; a restauracao acontece no fim",
+    "prevencao": "arquivo real do circuito (~/.cache/dz23-gateway/circuito.json) e limpo no reparo"
+  },
+  "veredito": "RESOLVIDO — autoteste isola o estado; teste manual limpo apos a correcao"
+}

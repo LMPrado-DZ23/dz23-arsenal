@@ -601,7 +601,9 @@ def autoteste() -> int:
                     "list_models", {"blob": "x" * 70_000})
     if grande.get("estado") != "RECUSADO":
         falhas.append("argumento acima de 64 KB não foi recusado")
-    _ESTADO_CIRCUITO = _original_circuito
+    # O estado temporário continua valendo para os modos de falha abaixo; a restauração
+    # acontece no fim do autoteste. Restaurar aqui fazia os modos gravarem no arquivo REAL,
+    # acumulando falhas entre execuções até o circuito abrir sozinho (bug de 2026-11-29).
 
     # --- modos de falha contra processo real (fixture que quebra de propósito) ---
     fixture = "docs/evidence/integracoes/fixtures/mcp-quebrado.mjs"
@@ -628,6 +630,7 @@ def autoteste() -> int:
     if nuke.get("estado") != "RECUSADO":
         falhas.append("servidor externo expôs ferramenta de escrita sem recusa")
 
+    _ESTADO_CIRCUITO = _original_circuito
     if falhas:
         for f in falhas:
             print(f"FALHA: {f}")
