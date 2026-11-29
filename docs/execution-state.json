@@ -2,7 +2,7 @@
   "schema": 1,
   "projeto": "dz23-arsenal",
   "goal_master": "C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt",
-  "atualizado_em": "2026-11-29T04:10:00-03:00",
+  "atualizado_em": "2026-11-29T04:20:00-03:00",
   "sessao": {
     "harness": "DeepSeek Harness",
     "agente": "lead",
@@ -10,7 +10,7 @@
     "limite_rodadas": 256,
     "branch": "local-arsenal"
   },
-  "fase_atual": "F4",
+  "fase_atual": "F5",
   "ambiente": {
     "os": "Microsoft Windows NT 10.0.26300.0",
     "powershell": "7.7.0",
@@ -67,13 +67,13 @@
     {
       "id": "F4",
       "nome": "Computer use e mobile",
-      "estado": "EM_ANDAMENTO",
+      "estado": "CONCLUIDA",
       "relatorio": "docs/PHASE-4-REPORT.md"
     },
     {
       "id": "F5",
       "nome": "Web e dados",
-      "estado": "PENDENTE",
+      "estado": "EM_ANDAMENTO",
       "relatorio": "docs/PHASE-5-REPORT.md"
     },
     {
@@ -622,6 +622,21 @@
       "resultado": "iOS NOT_TESTED declarado, não PASS",
       "bloqueio": null,
       "proxima_acao": null
+    },
+    {
+      "id": "T4.3",
+      "fase": "F4",
+      "titulo": "Computer use controlado com limite de diretório (C3)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T4.1"
+      ],
+      "aceite": "operação local permitida dentro da raiz e recusada fora, com laudo",
+      "evidencia": "docs/evidence/computer-use/laudo-*.json: 2 permissões e 3 recusas; test/workspace.test.js:17 no gate",
+      "ultimo_comando": "node --input-type=module -e <probe readWorkspace>",
+      "resultado": "C3 fechado",
+      "bloqueio": null,
+      "proxima_acao": null
     }
   ],
   "bloqueios": [
@@ -661,5 +676,5 @@
       "impacto": "ponte PentAGI não executável; não afeta dz23-subagents (zero dependências)"
     }
   ],
-  "proxima_acao": "F4: computer use controlado (C3) e relatorio da fase; depois F5 web/dados (C5)."
+  "proxima_acao": "F4 CONCLUIDA (perfil Android). F5: extração web com schema, deduplicação e proveniência (C5)."
 }

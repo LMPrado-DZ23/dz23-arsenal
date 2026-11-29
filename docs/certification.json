@@ -160,8 +160,8 @@
           "peso": 2,
           "criterio": "Operação local controlada (arquivo, processo, busca) com log redigido e limite de diretório",
           "verificacao": "cenário real com evidência de permissão e recusa fora do escopo",
-          "estado": "NOT_TESTED",
-          "evidencia": "Desktop Commander disponível no harness; não homologado em teste nosso"
+          "estado": "PASS",
+          "evidencia": "workspace_* com workspaceRoots: test/workspace.test.js:17 (recusa fora da raiz e de arquivo protegido) e laudo ao vivo em docs/evidence/computer-use/ (dentro PERMITIDO 20.773 B; fora, .env e .git/config RECUSADOS)"
         },
         {
           "id": "C4",
