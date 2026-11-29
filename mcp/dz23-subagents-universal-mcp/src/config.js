@@ -203,7 +203,7 @@ export function config(env = process.env) {
     workspaceCommandTimeoutMs: int('DZ23_WORKSPACE_COMMAND_TIMEOUT_MS', 10_000, 1000, 120_000),
     toolArgumentErrors,
     logLevel,
-    maxRetries: int('DZ23_MAX_RETRIES', 1, 0, 5),
+    maxRetries: int('DZ23_MAX_RETRIES', 3, 0, 5),  // §28 do mandato: 3 retries após a tentativa inicial
     retryBaseDelayMs: int('DZ23_RETRY_BASE_DELAY_MS', 500, 50, 60_000),
     retryAfterCapMs: int('DZ23_RETRY_AFTER_CAP_MS', 30_000, 0, 300_000),
     allowPaid: bool('DZ23_ALLOW_PAID'),

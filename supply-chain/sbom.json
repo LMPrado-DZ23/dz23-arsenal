@@ -1,0 +1,144 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "bom-ref": "dz23-arsenal",
+      "name": "dz23-arsenal",
+      "purl": "pkg:github/LMPrado-DZ23/dz23-arsenal"
+    },
+    "tools": [
+      {
+        "name": "gera-sbom.py",
+        "vendor": "dz23-arsenal"
+      }
+    ],
+    "properties": [
+      {
+        "name": "dz23:nota",
+        "value": "Gerado dos lockfiles reais; sem timestamp para o --check ser determinístico."
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "application",
+      "bom-ref": "dz23:scripts-python",
+      "name": "dz23-arsenal-scripts",
+      "version": "0",
+      "properties": [
+        {
+          "name": "dz23:projeto",
+          "value": "scripts"
+        },
+        {
+          "name": "dz23:runtime-deps",
+          "value": "stdlib-apenas"
+        },
+        {
+          "name": "dz23:nota",
+          "value": "jsonschema instalado só no CI, fora do runtime"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "pkg:npm/@dz23/subagents-universal-mcp@4.4.1",
+      "name": "@dz23/subagents-universal-mcp",
+      "version": "4.4.1",
+      "purl": "pkg:npm/@dz23/subagents-universal-mcp@4.4.1",
+      "properties": [
+        {
+          "name": "dz23:projeto",
+          "value": "dz23-subagents-universal-mcp"
+        },
+        {
+          "name": "dz23:papel",
+          "value": "mcp-server"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/@modelcontextprotocol/sdk@^1.20.0",
+      "name": "@modelcontextprotocol/sdk",
+      "version": "^1.20.0",
+      "purl": "pkg:npm/@modelcontextprotocol/sdk@^1.20.0",
+      "properties": [
+        {
+          "name": "dz23:projeto",
+          "value": "pentagi-mcp"
+        },
+        {
+          "name": "dz23:fonte",
+          "value": "package.json (faixa declarada; lockfile não versionado)"
+        },
+        {
+          "name": "npm:dev",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "pkg:npm/pentagi-mcp@1.0.0",
+      "name": "pentagi-mcp",
+      "version": "1.0.0",
+      "purl": "pkg:npm/pentagi-mcp@1.0.0",
+      "properties": [
+        {
+          "name": "dz23:projeto",
+          "value": "pentagi-mcp"
+        },
+        {
+          "name": "dz23:papel",
+          "value": "mcp-server"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/undici@^8.12.4",
+      "name": "undici",
+      "version": "^8.12.4",
+      "purl": "pkg:npm/undici@^8.12.4",
+      "properties": [
+        {
+          "name": "dz23:projeto",
+          "value": "pentagi-mcp"
+        },
+        {
+          "name": "dz23:fonte",
+          "value": "package.json (faixa declarada; lockfile não versionado)"
+        },
+        {
+          "name": "npm:dev",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/zod@^3.25.0",
+      "name": "zod",
+      "version": "^3.25.0",
+      "purl": "pkg:npm/zod@^3.25.0",
+      "properties": [
+        {
+          "name": "dz23:projeto",
+          "value": "pentagi-mcp"
+        },
+        {
+          "name": "dz23:fonte",
+          "value": "package.json (faixa declarada; lockfile não versionado)"
+        },
+        {
+          "name": "npm:dev",
+          "value": "false"
+        }
+      ]
+    }
+  ]
+}

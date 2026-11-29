@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import {ToolError} from './errors.js';
 import {validatePlan, planHash, runDag, initialDagState, dagSummary} from './mission-dag.js';
+import {exigirRetratoValido} from './contracts.js';
 
 // Asynchronous mission jobs. Jobs live in this process; their progress is persisted in the mission's
 // loop_state (never in the harness-owned status, next_action or goal) so another process can see a
@@ -144,6 +145,8 @@ export async function missionStatus(memory, {job_id, project_id, mission_id} = {
     ...(job.dag ? {dag: dagSummary(job.dag)} : {}), ...(job.failed_nodes ? {failed_nodes: job.failed_nodes} : {})};
   const loop = project_id && mission_id ? (await memory.getMission(project_id, mission_id))?.loop_state : null;
   if (!loop || loop.job_id !== job_id) throw new ToolError('job_not_found', 'Mission job was not found in this process; pass project_id and mission_id to read persisted state');
+  // Falha fechada: estado persistido fora do contrato não volta como resposta plausível.
+  exigirRetratoValido({project_id, mission_id, status: loop.status});
   const status = ['running', 'queued', 'iteration_completed'].includes(loop.status) ? 'orphaned' : loop.status;
   return {job_id, project_id, mission_id, status, iteration: loop.iteration, persisted: true, ...(loop.reason ? {reason: loop.reason} : {})};
 }

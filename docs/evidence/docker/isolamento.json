@@ -1,0 +1,26 @@
+{
+  "missao": "isolamento de processo: execução hostil contida e ausência de estado compartilhado",
+  "flags": [
+    "--network none",
+    "--read-only",
+    "--cap-drop ALL",
+    "--security-opt no-new-privileges",
+    "--tmpfs /tmp"
+  ],
+  "medido": {
+    "uid": 1000,
+    "cwd": "/app",
+    "raiz": "somente filesystem do container",
+    "host_montado": "bloqueado:ENOENT",
+    "etc_shadow": "bloqueado:EACCES",
+    "rede": "bloqueado:EAI_AGAIN",
+    "escrita_na_raiz": "bloqueado:EROFS",
+    "tmp_gravavel": "ok"
+  },
+  "estado_entre_containers": {
+    "A_escreveu": true,
+    "B_ve_marcador_de_A": false
+  },
+  "isolamento_de_projeto": "coberto por H1 (test/memory-persistence.test.js)",
+  "veredito": "PASS"
+}

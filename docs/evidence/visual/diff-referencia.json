@@ -1,0 +1,32 @@
+{
+  "mode": "layout",
+  "original": {
+    "width": 8,
+    "height": 8
+  },
+  "clone": {
+    "width": 8,
+    "height": 8
+  },
+  "compared_at": {
+    "width": 8,
+    "height": 8
+  },
+  "height_delta_pct": 0.0,
+  "score": 88.5,
+  "verdict": "close",
+  "regions": [
+    {
+      "x": 3,
+      "y": 3,
+      "w": 2,
+      "h": 2,
+      "cells": 3,
+      "where": "middle left"
+    }
+  ],
+  "files": {
+    "original": "skills\\replica-diff\\examples\\orig.png",
+    "clone": "skills\\replica-diff\\examples\\clone.png"
+  }
+}

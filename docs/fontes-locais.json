@@ -1,0 +1,523 @@
+{
+  "schema": 1,
+  "secao": "5 - inspecao local dos ZIPs fornecidos pelo proprietario",
+  "politica": "texto juridico do pacote prevalece sobre metadado da API (§27); extracao fora do repositorio",
+  "total": 28,
+  "inspecionados": 28,
+  "itens": [
+    {
+      "repositorio": "vxcontrol/pentagi",
+      "zip_fornecido": "pentagi-main.zip",
+      "inspecionado": true,
+      "sha256_zip": "529d4aefdc581c090180329cc86109303fbd6b08bd07691ee9f2ef057daa54a8",
+      "bytes_zip": 53596269,
+      "arquivos": 1727,
+      "arquivos_de_teste": 194,
+      "licenca_detectada": "MIT",
+      "licenca_arquivo": "LICENSE",
+      "licenca_sha256": "8faba2b47ad7f593df409ac0c145bb55421edd45b72324df868d2178d5c617c7",
+      "versao": {
+        "fonte": null,
+        "valor": null
+      },
+      "extraido_em": "<externo>/pentagi-main"
+    },
+    {
+      "repositorio": "BaaRai/ARTEX",
+      "zip_fornecido": "ARTEX-main.zip",
+      "inspecionado": true,
+      "sha256_zip": "c78d58755f35e06894217fb432d5cf3866201ac8b61f3e78a1869d8f0a609a83",
+      "bytes_zip": 8743385,
+      "arquivos": 1242,
+      "arquivos_de_teste": 16,
+      "licenca_detectada": "AGPL-3.0",
+      "licenca_arquivo": "LICENSE",
+      "licenca_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+      "versao": {
+        "fonte": null,
+        "valor": null
+      },
+      "extraido_em": "<externo>/ARTEX-main"
+    },
+    {
+      "repositorio": "gadievron/raptor",
+      "zip_fornecido": "raptor-main.zip",
+      "inspecionado": true,
+      "sha256_zip": "8e1a5f8350981df70278bcc5f571ab44b55c6d143f290212971d1355fbc41d1b",
+      "bytes_zip": 41243268,
+      "arquivos": 10544,
+      "arquivos_de_teste": 7196,
+      "licenca_detectada": "MIT",
+      "licenca_arquivo": "LICENSE",
+      "licenca_sha256": "06afa5370ee17ea48f12b458511553ae0759ae15fa4674d14e4e989cc574f0cd",
+      "versao": {
+        "fonte": "pyproject.toml",
+        "valor": "3.1.0"
+      },
+      "extraido_em": "<externo>/raptor-main"
+    },
+    {
+      "repositorio": "morluto/rea",
+      "zip_fornecido": "rea-main.zip",
+      "inspecionado": true,
+      "sha256_zip": "e9937590067f6e700ed040b5ac9c34060d9061e3d2826c29adc0b2bcb381f994",
+      "bytes_zip": 37113925,
+      "arquivos": 9888,
+      "arquivos_de_teste": 4964,
+      "licenca_detectada": "MIT",
+      "licenca_arquivo": "LICENSE",
+      "licenca_sha256": "798f9e4d18e49b30bf2f12696c8ced73dc4e1413da375a333d01281543a1ea8b",
+      "versao": {
+        "fonte": "package.json",
+        "valor": "6.10.1"
+      },
+      "extraido_em": "<externo>/rea-main"
+    },
+    {
+      "repositorio": "wonderwhy-er/DesktopCommanderMCP",
+      "zip_fornecido": "DesktopCommanderMCP-main.zip",
+      "inspecionado": true,
+      "sha256_zip": "fb1f6d9bf48cc145db6a75478d2b15a62864384fd520068f4e974e9e47c2e26e",
+      "bytes_zip": 56140369,
+      "arquivos": 672,
+      "arquivos_de_teste": 395,
+      "licenca_detectada": "MIT",
+      "licenca_arquivo": "LICENSE",
+      "licenca_sha256": "e77cff545e0506903bf6a4bf29169fa40911eb76d70d239267df10c5c59370dd",
+      "versao": {
+        "fonte": "package.json",
+        "valor": "0.3.5-alpha.0"
+      },
+      "extraido_em": "<externo>/DesktopCommanderMCP-main"
+    },
+    {
+      "repositorio": "mobile-next/mobile-mcp",
+      "zip_fornecido": "mobile-mcp-main.zip",
+      "inspecionado": true,
+      "sha256_zip": "2bdb614e40c48586a7e3484df4750f70077ffa18e2209f6004fb9fe938ef6714",
+      "bytes_zip": 1960244,
+      "arquivos": 100,
+      "arquivos_de_teste": 32,
+      "licenca_detectada": "Apache-2.0",
+      "licenca_arquivo": "LICENSE",
+      "licenca_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "versao": {
+        "fonte": "package.json",
+        "valor": "0.0.1"
+      },
+      "extraido_em": "<externo>/mobile-mcp-main"
+    },
+    {
+      "repositorio": "google/artemis",
+      "zip_fornecido": "artemis-main.zip",
+      "inspecionado": true,
+      "sha256_zip": "1a155bf1fee362908943e3f5f958a6be8de65417439c26f5d2dfe1dfae04b0dd",
+      "bytes_zip": 24262700,
+      "arquivos": 817,
+      "arquivos_de_teste": 260,
+      "licenca_detectada": "Apache-2.0",
+      "licenca_arquivo": "LICENSE",
+      "licenca_sha256": "4fde6a96f857a2b976714d620efc29ccb7209810a36992a5343bcfe0240b6826",
+      "versao": {
+        "fonte": "pyproject.toml",
+        "valor": "1.0"
+      },
+      "extraido_em": "<externo>/artemis-main"
+    },
+    {
+      "repositorio": "bytedance/UI-TARS-desktop",
+      "zip_fornecido": "UI-TARS-desktop-main.zip",
+      "inspecionado": true,
+      "sha256_zip": "56b6013d290f93fc476d535b3c56ca7bccf927e572aca379d00e494e0f6de433",
+      "bytes_zip": 33893657,
+      "arquivos": 2502,
+      "arquivos_de_teste": 167,
+      "licenca_detectada": "Apache-2.0",
+      "licenca_arquivo": "LICENSE",
+      "licenca_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "versao": {
+        "fonte": "package.json",
+        "valor": "0.0.1"
+      },
+      "extraido_em": "<externo>/UI-TARS-desktop-main"
+    },
+    {
+      "repositorio": "ayoubmep/omnibridge-mcp",
+      "zip_fornecido": "omnibridge-mcp-main.zip",
+      "inspecionado": true,
+      "sha256_zip": "2d1b2fc99d1aaa8d96e3f777b5ee0e6e01613b8e30bbe07df3ec61a3d932c17a",
+      "bytes_zip": 103986,
+      "arquivos": 69,
+      "arquivos_de_teste": 2,
+      "licenca_detectada": "MIT",
+      "licenca_arquivo": "LICENSE",
+      "licenca_sha256": "13019555b608ee32080ea9b25af8c1ed31e342edb78426c02485c04dfc2a958d",
+      "versao": {
+        "fonte": "pyproject.toml",
+        "valor": "0.1.0"
+      },
+      "extraido_em": "<externo>/omnibridge-mcp-main"
+    },
+    {
+      "repositorio": "apify/apify-mcp-server",
+      "zip_fornecido": "apify-mcp-server-master.zip",
+      "inspecionado": true,
+      "sha256_zip": "eec73027a7771037e275024e0dedcfc71d2e68459124018101a5ed4647b6caf9",
+      "bytes_zip": 2172417,
+      "arquivos": 467,
+      "arquivos_de_teste": 180,
+      "licenca_detectada": "MIT",
+      "licenca_arquivo": "LICENSE.md",
+      "licenca_sha256": "c48af2a6ca733572f123a4c70dab68c2ae754acf4a4a3d4c85c389b4d1af231b",
+      "versao": {
+        "fonte": "package.json",
+        "valor": "0.23.0"
+      },
+      "extraido_em": "<externo>/apify-mcp-server-master"
+    },
+    {
+      "repositorio": "Pomerado/pomerado",
+      "zip_fornecido": "pomerado-main.zip",
+      "inspecionado": true,
+      "sha256_zip": "1fe547a518edeb8340500917e585a5bbba31f9f41b2643e027afce08f76c2c39",
+      "bytes_zip": 5126277,
+      "arquivos": 709,
+      "arquivos_de_teste": 349,
+      "licenca_detectada": "MIT",
+      "licenca_arquivo": "LICENSE",
+      "licenca_sha256": "116a3306900c1a27ff02d29e54ec84226c54652b1611b99092b726f56647ba3a",
+      "versao": {
+        "fonte": "package.json",
+        "valor": "0.4.0"
+      },
+      "extraido_em": "<externo>/pomerado-main"
+    },
+    {
+      "repositorio": "JCodesMore/ai-website-cloner-template",
+      "zip_fornecido": "ai-website-cloner-template-master.zip",
+      "inspecionado": true,
+      "sha256_zip": "677df4fd23d19808f39952ba8b66c34fda8cfcdadd34394718281c2b427c5ea2",
+      "bytes_zip": 913387,
+      "arquivos": 49,
+      "arquivos_de_teste": 0,
+      "licenca_detectada": "MIT",
+      "licenca_arquivo": "LICENSE",
+      "licenca_sha256": "cfe9368816ead6d3b0a9e0d851dcab796885c72e7b479cff1c7939debea0826d",
+      "versao": {
+        "fonte": "package.json",
+        "valor": "0.6.2"
+      },
+      "extraido_em": "<externo>/ai-website-cloner-template-master"
+    },
+    {
+      "repositorio": "obra/superpowers",
+      "zip_fornecido": "superpowers-main.zip",
+      "inspecionado": true,
+      "sha256_zip": "75032ef73f7605e1f923831a677d22daae963fd0bc6b26a89d805a62016a4af5",
+      "bytes_zip": 677991,
+      "arquivos": 236,
+      "arquivos_de_teste": 79,
+      "licenca_detectada": "MIT",
+      "licenca_arquivo": "LICENSE",
+      "licenca_sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
+      "versao": {
+        "fonte": "package.json",
+        "valor": "7.0.2"
+      },
+      "extraido_em": "<externo>/superpowers-main"
+    },
+    {
+      "repositorio": "affaan-m/ECC",
+      "zip_fornecido": "ECC-main.zip",
+      "inspecionado": true,
+      "sha256_zip": "e645365300f68ed49e07a49196e2e1a5aec4073f4015bb88d6a7a183b40dd656",
+      "bytes_zip": 39927190,
+      "arquivos": 4951,
+      "arquivos_de_teste": 711,
+      "licenca_detectada": "MIT",
+      "licenca_arquivo": "LICENSE",
+      "licenca_sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+      "versao": {
+        "fonte": "package.json",
+        "valor": "2.2.3"
+      },
+      "extraido_em": "<externo>/ECC-main"
+    },
+    {
+      "repositorio": "anthropics/claude-plugins-official",
+      "zip_fornecido": "claude-plugins-official-main.zip",
+      "inspecionado": true,
+      "sha256_zip": "fad04d0846d9da64318cb7032e6af2fd683735b41992ecd06e6ca47697dcb13d",
+      "bytes_zip": 10109104,
+      "arquivos": 938,
+      "arquivos_de_teste": 100,
+      "licenca_detectada": "Apache-2.0",
+      "licenca_arquivo": "LICENSE",
+      "licenca_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "versao": {
+        "fonte": null,
+        "valor": null
+      },
+      "extraido_em": "<externo>/claude-plugins-official-main"
+    },
+    {
+      "repositorio": "vercel-labs/skills",
+      "zip_fornecido": "skills-main.zip",
+      "inspecionado": true,
+      "sha256_zip": "362686a6ab85cd4ffc6ae42e68f1683df82293ab90c05a3f699ebb9382d146a6",
+      "bytes_zip": 564201,
+      "arquivos": 223,
+      "arquivos_de_teste": 105,
+      "licenca_detectada": "MIT",
+      "licenca_arquivo": "LICENSE",
+      "licenca_sha256": "661142e53c313d2bb5e1b055f5c0a39001450ff1b5e27b89dc4bc7de9a6352ca",
+      "versao": {
+        "fonte": "package.json",
+        "valor": "1.9.1"
+      },
+      "extraido_em": "<externo>/skills-main"
+    },
+    {
+      "repositorio": "openai/codex-plugin-cc",
+      "zip_fornecido": "codex-plugin-cc-main.zip",
+      "inspecionado": true,
+      "sha256_zip": "7631cdbe535f6089048f7a6ca0b3d54f1c729788ba5f118a4e19c9e5fa9192c5",
+      "bytes_zip": 120424,
+      "arquivos": 63,
+      "arquivos_de_teste": 10,
+      "licenca_detectada": "Apache-2.0",
+      "licenca_arquivo": "LICENSE",
+      "licenca_sha256": "e591c02a0b2ea7717d99e15bd51ea05d879bbf5a4452d66d15b51a7107d3821a",
+      "versao": {
+        "fonte": "package.json",
+        "valor": "1.0.6"
+      },
+      "extraido_em": "<externo>/codex-plugin-cc-main"
+    },
+    {
+      "repositorio": "caldoai/skills",
+      "zip_fornecido": "skills-main (2).zip",
+      "inspecionado": true,
+      "sha256_zip": "3acc2b6fa8ffc71438c7b0693264c2b5a041bbc015a2a63b12f244c59425a6a0",
+      "bytes_zip": 7707,
+      "arquivos": 5,
+      "arquivos_de_teste": 0,
+      "licenca_detectada": "MIT",
+      "licenca_arquivo": "LICENSE",
+      "licenca_sha256": "cbe11503c54a6eeecf65772e66fbbca7a37750bff9812c742b11dca47ceb539c",
+      "versao": {
+        "fonte": null,
+        "valor": null
+      },
+      "extraido_em": "<externo>/skills-main"
+    },
+    {
+      "repositorio": "nexu-io/open-design",
+      "zip_fornecido": "open-design-main.zip",
+      "inspecionado": true,
+      "sha256_zip": "b99e87031b9fdde4186aa5b9c58b932b3e87f9d9732b43031d1e40445524a356",
+      "bytes_zip": 214154037,
+      "arquivos": 14309,
+      "arquivos_de_teste": 3248,
+      "licenca_detectada": "Apache-2.0",
+      "licenca_arquivo": "LICENSE",
+      "licenca_sha256": "9d95806a26532623360eb84bb17d298f394b55ef73fb4c0796d99b4319b2b0da",
+      "versao": {
+        "fonte": "package.json",
+        "valor": "0.27.3"
+      },
+      "extraido_em": "<externo>/open-design-main"
+    },
+    {
+      "repositorio": "shinyobjectz/raea",
+      "zip_fornecido": "raea-main.zip",
+      "inspecionado": true,
+      "sha256_zip": "2d88c8784664cc7c1058087b8dc94d66629376ddcfde5c39bd1880db9f0eb7d2",
+      "bytes_zip": 39337885,
+      "arquivos": 6803,
+      "arquivos_de_teste": 358,
+      "licenca_detectada": "Apache-2.0",
+      "licenca_arquivo": "LICENSE",
+      "licenca_sha256": "fe3ce8198545420f93b83a2fd02e6fff4a4414ffcb2309df50878adf39d1c392",
+      "versao": {
+        "fonte": null,
+        "valor": null
+      },
+      "extraido_em": "<externo>/raea-main"
+    },
+    {
+      "repositorio": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "zip_fornecido": "ui-ux-pro-max-skill-main.zip",
+      "inspecionado": true,
+      "sha256_zip": "936e41b33be287b09a2f2a436409701e7847ae26a04e5a5b8e9f58c096a94197",
+      "bytes_zip": 8925567,
+      "arquivos": 758,
+      "arquivos_de_teste": 142,
+      "licenca_detectada": "MIT",
+      "licenca_arquivo": "LICENSE",
+      "licenca_sha256": "738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014",
+      "versao": {
+        "fonte": null,
+        "valor": null
+      },
+      "extraido_em": "<externo>/ui-ux-pro-max-skill-main"
+    },
+    {
+      "repositorio": "Nutlope/hallmark",
+      "zip_fornecido": "hallmark-main.zip",
+      "inspecionado": true,
+      "sha256_zip": "eb5ae192c808a27ba2dda07a28bdf5fd6ea6ace471859e399343d4946e3fcfdb",
+      "bytes_zip": 61395510,
+      "arquivos": 860,
+      "arquivos_de_teste": 5,
+      "licenca_detectada": "MIT",
+      "licenca_arquivo": "LICENSE",
+      "licenca_sha256": "06088a8b94598626f27612dea42300154bf7be967c85d9d3eee4490cb056af7d",
+      "versao": {
+        "fonte": "package.json",
+        "valor": "2.0.0"
+      },
+      "extraido_em": "<externo>/hallmark-main"
+    },
+    {
+      "repositorio": "arjun988/blender-skills",
+      "zip_fornecido": "blender-skills-main.zip",
+      "inspecionado": true,
+      "sha256_zip": "6684f7555b3876b73dca8787ac8984f6c10860d01d19f91a043398241a9c4d7c",
+      "bytes_zip": 1426983,
+      "arquivos": 579,
+      "arquivos_de_teste": 0,
+      "licenca_detectada": "MIT",
+      "licenca_arquivo": "LICENSE",
+      "licenca_sha256": "693a17a74eacc8ad849d248356fba7fab357b0bef5c94f783029033ab2d950d7",
+      "versao": {
+        "fonte": null,
+        "valor": null
+      },
+      "extraido_em": "<externo>/blender-skills-main"
+    },
+    {
+      "repositorio": "alibaba/open-code-review",
+      "zip_fornecido": "open-code-review-main.zip",
+      "inspecionado": true,
+      "sha256_zip": "98c09ee1cbe17cb62b56efd8903d0eb7871bc07bc3f24e4c79f0d491ee218c72",
+      "bytes_zip": 8404896,
+      "arquivos": 1331,
+      "arquivos_de_teste": 59,
+      "licenca_detectada": "Apache-2.0",
+      "licenca_arquivo": "LICENSE",
+      "licenca_sha256": "1945665fdb6968a66ea29438ddee0aee23035365c862e5c4a75b62b303340acf",
+      "versao": {
+        "fonte": "package.json",
+        "valor": "0.0.0"
+      },
+      "extraido_em": "<externo>/open-code-review-main"
+    },
+    {
+      "repositorio": "Human-Agent-Society/reef",
+      "zip_fornecido": "reef-main.zip",
+      "inspecionado": true,
+      "sha256_zip": "46005cb7a0abaf24e36329558edb7a4fda203105adaa36a96dcf3063743ee1bc",
+      "bytes_zip": 11995358,
+      "arquivos": 2436,
+      "arquivos_de_teste": 693,
+      "licenca_detectada": "Apache-2.0",
+      "licenca_arquivo": "LICENSE",
+      "licenca_sha256": "bf917707c1e0ffdfe653d63aebc188a48f738f3faad9acc188c346d3618694af",
+      "versao": {
+        "fonte": "pyproject.toml",
+        "valor": "0.0.0.dev0"
+      },
+      "extraido_em": "<externo>/reef-main"
+    },
+    {
+      "repositorio": "mjmirza/app-store-compliance",
+      "zip_fornecido": "app-store-compliance-main.zip",
+      "inspecionado": true,
+      "sha256_zip": "3b93c80884df2b724cdea23f36c989724458d741608b75470a343fdd3e415526",
+      "bytes_zip": 1559879,
+      "arquivos": 147,
+      "arquivos_de_teste": 0,
+      "licenca_detectada": "LicenseRef-OpenRoots-ORA-2.3",
+      "licenca_arquivo": "LICENSE",
+      "licenca_sha256": "051105554c75e13b4a8217140312022a7c88889a6efbc1341617c7ceac019fd8",
+      "versao": {
+        "fonte": "VERSION",
+        "valor": "2.5.4"
+      },
+      "extraido_em": "<externo>/app-store-compliance-main"
+    },
+    {
+      "repositorio": "ob-f/OpenBot",
+      "zip_fornecido": "OpenBot-master.zip",
+      "inspecionado": true,
+      "sha256_zip": "a4ece21cfc6d6f79d2b8a65175d2c2bcd754dfcb9e849ba3e4f646dc9b21a501",
+      "bytes_zip": 207486462,
+      "arquivos": 2234,
+      "arquivos_de_teste": 16,
+      "licenca_detectada": "MIT",
+      "licenca_arquivo": "LICENSE",
+      "licenca_sha256": "7815496a899eb0916fe9407c8eaeb7642518536f3f701876dbf73b523878760f",
+      "versao": {
+        "fonte": null,
+        "valor": null
+      },
+      "extraido_em": "<externo>/OpenBot-master"
+    },
+    {
+      "repositorio": "deepseek-ai/awesome-deepseek-integration",
+      "zip_fornecido": "awesome-deepseek-integration-main.zip",
+      "inspecionado": true,
+      "sha256_zip": "915dc917c70ab4ffb7e45c648df447f19bd26cf3b61312fcfd8e82486bf10a59",
+      "bytes_zip": 80692027,
+      "arquivos": 327,
+      "arquivos_de_teste": 0,
+      "licenca_detectada": "CC0-1.0",
+      "licenca_arquivo": "LICENSE",
+      "licenca_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "versao": {
+        "fonte": null,
+        "valor": null
+      },
+      "extraido_em": "<externo>/awesome-deepseek-integration-main"
+    }
+  ],
+  "extras": [
+    {
+      "repositorio": "mcp-memory-service",
+      "zip_fornecido": "mcp-memory-service-main.zip",
+      "inspecionado": true,
+      "sha256_zip": "a2aeb0448573804f135f025dd7dc3b183b2cc6eabb6c3d40123169db537b7255",
+      "bytes_zip": 45888245,
+      "arquivos": 1843,
+      "arquivos_de_teste": 692,
+      "licenca_detectada": "Apache-2.0",
+      "licenca_arquivo": "LICENSE",
+      "licenca_sha256": "d92a71f96ad18b7e6c112e71f7586b24063d3ab60dc423680eda014043af8858",
+      "versao": {
+        "fonte": "pyproject.toml",
+        "valor": "13.1.0"
+      },
+      "extraido_em": "<externo>/mcp-memory-service-main",
+      "fora_do_goal": true
+    },
+    {
+      "repositorio": "cc-switch",
+      "zip_fornecido": "cc-switch-main.zip",
+      "inspecionado": true,
+      "sha256_zip": "415a99ebb64934c82b8821de049011195334ade7d1f9dea421824be5bde937af",
+      "bytes_zip": 43090043,
+      "arquivos": 2231,
+      "arquivos_de_teste": 420,
+      "licenca_detectada": "MIT",
+      "licenca_arquivo": "LICENSE",
+      "licenca_sha256": "912b6a597d10c43b40a0909349ed95b052b17efb6502b4898e1b35dafb896755",
+      "versao": {
+        "fonte": "package.json",
+        "valor": "4.0.44"
+      },
+      "extraido_em": "<externo>/cc-switch-main",
+      "fora_do_goal": true
+    }
+  ]
+}

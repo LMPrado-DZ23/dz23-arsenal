@@ -1,113 +1,76 @@
-# Instalação de CLIs — Windows
+# Instalação no Windows
 
-Três gerenciadores. `winget` vem com o Windows 11 e é o caminho mais curto.
+> Comandos reais do repositório. Nada aqui instala sozinho: cada passo é seu.
 
-## ALTA prioridade
-
-```powershell
-# openssl (não vem com o Windows por padrão)
-winget install ShiningLight.OpenSSL.Light
-# alternativa: choco install openssl
-
-# make
-winget install ezwinports.make
-# alternativa: choco install make
-
-# helm
-winget install Helm.Helm
-
-# terraform
-winget install Hashicorp.Terraform
-# alternativa OpenTofu: winget install OpenTofu.OpenTofu
-
-# go
-winget install GoLang.Go
-
-# semgrep
-pip install semgrep
-
-# gitleaks
-winget install Gitleaks.Gitleaks
-
-# hadolint
-winget install hadolint.hadolint
-
-# act
-winget install nektos.act
-
-# k9s
-winget install Derailed.k9s
-
-# produtividade
-winget install junegunn.fzf
-winget install sharkdp.bat
-winget install sharkdp.fd
-winget install JesseDuffield.lazygit
-winget install dandavison.delta
-```
-
-## MÉDIA prioridade
+## 1. Pré-requisitos mínimos
 
 ```powershell
-# bancos
-winget install PostgreSQL.PostgreSQL   # traz psql
-winget install Redis.Redis             # traz redis-cli
-winget install MongoDB.Shell           # mongosh
-winget install Oracle.MySQL            # mysql
-
-# http
-winget install httpie.httpie
-# grpcurl: sem winget oficial — choco install grpcurl  OU  go install github.com/fullstorydev/grpcurl/cmd/grpcurl@latest
-
-# python tooling
-pip install poetry
-winget install jdx.mise
-
-# arquivamento
-winget install 7zip.7zip   # já presente nesta máquina; se faltar, é este
-
-# segurança
-pip install bandit
-winget install snyk.snyk
-
-# rede
-winget install Insecure.Nmap
-winget install WiresharkFoundation.Wireshark   # traz tcpdump via Npcap (parcial)
-
-# download
-winget install GNU.Wget2
+winget install Python.Python.3.12
+winget install Git.Git
 ```
 
-## BAIXA prioridade
+Feche e reabra o terminal depois (PATH).
+
+## 2. Diagnóstico
 
 ```powershell
-winget install eza-community.eza
-winget install Neovim.Neovim
-winget install k6.k6
-winget install jqlang.jq        # já presente
-winget install LLVM.LLVM        # traz clang
+git clone https://github.com/LMPrado-DZ23/dz23-arsenal.git
+cd dz23-arsenal
+python scripts/dz23-install.py doctor
 ```
 
-## Alternativas por gerenciador
+Classificações possíveis: `PRESENT_OK`, `MISSING`, `INCOMPATIBLE`, `NEEDS_AUTH`, `NEEDS_RESTART`,
+`NOT_TESTED`, `UNSUPPORTED`, `BLOCKED`. `MISSING` só bloqueia a skill que depende daquele programa.
 
-| Gerenciador | Instalar | Quando usar |
+## 3. Plano do perfil
+
+```powershell
+python scripts/dz23-install.py plan --perfil developer
+```
+
+Saída JSON: o que copiaria, bytes, dependências faltando e o comando sugerido do gerenciador nativo.
+**Nada é executado.**
+
+## 4. Instalação
+
+```powershell
+python scripts/dz23-install.py install --dry-run     # veja o que faria
+python scripts/dz23-install.py install               # instala em %USERPROFILE%\.agents\skills
+```
+
+Aprovação parcial: `install --only dz23-project-governance,dz23-backend-data-architect`.
+Retomada após interrupção: `install --resume`.
+
+## 5. Verificação
+
+```powershell
+python scripts/dz23-install.py verify                # hash do instalado contra o repo
+python scripts/dz23-install.py doctor --deep         # ambiente + handshake do MCP
+python scripts/quality-gate.py                        # 133 checks
+```
+
+## 6. Descoberta pelos harnesses
+
+| Harness | Diretório lido |
+|---|---|
+| Claude Code | `%USERPROFILE%\.claude\skills` (junction para `.agents\skills`) |
+| Codex | `%USERPROFILE%\.codex\skills` |
+| DeepSeek Harness | `%USERPROFILE%\.agents\skills` |
+| Cursor | `%USERPROFILE%\.agents\skills` |
+
+## 7. Desfazer
+
+```powershell
+python scripts/dz23-install.py rollback
+```
+
+Remove apenas o que o manifesto registrou. Não toca em skill que você instalou por fora.
+
+## 8. Problemas comuns no Windows
+
+| Sintoma | Causa | Correção |
 |---|---|---|
-| `winget` | nativo no Windows 11 | primeiro caminho |
-| `choco` | `Set-ExecutionPolicy Bypass -Scope Process -Force; iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))` | quando não há pacote no winget |
-| `scoop` | `irm get.scoop.sh \| iex` | CLIs de usuário, sem admin |
-
-## Depois de instalar
-
-```powershell
-# recarregue o PATH nesta sessão, ou abra um terminal novo
-$env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User")
-
-# verifique
-pwsh scripts/verify-cli.ps1
-```
-
-## Avisos
-
-- **`winget install` pode pedir aceite de termos.** Use `--accept-package-agreements --accept-source-agreements` em automação.
-- **Instalar não é ter.** `openssl version` e `make --version` são a prova; presença no menu Iniciar não é.
-- **Nada neste repo instala automaticamente.** Os comandos acima são para você rodar, com decisão sua.
+| `python` não reconhecido | PATH da instalação nova | reabra o terminal; confira `where python` |
+| Acento quebrado no console | code page cp1252 | `chcp 65001` ou Windows Terminal |
+| Docker `NEEDS_RESTART` | Docker Desktop fechado | abra o Docker Desktop e espere o engine |
+| `ExecutionPolicy` bloqueia script | política do PowerShell | rode `python ...` (não `.ps1`) ou ajuste a política **conscientemente** |

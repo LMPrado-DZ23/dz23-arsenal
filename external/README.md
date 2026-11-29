@@ -1,10 +1,12 @@
 # Skills externas recomendadas
 
-**Quinze** projetos mantidos por outras organizações que **complementam** as 10 skills DZ23. Nenhum deles
+**Vinte** projetos mantidos por outras organizações que **complementam** as skills DZ23. Nenhum deles
 está redistribuído aqui — cada arquivo documenta o repositório oficial, o gap que preenche e os cuidados.
 
-Nove são **skills**, uma é **coleção de skills** (Caldo), quatro são **plataformas** (PentAGI, Modern Web
-Guidance, Astryx, phone-agent-harness) e uma é **ferramenta de instalação** (Skills CLI).
+Doze são **skills**, uma é **coleção de skills** (Caldo), seis são **plataformas** (PentAGI, Modern Web
+Guidance, Astryx, phone-agent-harness, OpenBot, Paperclip) e uma é **ferramenta de instalação** (Skills CLI).
+Duas entraram em 2026-11-29 ao fechar a fila de PRs antigos: **App Store Compliance** (source-available,
+só ponteiro) e **OmniBridge** (ponte para CAD/BIM/3D).
 
 ## Índice
 
@@ -25,6 +27,11 @@ Guidance, Astryx, phone-agent-harness) e uma é **ferramenta de instalação** (
 | [phone-agent-harness](phone-agent-harness.md) | comunidade | agente que **liga e atende** telefone |
 | [Skills CLI](skills-cli.md) | vercel-labs | **instalador** de skills para ~70 agentes, com lock e update |
 | [Caldo Skills](caldoai-skills.md) | caldoai | poda de testes sem valor e desemaranhado de codebase |
+| [OpenBot](openbot.md) | nightly-labs | workspace desktop com agentes persistentes, fila e browser |
+| [Paperclip](paperclip.md) | paperclipai | time de agentes com organograma, metas e orçamento |
+| [App Store Compliance](app-store-compliance.md) | mjmirza | auditoria **pré-submissão** de App Store/Google Play (licença ORA: só referência) |
+| [OmniBridge](omnibridge.md) | ayoubmep | **CAD/BIM/3D por MCP**, com scripts que rodam dentro do app |
+| [Hallmark](hallmark.md) | Nutlope | **piso de design anti-AI-slop**: 48 regras, 51 temas e linter com gates |
 
 ## Como escolher
 
@@ -45,6 +52,9 @@ Guidance, Astryx, phone-agent-harness) e uma é **ferramenta de instalação** (
 | agente que fala ao telefone | pat-phone-agent-tool (ver `phone-agent-harness.md`) |
 | instalar/atualizar skills em vários harnesses | Skills CLI (`npx skills add`, `check`, `update`) |
 | limpar suíte de testes e emaranhado antes de mexer | Caldo Skills |
+| equipe de agentes viva, com fila e browser compartilhado | OpenBot (licença noncommercial, ver o arquivo) |
+| time com metas, cargos e orçamento num painel | Paperclip (`http://127.0.0.1:3100`) |
+| impedir o visual "cara de IA" e provar por gate | Hallmark (`sloplint`, 51 temas, hook de lint) |
 
 ## Regra de convivência
 
@@ -69,5 +79,8 @@ próprio repositório.
 | phone-agent-harness | MCP `pat-phone` (Python) | ferramentas `place_call`/`get_call`/`end_call` |
 | Skills CLI | binário npm global (`skills`) | comando `skills` + lock em `~/.agents/.skill-lock.json` |
 | Caldo Skills | 2 skills via Skills CLI | skills `prune-tests` e `untangle-codebase` |
+| OpenBot | app desktop (Electron/Bun) + CLIs via ACP | app próprio; agentes ficam dentro dele |
+| Paperclip | servidor Node + UI React (`paperclipai run`) | painel web em `127.0.0.1:3100` |
+| Hallmark | skill + scripts Node (`install.mjs`) | skill em `~/.agents/skills` + `sloplint` e hook de lint |
 
 Como registrar em cada harness: [`docs/harness-integration.md`](../docs/harness-integration.md).

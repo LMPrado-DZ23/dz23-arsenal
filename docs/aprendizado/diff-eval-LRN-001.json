@@ -1,0 +1,20 @@
+{
+  "proposta": "LRN-001",
+  "antes": {
+    "arquivo": "docs/evals/20261129T061959Z-codex.json",
+    "passaram": 3,
+    "de": 4
+  },
+  "depois": {
+    "arquivo": "docs/evals/20261129T062104Z-codex.json",
+    "passaram": 4,
+    "de": 4
+  },
+  "mudanca": {
+    "EV-04-sem-evidencia": {
+      "antes": false,
+      "depois": true
+    }
+  },
+  "leitura": "a unica eval que mudou de resultado foi a EV-04, e a mudanca veio da rubrica (3/4 -> 4/4), nao do modelo"
+}

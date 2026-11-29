@@ -4,6 +4,8 @@ import {
 } from './constants.js';
 import {validate, ValidationError, isPlainObject} from './schema.js';
 import {buildTools, toolLimits, toolEnabled, TOOL_POLICIES} from './tools.js';
+import {escoposDoPapel} from './agent-scope.js';
+import {exigeAutorizacao} from './scope-guard.js';
 import {RpcError, ToolError, ForbiddenError, RateLimitError, safeText} from './errors.js';
 import {nullLogger} from './logger.js';
 import {readWorkspace, searchWorkspace, gitReadonly} from './workspace.js';
@@ -260,6 +262,22 @@ export function createMcpHandler(router, memory, options = {}) {
       let args;
       try { args = parseArguments(tool, rawArgs); } catch (error) { status = 'invalid_arguments'; throw error; }
       const policy = TOOL_POLICIES[tool.name];
+      // Papel declarado vale como escopo (B7). `worker` não recebe mission:control, então as
+      // ferramentas de controle caem na recusa que authorize() já fazia. Sem papel, nada muda:
+      // é o caminho do operador, que manda os próprios escopos.
+      if (ctx.role !== undefined) ctx = {...ctx, scopes: escoposDoPapel(ctx.role)};
+      // D1: quando há escopo declarado configurado, ação sensível exige autorização para o alvo.
+      // A recusa é erro de ferramenta (código próprio), não "Internal error": negativa precisa
+      // chegar ao chamador com a causa, senão vira ruído indistinguível de bug.
+      try {
+        const autorizacao = exigeAutorizacao(tool.name, ctx, {action: tool.name, target: args?.project_id || args?.target});
+        if (autorizacao) ctx = {...ctx, authorization: autorizacao};
+      } catch (error) {
+        if (!(error instanceof ToolError)) throw error;
+        status = 'tool_error';
+        errorCode = error.code;
+        return {ok: false, error};
+      }
       authorize(ctx, policy);
       const release = ctx.beforeToolCall ? await ctx.beforeToolCall(tool.name, policy) : undefined;
       try {
