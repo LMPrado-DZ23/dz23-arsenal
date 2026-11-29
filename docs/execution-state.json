@@ -2,7 +2,7 @@
   "schema": 1,
   "projeto": "dz23-arsenal",
   "goal_master": "C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt",
-  "atualizado_em": "2026-11-29T04:25:00-03:00",
+  "atualizado_em": "2026-11-29T04:35:00-03:00",
   "sessao": {
     "harness": "DeepSeek Harness",
     "agente": "lead",
@@ -656,17 +656,32 @@
     {
       "id": "T5.2",
       "fase": "F5",
-      "titulo": "Conector autorizado e reconstrução visual (resto do DoD de F5)",
+      "titulo": "Reconstrução visual com diff de layout medido",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T5.1"
+      ],
+      "aceite": "par original/reconstrução medido com localização da diferença",
+      "evidencia": "docs/evidence/visual/: par sintético 76,0 (diferença localizada em middle centre) e par de referência 88,5; imgdiff.py em modo layout ignora cor",
+      "ultimo_comando": ".venv\\Scripts\\python.exe skills/replica-diff/scripts/imgdiff.py docs/evidence/visual/original.png docs/evidence/visual/reconstrucao.png",
+      "resultado": "diff de layout discrimina mudança real e aponta a região",
+      "bloqueio": null,
+      "proxima_acao": "as skills replica-* existem; falta execução com artefato e diff medido"
+    },
+    {
+      "id": "T5.3",
+      "fase": "F5",
+      "titulo": "Conector autorizado com allowlist de origem",
       "estado": "PENDENTE",
       "depende_de": [
         "T5.1"
       ],
-      "aceite": "conector autorizado testado e reconstrução de interface própria com diff de layout",
+      "aceite": "conector que só alcança origens declaradas e recusa o resto, com teste negativo",
       "evidencia": null,
       "ultimo_comando": null,
       "resultado": null,
       "bloqueio": null,
-      "proxima_acao": "as skills replica-* existem; falta execução com artefato e diff medido"
+      "proxima_acao": "o extrator atual fala só com 127.0.0.1; falta o conector com allowlist explícita"
     }
   ],
   "bloqueios": [
@@ -706,5 +721,5 @@
       "impacto": "ponte PentAGI não executável; não afeta dz23-subagents (zero dependências)"
     }
   ],
-  "proxima_acao": "F5: T5.2 (conector autorizado + reconstrução visual) para fechar a fase; depois F6 design/3D."
+  "proxima_acao": "F5: T5.3 (conector autorizado com allowlist) fecha a fase; depois F6 design/3D/multimídia."
 }
