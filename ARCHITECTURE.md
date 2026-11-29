@@ -6,7 +6,7 @@ Mapa honesto das camadas do mandato contra o que **existe de fato** no repositó
 
 | # | Camada (mandato) | Estado | Onde está hoje |
 |---|---|---|---|
-| 1 | `core/` — contratos, tipos, runtime mínimo | **PARCIAL** | não há pasta `core/`; o núcleo é `scripts/` (gate + 118 verificadores), `arsenal.json` (manifesto), `evals.schema.json` (contrato de eval) |
+| 1 | `core/` — contratos, tipos, runtime mínimo | **PARCIAL** | não há pasta `core/`; o núcleo é `scripts/` (gate + 120 verificadores), `arsenal.json` (manifesto), `evals.schema.json` (contrato de eval) |
 | 2 | `skills/` | **EXISTE** | 20 skills, cada uma com `SKILL.md`, `validate_skill.py`, evals; índice gerado (`gera-indice-skills.py`) |
 | 3 | `mcp/` | **EXISTE** | `pentagi-mcp` (selftest acionável) e `dz23-subagents-universal-mcp` (293 testes, zero deps) |
 | 4 | `agents/` | **PARCIAL** | `bundle/dz23-dsh-agency/` (agents gerados + `build.py --check`); não há pasta `agents/` de topo |
@@ -21,7 +21,7 @@ Mapa honesto das camadas do mandato contra o que **existe de fato** no repositó
 
 ## Princípio de verificação
 
-Nada é "pronto" sem um verificador no gate. `scripts/quality-gate.py` roda **118 checks** (um comando,
+Nada é "pronto" sem um verificador no gate. `scripts/quality-gate.py` roda **120 checks** (um comando,
 um veredito) e é o umbrella de: validação de cada skill, coerência e citações de evals, estrutura,
 links, higiene de docs, números, licenças, segredos, cópias embutidas, SBOM, catálogo, permissões,
 instalador, replay de eval, e os selftests (controle negativo) de cada verificador novo. O gate roda

@@ -416,16 +416,32 @@
       "id": "T1.9",
       "fase": "F1",
       "titulo": "Ligar o verificador de orquestrador único ao gate",
-      "estado": "PENDENTE",
+      "estado": "CONCLUIDA",
       "depende_de": [
         "T1.8"
       ],
       "aceite": "check novo no quality-gate, com .gate-contagem e ARCHITECTURE.md atualizados para o novo total",
+      "evidencia": "gate 120/120: orquestrador:unico e orquestrador:autoteste verdes; .gate-contagem e ARCHITECTURE.md em 120",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/quality-gate.py",
+      "resultado": "verificador de dono único roda no gate, com autoteste que prova o vermelho",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T1.10",
+      "fase": "F1",
+      "titulo": "Missão ponta a ponta pelo servidor (critério §26 de F1)",
+      "estado": "PENDENTE",
+      "depende_de": [
+        "T1.2",
+        "T1.5"
+      ],
+      "aceite": "missão real pelo caminho MCP (stack): DAG, cancelamento, falha de provedor, retomada e evidência, com artefato",
       "evidencia": null,
       "ultimo_comando": null,
       "resultado": null,
       "bloqueio": null,
-      "proxima_acao": "hoje roda avulso; o total de checks muda de 118 para 119 e a contagem precisa ser reconciliada"
+      "proxima_acao": "os testes atuais provam os módulos; falta o caminho servidor -> ferramenta -> missão"
     }
   ],
   "bloqueios": [
@@ -465,5 +481,5 @@
       "impacto": "ponte PentAGI não executável; não afeta dz23-subagents (zero dependências)"
     }
   ],
-  "proxima_acao": "F1: falta so T1.9 (ligar verificador de orquestrador ao gate, 118->119) para liberar F2."
+  "proxima_acao": "F1 segue NO-GO por T1.10 (missão ponta a ponta pelo servidor). Depois disso, F2 com raptor (MIT) e mcp-memory-service (Apache)."
 }

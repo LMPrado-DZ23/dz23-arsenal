@@ -335,6 +335,11 @@ def main(argv: list[str]) -> int:
     # em silencio -- alguem remove a guarda, o texto continua no CHANGELOG e vira descricao de um
     # sistema que nao existe. Este check recusa essa deriva.
     resultados.append(rodar("alegacoes:reexecucao", [py, "scripts/audita-alegacoes.py"]))
+    # Dono único da orquestração (§7): existir um só motor não se prova com prosa. O check varre
+    # definições de runDag/missionStart/Router fora do pacote adotado, e o autoteste exige que o
+    # detector fique vermelho quando um motor concorrente é injetado.
+    resultados.append(rodar("orquestrador:unico", [py, "scripts/checa-orquestrador-unico.py"]))
+    resultados.append(rodar("orquestrador:autoteste", [py, "scripts/checa-orquestrador-unico.py", "--autoteste"]))
     # Referências citadas nos SKILL.md têm de existir. Roda sobre as 10 skills; --min 1.0
     # transforma o script em veredito: sem ele ele é relatório e sai 0 mesmo achando caminho
     # quebrado, o que faria este check parecer mais forte do que é (observado ao injetar uma
