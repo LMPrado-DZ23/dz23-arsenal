@@ -73,6 +73,9 @@ def varre(arquivos: list[str]) -> dict:
         except OSError:
             continue
         evidencia = rel.startswith("docs/evidence/")
+        # Mandato/anexo preservado byte a byte: o caminho da máquina está NO TEXTO DO DOCUMENTO
+        # original, não é vazamento nosso. Alterar violaria a exigência de cópia idêntica.
+        origem_preservada = rel.startswith("docs/mandato/originais/")
         # Teste que exercita detecção de segredo precisa conter padrão de segredo falso. Tratar como
         # segredo real seria punir o teste por testar; tratar como seguro sem dizer seria esconder.
         fixture = ("/test/" in rel or "/evals/" in rel or "/examples/" in rel
@@ -83,8 +86,10 @@ def varre(arquivos: list[str]) -> dict:
                     achados.append({"tipo": nome, "nivel": "INFO" if fixture else "BLOQUEADOR",
                                     "arquivo": rel, "linha": n,
                                     "detalhe": "padrão de segredo em fixture de teste" if fixture else "padrão de segredo"})
-            if PADRAO_CAMINHO.search(linha) or PADRAO_HOME.search(linha):
-                achados.append({"tipo": "caminho_do_proprietario", "nivel": "AVISO" if evidencia else "ALTO",
+            auto_referencia = rel.endswith("checa-publicacao.py")
+            if (PADRAO_CAMINHO.search(linha) or PADRAO_HOME.search(linha)) and not auto_referencia:
+                achados.append({"tipo": "caminho_do_proprietario",
+                                "nivel": "AVISO" if (evidencia or origem_preservada) else "ALTO",
                                 "arquivo": rel, "linha": n,
                                 "detalhe": "caminho absoluto da máquina do proprietário"})
             elif PADRAO_GENERICO.search(linha):

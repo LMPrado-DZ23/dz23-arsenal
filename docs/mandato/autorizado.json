@@ -2,17 +2,19 @@
   "schema": 1,
   "registrado_em": "2026-11-29T11:30:00-03:00",
   "mandato_autorizado": {
-    "arquivo": "<externo>/DZ23_Arsenal_GOAL_MASTER_v2_FINAL.txt",
+    "arquivo": "docs/mandato/originais/GOAL_MASTER_v2_FINAL.txt",
     "sha256": "d65142e83044f62aa0c2cca1eb257bdac023f27eecd972bb1f2026fb6aacbac6",
     "bytes": 32776,
     "versao_declarada": "V2 FINAL",
-    "matriz": "MATRIX-v2.0"
+    "matriz": "MATRIX-v2.0",
+    "arquivo_original_externo": "DZ23_Arsenal_GOAL_MASTER_v2_FINAL.txt"
   },
   "adendo_autorizado": {
-    "arquivo": "<externo>/DZ23_Arsenal_ADENDO_01_Auditoria.txt",
+    "arquivo": "docs/mandato/originais/ADENDO_01_Auditoria.txt",
     "sha256": "50ef23248275db12c4e8b7c80eadbeb9eb3402621494044a462938e5bc2c2113",
     "bytes": 8759,
-    "natureza": "complemento obrigatório ao GOAL MASTER V2 FINAL"
+    "natureza": "complemento obrigatório ao GOAL MASTER V2 FINAL",
+    "arquivo_original_externo": "DZ23_Arsenal_ADENDO_01_Auditoria.txt"
   },
   "referencia_anterior_invalida": {
     "arquivo": "<externo>/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt",
@@ -29,5 +31,6 @@
     "fontes_total_declarado": 28,
     "fonte_do_goal_no_catalogo": "<externo>/DZ23_Arsenal_GOAL_MASTER_v2_FINAL.txt"
   },
-  "nota": "cobertura verificada por comparação de identificadores; não é interpretação de texto"
+  "nota": "cobertura verificada por comparação de identificadores; não é interpretação de texto",
+  "nota_copias": "originais copiados para docs/mandato/originais para que o hash seja verificável sem depender de caminho da máquina do proprietário"
 }

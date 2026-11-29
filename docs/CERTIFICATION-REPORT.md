@@ -4,7 +4,7 @@
 > `docs/certification.json`, `docs/perfil-ambiente.json` e `docs/mandato/autorizado.json`.
 > **Não editar à mão.** Toda afirmação de estado abaixo é derivada desses arquivos.
 
-> Mandato: `DZ23_Arsenal_GOAL_MASTER_v2_FINAL.txt` · sha256 `d65142e83044f62a…` · adendo sha256 `50ef23248275db12…`
+> Mandato: `GOAL_MASTER_v2_FINAL.txt` · sha256 `d65142e83044f62a…` · adendo sha256 `50ef23248275db12…`
 
 ## Nota: **100/100**
 
@@ -51,7 +51,7 @@ Declarar perfil não é reduzir escopo: requisito fora do perfil continua no den
 | Gate | Situação | Evidência |
 |---|---|---|
 | Zero falhas críticas conhecidas | atende | 0 aberta(s), 1 encerrada(s) — `docs/falhas-criticas.json` |
-| Quality gate completo | atende | `125/125`, exit 0 · log `docs/evidence/gate-20261129T090025Z.log` |
+| Quality gate completo | atende | `128/128`, exit 0 · log `docs/evidence/gate-20261129T103932Z.log` |
 | Isolamento e permissões | atende | D2 = PASS |
 | Revisão independente | atende | E5 = PASS |
 | Plataformas (Linux nativo) | atende | I2 = PASS |

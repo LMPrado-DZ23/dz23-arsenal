@@ -55,4 +55,4 @@ x64) | CLI responde; login não detectado |
 O repositório **não instala dependências de sistema automaticamente** — nem com `sudo`, nem com
 `curl | sh`. O instalador copia skills; dependência é decisão sua, com plano aprovado.
 
-> Inventário medido: `docs/inventario-publico.json` (commit 6ca228739847).
+> Inventário medido: `docs/inventario-publico.json` (commit 203513d685e2).

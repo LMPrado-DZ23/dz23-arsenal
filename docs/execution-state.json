@@ -26,13 +26,13 @@
   "baseline": {
     "commit": "1f83d35",
     "gate": {
-      "passaram": 125,
-      "checks": 125,
+      "passaram": 128,
+      "checks": 128,
       "exit": 0,
-      "log": "docs/evidence/gate-20261129T090025Z.log",
-      "sha256": "6d8d9b0ddc52fd4361aa2a5df6075f6e46c0d6a8f5c5c7e81b178f8bb84d250c",
-      "commit": "8d46a37cc6a91baf5dd0bc86b7c808939819952b",
-      "executado_em_utc": "2026-11-29T09:08:34+00:00"
+      "log": "docs/evidence/gate-20261129T103932Z.log",
+      "sha256": "ae5f090390c7a80600d48d3ddd257dbf7a81e6962b02f9c240b54cdcddc1e38c",
+      "commit": "203513d685e2f27a6a12a2c24ba456008b34e3bc",
+      "executado_em_utc": "2026-11-29T10:48:19+00:00"
     },
     "skills": 20,
     "mcp": 2,

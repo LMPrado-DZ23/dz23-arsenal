@@ -49,7 +49,8 @@ def base_completa() -> pathlib.Path:
               ".gitattributes", ".gitignore", "evals.schema.json",
               "ARCHITECTURE.md", "LIMITATIONS.md", "THIRD-PARTY.md", "LICENSE-MATRIX.md",
               "matriz-de-requisitos.md", "INSTALL.md", "OFFLINE-MODE.md", "EVALUATIONS.md",
-              "COMPATIBILITY.md"):
+              "COMPATIBILITY.md", "README.en.md", "AGENTS.md", "QUICKSTART.md",
+              "DEPENDENCIES.md", "TROUBLESHOOTING.md", "llms.txt"):
         if (RAIZ / f).is_file():
             shutil.copy2(RAIZ / f, tmp / f)
     return tmp
@@ -124,8 +125,10 @@ CASOS = {
         (b / "skills/dz23-e2e-browser-verifier/scripts/skill_validator.py").read_bytes()
         + b"\n# drift\n")),
     "check-numbers": ("scripts/check-numbers.py", lambda b: (
-        b / "README.md").write_text((b / "README.md").read_text(encoding="utf-8").replace(
-        "Coleção de 20 skills", "Coleção de 7 skills"), encoding="utf-8")),
+        b / "README.md").write_text(
+            re.sub(r"(\*\*)(\d+)( skills \()", r"\g<1>7\g<3>",
+                   (b / "README.md").read_text(encoding="utf-8"), count=1),
+            encoding="utf-8")),
     "check-licenses": ("scripts/check-licenses.py", lambda b: [
         # A licenca do REPOSITORIO (LICENSE na raiz) nao e o que ele confere: as linhas 141-160
         # percorrem componentes em mcp/ e bundle/. Apagar a raiz, como eu fiz na primeira
