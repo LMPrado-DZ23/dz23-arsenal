@@ -5,7 +5,7 @@
 
 **Fase atual:** F9 · **Progresso:** 68/68 tarefas concluídas · atualizado em 2026-11-29T12:10:00-03:00
 
-**Próxima ação:** V3.1: 9 modulos com prova (contexto, gateway stdio+HTTP, sandbox, memoria, router, doctor, instalador, toolchain iOS, doctor de perfis) e gate 135/135. Faltam: xtool setup + conta Apple para app iOS, integracoes com conta de teste (Supabase/Figma/Linear/Notion) e resumo/relevancia de memoria.
+**Próxima ação:** V3.1 com 10 modulos medidos e gate 137/137. Bloqueios reais: app iOS exige Xcode SDK e conta Apple; integracoes Supabase/Figma/Linear/Notion exigem conta de teste. Proximo valor: adaptador de uma integracao com sandbox gratuito autorizado.
 
 Goal Master: `<externo>/DZ23_Arsenal_GOAL_MASTER_v2_FINAL.txt`
 
