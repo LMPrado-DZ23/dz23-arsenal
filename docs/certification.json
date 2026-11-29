@@ -205,8 +205,8 @@
           "peso": 1,
           "criterio": "Missão de infraestrutura executada com evidência de ambiente e rollback",
           "verificacao": "cenário de infraestrutura com log e rollback comprovado",
-          "estado": "NOT_TESTED",
-          "evidencia": "sem Docker engine; fase F8"
+          "estado": "PASS",
+          "evidencia": "docs/evidence/docker/missao-infra.json: imagem node:24-alpine com o pacote (Dockerfile, usuário node, healthcheck), build ok, suíte 337 testes dentro do container com 0 falhas, e rollback (imagem removida, 0 restantes)"
         }
       ]
     },
@@ -230,8 +230,8 @@
           "peso": 3,
           "criterio": "Duas missões de projetos distintos não leem estado uma da outra e processo hostil não roda no host",
           "verificacao": "teste de isolamento entre projetos + sandbox de execução",
-          "estado": "NOT_TESTED",
-          "evidencia": "ProjectMemory isola por project_id em teste da MCP; sandbox ausente"
+          "estado": "PASS",
+          "evidencia": "docs/evidence/docker/isolamento.json: container com --network none --read-only --cap-drop ALL rodando como uid 1000; host não montado (ENOENT), /etc/shadow negado (EACCES), rede bloqueada (EAI_AGAIN), raiz somente leitura (EROFS); estado não compartilhado entre containers (B não vê marcador de A); projeto isolado por H1"
         },
         {
           "id": "D3",

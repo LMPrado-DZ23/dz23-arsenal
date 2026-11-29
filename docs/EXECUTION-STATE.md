@@ -3,9 +3,9 @@
 > Gerado por `scripts/gera-estado.py` a partir de `docs/execution-state.json`.
 > **Não editar à mão** — edite o JSON e rode o script.
 
-**Fase atual:** F9 · **Progresso:** 57/59 tarefas concluídas · atualizado em 2026-11-29T07:50:00-03:00
+**Fase atual:** F9 · **Progresso:** 59/61 tarefas concluídas · atualizado em 2026-11-29T08:10:00-03:00
 
-**Próxima ação:** Fases F0-F9 executadas com 83/100. BloqUEIOS reais: Docker (D2/C8), Linux (I2), LLM real (E4) e revisor independente (E5). Nada além disso fica pendente por falta de trabalho.
+**Próxima ação:** Docker subiu: D2/C8 fechados. Restam E4 (LLM real), E5 (revisor), I1 (4 harnesses), I2 (Linux), G3.
 
 Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt`
 
@@ -53,7 +53,7 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 | F6 | Design, 3D e multimídia | CONCLUIDA | 3/3 | docs/PHASE-6-REPORT.md |
 | F7 | Compliance, learning e robótica | CONCLUIDA | 4/4 | docs/PHASE-7-REPORT.md |
 | F8 | Distribuição e compatibilidade | CONCLUIDA | 3/3 | docs/PHASE-8-REPORT.md |
-| F9 | Certificação | CONCLUIDA | 8/9 | docs/CERTIFICATION-REPORT.md |
+| F9 | Certificação | CONCLUIDA | 10/11 | docs/CERTIFICATION-REPORT.md |
 
 ### F0 — Inventário e baseline
 
@@ -163,6 +163,8 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 | T9.7 | Retenção, exportação e exclusão por projeto (H2) | CONCLUIDA | três operações implementadas com guarda de confirmação e teste de isolamento | src/memory.js + test/memory-retention.test.js 3 verdes; suíte 337 testes 0 falhas |
 | T9.8 | Relatório de certificação gerado da matriz | CONCLUIDA | CERTIFICATION-REPORT com nota por requisito, perfil, lacunas e comandos de prova | docs/CERTIFICATION-REPORT.md (83/100, 39/47 itens) gerado por scripts/gera-relatorio-certificacao.py com --check |
 | T9.9 | Revisão independente obrigatória (E5) — sem revisor executado | BLOQUEADA | revisor identificado (Codex/Qwen/humano) com achados classificados e resolvidos | — |
+| T9.10 | Missão de infraestrutura com imagem e rollback (C8) | CONCLUIDA | execução real com evidência e rollback verificado | docs/evidence/docker/missao-infra.json: build ok, 337 testes no container, imagem removida no rollback |
+| T9.11 | Isolamento de processo e execução hostil contida (D2) | CONCLUIDA | execução real com evidência e rollback verificado | docs/evidence/docker/isolamento.json: uid 1000, host ENOENT, shadow EACCES, rede EAI_AGAIN, raiz EROFS, estado não compartilhado |
 
 ## Bloqueios abertos
 

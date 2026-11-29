@@ -2,7 +2,7 @@
   "schema": 1,
   "projeto": "dz23-arsenal",
   "goal_master": "C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt",
-  "atualizado_em": "2026-11-29T07:50:00-03:00",
+  "atualizado_em": "2026-11-29T08:10:00-03:00",
   "sessao": {
     "harness": "DeepSeek Harness",
     "agente": "lead",
@@ -982,6 +982,36 @@
       "resultado": null,
       "bloqueio": "nenhum revisor externo foi executado nesta sessão; simular aprovação é proibido pelo §24",
       "proxima_acao": "agendar sessão de revisão externa sobre o commit final"
+    },
+    {
+      "id": "T9.10",
+      "fase": "F9",
+      "titulo": "Missão de infraestrutura com imagem e rollback (C8)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T9.8"
+      ],
+      "aceite": "execução real com evidência e rollback verificado",
+      "evidencia": "docs/evidence/docker/missao-infra.json: build ok, 337 testes no container, imagem removida no rollback",
+      "ultimo_comando": "docker build -t dz23-mcp:local . && docker run --rm dz23-mcp:local node --test && docker image rm",
+      "resultado": "homologado",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T9.11",
+      "fase": "F9",
+      "titulo": "Isolamento de processo e execução hostil contida (D2)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T9.8"
+      ],
+      "aceite": "execução real com evidência e rollback verificado",
+      "evidencia": "docs/evidence/docker/isolamento.json: uid 1000, host ENOENT, shadow EACCES, rede EAI_AGAIN, raiz EROFS, estado não compartilhado",
+      "ultimo_comando": "docker run --rm --network none --read-only --cap-drop ALL dz23-mcp:local node -e <probe>",
+      "resultado": "homologado",
+      "bloqueio": null,
+      "proxima_acao": null
     }
   ],
   "bloqueios": [
@@ -1021,5 +1051,5 @@
       "impacto": "ponte PentAGI não executável; não afeta dz23-subagents (zero dependências)"
     }
   ],
-  "proxima_acao": "Fases F0-F9 executadas com 83/100. BloqUEIOS reais: Docker (D2/C8), Linux (I2), LLM real (E4) e revisor independente (E5). Nada além disso fica pendente por falta de trabalho."
+  "proxima_acao": "Docker subiu: D2/C8 fechados. Restam E4 (LLM real), E5 (revisor), I1 (4 harnesses), I2 (Linux), G3."
 }

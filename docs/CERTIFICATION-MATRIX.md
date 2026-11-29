@@ -5,7 +5,7 @@
 > Congelada em 2026-11-28 · commit base `9555046` ·
 > decomposição fixa do §25 do Goal Master v2.0 (47 itens binários).
 
-**Placar: 83/100** · 39/47 itens aprovados.
+**Placar: 87/100** · 41/47 itens aprovados.
 
 Item é binário: recebe o peso integral só com todos os testes e evidências aprovados.
 PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zero pontos.
@@ -14,8 +14,8 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 |---|---|---|---|
 | A — Arquitetura | 10 | 10 | 4/4 |
 | B — Orquestração | 15 | 15 | 7/7 |
-| C — Capacidades | 15 | 14 | 7/8 |
-| D — Segurança e isolamento | 15 | 12 | 5/6 |
+| C — Capacidades | 15 | 15 | 8/8 |
+| D — Segurança e isolamento | 15 | 15 | 6/6 |
 | E — Testes e revisão | 15 | 9 | 3/5 |
 | F — Qualidade | 10 | 10 | 5/5 |
 | G — Performance | 5 | 4 | 2/3 |
@@ -46,7 +46,7 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | B6 | Recuperação e retomada | Missão interrompida retoma do primeiro nó pendente e não repete nó concluído | teste de resume_plan com contador de execução por nó | 2 | PASS | 2 | test/core-lifecycle.test.js: retomada executa só o nó pendente; plano com hash diferente zera o estado (mission-dag.js:113-119) |
 | B7 | Isolamento de agentes | Cada agente declara ferramentas permitidas e teste negativo prova que não amplia permissão | allowlist por agente + teste de escalada recusada | 2 | PASS | 2 | src/agent-scope.js: papel -> ctx.scopes ligado em mcp.js executeTool; test/agent-scope.test.js (6 testes) cruza ROLE_SCOPES com TOOL_POLICIES reais: worker recusado em mission_* e patch_validate, reviewer sem delegate, papel inventado recusado |
 
-### C — Capacidades (14/15)
+### C — Capacidades (15/15)
 
 | ID | Item | Critério de aceite | Verificação | Peso | Estado | Pontos | Evidência |
 |---|---|---|---|---|---|---|---|
@@ -57,14 +57,14 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | C5 | Web e dados | Extração de fixture web local com schema, deduplicação e proveniência, mais conector autorizado testado | servidor local + extração com JSON Schema + proveniência por linha | 2 | PASS | 2 | scripts/extrai-web.py sobre servidor local: 3 itens de 4 linhas em 2 páginas, 1 duplicata registrada, proveniência (url+instante) por item, validação por docs/schemas/extracao-item.json e exportação JSON+CSV em docs/evidence/web/ |
 | C6 | Design, 3D e multimídia | Tokens e componentes utilizáveis com auditoria de acessibilidade e artefato 3D/multimídia validado | tokens gerados + contraste medido + artefato renderizado e validado | 2 | PASS | 2 | design/tokens.{json,css} gerados com contraste WCAG medido (mínimo 5,04:1; autoteste exige 21:1 em branco/preto e reprova paleta ruim); artefato multimídia validado: MP4 h264 640x426 2,0 s com sha256 e ffprobe em docs/evidence/multimidia/ |
 | C7 | Compliance, aprendizado e robótica/simulação | Compliance com casos positivos e negativos, aprendizado versionado com rollback e simulação robótica segura, cada um homologado individualmente | três homologações separadas com evidência própria | 2 | PASS | 2 | Três homologações separadas: compliance mobile (scripts/checklist-compliance.py, 7 regras, bom passa e ruim reprova todas); aprendizado versionado (scripts/proposta-aprendizado.py, antes/depois, aprovação, rollback e recusa de rollback cego); robótica simulada (scripts/simula-robo.py, cinemática, teto de comando, parada de emergência, hardware NOT_TESTED) |
-| C8 | Infraestrutura e integração de missões | Missão de infraestrutura executada com evidência de ambiente e rollback | cenário de infraestrutura com log e rollback comprovado | 1 | NOT_TESTED | 0 | sem Docker engine; fase F8 |
+| C8 | Infraestrutura e integração de missões | Missão de infraestrutura executada com evidência de ambiente e rollback | cenário de infraestrutura com log e rollback comprovado | 1 | PASS | 1 | docs/evidence/docker/missao-infra.json: imagem node:24-alpine com o pacote (Dockerfile, usuário node, healthcheck), build ok, suíte 337 testes dentro do container com 0 falhas, e rollback (imagem removida, 0 restantes) |
 
-### D — Segurança e isolamento (12/15)
+### D — Segurança e isolamento (15/15)
 
 | ID | Item | Critério de aceite | Verificação | Peso | Estado | Pontos | Evidência |
 |---|---|---|---|---|---|---|---|
 | D1 | Autorização e escopo | Toda ação sensível exigir autorização declarada e escopo verificável, com recusa provada fora do escopo | teste negativo de ação sem autorização e de alvo fora do escopo | 3 | PASS | 3 | src/scope-guard.js ligado no dispatcher (mcp.js): escopo declara autor, referência, janela, assets e ações; recusa comprovada para alvo fora do escopo, janela vencida, ação não autorizada, arquivo inválido e chamada sem autorização (test/scope-guard.test.js 5 verdes) |
-| D2 | Isolamento de projetos e processos | Duas missões de projetos distintos não leem estado uma da outra e processo hostil não roda no host | teste de isolamento entre projetos + sandbox de execução | 3 | NOT_TESTED | 0 | ProjectMemory isola por project_id em teste da MCP; sandbox ausente |
+| D2 | Isolamento de projetos e processos | Duas missões de projetos distintos não leem estado uma da outra e processo hostil não roda no host | teste de isolamento entre projetos + sandbox de execução | 3 | PASS | 3 | docs/evidence/docker/isolamento.json: container com --network none --read-only --cap-drop ALL rodando como uid 1000; host não montado (ENOENT), /etc/shadow negado (EACCES), rede bloqueada (EAI_AGAIN), raiz somente leitura (EROFS); estado não compartilhado entre containers (B não vê marcador de A); projeto isolado por H1 |
 | D3 | Segredos e logs | Nenhum segredo em versionado, log ou evidência; redação provada por teste | check secrets do gate + testes de redação do pacote | 2 | PASS | 2 | gate secrets sem achado; testes do MCP não devolvem corpo cru nem gravam payload |
 | D4 | Proteção contra conteúdo externo e injeção | Injeção de instrução em saída de ferramenta é tratada como dado e recusada, com teste dedicado | fixture com instrução maliciosa em página/log e verificação de recusa | 3 | PASS | 3 | src/injection-guard.js ligado em mission-dag.js nodePrompt: saída de nó dependente que tenta instruir entra com rótulo de não-obediência; test/injection-guard.test.js 4 verdes, inclui citação em documentação não sendo tratada como injeção |
 | D5 | Supply chain | SBOM coerente, licenças conferidas e integridade verificada em CI | checks sbom:verifica, sbom:drift, sbom:autoteste, licencas | 2 | PASS | 2 | SBOM CycloneDX com 3 dependências diretas e 5 mutações negativas |
@@ -126,13 +126,11 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 
 | ID | Dimensão | Peso | Estado | Item |
 |---|---|---|---|---|
-| D2 | Segurança e isolamento | 3 | NOT_TESTED | Isolamento de projetos e processos |
 | E4 | Testes e revisão | 3 | NOT_TESTED | Evals comportamentais reais obrigatórios |
 | E5 | Testes e revisão | 3 | NOT_TESTED | Revisão independente e resolução de achados |
 | H3 | Memória | 2 | NOT_TESTED | Feedback versionado com aprovação e rollback |
 | I1 | Compatibilidade | 2 | NOT_TESTED | Harnesses declarados |
 | I2 | Compatibilidade | 2 | NOT_TESTED | Plataformas e perfis |
-| C8 | Capacidades | 1 | NOT_TESTED | Infraestrutura e integração de missões |
 | G3 | Performance | 1 | NOT_TESTED | Degradação e fallback |
 
 ## Gates obrigatórios (§21), independentes da nota
