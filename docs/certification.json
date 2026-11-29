@@ -99,8 +99,8 @@
           "peso": 2,
           "criterio": "Falha transitória de provedor gera retry limitado com espera crescente e troca de provedor",
           "verificacao": "teste com provedor que falha N vezes e outro saudável",
-          "estado": "NOT_TESTED",
-          "evidencia": "retry por max_attempts existe; backoff e failover sem teste nosso"
+          "estado": "PASS",
+          "evidencia": "test/core-backoff.test.js: espera cresce (60->120ms) e teto de 250ms respeitado; failover provado por test/router.test.js:17 na suíte do pacote (308 testes, 0 falhas)"
         },
         {
           "id": "B5",

@@ -352,7 +352,7 @@
     },
     {
       "path": "src/mission-dag.js",
-      "sha256": "c62b148581681dba67b242d3179f1e2c64bf6331e9c9e63bd16351c5f510b97f"
+      "sha256": "e98d3321ec6229c61e47ee582fe4bace7831991fa71538c7fc15922483c3847e"
     },
     {
       "path": "src/mission-manager.js",
@@ -501,6 +501,10 @@
     {
       "path": "test/coordination.test.js",
       "sha256": "029e04596e6ba57b9a0fc115ac2655c83b8482ece882540cf2ffc5307b83163c"
+    },
+    {
+      "path": "test/core-backoff.test.js",
+      "sha256": "c7ad6c7d5d316b05b35a934a48deffa32662c4e7f9b3f46d7fd38bec0f1e8043"
     },
     {
       "path": "test/core-deadline.test.js",

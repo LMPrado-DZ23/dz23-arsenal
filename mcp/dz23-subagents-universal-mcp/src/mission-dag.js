@@ -9,6 +9,16 @@ import {TASK_TYPES} from './routing-stats.js';
 const NODE_ID = /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/;
 const MAX_NODES = 30;
 const OUTPUT_CHARS = 4000;
+const BACKOFF_BASE_MS = 25;
+const BACKOFF_MAX_MS = 1000;
+
+/** Espera antes da próxima tentativa: base * 2^(tentativas-1), limitada pelo teto do job. */
+function espera_backoff(job, tentativas) {
+  const base = Number(job.retry_backoff_ms ?? BACKOFF_BASE_MS);
+  const teto = Number(job.retry_max_backoff_ms ?? BACKOFF_MAX_MS);
+  const bruto = base * Math.pow(2, Math.max(0, tentativas - 1));
+  return Math.max(0, Math.min(bruto, teto));
+}
 
 export function validatePlan(plan) {
   const nodes = plan?.nodes;
@@ -80,6 +90,9 @@ export async function runDag(job, {router, memory, parallel = 3, stopError}) {
         if (signal.aborted) { entry.status = 'pending'; throw stopError(signal); }
         entry.error = error instanceof ToolError ? error.code : 'internal_error';
         entry.status = entry.attempts < node.max_attempts ? 'pending' : 'failed';
+        // Backoff exponencial com teto: a segunda tentativa não sai imediatamente colada na primeira,
+        // e o teto impede que um provedor degradado segure o grafo por minutos.
+        if (entry.status === 'pending') entry.retry_at = Date.now() + espera_backoff(job, entry.attempts);
         if (entry.status === 'failed') entry.finished_at = new Date().toISOString();
       }
       await persist();
@@ -96,10 +109,20 @@ export async function runDag(job, {router, memory, parallel = 3, stopError}) {
       }
     }
     if (!stopped && !job.pauseRequested) {
-      const ready = nodes.filter(n => state[n.id].status === 'pending' && n.depends_on.every(id => state[id].status === 'done'));
-      for (const node of ready.slice(0, Math.max(0, parallel - running.size))) start(node);
+      const agora = Date.now();
+      const prontos = nodes.filter(n => state[n.id].status === 'pending'
+        && n.depends_on.every(id => state[id].status === 'done')
+        && (state[n.id].retry_at || 0) <= agora);
+      for (const node of prontos.slice(0, Math.max(0, parallel - running.size))) start(node);
     }
-    if (!running.size) break;
+    if (!running.size) {
+      // Nada em execução: ou o grafo acabou, ou todos os pendentes estão em espera de backoff.
+      // Sem isto, um nó aguardando retry faria o laço sair como se a missão tivesse terminado.
+      const esperas = nodes.filter(n => state[n.id].status === 'pending' && (state[n.id].retry_at || 0) > Date.now())
+        .map(n => state[n.id].retry_at - Date.now());
+      if (esperas.length) { await new Promise(r => setTimeout(r, Math.min(...esperas))); continue; }
+      break;
+    }
     try { await Promise.race(running.values()); } catch (error) { stopped = stopped || error; }
   }
   await Promise.allSettled([...running.values()]);

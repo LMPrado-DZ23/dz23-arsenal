@@ -2,7 +2,7 @@
   "schema": 1,
   "projeto": "dz23-arsenal",
   "goal_master": "C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt",
-  "atualizado_em": "2026-11-29T02:35:00-03:00",
+  "atualizado_em": "2026-11-29T02:55:00-03:00",
   "sessao": {
     "harness": "DeepSeek Harness",
     "agente": "lead",
@@ -341,16 +341,16 @@
       "id": "T1.4",
       "fase": "F1",
       "titulo": "Backoff exponencial e failover entre provedores",
-      "estado": "PENDENTE",
+      "estado": "CONCLUIDA",
       "depende_de": [
         "T1.2"
       ],
       "aceite": "retry com espera crescente e teto; falha de provedor troca de alvo com teste",
-      "evidencia": null,
-      "ultimo_comando": null,
-      "resultado": null,
+      "evidencia": "src/mission-dag.js: espera_backoff + retry_at no dag_state; test/core-backoff.test.js 3 verdes; failover em test/router.test.js:17",
+      "ultimo_comando": "node --import ./test/ambient-guard.js --test",
+      "resultado": "B4 fechado: retry com backoff exponencial e teto, failover já provado pela suíte; 308 testes, 0 falhas",
       "bloqueio": null,
-      "proxima_acao": "hoje o retry repete imediatamente e não há failover provado"
+      "proxima_acao": null
     },
     {
       "id": "T1.5",
@@ -435,5 +435,5 @@
       "impacto": "ponte PentAGI não executável; não afeta dz23-subagents (zero dependências)"
     }
   ],
-  "proxima_acao": "F1: B4 (backoff com teto + failover) e B7 (allowlist por agente); A1/A3 depois."
+  "proxima_acao": "F1: B7 (allowlist por agente) é o único item de orquestração aberto; A1/A3 depois."
 }
