@@ -3,9 +3,9 @@
 > Gerado por `scripts/gera-estado.py` a partir de `docs/execution-state.json`.
 > **Não editar à mão** — edite o JSON e rode o script.
 
-**Fase atual:** F1 · **Progresso:** 19/22 tarefas concluídas · atualizado em 2026-11-29T03:10:00-03:00
+**Fase atual:** F1 · **Progresso:** 20/22 tarefas concluídas · atualizado em 2026-11-29T03:30:00-03:00
 
-**Próxima ação:** F1: B7 (allowlist por agente) fecha a dimensão B; depois A1 (contrato tipado) e T1.9 (gate do verificador).
+**Próxima ação:** F1: fechar A1 (contrato tipado por modulo) e T1.9 (gate do verificador de orquestrador) para liberar F2.
 
 Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt`
 
@@ -45,7 +45,7 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 | Fase | Nome | Estado | Tarefas | Relatório |
 |---|---|---|---|---|
 | F0 | Inventário e baseline | CONCLUIDA | 13/13 | docs/PHASE-0-REPORT.md |
-| F1 | Core e orquestração | EM_ANDAMENTO | 6/9 | docs/PHASE-1-REPORT.md |
+| F1 | Core e orquestração | EM_ANDAMENTO | 7/9 | docs/PHASE-1-REPORT.md |
 | F2 | Segurança defensiva e RE | PENDENTE | 0/0 | docs/PHASE-2-REPORT.md |
 | F3 | Engenharia e code quality | PENDENTE | 0/0 | docs/PHASE-3-REPORT.md |
 | F4 | Computer use e mobile | PENDENTE | 0/0 | docs/PHASE-4-REPORT.md |
@@ -81,7 +81,7 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 | T1.2 | Provar DAG, concorrência, cancelamento, checkpoint e retomada no núcleo | CONCLUIDA | testes determinísticos no módulo de missão cobrindo B1, B2, B3, B5 e B6 | mcp/.../test/core-lifecycle.test.js: 7 testes, 7 verdes (ordem, ciclo recusado, pico=2, abort, retry, dag_state, retomada) |
 | T1.3 | Timeout de missão com estado terminal próprio | CONCLUIDA | missão com deadline estourado termina em deadline_exceeded com teste do estado final | mcp/.../test/core-deadline.test.js: 2 testes verdes (deadline_exceeded e controle negativo) |
 | T1.4 | Backoff exponencial e failover entre provedores | CONCLUIDA | retry com espera crescente e teto; falha de provedor troca de alvo com teste | src/mission-dag.js: espera_backoff + retry_at no dag_state; test/core-backoff.test.js 3 verdes; failover em test/router.test.js:17 |
-| T1.5 | Allowlist de ferramentas por agente com teste negativo de escalada | PENDENTE | papel declara ferramentas permitidas e chamada fora da lista é recusada | — |
+| T1.5 | Allowlist de ferramentas por agente com teste negativo de escalada | CONCLUIDA | papel declara ferramentas permitidas e chamada fora da lista é recusada | src/agent-scope.js + mcp.js:263; test/agent-scope.test.js 6 verdes; suíte 314 testes, 0 falhas |
 | T1.6 | Contrato tipado por módulo do núcleo com validador de schema | PENDENTE | schema por contrato de missão e teste que rejeita contrato inválido | — |
 | T1.7 | Inspeção local dos ZIPs das fontes (texto jurídico e código) | CONCLUIDA | sha256 por ZIP, licença lida no LICENSE, versão do pacote, contagem de arquivos e de testes | docs/fontes-locais.json: 25/28 inspecionadas; 3 sem ZIP (pentagi, ARTEX, caldoai); 3 licenças resolvidas pelo texto |
 | T1.8 | Prova de dono único da orquestração (A3) | CONCLUIDA | verificador que reprova motor concorrente e autoteste que prova o vermelho | scripts/checa-orquestrador-unico.py: limpo na árvore; autoteste detecta scripts/motor-concorrente.js:1 |

@@ -227,6 +227,10 @@
       "sha256": "12cda203cf791489fcc625a9d2ade552b84ddf7328f45033aa3b7a72d843c7c2"
     },
     {
+      "path": "src/agent-scope.js",
+      "sha256": "16dd01290acdc7f1c448d2b052e4b453e6255719b53c4b1f9a784173ae148b94"
+    },
+    {
       "path": "src/audit-log.js",
       "sha256": "f0d38b3c6fddcd8f22001b57f26ea0797f1ff7024cc2df425d27ba9c3522309c"
     },
@@ -332,7 +336,7 @@
     },
     {
       "path": "src/mcp.js",
-      "sha256": "a8ef3fa8e999fe9e69586f01a988624b881ae9e0fe5239a0683bef21a43e6421"
+      "sha256": "f8eb49b72af5a76911e82eace0dcd4d05a5d74521c28a7d00e8ef38db4bc89f0"
     },
     {
       "path": "src/memory-repair.js",
@@ -445,6 +449,10 @@
     {
       "path": "test/adversarial-boundaries.test.js",
       "sha256": "46446a77ed39be65f556db0c024b215b6b24a299677186ec7bf2f87fa304a0bd"
+    },
+    {
+      "path": "test/agent-scope.test.js",
+      "sha256": "819a2a09723753c313beb2022376e77905cabf47059fcdf8cb5b2a43456f3a44"
     },
     {
       "path": "test/ambient-guard.js",

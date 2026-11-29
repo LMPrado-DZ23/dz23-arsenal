@@ -5,7 +5,7 @@
 > Congelada em 2026-11-28 · commit base `9555046` ·
 > decomposição fixa do §25 do Goal Master v2.0 (47 itens binários).
 
-**Placar: 35/100** · 16/47 itens aprovados.
+**Placar: 37/100** · 17/47 itens aprovados.
 
 Item é binário: recebe o peso integral só com todos os testes e evidências aprovados.
 PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zero pontos.
@@ -13,7 +13,7 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | Dimensão | Peso | Pontos | Aprovados |
 |---|---|---|---|
 | A — Arquitetura | 10 | 7 | 3/4 |
-| B — Orquestração | 15 | 13 | 6/7 |
+| B — Orquestração | 15 | 15 | 7/7 |
 | C — Capacidades | 15 | 0 | 0/8 |
 | D — Segurança e isolamento | 15 | 4 | 2/6 |
 | E — Testes e revisão | 15 | 6 | 2/5 |
@@ -34,7 +34,7 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | A3 | Integração sem duplicação | Núcleo de orquestração reutiliza o dz23-subagents, com teste de integração provando que não há orquestrador concorrente | teste de integração + busca por construtor concorrente | 2 | PASS | 2 | scripts/checa-orquestrador-unico.py: varre definições de motor de missão fora de mcp/dz23-subagents-universal-mcp e reprova; autoteste prova que o detector fica vermelho com um motor concorrente injetado (scripts/motor-concorrente.js:1) |
 | A4 | ADRs e compatibilidade de migração | docs/DECISIONS.md com ADR por decisão estrutural, incluindo alternativa descartada e reversibilidade | índice de ADRs com data, contexto, decisão, impacto e reversibilidade | 2 | PASS | 2 | docs/DECISIONS.md com 5 ADRs (ADR-0001..0005), cada um com contexto, alternativas descartadas, impacto e reversibilidade |
 
-### B — Orquestração (13/15)
+### B — Orquestração (15/15)
 
 | ID | Item | Critério de aceite | Verificação | Peso | Estado | Pontos | Evidência |
 |---|---|---|---|---|---|---|---|
@@ -44,7 +44,7 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | B4 | Retry, backoff e failover | Falha transitória de provedor gera retry limitado com espera crescente e troca de provedor | teste com provedor que falha N vezes e outro saudável | 2 | PASS | 2 | test/core-backoff.test.js: espera cresce (60->120ms) e teto de 250ms respeitado; failover provado por test/router.test.js:17 na suíte do pacote (308 testes, 0 falhas) |
 | B5 | Checkpoint | Estado da missão é persistido e relido após reinício sem perder tarefa concluída | teste de reinício no meio do grafo com dag_state relido | 2 | PASS | 2 | test/core-lifecycle.test.js: cada transição grava dag_state com plan_hash e status por nó (mission-dag.js:64-65) |
 | B6 | Recuperação e retomada | Missão interrompida retoma do primeiro nó pendente e não repete nó concluído | teste de resume_plan com contador de execução por nó | 2 | PASS | 2 | test/core-lifecycle.test.js: retomada executa só o nó pendente; plano com hash diferente zera o estado (mission-dag.js:113-119) |
-| B7 | Isolamento de agentes | Cada agente declara ferramentas permitidas e teste negativo prova que não amplia permissão | allowlist por agente + teste de escalada recusada | 2 | NOT_TESTED | 0 | allowedTools e permissions ausentes em src/*.js do pacote |
+| B7 | Isolamento de agentes | Cada agente declara ferramentas permitidas e teste negativo prova que não amplia permissão | allowlist por agente + teste de escalada recusada | 2 | PASS | 2 | src/agent-scope.js: papel -> ctx.scopes ligado em mcp.js executeTool; test/agent-scope.test.js (6 testes) cruza ROLE_SCOPES com TOOL_POLICIES reais: worker recusado em mission_* e patch_validate, reviewer sem delegate, papel inventado recusado |
 
 ### C — Capacidades (0/15)
 
@@ -133,7 +133,6 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | E2 | Testes e revisão | 3 | NOT_TESTED | Integração e E2E |
 | E4 | Testes e revisão | 3 | NOT_TESTED | Evals comportamentais reais obrigatórios |
 | E5 | Testes e revisão | 3 | NOT_TESTED | Revisão independente e resolução de achados |
-| B7 | Orquestração | 2 | NOT_TESTED | Isolamento de agentes |
 | C1 | Capacidades | 2 | NOT_TESTED | Engenharia e revisão |
 | C2 | Capacidades | 2 | NOT_TESTED | Segurança defensiva e RE autorizada |
 | C3 | Capacidades | 2 | NOT_TESTED | Desktop e ferramentas profissionais |

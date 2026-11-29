@@ -126,8 +126,8 @@
           "peso": 2,
           "criterio": "Cada agente declara ferramentas permitidas e teste negativo prova que não amplia permissão",
           "verificacao": "allowlist por agente + teste de escalada recusada",
-          "estado": "NOT_TESTED",
-          "evidencia": "allowedTools e permissions ausentes em src/*.js do pacote"
+          "estado": "PASS",
+          "evidencia": "src/agent-scope.js: papel -> ctx.scopes ligado em mcp.js executeTool; test/agent-scope.test.js (6 testes) cruza ROLE_SCOPES com TOOL_POLICIES reais: worker recusado em mission_* e patch_validate, reviewer sem delegate, papel inventado recusado"
         }
       ]
     },

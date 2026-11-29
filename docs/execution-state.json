@@ -2,7 +2,7 @@
   "schema": 1,
   "projeto": "dz23-arsenal",
   "goal_master": "C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt",
-  "atualizado_em": "2026-11-29T03:10:00-03:00",
+  "atualizado_em": "2026-11-29T03:30:00-03:00",
   "sessao": {
     "harness": "DeepSeek Harness",
     "agente": "lead",
@@ -356,16 +356,16 @@
       "id": "T1.5",
       "fase": "F1",
       "titulo": "Allowlist de ferramentas por agente com teste negativo de escalada",
-      "estado": "PENDENTE",
+      "estado": "CONCLUIDA",
       "depende_de": [
         "T1.2"
       ],
       "aceite": "papel declara ferramentas permitidas e chamada fora da lista é recusada",
-      "evidencia": null,
-      "ultimo_comando": null,
-      "resultado": null,
+      "evidencia": "src/agent-scope.js + mcp.js:263; test/agent-scope.test.js 6 verdes; suíte 314 testes, 0 falhas",
+      "ultimo_comando": "node --import ./test/ambient-guard.js --test",
+      "resultado": "B7 fechado: worker sem mission:control e sem sandbox; escalada recusada com mensagem do escopo faltante",
       "bloqueio": null,
-      "proxima_acao": "allowedTools e permissions ausentes em src/*.js do pacote"
+      "proxima_acao": null
     },
     {
       "id": "T1.6",
@@ -465,5 +465,5 @@
       "impacto": "ponte PentAGI não executável; não afeta dz23-subagents (zero dependências)"
     }
   ],
-  "proxima_acao": "F1: B7 (allowlist por agente) fecha a dimensão B; depois A1 (contrato tipado) e T1.9 (gate do verificador)."
+  "proxima_acao": "F1: fechar A1 (contrato tipado por modulo) e T1.9 (gate do verificador de orquestrador) para liberar F2."
 }
