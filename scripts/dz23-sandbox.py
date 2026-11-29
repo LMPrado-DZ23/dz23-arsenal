@@ -178,8 +178,14 @@ def autoteste() -> int:
     tmp = Path(tempfile.mkdtemp(prefix="dz23-sbx-"))
     segredo = tmp / "segredo.txt"
     segredo.write_text("nao-deve-vazar", encoding="utf-8")
+    os.chmod(segredo, 0o644)
     with tempfile.TemporaryDirectory(prefix="dz23-mont-") as mont:
-        (Path(mont) / "ok.txt").write_text("visivel", encoding="utf-8")
+        # O container roda como 65534: um diretório 0700 do usuário host é ilegível lá dentro.
+        # Isso não é falha do sandbox, é permissão de montagem — o teste precisa deixar legível.
+        os.chmod(mont, 0o755)
+        arquivo = Path(mont) / "ok.txt"
+        arquivo.write_text("visivel", encoding="utf-8")
+        os.chmod(arquivo, 0o644)
         r = run(imagem, f"test -f {segredo.as_posix()} && echo LEAK || echo sem-acesso", workdir=mont)
         casos.append(("host fora da montagem inacessível", "sem-acesso" in r.get("stdout", ""), r["estado"]))
         r = run(imagem, "cat /entrada/ok.txt", workdir=mont)
