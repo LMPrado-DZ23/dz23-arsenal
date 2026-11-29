@@ -1,0 +1,119 @@
+name: release-please
+
+# Dois trabalhos, deliberadamente separados:
+#   1. release-please — abre PR de versão e cria a tag/release quando o PR é mesclado.
+#   2. publish        — constrói o wheel e publica no PyPI por **Trusted Publishing** (OIDC).
+#
+# Trusted Publishing não usa token: o PyPI confia no par (repositório, workflow, environment).
+# Este arquivo é o workflow publicado no PyPI: LMPrado-DZ23/dz23-arsenal · release-please.yml ·
+# environment `pypi`. Se o nome do arquivo ou do environment mudar, a publicação quebra.
+#
+# Disparo manual com `publicar: true` existe para a PRIMEIRA publicação de uma versão já versionada
+# (o release-please só publica depois de um PR de versão mesclado).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      publicar:
+        description: "publicar no PyPI agora (sem esperar PR de versão)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: release-please-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    if: ${{ github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+    outputs:
+      releases_created: ${{ steps.release.outputs.releases_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+    steps:
+      - name: Release Please
+        id: release
+        uses: googleapis/release-please-action@v4
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  publish:
+    needs: release-please
+    # Publica quando o release-please criou release, ou quando o disparo manual pediu.
+    if: >-
+      always() &&
+      (needs.release-please.outputs.releases_created == 'true' ||
+       (github.event_name == 'workflow_dispatch' && inputs.publicar))
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Instala o build
+        run: python -m pip install --upgrade build
+
+      - name: Confere a versão do pyproject contra o pacote publicado
+        run: |
+          set -euo pipefail
+          VERSAO="$(python -c "import tomllib,pathlib; print(tomllib.loads(pathlib.Path('pyproject.toml').read_text())['project']['version'])")"
+          echo "versão local: $VERSAO"
+          CODIGO="$(curl -s -o /dev/null -w '%{http_code}' "https://pypi.org/pypi/dz23arsenal/$VERSAO/json")" || true
+          if [ "$CODIGO" = "200" ]; then
+            echo "::error::dz23arsenal $VERSAO já existe no PyPI; versão não pode ser reutilizada"
+            exit 1
+          fi
+          echo "versão livre no PyPI (HTTP $CODIGO)"
+
+      - name: Constrói wheel e sdist
+        run: python -m build
+
+      - name: Confere o conteúdo do wheel (dados empacotados)
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import zipfile, glob
+          wheel = glob.glob("dist/*.whl")[0]
+          with zipfile.ZipFile(wheel) as z:
+              nomes = z.namelist()
+          exigidos = ["dz23arsenal/cli.py", "dz23arsenal/_data/scripts/dz23-doctor.py",
+                      "dz23arsenal/_data/skills", "dz23arsenal/_data/docs/capacidades.json"]
+          faltando = [e for e in exigidos if not any(n.startswith(e) for n in nomes)]
+          if faltando:
+              raise SystemExit(f"wheel sem dados obrigatórios: {faltando}")
+          print(f"wheel ok: {len(nomes)} arquivos, dados presentes")
+          PY
+
+      - name: Testa o wheel instalado (CLI de verdade)
+        run: |
+          set -euo pipefail
+          python -m venv /tmp/venv
+          /tmp/venv/bin/pip install --no-index --find-links dist dz23arsenal
+          /tmp/venv/bin/dz23 version
+          /tmp/venv/bin/dz23 doctor --json > /tmp/doctor.json
+          python - <<'PY'
+          import json
+          d = json.load(open("/tmp/doctor.json"))
+          assert d.get("somente_leitura") is True, "doctor deveria declarar somente_leitura"
+          assert d.get("programas"), "doctor sem programas classificados"
+          print(f"doctor ok: {len(d['programas'])} programas, resumo presente: {bool(d.get('resumo'))}")
+          PY
+
+      - name: Publica no PyPI (OIDC, sem token)
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist/
+          attestations: true
