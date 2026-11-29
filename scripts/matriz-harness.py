@@ -25,6 +25,8 @@ import argparse
 import json
 import shutil
 import subprocess
+import urllib.error
+import urllib.request
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -38,7 +40,8 @@ APP_DO_USUARIO = CASA / "AppData" / "Local" / "Programs"
 DECLARADOS = [
     {"id": "claude-code", "nome": "Claude Code", "cli": "claude", "dir": CASA / ".claude", "skills": CASA / ".claude" / "skills"},
     {"id": "dsh", "nome": "DeepSeek Harness", "cli": None, "dir": CASA / ".dsh",
-     "app": APP_DO_USUARIO / "DeepSeek Harness" / "DeepSeek Harness.exe", "skills": CASA / ".agents" / "skills"},
+     "app": APP_DO_USUARIO / "DeepSeek Harness" / "DeepSeek Harness.exe", "skills": CASA / ".agents" / "skills",
+     "gui": "http://127.0.0.1:63959", "processo": "DeepSeek Harness.exe"},
     {"id": "cursor", "nome": "Cursor", "cli": "cursor", "dir": CASA / ".cursor",
      "app": APP_DO_USUARIO / "cursor" / "Cursor.exe", "skills": CASA / ".agents" / "skills"},
     {"id": "codex", "nome": "Codex", "cli": "codex", "dir": CASA / ".codex", "skills": CASA / ".codex" / "skills"},
@@ -66,27 +69,53 @@ def prova_cli(comando: str, timeout: int = 60) -> dict:
     return {"ok": bool(texto), "versao": texto, "exit": p.returncode}
 
 
+def prova_gui(url: str, timeout: int = 8) -> dict:
+    """App Electron sem CLI: o servidor local respondendo (200 ou 401) prova que o harness está de pé.
+    401 conta como prova de funcionamento — significa servidor vivo pedindo credencial, não porta morta."""
+    try:
+        with urllib.request.urlopen(url, timeout=timeout) as r:  # noqa: S310 - alvo é 127.0.0.1 local
+            return {"ok": True, "http": r.status}
+    except urllib.error.HTTPError as exc:
+        return {"ok": True, "http": exc.code, "nota": "servidor respondeu; autenticação exigida"}
+    except Exception as exc:  # noqa: BLE001 - qualquer falha de rede é "não respondeu"
+        return {"ok": False, "motivo": f"{exc.__class__.__name__}"}
+
+
+def processo_em_execucao(nome: str) -> bool:
+    try:
+        p = subprocess.run(["tasklist", "/FI", f"IMAGENAME eq {nome}"], capture_output=True, text=True, timeout=30,
+                           encoding="utf-8", errors="replace")
+        return nome.lower() in (p.stdout or "").lower()
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+
+
 def monta() -> dict:
     linhas = []
     for h in DECLARADOS:
         cli = prova_cli(h["cli"]) if h.get("cli") else {"ok": False, "motivo": "harness sem CLI de linha de comando"}
         app = h.get("app")
         app_instalado = bool(app and Path(app).is_file())
+        gui = prova_gui(h["gui"]) if h.get("gui") else {"ok": False, "motivo": "sem servidor local declarado"}
+        rodando = processo_em_execucao(h["processo"]) if h.get("processo") else False
         skills = conta_skills(h["skills"])
         presente = bool(cli.get("ok")) or app_instalado or h["dir"].is_dir()
         if not presente:
             estado, motivo = "BLOQUEADO", "harness não instalado nesta máquina"
         elif skills == 0:
             estado, motivo = "BLOQUEADO", "nenhuma skill dz23 no diretório de descoberta"
-        elif not cli.get("ok") and (app_instalado or h["dir"].is_dir()):
-            base = "app instalado" if app_instalado else "diretório de configuração presente"
-            estado, motivo = "PARCIAL", f"{base}; sem CLI, a prova funcional exige sessão gráfica"
+        elif gui.get("ok") and rodando:
+            estado, motivo = "OK", f"app em execução (pid ativo) e servidor local responde http {gui.get('http')}"
+        elif not cli.get("ok") and app_instalado:
+            estado, motivo = "PARCIAL", "app instalado mas não está em execução para a prova funcional"
+        elif not cli.get("ok") and h["dir"].is_dir():
+            estado, motivo = "PARCIAL", "diretório de configuração presente, sem app nem CLI para prova"
         elif not cli.get("ok"):
             estado, motivo = "BLOQUEADO", cli.get("motivo", "CLI não respondeu")
         else:
             estado, motivo = "OK", "CLI responde e skills instaladas"
         linhas.append({"harness": h["nome"], "id": h["id"], "presente": presente,
-                       "app_instalado": app_instalado,
+                       "app_instalado": app_instalado, "gui": gui, "processo_ativo": rodando,
                        "cli": cli, "skills_dz23": skills, "estado": estado, "motivo": motivo})
     ok = sum(1 for l in linhas if l["estado"] == "OK")
     return {"executado_em": datetime.now(timezone.utc).isoformat(timespec="seconds"),

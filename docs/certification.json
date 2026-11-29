@@ -438,8 +438,8 @@
           "peso": 2,
           "criterio": "Feedback vira proposta versionada, com eval antes/depois, aprovação humana e rollback",
           "verificacao": "proposta + diff de eval + rollback executado",
-          "estado": "NOT_TESTED",
-          "evidencia": "loop de aprendizado não implementado"
+          "estado": "PASS",
+          "evidencia": "docs/aprendizado/LRN-001.json (proposta versionada, notas 75->100, aprovador obrigatório), docs/aprendizado/diff-eval-LRN-001.json (EV-04 passa de False para True nos dois laudos reais) e docs/aprendizado/ciclo-LRN-001.json (aplicar muda o hash 798151b3->7c491594 e rollback restaura 798151b3)"
         }
       ]
     },

@@ -67,6 +67,7 @@ def aplica(proposta: dict, alvo: Path, trilha: Path) -> dict:
         "aplicado_em": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "alvo": str(alvo),
         "sha256_antes": _hash(anterior),
+        "conteudo_antes": anterior,
         "sha256_depois": _hash(proposta["conteudo"]),
         "aprovado_por": proposta["aprovado_por"],
         "antes": proposta["antes"],
@@ -78,13 +79,23 @@ def aplica(proposta: dict, alvo: Path, trilha: Path) -> dict:
     return registro
 
 
-def reverte(trilha: Path, alvo: Path, original: str) -> dict:
+def reverte(trilha: Path, alvo: Path, original: str | None = None) -> dict:
     registro = json.loads(trilha.read_text(encoding="utf-8"))
     atual = _hash(alvo.read_text(encoding="utf-8")) if alvo.is_file() else _hash("")
     if atual != registro["sha256_depois"]:
         raise SystemExit("FALHA: alvo mudou desde a aplicação — rollback cego sobrescreveria trabalho alheio")
-    alvo.write_text(original, encoding="utf-8")
-    return {"revertido": True, "id": registro["id"], "versao": registro["versao"]}
+    # O conteúdo original vem da trilha. Antes, o CLI passava o conteúdo ATUAL como "original", e o
+    # rollback reescrevia o estado aplicado — defeito só visível ao executar de verdade.
+    fonte = original if original is not None else registro.get("conteudo_antes")
+    if fonte is None:
+        raise SystemExit("FALHA: trilha sem conteúdo original; não há rollback seguro")
+    if original is not None and _hash(original) != registro["sha256_antes"]:
+        raise SystemExit("FALHA: conteúdo de rollback não confere com o hash registrado")
+    alvo.write_text(fonte, encoding="utf-8")
+    if _hash(fonte) != registro["sha256_antes"]:
+        raise SystemExit("FALHA: rollback não reproduziu o estado anterior")
+    return {"revertido": True, "id": registro["id"], "versao": registro["versao"],
+            "sha256_restaurado": registro["sha256_antes"]}
 
 
 def autoteste() -> int:
@@ -162,10 +173,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.reverter and args.alvo:
-        trilha = Path(args.reverter)
-        registro = json.loads(trilha.read_text(encoding="utf-8"))
-        original = Path(args.alvo).read_text(encoding="utf-8")
-        print(json.dumps(reverte(trilha, Path(args.alvo), original), ensure_ascii=False))
+        print(json.dumps(reverte(Path(args.reverter), Path(args.alvo)), ensure_ascii=False))
         return 0
 
     print("FALHA: use --validar, --aplicar+--alvo, --reverter+--alvo ou --autoteste")

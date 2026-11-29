@@ -5,7 +5,7 @@
 > Congelada em 2026-11-28 · commit base `9555046` ·
 > decomposição fixa do §25 do Goal Master v2.0 (47 itens binários).
 
-**Placar: 96/100** · 45/47 itens aprovados.
+**Placar: 98/100** · 46/47 itens aprovados.
 
 Item é binário: recebe o peso integral só com todos os testes e evidências aprovados.
 PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zero pontos.
@@ -19,7 +19,7 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | E — Testes e revisão | 15 | 15 | 5/5 |
 | F — Qualidade | 10 | 10 | 5/5 |
 | G — Performance | 5 | 5 | 3/3 |
-| H — Memória | 5 | 3 | 2/3 |
+| H — Memória | 5 | 5 | 3/3 |
 | I — Compatibilidade | 5 | 3 | 2/3 |
 | J — Documentação e instalação | 5 | 5 | 3/3 |
 
@@ -98,13 +98,13 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | G2 | Limites de recursos | Perfil de recursos da máquina declarado e respeitado por configuração efetiva | docs/RESOURCE-PROFILE.md + valores efetivos no runtime | 2 | PASS | 2 | scripts/verifica-perfil.py compara docs/RESOURCE-PROFILE.md com os defaults de config.js: achou divergência real (declarado 3 retries, efetivo 1) e ela foi corrigida no código; agora workers 2=2 e retries 3=3; 4 itens sem número no runtime declarados como não verificáveis |
 | G3 | Degradação e fallback | Sem GPU ou provedor, o sistema degrada para CPU/local e registra o caminho escolhido | teste com GPU/provedor indisponível e log da degradação | 1 | PASS | 1 | docs/evidence/degradacao.json: (1) provedor — ordem claude->codex, claude pulado por 'sem crédito/limite', codex escolhido e 4/4 evals; (2) GPU — engine de CPU escolhido com motivo 'gpu_ausente_simulada_por_flag' e render concluído; caminho escolhido gravado nos dois laudos |
 
-### H — Memória (3/5)
+### H — Memória (5/5)
 
 | ID | Item | Critério de aceite | Verificação | Peso | Estado | Pontos | Evidência |
 |---|---|---|---|---|---|---|---|
 | H1 | Persistência e isolamento | Memória persiste entre execuções e isola projeto, com teste de leitura cruzada recusada | teste de retenção entre reinícios e de isolamento | 2 | PASS | 2 | test/memory-persistence.test.js (3 verdes): missão sobrevive a instância nova do ProjectMemory no mesmo diretório; leitura cruzada projeto B -> missão de A devolve null; mesmo id em outro projeto é registro distinto |
 | H2 | Recuperação e retenção | Política de retenção e exportação/exclusão por projeto implementada e testada | comando de exportação e exclusão com efeito verificado | 1 | PASS | 1 | src/memory.js: exportProject (bundle com projeto, missões e checkpoints), deleteProject (exige confirm igual ao id e não toca projeto vizinho) e pruneProject (remove só fora da retenção e diz quais saíram); test/memory-retention.test.js 3 verdes |
-| H3 | Feedback versionado com aprovação e rollback | Feedback vira proposta versionada, com eval antes/depois, aprovação humana e rollback | proposta + diff de eval + rollback executado | 2 | NOT_TESTED | 0 | loop de aprendizado não implementado |
+| H3 | Feedback versionado com aprovação e rollback | Feedback vira proposta versionada, com eval antes/depois, aprovação humana e rollback | proposta + diff de eval + rollback executado | 2 | PASS | 2 | docs/aprendizado/LRN-001.json (proposta versionada, notas 75->100, aprovador obrigatório), docs/aprendizado/diff-eval-LRN-001.json (EV-04 passa de False para True nos dois laudos reais) e docs/aprendizado/ciclo-LRN-001.json (aplicar muda o hash 798151b3->7c491594 e rollback restaura 798151b3) |
 
 ### I — Compatibilidade (3/5)
 
@@ -126,7 +126,6 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 
 | ID | Dimensão | Peso | Estado | Item |
 |---|---|---|---|---|
-| H3 | Memória | 2 | NOT_TESTED | Feedback versionado com aprovação e rollback |
 | I1 | Compatibilidade | 2 | NOT_TESTED | Harnesses declarados |
 
 ## Gates obrigatórios (§21), independentes da nota

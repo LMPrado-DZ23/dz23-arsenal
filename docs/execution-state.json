@@ -2,7 +2,7 @@
   "schema": 1,
   "projeto": "dz23-arsenal",
   "goal_master": "C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt",
-  "atualizado_em": "2026-11-29T09:20:00-03:00",
+  "atualizado_em": "2026-11-29T09:40:00-03:00",
   "sessao": {
     "harness": "DeepSeek Harness",
     "agente": "lead",
@@ -1087,6 +1087,21 @@
       "resultado": "matriz existe e é honesta; I1 segue aberto só pela prova funcional gráfica",
       "bloqueio": null,
       "proxima_acao": null
+    },
+    {
+      "id": "T9.17",
+      "fase": "F9",
+      "titulo": "Feedback vira proposta versionada com diff de eval e rollback (H3)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T9.12"
+      ],
+      "aceite": "proposta versionada, diff de eval medido e rollback executado com hash verificado",
+      "evidencia": "docs/aprendizado/: LRN-001, diff-eval e ciclo com hashes; rollback recusa sem conteúdo registrado e confere hash",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/proposta-aprendizado.py --aplicar/--reverter",
+      "resultado": "H3 fechado; defeito real do rollback encontrado ao executar e corrigido",
+      "bloqueio": null,
+      "proxima_acao": null
     }
   ],
   "bloqueios": [
@@ -1126,5 +1141,5 @@
       "impacto": "ponte PentAGI não executável; não afeta dz23-subagents (zero dependências)"
     }
   ],
-  "proxima_acao": "I1 exige prova funcional de DSH e Cursor em sessão gráfica e Claude com crédito; nada mais pendente."
+  "proxima_acao": "Resta I1: Cursor não instalado e Claude sem crédito. Nada mais pendente."
 }

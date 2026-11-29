@@ -4,9 +4,9 @@
 > `docs/certification.json`. **Não editar à mão.**
 > Congelada em 2026-11-28 · commit base da matriz: `9555046`.
 
-## Nota: **96/100**
+## Nota: **98/100**
 
-45 de 47 itens aprovados. Item é binário: só o aprovado pontua.
+46 de 47 itens aprovados. Item é binário: só o aprovado pontua.
 
 | Dimensão | Peso | Pontos | Aprovados |
 |---|---|---|---|
@@ -17,7 +17,7 @@
 | E — Testes e revisão | 15 | 15 | 5/5 |
 | F — Qualidade | 10 | 10 | 5/5 |
 | G — Performance | 5 | 5 | 3/3 |
-| H — Memória | 5 | 3 | 2/3 |
+| H — Memória | 5 | 5 | 3/3 |
 | I — Compatibilidade | 5 | 3 | 2/3 |
 | J — Documentação e instalação | 5 | 5 | 3/3 |
 
@@ -40,7 +40,6 @@ Declarar perfil não é reduzir escopo: os itens fora do perfil continuam no den
 
 | ID | Item | Peso | Estado | Como provar |
 |---|---|---|---|---|
-| H3 | Feedback versionado com aprovação e rollback | 2 | NOT_TESTED | — |
 | I1 | Harnesses declarados | 2 | NOT_TESTED | Matriz harness x capacidade com execução por harness (DSH, Claude Code, Codex, Qwen) no mesmo commit. |
 
 ## Gates obrigatórios (§21)
