@@ -101,3 +101,15 @@ Correção: `espera_backoff` é exportada e o teste afirma o **agendamento** (60
 os pisos observados (≥ 48 ms, ≥ 96 ms) continuam. Controle negativo: removendo a dobragem do cálculo,
 o teste **reprova** — ele não foi afrouxado. Estabilidade: 4 execuções pós-correção (2 sequenciais, 2
 concorrentes) com 337/337. Evidência em `docs/evidence/harness/flake-backoff-20261129.json`.
+
+## iOS: compila, não assina (2026-11-29)
+
+A lacuna de iOS encolheu e ficou precisa. **Compilação** para iOS está provada em macOS real na nuvem
+(GitHub Actions `macos-latest`, grátis para repositório público): run 46310711087, macOS 26.7.2,
+Xcode 26.6, SDK iOS 26.5, binários Mach-O arm64 para dispositivo (`platform 2`) e simulador
+(`platform 7`), com sha256 e artefato em `docs/evidence/ios/`.
+
+O que **continua indisponível**: **assinatura** e **instalação**. Exigem Apple Developer Program
+(US$ 99/ano), certificado `.p12` e provisioning profile — credenciais do proprietário, não código.
+Nenhum passo do CI finge que assina: as identidades de assinatura do runner são listadas e, sem secret,
+o workflow declara isso.

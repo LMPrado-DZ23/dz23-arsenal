@@ -1367,11 +1367,11 @@
         "prova": "11 casos de selftest: plan, --only, verify, repair, resume, lock, rollback"
       },
       "ios_toolchain": {
-        "arquivo": "docs/evidence/ios/",
-        "estado": "BLOCKED (SDK do Xcode) — toolchain PASS",
-        "prova": "imagem dz23-xtool:1 (docs/evidence/ios/Dockerfile) com pilha libimobiledevice do fonte e xtool compilado; `xtool --help` responde",
-        "limite": "`xtool sdk install` exige Xcode.xip baixado com conta Apple (~15 GB); sem SDK o `xtool dev build` aborta. Fixture de app pronta em docs/evidence/ios/fixture-app/",
-        "bloqueio": "conta Apple + Xcode SDK (não é ausência de Mac)"
+        "arquivo": "docs/evidence/ios/ + .github/workflows/ios-macos-proof.yml",
+        "estado": "PARTIAL — compila em macOS na nuvem; nao assina",
+        "prova": "run 46310711087 (success): macOS 26.7.2, Xcode 26.6, SDK iOS 26.5; binarios Mach-O arm64 para dispositivo (platform 2) e simulador (platform 7), sha256 registrados",
+        "limite": "assinatura e instalacao exigem Apple Developer Program (US$ 99/ano) + certificado + provisioning",
+        "workflow": ".github/workflows/ios-macos-proof.yml (macos-latest, gratis para repo publico)"
       },
       "evidencias": {
         "arquivo": "docs/evidence/BUNDLE.json + scripts/dz23-evidence.py",
@@ -1429,7 +1429,8 @@
         "id": "R-IOS-1",
         "descricao": "app iOS exige Xcode.xip + conta Apple; toolchain Linux já compila",
         "mitigacao": "imagem dz23-xtool:1 e fixture prontas",
-        "estado": "bloqueado por credencial externa"
+        "estado": "PARCIAL: compilacao provada; assinatura bloqueada por conta Apple",
+        "evidencia": "docs/evidence/ios/resultado-macos-ci-20261129.json"
       }
     ],
     "fechamento_fila": {

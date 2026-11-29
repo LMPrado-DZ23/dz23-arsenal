@@ -66,7 +66,21 @@ aborta (`Input ended before a response was received`).
 Imagem reutilizável com a toolchain: `docs/evidence/ios/Dockerfile` (`dz23-xtool:1`). Fixture de app
 pronta para o dia em que houver SDK: `docs/evidence/ios/fixture-app/`.
 
-iOS segue **`BLOCKED`** — não `NOT_TESTED` por omissão, e não `PASS` por toolchain.
+iOS segue **`PARTIAL`**, com a distinção que importa:
+
+| Etapa | Estado | Evidência |
+|---|---|---|
+| Toolchain Linux (xtool) | PASS | `docs/evidence/ios/resultado-20261129.json` |
+| **Compilação iOS em macOS na nuvem** | **PASS** | run 46310711087 · `docs/evidence/ios/resultado-macos-ci-20261129.json` |
+| Assinatura de distribuição | **BLOCKED** | exige Apple Developer Program (US$ 99/ano) + `.p12` + provisioning |
+| Instalação em iPhone físico / App Store | **BLOCKED** | depende da assinatura |
+
+O workflow `.github/workflows/ios-macos-proof.yml` roda em `macos-latest` (**grátis para repositório
+público**), compila para `arm64-apple-ios17.0` (dispositivo) e `-simulator`, e **reprova** se o binário
+não for Mach-O arm64 com `platform 2` (iOS) / `7` (simulador). Medido: macOS 26.7.2, Xcode 26.6,
+SDK iOS 26.5; binários com sha256 registrados e artefato baixado em `docs/evidence/ios/binarios/`.
+
+Isso é o que muda a frase anterior: **não é falta de macOS** — é falta de conta Apple para assinar.
 
 ## Integrações externas candidatas (não instaladas)
 

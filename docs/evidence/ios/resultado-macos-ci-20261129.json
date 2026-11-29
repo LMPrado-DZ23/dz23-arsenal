@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "executado_em_utc": "2026-11-29T21:14:00+00:00",
+  "objetivo": "provar compilacao iOS em macOS real na nuvem, sem Mac local e sem VM",
+  "run": {
+    "url": "https://github.com/LMPrado-DZ23/dz23-arsenal/actions/runs/46310711087",
+    "workflow": ".github/workflows/ios-macos-proof.yml",
+    "commit": "0bc0aeb0f60711c01274dc0396bdb4df0650342f",
+    "conclusao": "success"
+  },
+  "ambiente_medido": {
+    "runner": "macos26",
+    "macos": "26.7.2",
+    "xcode": "Xcode 26.6",
+    "sdk_ios": "26.5",
+    "sdk_simulador": "26.5"
+  },
+  "resultado": {
+    "dispositivo": {
+      "arquivo": "hello-ios-device",
+      "sha256": "eccb6554f2bb0255bd5c28e2ec5b732db74a9a5d3bd9fae1be45891ab4300fe2",
+      "tipo": "Mach-O 64-bit executable arm64",
+      "plataforma_loadcmd": 2
+    },
+    "simulador": {
+      "arquivo": "hello-ios-sim",
+      "sha256": "1e14aac646401bcdf0c0654dba886938ba1a2928f937baa682bd531333da7012",
+      "tipo": "Mach-O 64-bit executable arm64",
+      "plataforma_loadcmd": 7
+    }
+  },
+  "codigo_fonte": "docs/evidence/ios/fixture-app/Sources/Dz23FixtureApp/hello.swift",
+  "o_que_prova": [
+    "existe toolchain Apple disponivel para o repositorio (macOS + Xcode + SDK iOS)",
+    "o codigo compila para arm64 iOS dispositivo e simulador",
+    "o binario e Mach-O com platform 2 (iOS) e 7 (iOS Simulator)"
+  ],
+  "o_que_nao_prova": [
+    "assinatura de distribuicao",
+    "instalacao em iPhone fisico",
+    "publicacao na App Store"
+  ],
+  "bloqueio_restante": "Apple Developer Program (US$ 99/ano) + certificado .p12 + provisioning profile",
+  "licoes_aprendidas": [
+    "otool pode imprimir platform por NUMERO (2/7), nao por nome; a checagem textual reprovava build correto",
+    "toolchain Linux (xtool) compila, mas nao tem SDK iOS: macOS na nuvem e o caminho pratico"
+  ]
+}

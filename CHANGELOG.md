@@ -1,6 +1,14 @@
 > Lacuna conhecida: as releases **1.5.0 – 1.6.0** foram publicadas no GitHub sem entrada aqui. O registro
 > delas está em `gh release list`. A partir da 1.6.1 o changelog volta a ser a fonte.
 
+### iOS compila em macOS na nuvem (2026-11-29)
+- `.github/workflows/ios-macos-proof.yml`: roda em `macos-latest`, compila para `arm64-apple-ios17.0`
+  (dispositivo) e `-simulator`, e **reprova** se o binário não for Mach-O arm64 com `platform 2` (iOS)
+  ou `7` (simulador). Run **46310711087** verde: macOS 26.7.2, Xcode 26.6, SDK iOS 26.5.
+- Binários e relatório em `docs/evidence/ios/binarios/`, com sha256; evidência em
+  `docs/evidence/ios/resultado-macos-ci-20261129.json`. **Assinatura/instalação seguem bloqueadas**
+  (Apple Developer Program + certificado), e o workflow não finge assinar.
+
 ### Fechamento de fila (2026-11-29)
 - Duas fichas externas que estavam só no PR #7 (fechado como superado) foram portadas com
   proveniência: **`external/app-store-compliance.md`** (licença ORA 2.3 — `REFERENCIA`, nunca
