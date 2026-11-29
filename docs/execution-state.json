@@ -2,7 +2,7 @@
   "schema": 1,
   "projeto": "dz23-arsenal",
   "goal_master": "C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt",
-  "atualizado_em": "2026-11-29T07:05:00-03:00",
+  "atualizado_em": "2026-11-29T07:20:00-03:00",
   "sessao": {
     "harness": "DeepSeek Harness",
     "agente": "lead",
@@ -922,6 +922,21 @@
       "resultado": "E2 fechado",
       "bloqueio": null,
       "proxima_acao": null
+    },
+    {
+      "id": "T9.6",
+      "fase": "F9",
+      "titulo": "Perfil de recursos vs configuração efetiva (G2)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T9.5"
+      ],
+      "aceite": "comparação numérica entre perfil declarado e defaults do runtime, com divergência corrigida",
+      "evidencia": "scripts/verifica-perfil.py: workers 2=2, retries 3=3 após corrigir config.js:206 (era 1); suíte 334 testes",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/verifica-perfil.py",
+      "resultado": "G2 fechado; divergência real encontrada e corrigida",
+      "bloqueio": null,
+      "proxima_acao": null
     }
   ],
   "bloqueios": [
@@ -961,5 +976,5 @@
       "impacto": "ponte PentAGI não executável; não afeta dz23-subagents (zero dependências)"
     }
   ],
-  "proxima_acao": "F9: G2 (limites efetivos) e H2 (retencao/exportacao); depois CERTIFICATION-REPORT."
+  "proxima_acao": "F9: H2 (retenção/exportação por projeto) e depois CERTIFICATION-REPORT."
 }

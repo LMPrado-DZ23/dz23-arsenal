@@ -395,8 +395,8 @@
           "peso": 2,
           "criterio": "Perfil de recursos da máquina declarado e respeitado por configuração efetiva",
           "verificacao": "docs/RESOURCE-PROFILE.md + valores efetivos no runtime",
-          "estado": "NOT_TESTED",
-          "evidencia": "perfil será declarado nesta fase; sem medição efetiva ainda"
+          "estado": "PASS",
+          "evidencia": "scripts/verifica-perfil.py compara docs/RESOURCE-PROFILE.md com os defaults de config.js: achou divergência real (declarado 3 retries, efetivo 1) e ela foi corrigida no código; agora workers 2=2 e retries 3=3; 4 itens sem número no runtime declarados como não verificáveis"
         },
         {
           "id": "G3",
