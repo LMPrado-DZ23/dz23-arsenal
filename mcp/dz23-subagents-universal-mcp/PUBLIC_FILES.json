@@ -535,6 +535,10 @@
       "sha256": "1a81aacb21b4ce87a6e9daecf3976370a1a9f2526152d55706ab421ea1fa4d14"
     },
     {
+      "path": "test/e2e-mission.test.js",
+      "sha256": "5638969c25521ac9c368ec304792ed3150c2f794c832cfe863a9e92fa7a34522"
+    },
+    {
       "path": "test/generic-providers.test.js",
       "sha256": "6a4493303c299e405cfe01d89c2e30244ce5101e66583349e01e18c5bf859e21"
     },

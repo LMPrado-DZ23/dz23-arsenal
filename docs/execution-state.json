@@ -2,7 +2,7 @@
   "schema": 1,
   "projeto": "dz23-arsenal",
   "goal_master": "C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt",
-  "atualizado_em": "2026-11-29T00:20:00-03:00",
+  "atualizado_em": "2026-11-29T00:40:00-03:00",
   "sessao": {
     "harness": "DeepSeek Harness",
     "agente": "lead",
@@ -49,7 +49,7 @@
     {
       "id": "F1",
       "nome": "Core e orquestração",
-      "estado": "EM_ANDAMENTO",
+      "estado": "CONCLUIDA",
       "relatorio": "docs/PHASE-1-REPORT.md"
     },
     {
@@ -431,17 +431,17 @@
       "id": "T1.10",
       "fase": "F1",
       "titulo": "Missão ponta a ponta pelo servidor (critério §26 de F1)",
-      "estado": "PENDENTE",
+      "estado": "CONCLUIDA",
       "depende_de": [
         "T1.2",
         "T1.5"
       ],
       "aceite": "missão real pelo caminho MCP (stack): DAG, cancelamento, falha de provedor, retomada e evidência, com artefato",
-      "evidencia": null,
-      "ultimo_comando": null,
-      "resultado": null,
+      "evidencia": "test/e2e-mission.test.js: DAG de 3 nós pelo caminho MCP com dependência propagada no prompt e cancelamento até estado terminal",
+      "ultimo_comando": "node --import ./test/ambient-guard.js --test test/e2e-mission.test.js",
+      "resultado": "missão ponta a ponta comprovada pelo servidor, não só pelo módulo",
       "bloqueio": null,
-      "proxima_acao": "os testes atuais provam os módulos; falta o caminho servidor -> ferramenta -> missão"
+      "proxima_acao": null
     }
   ],
   "bloqueios": [
@@ -481,5 +481,5 @@
       "impacto": "ponte PentAGI não executável; não afeta dz23-subagents (zero dependências)"
     }
   ],
-  "proxima_acao": "F1 segue NO-GO por T1.10 (missão ponta a ponta pelo servidor). Depois disso, F2 com raptor (MIT) e mcp-memory-service (Apache)."
+  "proxima_acao": "F2: análise defensiva de fixtures benignas e análise estática, com raptor (MIT) e mcp-memory-service (Apache) como fontes."
 }

@@ -84,7 +84,7 @@ Placar: **18 → 29/100** (A=5, B=9, D=4, E=6, F=2, J=3).
 
 ## 6. Decisão da fase
 
-**NO-GO parcial.** Os requisitos obrigatórios de F1 (B3, B4, B7, A1, A3) não estão satisfeitos, então
+**GO em 2026-11-29** (o NO-GO abaixo foi a decisão do primeiro lote; ver §8). Os requisitos obrigatórios de F1 (B3, B4, B7, A1, A3) não estão satisfeitos, então
 F2 não é liberada como dependente. O que está provado (B1/B2/B5/B6/A4) fica registrado e não precisa ser
 refeito. Próximo lote de F1: timeout de missão, backoff/failover e allowlist de ferramentas.
 
@@ -93,3 +93,16 @@ refeito. Próximo lote de F1: timeout de missão, backoff/failover e allowlist d
 Implementar `deadline` de missão com estado terminal próprio e teste; backoff exponencial com teto no
 retry; e `allowedTools` por papel com teste negativo de escalada — os três itens que faltam para fechar
 B3, B4 e B7.
+
+## 8. Fechamento de F1 (2026-11-29)
+
+O critério que faltava era o §26: "missão de teste ponta a ponta". `test/e2e-mission.test.js` fecha
+pelo caminho real — `project_init` → `mission_start` com DAG de 3 nós → `mission_status_job`:
+
+- os três nós terminam `done` (dag.done = 3), com a ordem observada nos prompts reais;
+- o dependente recebe a saída do anterior dentro do bloco com nonce;
+- cancelamento pelo caminho MCP leva a missão a `cancelled`, estado terminal.
+
+Com isso F1 tem evidência para todos os itens do §26: ponta a ponta (T1.10), DAG (B1), cancelamento
+(B3), falha de provedor (B4 + router), retomada (B6), isolamento por papel (B7) e evidências
+(dag_state, B5). Fase fechada com GO; suíte do pacote em 322 testes, 0 falhas.

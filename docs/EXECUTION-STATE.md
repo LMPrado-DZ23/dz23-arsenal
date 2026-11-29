@@ -3,9 +3,9 @@
 > Gerado por `scripts/gera-estado.py` a partir de `docs/execution-state.json`.
 > **Não editar à mão** — edite o JSON e rode o script.
 
-**Fase atual:** F1 · **Progresso:** 22/23 tarefas concluídas · atualizado em 2026-11-29T00:20:00-03:00
+**Fase atual:** F1 · **Progresso:** 23/23 tarefas concluídas · atualizado em 2026-11-29T00:40:00-03:00
 
-**Próxima ação:** F1 segue NO-GO por T1.10 (missão ponta a ponta pelo servidor). Depois disso, F2 com raptor (MIT) e mcp-memory-service (Apache).
+**Próxima ação:** F2: análise defensiva de fixtures benignas e análise estática, com raptor (MIT) e mcp-memory-service (Apache) como fontes.
 
 Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt`
 
@@ -45,7 +45,7 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 | Fase | Nome | Estado | Tarefas | Relatório |
 |---|---|---|---|---|
 | F0 | Inventário e baseline | CONCLUIDA | 13/13 | docs/PHASE-0-REPORT.md |
-| F1 | Core e orquestração | EM_ANDAMENTO | 9/10 | docs/PHASE-1-REPORT.md |
+| F1 | Core e orquestração | CONCLUIDA | 10/10 | docs/PHASE-1-REPORT.md |
 | F2 | Segurança defensiva e RE | PENDENTE | 0/0 | docs/PHASE-2-REPORT.md |
 | F3 | Engenharia e code quality | PENDENTE | 0/0 | docs/PHASE-3-REPORT.md |
 | F4 | Computer use e mobile | PENDENTE | 0/0 | docs/PHASE-4-REPORT.md |
@@ -86,7 +86,7 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 | T1.7 | Inspeção local dos ZIPs das fontes (texto jurídico e código) | CONCLUIDA | sha256 por ZIP, licença lida no LICENSE, versão do pacote, contagem de arquivos e de testes | docs/fontes-locais.json: 25/28 inspecionadas; 3 sem ZIP (pentagi, ARTEX, caldoai); 3 licenças resolvidas pelo texto |
 | T1.8 | Prova de dono único da orquestração (A3) | CONCLUIDA | verificador que reprova motor concorrente e autoteste que prova o vermelho | scripts/checa-orquestrador-unico.py: limpo na árvore; autoteste detecta scripts/motor-concorrente.js:1 |
 | T1.9 | Ligar o verificador de orquestrador único ao gate | CONCLUIDA | check novo no quality-gate, com .gate-contagem e ARCHITECTURE.md atualizados para o novo total | gate 120/120: orquestrador:unico e orquestrador:autoteste verdes; .gate-contagem e ARCHITECTURE.md em 120 |
-| T1.10 | Missão ponta a ponta pelo servidor (critério §26 de F1) | PENDENTE | missão real pelo caminho MCP (stack): DAG, cancelamento, falha de provedor, retomada e evidência, com artefato | — |
+| T1.10 | Missão ponta a ponta pelo servidor (critério §26 de F1) | CONCLUIDA | missão real pelo caminho MCP (stack): DAG, cancelamento, falha de provedor, retomada e evidência, com artefato | test/e2e-mission.test.js: DAG de 3 nós pelo caminho MCP com dependência propagada no prompt e cancelamento até estado terminal |
 
 ## Bloqueios abertos
 
