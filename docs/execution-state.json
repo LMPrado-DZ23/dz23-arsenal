@@ -2,7 +2,7 @@
   "schema": 1,
   "projeto": "dz23-arsenal",
   "goal_master": "C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt",
-  "atualizado_em": "2026-11-29T06:00:00-03:00",
+  "atualizado_em": "2026-11-29T06:15:00-03:00",
   "sessao": {
     "harness": "DeepSeek Harness",
     "agente": "lead",
@@ -847,6 +847,21 @@
       "resultado": "GO com I2 aberto",
       "bloqueio": null,
       "proxima_acao": null
+    },
+    {
+      "id": "T9.1",
+      "fase": "F9",
+      "titulo": "Benchmark reproduzível com baseline (G1)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T8.3"
+      ],
+      "aceite": "repetição, dispersão e baseline congelado com comparação que reprova regressão",
+      "evidencia": "docs/benchmark-baseline.json + docs/evidence/benchmark/; 2 cenários x 5 repetições",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/benchmark.py --comparar",
+      "resultado": "G1 fechado",
+      "bloqueio": null,
+      "proxima_acao": null
     }
   ],
   "bloqueios": [
@@ -886,5 +901,5 @@
       "impacto": "ponte PentAGI não executável; não afeta dz23-subagents (zero dependências)"
     }
   ],
-  "proxima_acao": "F9: certificacao final, evals obrigatorios, revisao independente e CERTIFICATION-REPORT com nota recalculavel."
+  "proxima_acao": "F9: H1 (persistência/isolamento de memória) e I3/G3 se houver prova; depois CERTIFICATION-REPORT."
 }

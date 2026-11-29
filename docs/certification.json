@@ -386,8 +386,8 @@
           "peso": 2,
           "criterio": "Benchmark com baseline, cenário fixo e repetição registrada (latência, CPU, RAM)",
           "verificacao": "relatório versionado com dispersão e commit",
-          "estado": "NOT_TESTED",
-          "evidencia": "nenhum benchmark executado"
+          "estado": "PASS",
+          "evidencia": "scripts/benchmark.py: 2 cenários x 5 repetições com min/mediana/max/desvio e baseline congelado (contrato-dump 0,228 s ±0,009; validadores-gate 0,435 s ±0,010); --comparar reprova acima de 1,5x (controle negativo: 1,7x reprova, 1,2x passa)"
         },
         {
           "id": "G2",

@@ -3,9 +3,9 @@
 > Gerado por `scripts/gera-estado.py` a partir de `docs/execution-state.json`.
 > **Não editar à mão** — edite o JSON e rode o script.
 
-**Fase atual:** F9 · **Progresso:** 49/50 tarefas concluídas · atualizado em 2026-11-29T06:00:00-03:00
+**Fase atual:** F9 · **Progresso:** 50/51 tarefas concluídas · atualizado em 2026-11-29T06:15:00-03:00
 
-**Próxima ação:** F9: certificacao final, evals obrigatorios, revisao independente e CERTIFICATION-REPORT com nota recalculavel.
+**Próxima ação:** F9: H1 (persistência/isolamento de memória) e I3/G3 se houver prova; depois CERTIFICATION-REPORT.
 
 Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt`
 
@@ -53,7 +53,7 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 | F6 | Design, 3D e multimídia | CONCLUIDA | 3/3 | docs/PHASE-6-REPORT.md |
 | F7 | Compliance, learning e robótica | CONCLUIDA | 4/4 | docs/PHASE-7-REPORT.md |
 | F8 | Distribuição e compatibilidade | CONCLUIDA | 3/3 | docs/PHASE-8-REPORT.md |
-| F9 | Certificação | EM_ANDAMENTO | 0/0 | docs/CERTIFICATION-REPORT.md |
+| F9 | Certificação | EM_ANDAMENTO | 1/1 | docs/CERTIFICATION-REPORT.md |
 
 ### F0 — Inventário e baseline
 
@@ -149,6 +149,12 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 | T8.1 | Ciclo instalar -> atualizar -> rollback em ambiente temporario (J2) | CONCLUIDA | execucao com estado final verificado | docs/evidence/instalacao/ciclo-rollback.json: 20 instaladas, alteracao restaurada por --force, rollback 20/20, 0 resto |
 | T8.2 | Compatibilidade Linux: sem ambiente util (I2) | CONCLUIDA | execucao com estado final verificado | WSL presente tem apenas docker-desktop; host Windows. Item permanece NOT_TESTED, sem reducao silenciosa |
 | T8.3 | Relatorio de fase F8 | CONCLUIDA | execucao com estado final verificado | docs/PHASE-8-REPORT.md |
+
+### F9 — Certificação
+
+| ID | Tarefa | Estado | Aceite | Evidência |
+|---|---|---|---|---|
+| T9.1 | Benchmark reproduzível com baseline (G1) | CONCLUIDA | repetição, dispersão e baseline congelado com comparação que reprova regressão | docs/benchmark-baseline.json + docs/evidence/benchmark/; 2 cenários x 5 repetições |
 
 ## Bloqueios abertos
 
