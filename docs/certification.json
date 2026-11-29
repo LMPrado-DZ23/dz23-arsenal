@@ -361,8 +361,8 @@
           "peso": 2,
           "criterio": "Revisão automática de diff com regra, severidade e arquivo:linha, sem falso positivo alto",
           "verificacao": "execução sobre diff real com contagem de falsos positivos",
-          "estado": "NOT_TESTED",
-          "evidencia": "não existe motor de revisão de diff no repo"
+          "estado": "PASS",
+          "evidencia": "scripts/revisa-diff.py: 6 regras sobre linhas adicionadas, com regra/severidade/arquivo:linha; autoteste exige diff limpo com 0 achados; diff real do último commit deu 0 achados"
         },
         {
           "id": "F5",

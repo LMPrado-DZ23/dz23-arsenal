@@ -2,7 +2,7 @@
   "schema": 1,
   "projeto": "dz23-arsenal",
   "goal_master": "C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt",
-  "atualizado_em": "2026-11-29T01:55:00-03:00",
+  "atualizado_em": "2026-11-29T02:10:00-03:00",
   "sessao": {
     "harness": "DeepSeek Harness",
     "agente": "lead",
@@ -522,16 +522,16 @@
       "id": "T3.1",
       "fase": "F3",
       "titulo": "Revisão determinística de diff com severidade e arquivo:linha",
-      "estado": "PENDENTE",
+      "estado": "CONCLUIDA",
       "depende_de": [
         "T2.5"
       ],
       "aceite": "detector sobre diff real, com regra, severidade, arquivo:linha e teste negativo",
-      "evidencia": null,
-      "ultimo_comando": null,
-      "resultado": null,
+      "evidencia": "scripts/revisa-diff.py --autoteste: 3 achados com arquivo:linha; diff limpo 0; diff real 0",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/revisa-diff.py --autoteste",
+      "resultado": "F4 fechado: revisão de diff determinística com baixo falso positivo",
       "bloqueio": null,
-      "proxima_acao": "item F4 da matriz (§15: revisão determinística e contextual)"
+      "proxima_acao": null
     }
   ],
   "bloqueios": [
@@ -571,5 +571,5 @@
       "impacto": "ponte PentAGI não executável; não afeta dz23-subagents (zero dependências)"
     }
   ],
-  "proxima_acao": "F3: revisão determinística de diff (F4), complexidade com teto (F2) e código morto/dependência não usada (F5)."
+  "proxima_acao": "F3: F2 (complexidade com teto), F5 (dependência não usada/código morto) e F3 (contrato com teste de compatibilidade)."
 }

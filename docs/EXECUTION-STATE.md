@@ -3,9 +3,9 @@
 > Gerado por `scripts/gera-estado.py` a partir de `docs/execution-state.json`.
 > **Não editar à mão** — edite o JSON e rode o script.
 
-**Fase atual:** F3 · **Progresso:** 28/29 tarefas concluídas · atualizado em 2026-11-29T01:55:00-03:00
+**Fase atual:** F3 · **Progresso:** 29/29 tarefas concluídas · atualizado em 2026-11-29T02:10:00-03:00
 
-**Próxima ação:** F3: revisão determinística de diff (F4), complexidade com teto (F2) e código morto/dependência não usada (F5).
+**Próxima ação:** F3: F2 (complexidade com teto), F5 (dependência não usada/código morto) e F3 (contrato com teste de compatibilidade).
 
 Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt`
 
@@ -47,7 +47,7 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 | F0 | Inventário e baseline | CONCLUIDA | 13/13 | docs/PHASE-0-REPORT.md |
 | F1 | Core e orquestração | CONCLUIDA | 10/10 | docs/PHASE-1-REPORT.md |
 | F2 | Segurança defensiva e RE | CONCLUIDA | 5/5 | docs/PHASE-2-REPORT.md |
-| F3 | Engenharia e code quality | EM_ANDAMENTO | 0/1 | docs/PHASE-3-REPORT.md |
+| F3 | Engenharia e code quality | EM_ANDAMENTO | 1/1 | docs/PHASE-3-REPORT.md |
 | F4 | Computer use e mobile | PENDENTE | 0/0 | docs/PHASE-4-REPORT.md |
 | F5 | Web e dados | PENDENTE | 0/0 | docs/PHASE-5-REPORT.md |
 | F6 | Design, 3D e multimídia | PENDENTE | 0/0 | docs/PHASE-6-REPORT.md |
@@ -102,7 +102,7 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 
 | ID | Tarefa | Estado | Aceite | Evidência |
 |---|---|---|---|---|
-| T3.1 | Revisão determinística de diff com severidade e arquivo:linha | PENDENTE | detector sobre diff real, com regra, severidade, arquivo:linha e teste negativo | — |
+| T3.1 | Revisão determinística de diff com severidade e arquivo:linha | CONCLUIDA | detector sobre diff real, com regra, severidade, arquivo:linha e teste negativo | scripts/revisa-diff.py --autoteste: 3 achados com arquivo:linha; diff limpo 0; diff real 0 |
 
 ## Bloqueios abertos
 
