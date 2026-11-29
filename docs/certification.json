@@ -90,8 +90,8 @@
           "peso": 2,
           "criterio": "Cancelar missão em execução encerra o worker e registra estado terminal; timeout produz estado próprio",
           "verificacao": "teste de cancelamento e de estouro de prazo, com estado final verificado",
-          "estado": "NOT_TESTED",
-          "evidencia": "tools mission_cancel e deadline_exceeded existem; teste nosso pendente"
+          "estado": "PASS",
+          "evidencia": "test/core-lifecycle.test.js (abort devolve nó a pending) + test/core-deadline.test.js (deadline estourado -> deadline_exceeded e nenhuma chamada nova; sem estouro não inventa estado)"
         },
         {
           "id": "B4",

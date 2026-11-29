@@ -503,6 +503,10 @@
       "sha256": "029e04596e6ba57b9a0fc115ac2655c83b8482ece882540cf2ffc5307b83163c"
     },
     {
+      "path": "test/core-deadline.test.js",
+      "sha256": "6f7ca1663a63632c688a8c70f588df4c71e2da7c6e49db8a00e22c6ecb65145d"
+    },
+    {
       "path": "test/core-lifecycle.test.js",
       "sha256": "f3ce516e05be556e9a5ce0f669ac70bfefb50645fa215a96bc0c9eabf3cac157"
     },

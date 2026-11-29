@@ -2,7 +2,7 @@
   "schema": 1,
   "projeto": "dz23-arsenal",
   "goal_master": "C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt",
-  "atualizado_em": "2026-11-29T00:25:00-03:00",
+  "atualizado_em": "2026-11-29T02:35:00-03:00",
   "sessao": {
     "harness": "DeepSeek Harness",
     "agente": "lead",
@@ -326,16 +326,16 @@
       "id": "T1.3",
       "fase": "F1",
       "titulo": "Timeout de missão com estado terminal próprio",
-      "estado": "PENDENTE",
+      "estado": "CONCLUIDA",
       "depende_de": [
         "T1.2"
       ],
       "aceite": "missão com deadline estourado termina em deadline_exceeded com teste do estado final",
-      "evidencia": null,
-      "ultimo_comando": null,
-      "resultado": null,
+      "evidencia": "mcp/.../test/core-deadline.test.js: 2 testes verdes (deadline_exceeded e controle negativo)",
+      "ultimo_comando": "node --import ./test/ambient-guard.js --test test/core-deadline.test.js",
+      "resultado": "B3 fechado: cancelamento e timeout provados; provedor para de ser chamado após o estouro",
       "bloqueio": null,
-      "proxima_acao": "item B3 exige cancelamento E timeout; só o cancelamento está provado"
+      "proxima_acao": null
     },
     {
       "id": "T1.4",
@@ -435,5 +435,5 @@
       "impacto": "ponte PentAGI não executável; não afeta dz23-subagents (zero dependências)"
     }
   ],
-  "proxima_acao": "F1 (2o lote): timeout de missão (B3), backoff/failover (B4) e allowlist por agente (B7); F2 não é liberada até esses três fecharem."
+  "proxima_acao": "F1: B4 (backoff com teto + failover) e B7 (allowlist por agente); A1/A3 depois."
 }
