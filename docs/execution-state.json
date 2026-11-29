@@ -1180,7 +1180,7 @@
       "encerrado_em": "2026-11-29"
     }
   ],
-  "proxima_acao": "100/100 no perfil homologado. Ampliar homologação comportamental para as skills restantes e exercitar chamadas de efeito quando houver credencial/endpoint autorizado.",
+  "proxima_acao": "Publicado em main (PR #8, merge 68d16e3) com CI verde. Proximo: ampliar homologacao comportamental das 14 skills restantes e exercitar chamadas de efeito quando houver credencial autorizada.",
   "goal_master_sha256": "d65142e83044f62aa0c2cca1eb257bdac023f27eecd972bb1f2026fb6aacbac6",
   "adendo": {
     "arquivo": "<externo>/DZ23_Arsenal_ADENDO_01_Auditoria.txt",
@@ -1246,5 +1246,33 @@
       "cancelamento e retomada com worker vivo",
       "iOS e GPU como workload (ambientes ausentes; não se substitui por Android/CPU)"
     ]
+  },
+  "publicacao": {
+    "executado_em": "2026-11-29T11:05:00-03:00",
+    "repositorio": "https://github.com/LMPrado-DZ23/dz23-arsenal",
+    "branch_entrega": "publicacao/readme-doctor-1.7.0",
+    "pull_request": {
+      "numero": 8,
+      "url": "https://github.com/LMPrado-DZ23/dz23-arsenal/pull/8",
+      "estado": "MERGED",
+      "merge_commit": "68d16e3ccb6a11cce51df0acb04a6ef59269516d"
+    },
+    "ci_no_merge": {
+      "quality gate (ubuntu)": "pass",
+      "quality gate (windows)": "pass",
+      "segredos no historico (gitleaks)": "pass",
+      "codeql python": "pass",
+      "codeql javascript-typescript": "pass",
+      "run": "https://github.com/LMPrado-DZ23/dz23-arsenal/actions/runs/46254884389"
+    },
+    "forca_de_push": false,
+    "visibilidade_alterada": false,
+    "release_publicada": false,
+    "anexo_ausente": {
+      "arquivo": "Texto colado(20261129-095519).txt",
+      "situacao": "NAO ENCONTRADO no disco (busca em Downloads, Desktop e Documents)",
+      "impacto": "a lista de 34 referencias citada no GOAL §5 nao pode ser lida; o catalogo cobre 28 fontes medidas"
+    },
+    "rollback": "revert do merge commit 68d16e3 em main; branch pode ser apagada"
   }
 }
