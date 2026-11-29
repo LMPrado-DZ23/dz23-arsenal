@@ -1,10 +1,12 @@
 # Skills externas recomendadas
 
-**Dezoito** projetos mantidos por outras organizações que **complementam** as skills DZ23. Nenhum deles
+**Vinte** projetos mantidos por outras organizações que **complementam** as skills DZ23. Nenhum deles
 está redistribuído aqui — cada arquivo documenta o repositório oficial, o gap que preenche e os cuidados.
 
-Dez são **skills**, uma é **coleção de skills** (Caldo), seis são **plataformas** (PentAGI, Modern Web
+Doze são **skills**, uma é **coleção de skills** (Caldo), seis são **plataformas** (PentAGI, Modern Web
 Guidance, Astryx, phone-agent-harness, OpenBot, Paperclip) e uma é **ferramenta de instalação** (Skills CLI).
+Duas entraram em 2026-11-29 ao fechar a fila de PRs antigos: **App Store Compliance** (source-available,
+só ponteiro) e **OmniBridge** (ponte para CAD/BIM/3D).
 
 ## Índice
 
@@ -27,6 +29,8 @@ Guidance, Astryx, phone-agent-harness, OpenBot, Paperclip) e uma é **ferramenta
 | [Caldo Skills](caldoai-skills.md) | caldoai | poda de testes sem valor e desemaranhado de codebase |
 | [OpenBot](openbot.md) | nightly-labs | workspace desktop com agentes persistentes, fila e browser |
 | [Paperclip](paperclip.md) | paperclipai | time de agentes com organograma, metas e orçamento |
+| [App Store Compliance](app-store-compliance.md) | mjmirza | auditoria **pré-submissão** de App Store/Google Play (licença ORA: só referência) |
+| [OmniBridge](omnibridge.md) | ayoubmep | **CAD/BIM/3D por MCP**, com scripts que rodam dentro do app |
 | [Hallmark](hallmark.md) | Nutlope | **piso de design anti-AI-slop**: 48 regras, 51 temas e linter com gates |
 
 ## Como escolher

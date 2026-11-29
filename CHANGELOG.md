@@ -1,6 +1,12 @@
 > Lacuna conhecida: as releases **1.5.0 – 1.6.0** foram publicadas no GitHub sem entrada aqui. O registro
 > delas está em `gh release list`. A partir da 1.6.1 o changelog volta a ser a fonte.
 
+### Fechamento de fila (2026-11-29)
+- Duas fichas externas que estavam só no PR #7 (fechado como superado) foram portadas com
+  proveniência: **`external/app-store-compliance.md`** (licença ORA 2.3 — `REFERENCIA`, nunca
+  incorporação) e **`external/omnibridge.md`** (ponte CAD/BIM/3D por MCP). O que era script conflitante
+  naquele branch **não** foi portado: o gate de lá é anterior aos 138 checks atuais.
+
 ## [1.7.0] — 2026-11-29
 
 **Documentação publicável, descoberta por IA e diagnóstico funcional — com números medidos do disco.**
