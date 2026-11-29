@@ -1,0 +1,110 @@
+name: ios macos proof
+
+# Prova de compilação iOS em macOS real na nuvem (GitHub Actions), sem Mac local e sem VM.
+#
+# O que este workflow PROVA: existe toolchain Apple (macOS + Xcode + SDK do iOS) disponível para este
+# repositório e o código compila para o alvo iOS (arm64 dispositivo e simulador). O binário sai como
+# artefato com hash e inspeção de plataforma.
+#
+# O que ele NÃO prova: instalação em iPhone físico nem assinatura de distribuição — isso exige
+# certificado e provisioning profile de uma conta Apple Developer (secrets), que este repositório não tem.
+#
+# Custo: repositório público não consome minutos macOS; privado consome 10x.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "docs/evidence/ios/**"
+      - ".github/workflows/ios-macos-proof.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  proof:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Inventário do ambiente Apple
+        run: |
+          set -euo pipefail
+          sw_vers
+          uname -m
+          xcodebuild -version
+          xcode-select -p
+          echo "SDK ios: $(xcrun --sdk iphoneos --show-sdk-version)"
+          echo "SDK simulator: $(xcrun --sdk iphonesimulator --show-sdk-version)"
+          which codesign security xcrun
+          echo "--- identidades de assinatura (esperado: nenhuma em runner limpo) ---"
+          security find-identity -v -p codesigning || true
+
+      - name: Compila para iOS dispositivo (arm64)
+        run: |
+          set -euo pipefail
+          SDK="$(xcrun --sdk iphoneos --show-sdk-path)"
+          mkdir -p out
+          swiftc -target arm64-apple-ios17.0 -sdk "$SDK" -O \
+            docs/evidence/ios/fixture-app/Sources/Dz23FixtureApp/hello.swift \
+            -o out/hello-ios-device
+          file out/hello-ios-device
+          lipo -info out/hello-ios-device
+          otool -l out/hello-ios-device | grep -A4 LC_BUILD_VERSION | head -12
+          shasum -a 256 out/hello-ios-device | tee out/hash-device.txt
+
+      - name: Compila para simulador (arm64-simulator)
+        run: |
+          set -euo pipefail
+          SDK="$(xcrun --sdk iphonesimulator --show-sdk-path)"
+          swiftc -target arm64-apple-ios17.0-simulator -sdk "$SDK" -O \
+            docs/evidence/ios/fixture-app/Sources/Dz23FixtureApp/hello.swift \
+            -o out/hello-ios-sim
+          file out/hello-ios-sim
+          lipo -info out/hello-ios-sim
+          shasum -a 256 out/hello-ios-sim | tee out/hash-sim.txt
+
+      - name: Confere que o binário é Mach-O de plataforma iOS
+        run: |
+          set -euo pipefail
+          for bin in out/hello-ios-device out/hello-ios-sim; do
+            file "$bin" | grep -q "Mach-O" || { echo "::error::$bin não é Mach-O"; exit 1; }
+            file "$bin" | grep -qi "arm64" || { echo "::error::$bin não é arm64"; exit 1; }
+          done
+          # plataforma IOS aparece como "platform IOS" no LC_BUILD_VERSION
+          otool -l out/hello-ios-device | grep -qi "platform IOS" \
+            || { echo "::error::plataforma do binário de dispositivo não é IOS"; exit 1; }
+          echo "OK: binários Mach-O arm64 para iOS (dispositivo e simulador)"
+
+      - name: Evidência (relatório)
+        run: |
+          set -euo pipefail
+          {
+            echo "# Prova iOS em macOS na nuvem"
+            echo
+            echo "- runner: $RUNNER_OS / $ImageOS"
+            echo "- macOS: $(sw_vers -productVersion)"
+            echo "- Xcode: $(xcodebuild -version | head -1)"
+            echo "- SDK ios: $(xcrun --sdk iphoneos --show-sdk-version)"
+            echo "- SDK simulador: $(xcrun --sdk iphonesimulator --show-sdk-version)"
+            echo "- commit: $GITHUB_SHA"
+            echo
+            echo '```'
+            file out/hello-ios-device
+            file out/hello-ios-sim
+            shasum -a 256 out/hello-ios-device out/hello-ios-sim
+            echo '```'
+            echo
+            echo "Assinatura/instalação: **não executadas** — exigem certificado e provisioning de conta Apple."
+          } > out/RELATORIO.md
+          cat out/RELATORIO.md
+
+      - name: Publica artefatos
+        uses: actions/upload-artifact@v7
+        with:
+          name: ios-macos-proof
+          path: out/
+          if-no-files-found: error
+          retention-days: 30
