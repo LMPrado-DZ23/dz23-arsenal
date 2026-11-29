@@ -1479,6 +1479,15 @@
         "exit": 0,
         "log": "docs/evidence/gate-20261129T203216Z.log"
       }
-    }
+    },
+    "integracoes_avaliadas": [
+      {
+        "nome": "Codemagic",
+        "estado": "NAO ADOTADO",
+        "motivo": "conta sem app/repositorio conectado; GitHub Actions macOS cobre o mesmo caso, gratis em repo publico",
+        "evidencia": "docs/evidence/integracoes/codemagic-probe-20261129.json",
+        "acao_de_seguranca": "token colado no chat deve ser revogado pelo proprietario"
+      }
+    ]
   }
 }

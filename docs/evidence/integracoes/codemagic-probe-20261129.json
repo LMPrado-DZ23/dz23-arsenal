@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "executado_em_utc": "2026-11-29T21:45:00+00:00",
+  "objetivo": "avaliar Codemagic como alternativa de macOS na nuvem para probar/assinar iOS",
+  "credencial": "token de API fornecido pelo proprietario; NAO registrado, NAO gravado em arquivo/log/Git",
+  "sondagens": {
+    "GET /apps": {
+      "status": 200,
+      "resultado": "0 aplicacoes conectadas"
+    },
+    "GET /builds": {
+      "status": 200,
+      "resultado": "0 builds"
+    },
+    "POST /apps": {
+      "status": 400,
+      "erro": "Missing repository information"
+    },
+    "GET /teams": {
+      "status": 404,
+      "nota": "endpoint nao existe nesta API"
+    },
+    "GET /integrations": {
+      "status": 404,
+      "nota": "endpoint nao existe nesta API"
+    }
+  },
+  "interpretacao": "a conta responde, mas nao tem repositorio conectado. Criar app por API exige a integracao GitHub ja configurada na conta (acao no painel), nao um token novo.",
+  "alternativa_escolhida": "GitHub Actions macos-latest: ja integrado ao repositorio, gratis para repo publico, e provou compilacao iOS no run 46310711087",
+  "recomendacao": "revogar/rotacionar o token colado no chat; nao e necessario para o caminho atual",
+  "veredito": "NAO ADOTADO no momento — sem ganho sobre o runner macOS do proprio GitHub, e exige passo manual de integracao"
+}
