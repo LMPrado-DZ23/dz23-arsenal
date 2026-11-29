@@ -2,7 +2,7 @@
   "schema": 1,
   "projeto": "dz23-arsenal",
   "goal_master": "C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt",
-  "atualizado_em": "2026-11-29T02:25:00-03:00",
+  "atualizado_em": "2026-11-29T02:40:00-03:00",
   "sessao": {
     "harness": "DeepSeek Harness",
     "agente": "lead",
@@ -562,6 +562,21 @@
       "resultado": null,
       "bloqueio": null,
       "proxima_acao": "os 26 achados existem desde já; triagem antes de ligar o verificador ao gate"
+    },
+    {
+      "id": "T3.4",
+      "fase": "F3",
+      "titulo": "Complexidade por função com teto congelado (F2)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T3.1"
+      ],
+      "aceite": "medidor com baseline congelado, check que reprova crescimento e piores casos justificados",
+      "evidencia": "scripts/mede-complexidade.py --gerar/--check; controle negativo com teto zerado reprovou; 5 piores justificados",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/mede-complexidade.py --check",
+      "resultado": "F2 fechado; pior função (previous=61) registrada como dívida com teto",
+      "bloqueio": null,
+      "proxima_acao": null
     }
   ],
   "bloqueios": [
@@ -601,5 +616,5 @@
       "impacto": "ponte PentAGI não executável; não afeta dz23-subagents (zero dependências)"
     }
   ],
-  "proxima_acao": "F3: F2 (complexidade com teto) e F3 (contrato com teste de compatibilidade); triagem T3.3 antes de gate."
+  "proxima_acao": "F3: falta F3 (contrato com teste de compatibilidade) e T3.3 (triagem dos 26 achados de código morto)."
 }

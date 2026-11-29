@@ -343,8 +343,8 @@
           "peso": 2,
           "criterio": "Módulos acima do limite de complexidade identificados e justificados, com teto declarado",
           "verificacao": "medidor de complexidade por arquivo com baseline congelado",
-          "estado": "NOT_TESTED",
-          "evidencia": "nenhum medidor de complexidade no repo"
+          "estado": "PASS",
+          "evidencia": "scripts/mede-complexidade.py: proxy por função, baseline congelado com 554 funções (pior=previous, 61), --check reprova crescimento (controle negativo: teto zerado -> FALHA), e os 5 piores estão justificados no baseline"
         },
         {
           "id": "F3",
