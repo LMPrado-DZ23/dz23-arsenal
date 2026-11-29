@@ -43,12 +43,19 @@ FONTES = [
 ]
 
 
-def _sha(p: Path) -> str:
-    h = hashlib.sha256()
-    with p.open("rb") as fh:
-        for bloco in iter(lambda: fh.read(65536), b""):
-            h.update(bloco)
-    return h.hexdigest()
+def _sha(p: Path) -> tuple[str, bool]:
+    """sha256 do conteúdo com EOL normalizado para LF quando o arquivo é texto.
+
+    Sem isso o hash muda entre Windows (CRLF no checkout) e Linux (LF), e o bundle reprova num
+    runner por motivo que não é conteúdo. Retorna (hash, normalizado).
+    """
+    bruto = p.read_bytes()
+    if b"\x00" not in bruto[:2048]:
+        normalizado = bruto.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+        if normalizado != bruto:
+            return hashlib.sha256(normalizado).hexdigest(), True
+        return hashlib.sha256(bruto).hexdigest(), False
+    return hashlib.sha256(bruto).hexdigest(), False
 
 
 def _commit() -> str:
@@ -74,8 +81,10 @@ def gerar() -> dict:
             itens.append({"nome": nome, "padrao": padrao, "estado": "PENDENTE"})
             continue
         for p in achados:
+            digest, normalizado = _sha(p)
             itens.append({"nome": nome, "caminho": str(p.relative_to(RAIZ)).replace("\\", "/"),
-                          "bytes": p.stat().st_size, "sha256": _sha(p), "estado": "OK"})
+                          "bytes": p.stat().st_size, "sha256": digest,
+                          "eol_normalizado": normalizado, "estado": "OK"})
     pendentes = [i for i in itens if i["estado"] != "OK"]
     doc = {
         "schema": 1,
@@ -105,7 +114,7 @@ def verificar() -> int:
         p = RAIZ / i["caminho"]
         if not p.is_file():
             problemas.append(f"{i['caminho']}: desapareceu")
-        elif _sha(p) != i["sha256"]:
+        elif _sha(p)[0] != i["sha256"]:
             problemas.append(f"{i['caminho']}: hash diferente do registrado")
     if problemas:
         for x in problemas:

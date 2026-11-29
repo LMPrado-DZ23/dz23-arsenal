@@ -1,14 +1,15 @@
 {
   "schema": 1,
-  "gerado_em_utc": "2026-11-29T17:10:42+00:00",
-  "commit": "a075c9585d2c4f7aa182a5137414efab5e053416",
+  "gerado_em_utc": "2026-11-29T17:18:12+00:00",
+  "commit": "ae2fc8c4746352632b14d3e3a463d5d0b3be280e",
   "ambiente": "Windows 11 · Python 3.12.10",
   "itens": [
     {
       "nome": "gate",
       "caminho": "docs/evidence/gate-20261129T170108Z.log",
       "bytes": 14436,
-      "sha256": "edf5035f6a563a82d26eb3fcef33830316915a1bff94fdd630087da1ca22c391",
+      "sha256": "0b4267f3781145335885975dcd010a89c7633a5b57609ba3140010482962a79d",
+      "eol_normalizado": true,
       "estado": "OK"
     },
     {
@@ -16,6 +17,7 @@
       "caminho": "docs/certification.json",
       "bytes": 29016,
       "sha256": "d55af7119fa65ad7ca731187ec3444bc34663f0841d9b315c62e04e56f96cd0d",
+      "eol_normalizado": false,
       "estado": "OK"
     },
     {
@@ -23,6 +25,7 @@
       "caminho": "docs/homologacao-individual.json",
       "bytes": 181374,
       "sha256": "006e68a042134dbcc20f3c3447743dbbbce517c08ea680bb5a77af9908c565a5",
+      "eol_normalizado": false,
       "estado": "OK"
     },
     {
@@ -30,6 +33,7 @@
       "caminho": "docs/homologacao-mcp.json",
       "bytes": 33181,
       "sha256": "93f6f88e2a4f510f2f8d3ab880f76614f17cbc4aecaef7bad05c26389b8ef8ad",
+      "eol_normalizado": false,
       "estado": "OK"
     },
     {
@@ -37,6 +41,7 @@
       "caminho": "docs/homologacao-core.json",
       "bytes": 5128,
       "sha256": "7b19b6eb24f68ad5b0b944d9e9931ae92800884960647ff596bf5a53b7541f10",
+      "eol_normalizado": false,
       "estado": "OK"
     },
     {
@@ -44,20 +49,23 @@
       "caminho": "docs/homologacao-behavioral.json",
       "bytes": 15800,
       "sha256": "c0a2937cd6c30ca319425e101284400af05370ab936af32cdd9e7b8ceb8a7812",
+      "eol_normalizado": false,
       "estado": "OK"
     },
     {
       "nome": "inventario",
       "caminho": "docs/inventario-publico.json",
       "bytes": 5684,
-      "sha256": "17398eae3fcf36ab8f5c9c018852377314c38c497c9684525b3379f3334dad1c",
+      "sha256": "2939701a74686c47b11d5652586cad38ef2dab12c283dc6b3f265faa9a29e5ab",
+      "eol_normalizado": true,
       "estado": "OK"
     },
     {
       "nome": "capacidades",
       "caminho": "docs/capacidades.json",
       "bytes": 24726,
-      "sha256": "bf28b38d8bb44b475a87b9e6a0119db6425841b3b9d203e6f6d5afb2a1cebad1",
+      "sha256": "efe6cc5a5c2839b4e19cd4a88f69f5c6f943c25ce46ff4f279fba5e22767e500",
+      "eol_normalizado": true,
       "estado": "OK"
     },
     {
@@ -65,6 +73,7 @@
       "caminho": "docs/evidence/instalacao/i2-linux-host-20261129.json",
       "bytes": 1154,
       "sha256": "2279e63ded1e29fbf733eee26df4dab8b408c77e6ec52907191110a82eda3812",
+      "eol_normalizado": false,
       "estado": "OK"
     },
     {
@@ -72,13 +81,15 @@
       "caminho": "docs/evidence/instalacao/ciclo-rollback.json",
       "bytes": 885,
       "sha256": "bc4f62b89466cf6ba2b122bf761f7b7c98a142748ef8be4a780dace594479efa",
+      "eol_normalizado": false,
       "estado": "OK"
     },
     {
       "nome": "ios",
       "caminho": "docs/evidence/ios/resultado-20261129.json",
       "bytes": 2258,
-      "sha256": "3429439c582653fc26e46465afd5e2e0e56ef91747e2f15d0156b47001faa5f5",
+      "sha256": "70c0c9afef99d67876a1dba12e86b173e054c572ae4803318f4d4114ce468753",
+      "eol_normalizado": true,
       "estado": "OK"
     },
     {
@@ -86,6 +97,7 @@
       "caminho": "docs/evidence/auditoria-tecnica.json",
       "bytes": 6381,
       "sha256": "92c5358b11aa7e024e9d04caca9e7c1e8f4c134f9b34b0bfee558bc463e89592",
+      "eol_normalizado": false,
       "estado": "OK"
     }
   ],
