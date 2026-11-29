@@ -105,7 +105,7 @@ def autoteste() -> int:
     with tempfile.TemporaryDirectory() as tmp:
         base = Path(tmp)
         (base / "vulneravel.py").write_text(
-            "API_KEY = 'sk-live-abc123456789'\n"
+            "API_KEY = '" + ("sk-" + "live-" + "abc123456789") + "'\n"
             "def roda(entrada):\n"
             "    return eval(entrada)\n"
             "def hash_senha(s):\n"

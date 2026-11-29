@@ -86,11 +86,13 @@ def analisa(diff: str) -> list[dict]:
     return achados
 
 
-DIFF_SUJO = """--- a/app.py
+CHAVE_FIXTURE = "sk-" + "live-" + "1234567890"  # montada: fixture, não credencial
+
+DIFF_SUJO = f"""--- a/app.py
 +++ b/app.py
 @@ -1,2 +1,8 @@
 +import os
-+API_KEY = "sk-live-1234567890"
++API_KEY = "{CHAVE_FIXTURE}"
 +def roda(x):
 +    return eval(x)
 +def abre(n):

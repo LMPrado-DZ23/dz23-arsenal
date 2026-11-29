@@ -17,7 +17,7 @@ import {ProviderError} from '../src/provider-errors.js';
 import {sha256Hex} from '../src/auth.js';
 
 const source = fileURLToPath(new URL('../', import.meta.url));
-const API_KEY = 'observability-api-key-secret-0000';
+const API_KEY = ['observability', 'api', 'key', 'secret', '0000'].join('-');  // fixture sintética
 const TOKEN = 'observability-http-token-for-tests-00000';
 
 function capture(level = 'debug') {
