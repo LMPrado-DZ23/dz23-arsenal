@@ -1,0 +1,380 @@
+{
+  "hardware": "NOT_TESTED",
+  "motivo_hardware": "nenhum robô físico disponível; §17 permite simulação primeiro",
+  "limites": {
+    "v_max": 1.0,
+    "omega_max": 1.5,
+    "dt": 0.1,
+    "raio_seguranca_m": 0.3
+  },
+  "passos": 20,
+  "pose_final": {
+    "x": 1.5126,
+    "y": 0.4432,
+    "theta": 0.6
+  },
+  "comandos_limitados": 0,
+  "paradas_de_emergencia": 0,
+  "telemetria": [
+    {
+      "t": 0,
+      "pedido": {
+        "v": 0.8,
+        "omega": 0.3
+      },
+      "limitado": false,
+      "parada_de_emergencia": false,
+      "aplicado": {
+        "v": 0.8,
+        "omega": 0.3
+      },
+      "pose": {
+        "x": 0.08,
+        "y": 0.0,
+        "theta": 0.03
+      }
+    },
+    {
+      "t": 1,
+      "pedido": {
+        "v": 0.8,
+        "omega": 0.3
+      },
+      "limitado": false,
+      "parada_de_emergencia": false,
+      "aplicado": {
+        "v": 0.8,
+        "omega": 0.3
+      },
+      "pose": {
+        "x": 0.16,
+        "y": 0.0024,
+        "theta": 0.06
+      }
+    },
+    {
+      "t": 2,
+      "pedido": {
+        "v": 0.8,
+        "omega": 0.3
+      },
+      "limitado": false,
+      "parada_de_emergencia": false,
+      "aplicado": {
+        "v": 0.8,
+        "omega": 0.3
+      },
+      "pose": {
+        "x": 0.2398,
+        "y": 0.0072,
+        "theta": 0.09
+      }
+    },
+    {
+      "t": 3,
+      "pedido": {
+        "v": 0.8,
+        "omega": 0.3
+      },
+      "limitado": false,
+      "parada_de_emergencia": false,
+      "aplicado": {
+        "v": 0.8,
+        "omega": 0.3
+      },
+      "pose": {
+        "x": 0.3195,
+        "y": 0.0144,
+        "theta": 0.12
+      }
+    },
+    {
+      "t": 4,
+      "pedido": {
+        "v": 0.8,
+        "omega": 0.3
+      },
+      "limitado": false,
+      "parada_de_emergencia": false,
+      "aplicado": {
+        "v": 0.8,
+        "omega": 0.3
+      },
+      "pose": {
+        "x": 0.3989,
+        "y": 0.024,
+        "theta": 0.15
+      }
+    },
+    {
+      "t": 5,
+      "pedido": {
+        "v": 0.8,
+        "omega": 0.3
+      },
+      "limitado": false,
+      "parada_de_emergencia": false,
+      "aplicado": {
+        "v": 0.8,
+        "omega": 0.3
+      },
+      "pose": {
+        "x": 0.478,
+        "y": 0.0359,
+        "theta": 0.18
+      }
+    },
+    {
+      "t": 6,
+      "pedido": {
+        "v": 0.8,
+        "omega": 0.3
+      },
+      "limitado": false,
+      "parada_de_emergencia": false,
+      "aplicado": {
+        "v": 0.8,
+        "omega": 0.3
+      },
+      "pose": {
+        "x": 0.5567,
+        "y": 0.0502,
+        "theta": 0.21
+      }
+    },
+    {
+      "t": 7,
+      "pedido": {
+        "v": 0.8,
+        "omega": 0.3
+      },
+      "limitado": false,
+      "parada_de_emergencia": false,
+      "aplicado": {
+        "v": 0.8,
+        "omega": 0.3
+      },
+      "pose": {
+        "x": 0.635,
+        "y": 0.0669,
+        "theta": 0.24
+      }
+    },
+    {
+      "t": 8,
+      "pedido": {
+        "v": 0.8,
+        "omega": 0.3
+      },
+      "limitado": false,
+      "parada_de_emergencia": false,
+      "aplicado": {
+        "v": 0.8,
+        "omega": 0.3
+      },
+      "pose": {
+        "x": 0.7127,
+        "y": 0.0859,
+        "theta": 0.27
+      }
+    },
+    {
+      "t": 9,
+      "pedido": {
+        "v": 0.8,
+        "omega": 0.3
+      },
+      "limitado": false,
+      "parada_de_emergencia": false,
+      "aplicado": {
+        "v": 0.8,
+        "omega": 0.3
+      },
+      "pose": {
+        "x": 0.7898,
+        "y": 0.1073,
+        "theta": 0.3
+      }
+    },
+    {
+      "t": 10,
+      "pedido": {
+        "v": 0.8,
+        "omega": 0.3
+      },
+      "limitado": false,
+      "parada_de_emergencia": false,
+      "aplicado": {
+        "v": 0.8,
+        "omega": 0.3
+      },
+      "pose": {
+        "x": 0.8662,
+        "y": 0.1309,
+        "theta": 0.33
+      }
+    },
+    {
+      "t": 11,
+      "pedido": {
+        "v": 0.8,
+        "omega": 0.3
+      },
+      "limitado": false,
+      "parada_de_emergencia": false,
+      "aplicado": {
+        "v": 0.8,
+        "omega": 0.3
+      },
+      "pose": {
+        "x": 0.9419,
+        "y": 0.1568,
+        "theta": 0.36
+      }
+    },
+    {
+      "t": 12,
+      "pedido": {
+        "v": 0.8,
+        "omega": 0.3
+      },
+      "limitado": false,
+      "parada_de_emergencia": false,
+      "aplicado": {
+        "v": 0.8,
+        "omega": 0.3
+      },
+      "pose": {
+        "x": 1.0168,
+        "y": 0.185,
+        "theta": 0.39
+      }
+    },
+    {
+      "t": 13,
+      "pedido": {
+        "v": 0.8,
+        "omega": 0.3
+      },
+      "limitado": false,
+      "parada_de_emergencia": false,
+      "aplicado": {
+        "v": 0.8,
+        "omega": 0.3
+      },
+      "pose": {
+        "x": 1.0908,
+        "y": 0.2154,
+        "theta": 0.42
+      }
+    },
+    {
+      "t": 14,
+      "pedido": {
+        "v": 0.8,
+        "omega": 0.3
+      },
+      "limitado": false,
+      "parada_de_emergencia": false,
+      "aplicado": {
+        "v": 0.8,
+        "omega": 0.3
+      },
+      "pose": {
+        "x": 1.1638,
+        "y": 0.2481,
+        "theta": 0.45
+      }
+    },
+    {
+      "t": 15,
+      "pedido": {
+        "v": 0.8,
+        "omega": 0.3
+      },
+      "limitado": false,
+      "parada_de_emergencia": false,
+      "aplicado": {
+        "v": 0.8,
+        "omega": 0.3
+      },
+      "pose": {
+        "x": 1.2358,
+        "y": 0.2829,
+        "theta": 0.48
+      }
+    },
+    {
+      "t": 16,
+      "pedido": {
+        "v": 0.8,
+        "omega": 0.3
+      },
+      "limitado": false,
+      "parada_de_emergencia": false,
+      "aplicado": {
+        "v": 0.8,
+        "omega": 0.3
+      },
+      "pose": {
+        "x": 1.3068,
+        "y": 0.3198,
+        "theta": 0.51
+      }
+    },
+    {
+      "t": 17,
+      "pedido": {
+        "v": 0.8,
+        "omega": 0.3
+      },
+      "limitado": false,
+      "parada_de_emergencia": false,
+      "aplicado": {
+        "v": 0.8,
+        "omega": 0.3
+      },
+      "pose": {
+        "x": 1.3766,
+        "y": 0.3588,
+        "theta": 0.54
+      }
+    },
+    {
+      "t": 18,
+      "pedido": {
+        "v": 0.8,
+        "omega": 0.3
+      },
+      "limitado": false,
+      "parada_de_emergencia": false,
+      "aplicado": {
+        "v": 0.8,
+        "omega": 0.3
+      },
+      "pose": {
+        "x": 1.4452,
+        "y": 0.4,
+        "theta": 0.57
+      }
+    },
+    {
+      "t": 19,
+      "pedido": {
+        "v": 0.8,
+        "omega": 0.3
+      },
+      "limitado": false,
+      "parada_de_emergencia": false,
+      "aplicado": {
+        "v": 0.8,
+        "omega": 0.3
+      },
+      "pose": {
+        "x": 1.5126,
+        "y": 0.4432,
+        "theta": 0.6
+      }
+    }
+  ]
+}

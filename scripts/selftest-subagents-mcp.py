@@ -39,8 +39,20 @@ def main() -> int:
     pkg = json.loads((MCP / "package.json").read_text(encoding="utf-8"))
     versao = pkg.get("version", "?")
 
+    # O guard roda DENTRO do node (--import) e remove DZ23_* herdado do processo. Sem ele,
+    # um operador com DZ23_PROVIDERS declarado na maquina injeta provedores reais na suite:
+    # 9 testes falham por erro de configuracao e este check derruba o gate inteiro sem
+    # nenhum defeito no pacote. O guard e o mesmo que `npm test` carrega -- uma fonte so.
+    guard = MCP / "test" / "ambient-guard.js"
+    if not guard.is_file():
+        print(f"FALHA: {guard.relative_to(RAIZ)} ausente -- sem isolamento de ambiente a suite mede a maquina, nao o pacote.")
+        return 1
+
+    # `--import` exige URL `file://` quando o caminho e absoluto: no Windows, passar
+    # `C:\...` faz o node abortar com ERR_UNSUPPORTED_ESM_URL_SCHEME e derrubar os 43
+    # arquivos de teste. as_uri() tambem escapa espacos ("dz23 arsenal").
     try:
-        p = subprocess.run([node, "--test"], capture_output=True, cwd=str(MCP), timeout=180)
+        p = subprocess.run([node, "--import", guard.as_uri(), "--test"], capture_output=True, cwd=str(MCP), timeout=180)
     except subprocess.TimeoutExpired:
         print("FALHA: node --test estourou 180s na MCP subagents.")
         return 1

@@ -1,50 +1,110 @@
 # Instalação — dz23-arsenal
 
-Guia canônico de instalação. Detalhe do instalador: [`install/README.md`](install/README.md).
-Dependências de CLI por skill: [`cli/required.md`](cli/required.md).
+Este documento descreve o que **existe de verdade** no repositório. Se um comando aqui não existir no
+código, é bug de documentação — abra issue.
 
-## Caminho rápido
+Contrato: **diagnóstico → plano → consentimento → instalação → verificação → rollback**.
 
-```bash
-git clone https://github.com/LMPrado-DZ23/dz23-arsenal.git
-cd dz23-arsenal
-
-# Instalador multiplataforma (Windows/Linux/macOS) — offline, com rollback
-python scripts/dz23-install.py detect        # dependências AVAILABLE/UNAVAILABLE
-python scripts/dz23-install.py install --dry-run   # simula, não muda nada
-python scripts/dz23-install.py install       # copia as 18 skills para ~/.agents/skills
-python scripts/dz23-install.py rollback      # desfaz (remove só o que o manifesto registra)
-```
-
-Caminho simples alternativo (scripts dedicados): `.\scripts\install-all.ps1` (Windows) ou
-`./scripts/install-all.sh` (Linux/macOS).
-
-## Onde as skills ficam
-
-`~/.agents/skills/<nome>/` — descobertas por Claude Code, DeepSeek Harness, Codex e Cursor (via
-junction/symlink de `~/.claude/skills` e `~/.codex/skills`). O ponteiro `.dz23-arsenal` aponta de
-volta ao checkout.
-
-## Garantias (verificadas no gate: `install:autoteste`)
-
-Detecção de dependências · dry-run inócuo · **offline** (só cópia, nenhuma rede) · manifesto +
-**rollback preciso** · idempotência · **log sem segredos** · sem bytecode no destino. Ver
-[`install/README.md`](install/README.md) para a tabela completa.
-
-## Pré-requisitos
-
-- **Obrigatório:** `python` 3.10+ (roda o instalador e o gate).
-- **Base recomendada:** `git`, `node` 20+ (MCP), `rg`, `jq`, `curl`.
-- **Por skill:** [`cli/required.md`](cli/required.md) (docker/kubectl para devops, playwright para
-  e2e, Ghidra para reverse, etc.). O que falta nesta máquina: [`cli/recommended.md`](cli/recommended.md).
-
-## Verificação pós-instalação
+## 1. Diagnóstico (somente leitura)
 
 ```bash
-python scripts/audit-zips.py        # repo × skills instaladas
-pwsh scripts/verify-cli.ps1         # inventário de CLIs (Windows)
-python scripts/quality-gate.py      # o gate inteiro, offline
+python scripts/dz23-install.py doctor          # relatório humano
+python scripts/dz23-install.py doctor --json   # saída de máquina (schema 1)
+python scripts/dz23-install.py doctor --deep   # + handshake do MCP (mais lento)
 ```
 
-Compatibilidade por SO: [`COMPATIBILITY.md`](COMPATIBILITY.md). Uso offline:
-[`OFFLINE-MODE.md`](OFFLINE-MODE.md).
+O doctor **não instala, não eleva, não abre rede por conta própria e não lê credencial**. Ele classifica
+cada item:
+
+| Classificação | Significado |
+|---|---|
+| `PRESENT_OK` | existe e responde |
+| `MISSING` | não está no PATH nem em local conhecido |
+| `INCOMPATIBLE` | existe, versão abaixo do mínimo |
+| `NEEDS_AUTH` | CLI responde, login não detectado |
+| `NEEDS_RESTART` | instalado, serviço/engine não responde (ex.: Docker CLI sem engine) |
+| `NOT_TESTED` | presente, sem prova funcional (ex.: app sem CLI) |
+| `UNSUPPORTED` | plataforma não suportada |
+| `BLOCKED` | dependência externa impede a prova |
+
+Exit codes: `0` sem pendência obrigatória · `1` há pendência · `2` erro de execução.
+
+## 2. Plano (sem efeito)
+
+```bash
+python scripts/dz23-install.py install --dry-run
+```
+
+Mostra exatamente quais skills seriam copiadas para o destino e o que seria pulado. Nada é escrito.
+
+## 3. Consentimento
+
+Nenhuma instalação acontece sem aprovação explícita do dono da máquina. Ao usar um agente de IA, o
+bloco de instalação assistida do [README](README.md) obriga o agente a apresentar o plano e esperar.
+
+Sem consentimento: **só `--dry-run`**.
+
+## 4. Instalação (apply)
+
+```bash
+python scripts/dz23-install.py install            # instala as 20 skills no destino padrão
+python scripts/dz23-install.py install --dest ~/outro/lugar
+python scripts/dz23-install.py install --force    # atualiza o que já existe
+```
+
+Destino padrão: `~/.agents/skills` (descoberta compartilhada por Claude Code, Codex, DeepSeek Harness
+e Cursor — ver [COMPATIBILITY.md](COMPATIBILITY.md)).
+
+O instalador grava um **manifesto** (`.dz23-install-manifest.json`) com o que instalou. É dele que o
+rollback depende.
+
+## 5. Verificação (verify)
+
+```bash
+python scripts/dz23-install.py doctor --deep      # ambiente + handshake MCP
+python scripts/quality-gate.py                    # 125 checks offline
+```
+
+Smoke test por skill: cada `skills/<nome>/evals/evals.json` lista casos; `python scripts/run-evals.py
+--list` mostra o que existe e `--report` mostra o que foi registrado como executado.
+
+## 6. Atualização (update)
+
+```bash
+python scripts/dz23-install.py install --force
+```
+
+Idempotente: o que já está igual é pulado; o que mudou é substituído; o manifesto é atualizado.
+
+## 7. Rollback
+
+```bash
+python scripts/dz23-install.py rollback --dry-run   # mostra o que sairia
+python scripts/dz23-install.py rollback             # remove só o que o manifesto registrou
+```
+
+Rollback **não** remove skill que não instalou, nem arquivo do usuário, nem dependência compartilhada.
+
+## 8. Desinstalação completa
+
+Rollback de todas as instalações + remoção do diretório de destino, se você quiser:
+
+```bash
+python scripts/dz23-install.py rollback
+rm -rf ~/.agents/skills        # opcional: só se o diretório for só do Arsenal
+```
+
+## 9. Plataformas
+
+| Plataforma | Como | Estado |
+|---|---|---|
+| Windows | PowerShell ou `cmd`, Python no PATH | testado |
+| Linux / WSL2 | `python3` | testado (host WSL2 e container) |
+| macOS | `python3` | **não testado** |
+
+## 10. Segurança
+
+- Sem `curl | sh`, sem `irm | iex`, sem `sudo` automático.
+- O instalador é offline: copia do checkout, não baixa nada.
+- Doctor não expõe token; detecta autenticação por **presença de arquivo**.
+- Ferramentas ofensivas (PentAGI e similares) **não** entram na instalação padrão.

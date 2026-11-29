@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "atualizado_em": "2026-11-29T13:00:00-03:00",
+  "criterio": "falha crítica = perda/corrupção de dado, exposição de segredo, quebra de autenticação, autorização ou isolamento, execução não autorizada, regressão em gate obrigatório, corrupção de evidência ou rollback inseguro",
+  "abertas": [],
+  "encerradas": [
+    {
+      "id": "FC-01",
+      "descricao": "deleteProject lia existência fora do lock (corrida destrutiva)",
+      "origem": "revisão independente nº 2",
+      "resolucao": "leitura e rm na mesma seção crítica",
+      "evidencia": "mcp/dz23-subagents-universal-mcp/src/memory.js",
+      "encerrada_em": "2026-11-29"
+    }
+  ]
+}

@@ -2,12 +2,14 @@
 
 > **Gerado** por `scripts/gera-catalog.py` a partir de `catalog/catalog.json`. Não edite à mão — o gate (`catalogo:indice`) reprova divergência.
 
-37 fontes · 14 com licença **verificada** (LICENSE lido, sha256 registrado) · as demais **a-verificar** (catalogadas por URL, nada copiado).
+39 fontes · 14 com licença **verificada** (LICENSE lido, sha256 registrado) · as demais **a-verificar** (catalogadas por URL, nada copiado).
 
 Decisões: INCORPORAR · ADAPTAR · INTEGRAR_POR_ADAPTADOR · CATALOGAR · REFERENCIA · REJEITAR.
 
 | Fonte | Licença | Verif. | Decisão | Função | Dependências | Risco | Fallback local |
 |---|---|:--:|---|---|---|---|---|
+| [ARTEX](https://github.com/BaaRai/ARTEX) | AGPL-3.0 | — | INTEGRAR_POR_ADAPTADOR | Multiagente de pentest com grafo de ativos, evidencia HTTP/MITM e approval gates | Servico independente; Go/Next.js e infraestrutura de teste autorizada | alto — servico ofensivo, coleta autenticada, AGPL; nao incorporar codigo ao MIT | dz23-penteste gera planos offline e exige aprovacao; nenhum scan de rede |
+| [RAPTOR](https://github.com/gadievron/raptor) | MIT | — | INTEGRAR_POR_ADAPTADOR | Workflows de pesquisa ofensiva e defensiva, static analysis, SCA e fuzzing isolado | Ferramentas externas de analise, Claude Code opcional; notices de terceiros | alto — extensoes de execucao, fuzzing e validacao de vulnerabilidades exigem sandbox | dz23-penteste valida escopo e planeja analise sem qualquer execucao |
 | [agent-desktop](https://github.com/addyosmani/agent-desktop) | Apache-2.0 | ✅ | ADAPTAR | CI de supply-chain (CodeQL, Gitleaks, Dependabot, cross-OS) + ferramenta de desktop por acessibilidade | GitHub Actions (opcional); binário nativo para a ferramenta | baixo — CI adaptada já no repo (commit fe47139); a ferramenta fica como referência | quality gate roda offline sem nenhuma Action; check-secrets.py é o verificador obrigatório |
 | [agent-skills (vercel-labs)](https://github.com/vercel-labs/agent-skills) | a-verificar | — | REJEITAR | skills react-best-practices / vercel-optimize e casca de web-design-guidelines | WebFetch remoto | jurídico — ZIP sem arquivo LICENSE; não redistribuir | conteúdo MIT equivalente já internalizado em web-design-guidelines |
 | [astryx](https://github.com/facebook/astryx) | MIT | ✅ | REFERENCIA | design system React 19 + StyleX com CLI para agentes | React 19, StyleX, 304 MB, binários | medio — volume; usar por dependência quando um projeto precisar | dados-design (acervo próprio de estilos/paletas/fontes) |

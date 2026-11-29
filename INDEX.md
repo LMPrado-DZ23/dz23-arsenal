@@ -1,9 +1,9 @@
 # Índice do arsenal
 
-> Gerado por `scripts/build-manifest.py` em 2026-11-26. **Não editar à mão** — rode o script.
+> Gerado por `scripts/build-manifest.py` em 2026-11-29. **Não editar à mão** — rode o script.
 > A data acima é informativa e não entra na comparação do `--check`.
 
-**19 skills · 18 externas · 9 prompt(s) · 2 MCP · 1 bundle(s)**
+**20 skills · 18 externas · 10 prompt(s) · 2 MCP · 1 bundle(s)**
 
 ## Skills
 
@@ -14,6 +14,7 @@
 | [dz23-codebase-cartographer](skills/dz23-codebase-cartographer/) | 1.2.0 | 40 | 15 | 8 | 6 | 15 |
 | [dz23-devops-cloud-deployer](skills/dz23-devops-cloud-deployer/) | 1.3.0 | 40 | 17 | 7 | 6 | 16 |
 | [dz23-e2e-browser-verifier](skills/dz23-e2e-browser-verifier/) | 1.2.0 | 30 | 10 | 6 | 4 | 16 |
+| [dz23-penteste](skills/dz23-penteste/) | 0.1.0 | 12 | 2 | 0 | 5 | 10 |
 | [dz23-performance-scalability-engine](skills/dz23-performance-scalability-engine/) | 1.3.4 | 33 | 11 | 6 | 7 | 16 |
 | [dz23-postgres-prod-preflight](skills/dz23-postgres-prod-preflight/) | 1.2.0 | 21 | 5 | 2 | 5 | 13 |
 | [dz23-project-governance](skills/dz23-project-governance/) | 1.0.0 | 11 | 1 | 0 | 3 | 8 |
@@ -62,6 +63,7 @@
 
 ## Prompts de origem
 
+- [`BASE_MASTER_v2.md`](prompts/BASE_MASTER_v2.md)
 - [`agentes-skills-mcp.md`](prompts/agentes-skills-mcp.md)
 - [`arquitetura-escalabilidade.md`](prompts/arquitetura-escalabilidade.md)
 - [`banco-de-dados.md`](prompts/banco-de-dados.md)

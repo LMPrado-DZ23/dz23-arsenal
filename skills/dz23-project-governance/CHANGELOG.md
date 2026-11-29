@@ -7,4 +7,4 @@
 - Defines plan-versus-reality reconciliation, Definition of Ready, evidence rules, risk escalation, and derived progress-panel behavior.
 - Includes task, decision-record, panel, and handoff schemas.
 
-Evidence: `scripts/validate_skill.py` and `python scripts/run-evals.py --schema` pass for the skill.
+Evidence: `scripts/validate_skill.py` verifies the standalone skill. Arsenal-level evaluation verification is maintained by the repository gate.

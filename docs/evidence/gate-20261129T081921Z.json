@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "log": "docs/evidence/gate-20261129T081921Z.log",
+  "sha256": "5c578bd4f5455ed98648c68d771f1641bc0c80dd18a80fa818eda057101a08bd",
+  "executado_em_utc": "2026-11-29T08:26:40+00:00",
+  "commit": "43e5641bee0c76cdd52992e8725b09a84bd013e1",
+  "arvore_suja": true,
+  "comando": "C:\\Users\\lmpra\\Downloads\\dz23 arsenal\\dz23-arsenal-main\\.venv\\Scripts\\python.exe scripts/quality-gate.py",
+  "ambiente": "Windows 11 · Python 3.12.10",
+  "passaram": 122,
+  "checks": 122,
+  "exit_code": 0,
+  "duracao_s": 439.2
+}

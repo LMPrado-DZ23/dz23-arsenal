@@ -1,0 +1,94 @@
+{
+  "executado_em": "2026-11-29T07:11:38+00:00",
+  "declarados": [
+    "Claude Code",
+    "DeepSeek Harness",
+    "Cursor",
+    "Codex"
+  ],
+  "fonte_da_lista": "README.md:3-4,39-40",
+  "linhas": [
+    {
+      "harness": "Claude Code",
+      "id": "claude-code",
+      "presente": true,
+      "app_instalado": false,
+      "gui": {
+        "ok": false,
+        "motivo": "sem servidor local declarado"
+      },
+      "processo_ativo": false,
+      "cli": {
+        "ok": true,
+        "versao": "2.1.332 (Claude Code)",
+        "exit": 0
+      },
+      "skills_dz23": 11,
+      "skills_procedencia": "diretório próprio do harness",
+      "estado": "OK",
+      "motivo": "CLI responde e skills instaladas"
+    },
+    {
+      "harness": "DeepSeek Harness",
+      "id": "dsh",
+      "presente": true,
+      "app_instalado": true,
+      "gui": {
+        "ok": true,
+        "http": 401,
+        "nota": "servidor respondeu; autenticação exigida"
+      },
+      "processo_ativo": true,
+      "cli": {
+        "ok": false,
+        "motivo": "harness sem CLI de linha de comando"
+      },
+      "skills_dz23": 12,
+      "skills_procedencia": "README.md:39-40 (caminho declarado, compartilhado)",
+      "estado": "OK",
+      "motivo": "app em execução (pid ativo) e servidor local responde http 401"
+    },
+    {
+      "harness": "Cursor",
+      "id": "cursor",
+      "presente": true,
+      "app_instalado": false,
+      "gui": {
+        "ok": false,
+        "motivo": "sem servidor local declarado"
+      },
+      "processo_ativo": false,
+      "cli": {
+        "ok": false,
+        "motivo": "CLI ausente no PATH"
+      },
+      "skills_dz23": 12,
+      "skills_procedencia": "README.md:39-40 (caminho declarado, compartilhado)",
+      "estado": "PARCIAL",
+      "motivo": "diretório de configuração presente, sem app nem CLI para prova"
+    },
+    {
+      "harness": "Codex",
+      "id": "codex",
+      "presente": true,
+      "app_instalado": false,
+      "gui": {
+        "ok": false,
+        "motivo": "sem servidor local declarado"
+      },
+      "processo_ativo": false,
+      "cli": {
+        "ok": true,
+        "versao": "codex-cli 0.171.0",
+        "exit": 0
+      },
+      "skills_dz23": 11,
+      "skills_procedencia": "diretório próprio do harness",
+      "estado": "OK",
+      "motivo": "CLI responde e skills instaladas"
+    }
+  ],
+  "ok": 3,
+  "total": 4,
+  "veredito": "INCOMPLETO"
+}

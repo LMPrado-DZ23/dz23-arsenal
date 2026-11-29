@@ -1,0 +1,32 @@
+{
+  "mode": "layout",
+  "original": {
+    "width": 480,
+    "height": 640
+  },
+  "clone": {
+    "width": 480,
+    "height": 640
+  },
+  "compared_at": {
+    "width": 480,
+    "height": 640
+  },
+  "height_delta_pct": 0.0,
+  "score": 76.0,
+  "verdict": "close",
+  "regions": [
+    {
+      "x": 0,
+      "y": 240,
+      "w": 480,
+      "h": 160,
+      "cells": 36,
+      "where": "middle centre"
+    }
+  ],
+  "files": {
+    "original": "docs\\evidence\\visual\\original.png",
+    "clone": "docs\\evidence\\visual\\reconstrucao.png"
+  }
+}

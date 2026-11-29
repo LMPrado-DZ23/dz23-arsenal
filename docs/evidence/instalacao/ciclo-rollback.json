@@ -1,0 +1,31 @@
+{
+  "executado_em": "2026-11-29T05:55:00-03:00",
+  "ambiente": "Windows 10.0.26300, diretorio temporario proprio (fora do repo)",
+  "ciclo": [
+    {
+      "passo": "install",
+      "instaladas": 20,
+      "puladas": 0,
+      "falhas": 0
+    },
+    {
+      "passo": "modificar SKILL.md instalada",
+      "bytes": 11228
+    },
+    {
+      "passo": "install --force",
+      "bytes_apos": 11184,
+      "restaurado_ao_original": true,
+      "prova": "o arquivo alterado voltou ao tamanho do pacote original"
+    },
+    {
+      "passo": "rollback",
+      "revertidas": "20/20",
+      "diretorios_restantes": 0,
+      "manifesto_restante": false
+    }
+  ],
+  "veredito": "PASS",
+  "linux": "NOT_TESTED: host Windows; o WSL presente tem apenas a distro docker-desktop, sem ambiente Linux util",
+  "nota": "estado final verificado: nenhum diretorio e nenhum manifesto restante apos rollback"
+}

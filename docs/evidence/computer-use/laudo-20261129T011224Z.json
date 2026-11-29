@@ -1,0 +1,33 @@
+{
+  "executado_em": "2026-11-29T04:12:24.138Z",
+  "raiz": "C:\\Users\\lmpra\\Downloads\\dz23 arsenal\\dz23-arsenal-main",
+  "limite_bytes": 512000,
+  "acoes": [
+    {
+      "acao": "ler arquivo dentro da raiz",
+      "resultado": "PERMITIDO",
+      "bytes": 20773
+    },
+    {
+      "acao": "ler subdiretorio dentro da raiz",
+      "resultado": "PERMITIDO",
+      "bytes": 26216
+    },
+    {
+      "acao": "ler fora da raiz",
+      "resultado": "RECUSADO",
+      "motivo": "workspace path was not found"
+    },
+    {
+      "acao": "ler arquivo protegido",
+      "resultado": "RECUSADO",
+      "motivo": "path is outside the workspace or protected"
+    },
+    {
+      "acao": "ler git interno",
+      "resultado": "RECUSADO",
+      "motivo": "path is outside the workspace or protected"
+    }
+  ],
+  "veredito": "PASS"
+}

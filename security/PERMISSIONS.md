@@ -2,7 +2,7 @@
 
 > **Gerado** por `scripts/gera-permissoes.py` de `security/permissoes.json`. Não edite à mão — o gate (`permissoes:indice`) reprova divergência.
 
-Regra 7 do mandato: toda skill que executa comando, altera arquivo, usa navegador, acessa rede ou controla o computador declara permissões, riscos, entradas, saídas, dry-run, rollback e necessidade de aprovação. **18** skills declaradas; o verificador exige uma por skill existente.
+Regra 7 do mandato: toda skill que executa comando, altera arquivo, usa navegador, acessa rede ou controla o computador declara permissões, riscos, entradas, saídas, dry-run, rollback e necessidade de aprovação. **20** skills declaradas; o verificador exige uma por skill existente.
 
 Permissões possíveis: `shell` · `filesystem-read` · `filesystem-write` · `network` · `browser` · `database` · `deploy` · `computer-control` · `none`.
 
@@ -56,6 +56,16 @@ Permissões possíveis: `shell` · `filesystem-read` · `filesystem-write` · `n
 - **Rollback:** n/a para o teste; dados de teste criados devem ser limpos
 - **Aprovação:** antes de testar contra produção ou usar credenciais reais
 
+## dz23-penteste
+
+- **Permissões:** shell, filesystem-read, filesystem-write, network, computer-control
+- **Riscos:** ALTO -- motor orquestrador pode iniciar scanners, interceptar trafego, executar testes intrusivos e tratar evidencias sensiveis
+- **Entradas:** documento de autorizacao verificavel, owner, escopo allow/deny, janela, alvo, acao e aprovacao pontual
+- **Saídas:** plano, bloqueios, evidencias minimizadas com hash, relatorio e status de reteste
+- **Dry-run:** v0.1.0 somente gate de planejamento offline; nao executa scanner, rede ou engenharia dinamica
+- **Rollback:** na v0.1.0 nao altera alvo; para futuros adapters, interromper runner isolado e reverter artefatos locais
+- **Aprovação:** OBRIGATORIA: autorizacao independente e aprovacao pontual antes de qualquer teste ativo, MITM, fuzzing, exploracao ou carga
+
 ## dz23-performance-scalability-engine
 
 - **Permissões:** shell, filesystem-read, filesystem-write, network, browser
@@ -75,6 +85,16 @@ Permissões possíveis: `shell` · `filesystem-read` · `filesystem-write` · `n
 - **Dry-run:** preflight é read-only sobre o banco; não aplica a migration
 - **Rollback:** n/a -- não altera; a migration que habilita precisa de plano de rollback próprio
 - **Aprovação:** a migration aprovada no preflight exige aprovação antes de rodar em produção
+
+## dz23-project-governance
+
+- **Permissões:** shell, filesystem-read, filesystem-write
+- **Riscos:** medio a alto -- governa e delega implementacao; instrucoes podem induzir operacoes externas, producao e mudanca de codigo
+- **Entradas:** objetivo, plano, autorizacoes, criterios de aceite, estado do repositorio e evidencias
+- **Saídas:** plano, ADR, artefatos de decisao, mudancas locais e relatorio de verificacao
+- **Dry-run:** decisao e plano antes de mutacoes; descobertas read-only nao modificam sistema
+- **Rollback:** reverter alteracoes locais por copia versionada ou git revert quando repo Git estiver disponivel
+- **Aprovação:** OBRIGATORIA antes de producao, rede externa com efeito, operacao destrutiva, segredo ou custo
 
 ## dz23-reverse-engineer-anything
 

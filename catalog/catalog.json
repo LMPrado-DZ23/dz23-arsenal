@@ -11,6 +11,32 @@
   ],
   "fontes": [
     {
+      "nome": "ARTEX",
+      "url": "https://github.com/BaaRai/ARTEX",
+      "licenca": "AGPL-3.0",
+      "licenca_verificada": false,
+      "sha256_zip": null,
+      "funcao": "Multiagente de pentest com grafo de ativos, evidencia HTTP/MITM e approval gates",
+      "decisao": "INTEGRAR_POR_ADAPTADOR",
+      "dependencias": "Servico independente; Go/Next.js e infraestrutura de teste autorizada",
+      "risco": "alto — servico ofensivo, coleta autenticada, AGPL; nao incorporar codigo ao MIT",
+      "fallback_local": "dz23-penteste gera planos offline e exige aprovacao; nenhum scan de rede",
+      "doc": null
+    },
+    {
+      "nome": "RAPTOR",
+      "url": "https://github.com/gadievron/raptor",
+      "licenca": "MIT",
+      "licenca_verificada": false,
+      "sha256_zip": null,
+      "funcao": "Workflows de pesquisa ofensiva e defensiva, static analysis, SCA e fuzzing isolado",
+      "decisao": "INTEGRAR_POR_ADAPTADOR",
+      "dependencias": "Ferramentas externas de analise, Claude Code opcional; notices de terceiros",
+      "risco": "alto — extensoes de execucao, fuzzing e validacao de vulnerabilidades exigem sandbox",
+      "fallback_local": "dz23-penteste valida escopo e planeja analise sem qualquer execucao",
+      "doc": null
+    },
+    {
       "nome": "agent-desktop",
       "url": "https://github.com/addyosmani/agent-desktop",
       "licenca": "Apache-2.0",

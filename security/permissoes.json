@@ -57,6 +57,15 @@
       "rollback": "n/a para medição; reverter otimizações por git revert",
       "aprovacao": "antes de teste de carga contra alvo compartilhado ou de produção"
     },
+    "dz23-penteste": {
+      "permissoes": ["shell", "filesystem-read", "filesystem-write", "network", "computer-control"],
+      "riscos": "ALTO -- motor orquestrador pode iniciar scanners, interceptar trafego, executar testes intrusivos e tratar evidencias sensiveis",
+      "entradas": "documento de autorizacao verificavel, owner, escopo allow/deny, janela, alvo, acao e aprovacao pontual",
+      "saidas": "plano, bloqueios, evidencias minimizadas com hash, relatorio e status de reteste",
+      "dry_run": "v0.1.0 somente gate de planejamento offline; nao executa scanner, rede ou engenharia dinamica",
+      "rollback": "na v0.1.0 nao altera alvo; para futuros adapters, interromper runner isolado e reverter artefatos locais",
+      "aprovacao": "OBRIGATORIA: autorizacao independente e aprovacao pontual antes de qualquer teste ativo, MITM, fuzzing, exploracao ou carga"
+    },
     "dz23-postgres-prod-preflight": {
       "permissoes": ["shell", "filesystem-read", "filesystem-write", "database"],
       "riscos": "medio -- inspeciona banco; é advisory, mas habilita migrations de risco",
@@ -65,6 +74,15 @@
       "dry_run": "preflight é read-only sobre o banco; não aplica a migration",
       "rollback": "n/a -- não altera; a migration que habilita precisa de plano de rollback próprio",
       "aprovacao": "a migration aprovada no preflight exige aprovação antes de rodar em produção"
+    },
+    "dz23-project-governance": {
+      "permissoes": ["shell", "filesystem-read", "filesystem-write"],
+      "riscos": "medio a alto -- governa e delega implementacao; instrucoes podem induzir operacoes externas, producao e mudanca de codigo",
+      "entradas": "objetivo, plano, autorizacoes, criterios de aceite, estado do repositorio e evidencias",
+      "saidas": "plano, ADR, artefatos de decisao, mudancas locais e relatorio de verificacao",
+      "dry_run": "decisao e plano antes de mutacoes; descobertas read-only nao modificam sistema",
+      "rollback": "reverter alteracoes locais por copia versionada ou git revert quando repo Git estiver disponivel",
+      "aprovacao": "OBRIGATORIA antes de producao, rede externa com efeito, operacao destrutiva, segredo ou custo"
     },
     "dz23-reverse-engineer-anything": {
       "permissoes": ["shell", "filesystem-read", "filesystem-write", "computer-control"],

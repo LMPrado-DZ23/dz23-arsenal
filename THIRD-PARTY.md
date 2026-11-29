@@ -20,6 +20,7 @@
 | ui (shadcn) | https://github.com/shadcn-ui/ui | MIT | sim | REFERENCIA | — |
 | agent-skills (vercel-labs) | https://github.com/vercel-labs/agent-skills | a-verificar | não (a-verificar) | REJEITAR | — |
 | Anthropic Skills | https://github.com/anthropics/skills | declarada em external/anthropic-skills.md | não (a-verificar) | REFERENCIA | external/anthropic-skills.md |
+| ARTEX | https://github.com/BaaRai/ARTEX | AGPL-3.0 | não (a-verificar) | INTEGRAR_POR_ADAPTADOR | — |
 | Cloudflare Security Audit | https://github.com/cloudflare/cloudflare-security-audit | declarada em external/cloudflare-security-audit.md | não (a-verificar) | REFERENCIA | external/cloudflare-security-audit.md |
 | GitHub Awesome Copilot | https://github.com/github/awesome-copilot | a-verificar | não (a-verificar) | CATALOGAR | — |
 | LangGraph | https://github.com/langchain-ai/langgraph | a-verificar | não (a-verificar) | CATALOGAR | — |
@@ -33,6 +34,7 @@
 | PentAGI | https://github.com/vxcontrol/pentagi | declarada em external/pentagi.md | não (a-verificar) | INTEGRAR_POR_ADAPTADOR | external/pentagi.md |
 | phone-agent-harness | https://github.com/comunidade/phone-agent-harness | declarada em external/phone-agent-harness.md | não (a-verificar) | REFERENCIA | external/phone-agent-harness.md |
 | Pydantic AI | https://github.com/pydantic/pydantic-ai | a-verificar | não (a-verificar) | CATALOGAR | — |
+| RAPTOR | https://github.com/gadievron/raptor | MIT | não (a-verificar) | INTEGRAR_POR_ADAPTADOR | — |
 | Semantic Kernel | https://github.com/microsoft/semantic-kernel | a-verificar | não (a-verificar) | CATALOGAR | — |
 | Supabase Postgres Best Practices | https://github.com/supabase/supabase | declarada em external/supabase-postgres-best-practices.md | não (a-verificar) | REFERENCIA | external/supabase-postgres-best-practices.md |
 | Superpowers | https://github.com/obra/superpowers | declarada em external/superpowers.md | não (a-verificar) | REFERENCIA | external/superpowers.md |
