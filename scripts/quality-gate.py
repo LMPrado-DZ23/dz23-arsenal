@@ -347,7 +347,7 @@ def main(argv: list[str]) -> int:
     resultados.append(rodar("doctor:autoteste", [py, "scripts/dz23-doctor.py", "--autoteste"]))
     resultados.append(rodar("publicacao:varredura", [py, "scripts/checa-publicacao.py"]))
     resultados.append(rodar("publicacao:autoteste", [py, "scripts/checa-publicacao.py", "--autoteste"]))
-    resultados.append(rodar("sandbox:autoteste", [py, "scripts/dz23-sandbox.py", "--gate"]))
+    resultados.append(rodar("sandbox:contrato", [py, "scripts/dz23-sandbox.py", "--contrato"]))
     resultados.append(rodar("capacidades:check", [py, "scripts/dz23-capabilities.py", "gerar", "--check"]))
     resultados.append(rodar("capacidades:autoteste", [py, "scripts/dz23-capabilities.py", "--autoteste"]))
     resultados.append(rodar("github:autoteste", [py, "scripts/dz23-github.py", "--autoteste"]))

@@ -38,7 +38,7 @@
 - **`scripts/dz23-sandbox.py`**: execução isolada em container com fronteira **medida** — rede
   negada, raiz somente leitura, usuário 65534, `cap-drop ALL`, `no-new-privileges`, limite de
   memória/CPU/PIDs, timeout com limpeza e recusa de montar home inteiro, diretório de credenciais ou
-  socket do Docker. Autoteste com 10 casos reais executados em container; gate 128 -> 129.
+  socket do Docker. Autoteste com 10 casos reais executados em container. O gate usa `sandbox:contrato` (valida o argv e as recusas SEM Docker, para rodar em qualquer runner); a prova de contenção é homologação local, registrada em evidence, não um check de CI.
 - **Instalador com ciclo completo**: `plan` (JSON, somente leitura, com gaps do perfil), `verify`
   (hash por skill), `repair`/`update` (recopia só divergente), `install --only` (aprovação parcial) e
   `install --resume` (retomada por journal, revalidando o diretório). Lock por destino contra cópia

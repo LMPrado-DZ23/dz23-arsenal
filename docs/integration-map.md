@@ -22,7 +22,7 @@
 | `scripts/dz23-capabilities.py` | skills + MCP + scripts → `docs/capacidades.json` | **local** — `--autoteste` e `gerar --check` no gate |
 | `scripts/dz23-context.py` | lockfiles, docs locais, cache | **local** — `--autoteste` |
 | `scripts/dz23-github.py` | GitHub via `gh` | **OAuth** — `--autoteste` + consulta real a `prs` |
-| `scripts/dz23-sandbox.py` | Docker local | **local** — 10 casos reais em container |
+| `scripts/dz23-sandbox.py` | Docker local | **local** — 10 casos reais em container; no gate roda o **contrato** (sem Docker) |
 | `scripts/dz23-install.py` | `~/.agents/skills` | **local** — 11 casos de selftest |
 
 ## Plataformas e ferramentas externas

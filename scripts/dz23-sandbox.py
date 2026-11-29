@@ -150,6 +150,48 @@ def _violou(resultado: dict, padrao: str) -> bool:
     return padrao in texto
 
 
+def contrato() -> int:
+    """Valida o argv e as recusas SEM Docker. Roda no gate de qualquer runner.
+
+    A prova de contenção (rede negada, raiz ro, memória) exige Docker e é feita por `--autoteste`
+    numa máquina com engine: ela é evidência de homologação, não um check de CI.
+    """
+    falhas = []
+    args = monta_comando("python:3.12-slim", "echo ok", "256m", "1", None, "none", 64)
+    juntos = " ".join(args)
+    exigidos = ["--network none", "--read-only", "--cap-drop ALL", "no-new-privileges",
+                "--user 65534:65534", "--memory 256m", "--pids-limit 64", "--rm"]
+    for item in exigidos:
+        if item not in juntos:
+            falhas.append(f"argv sem {item!r}")
+    if "docker.sock" in juntos:
+        falhas.append("argv monta socket do docker")
+    if "-v" in args and "/entrada" not in juntos:
+        falhas.append("montagem sem caminho esperado")
+    try:
+        monta_comando("imagem:nao-listada", "echo", "256m", "1", None, "none", 64)
+        falhas.append("imagem fora da allowlist foi aceita")
+    except ValueError:
+        pass
+    for ruim in ("/var/run/docker.sock", "/run/docker.sock", str(pathlib_home())):
+        try:
+            valida_workdir(ruim)
+            falhas.append(f"caminho proibido aceito: {ruim}")
+        except ValueError:
+            pass
+    if falhas:
+        for f in falhas:
+            print(f"FALHA: {f}")
+        return 1
+    print("OK: contrato — rede none, raiz ro, usuário 65534, caps removidas, allowlist de imagem, "
+          "socket do docker e home recusados (sem executar container)")
+    return 0
+
+
+def pathlib_home() -> Path:
+    return Path.home()
+
+
 def autoteste() -> int:
     ok, motivo = docker_disponivel()
     if not ok:
@@ -222,6 +264,8 @@ def autoteste() -> int:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="execução isolada em container")
     ap.add_argument("--autoteste", action="store_true")
+    ap.add_argument("--contrato", action="store_true",
+                    help="valida o contrato do sandbox sem Docker (usado no gate)")
     ap.add_argument("--gate", action="store_true",
                     help="modo do quality gate: sem Docker é N/A explícito (não conta como aprovação)")
     sub = ap.add_subparsers(dest="cmd")
@@ -240,6 +284,8 @@ def main(argv: list[str] | None = None) -> int:
             s.reconfigure(encoding="utf-8", errors="replace")
         except (AttributeError, ValueError):
             pass
+    if args.contrato:
+        return contrato()
     if args.gate:
         ok, motivo = docker_disponivel()
         if not ok:
