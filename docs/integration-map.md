@@ -76,6 +76,7 @@ iOS segue **`BLOCKED`** — não `NOT_TESTED` por omissão, e não `PASS` por to
 |---|---|---|---|
 | **DeepWiki** (`https://mcp.deepwiki.com/mcp`) | `read_wiki_structure` | páginas da wiki de `modelcontextprotocol/servers` retornadas | `docs/evidence/integracoes/deepwiki-context7-20261129.json` |
 | **Context7** (`https://mcp.context7.com/mcp`) | `resolve-library-id` | 5 entradas de React com score e contagem de snippets | idem |
+| **circuito** (estado em `~/.cache/dz23-gateway/circuito.json`) | 3 falhas seguidas | abre e bloqueia sem subir processo; fecha em 300 s; sucesso reseta | `scripts/dz23-gateway.py --autoteste` |
 | **servidor quebrado** (fixture própria) | 5 modos de falha | todos detectados; `pendura` **não pendura** o gateway | `docs/evidence/integracoes/falhas-servidor-20261129.json` |
 | **server-memory** (`@modelcontextprotocol/server-memory` 2.2.2, stdio) | `read_graph` | grafo vazio retornado; `create_entities` **recusada** pelo gateway (escrita fora da allowlist) | `docs/evidence/integracoes/refsrv-memory-20261129.json` |
 

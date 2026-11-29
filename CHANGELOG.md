@@ -30,6 +30,10 @@
   e a asserção reprova sem defeito no código. `espera_backoff` foi exportada e o teste passou a
   afirmar o **agendamento** (60 → 120 ms, exato), mantendo os pisos observados. Controle negativo:
   removendo a dobragem, o teste reprova. Evidência em `docs/evidence/harness/flake-backoff-20261129.json`.
+- **Circuit breaker no gateway**: 3 falhas seguidas abrem o circuito por 300 s; aberto **não sobe
+  processo** e responde `CIRCUITO_ABERTO` com o tempo de reabertura; sucesso reseta. Estado em
+  `~/.cache/dz23-gateway/circuito.json` (fora do repo) e isolado no autoteste. Teto de **64 KB** nos
+  argumentos de ferramenta.
 - **Robustez do gateway contra servidor quebrado** (fixture real, não mock): processo que morre no
   init, que morre na chamada, que **aceita conexão e nunca responde**, e que escreve lixo — os quatro
   terminam em `FALHOU` sem pendurar; lista vazia de ferramentas é `OK`. O teste de "pendura" expôs um

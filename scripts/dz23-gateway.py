@@ -96,10 +96,66 @@ def _valida(servidor: dict) -> list[str]:
     return erros
 
 
+_ESTADO_CIRCUITO = Path(os.environ.get("DZ23_GATEWAY_STATE",
+                                       Path.home() / ".cache" / "dz23-gateway" / "circuito.json"))
+LIMITE_FALHAS = 3          # falhas consecutivas para abrir o circuito
+COOLDOWN_S = 300           # tempo aberto antes de meio-abrir
+
+
+def _circuito() -> dict:
+    try:
+        return json.loads(_ESTADO_CIRCUITO.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
+def _grava_circuito(dados: dict) -> None:
+    try:
+        _ESTADO_CIRCUITO.parent.mkdir(parents=True, exist_ok=True)
+        _ESTADO_CIRCUITO.write_text(json.dumps(dados, indent=2, ensure_ascii=False) + "\n",
+                                    encoding="utf-8")
+    except OSError:
+        pass  # estado é conveniência; falha de escrita não pode derrubar chamada
+
+
+def circuito_aberto(servidor_id: str, agora: float | None = None) -> tuple[bool, float]:
+    """Circuito aberto evita insistir num servidor que já falhou N vezes seguidas.
+
+    Fecha sozinho depois do cooldown (meio-aberto): a próxima chamada volta a tentar. Um servidor
+    que voltou a responder zera o contador.
+    """
+    dados = _circuito().get(servidor_id) or {}
+    falhas = int(dados.get("falhas", 0))
+    aberto_em = float(dados.get("aberto_em", 0))
+    agora = time.time() if agora is None else agora
+    if falhas < LIMITE_FALHAS:
+        return False, 0.0
+    restante = COOLDOWN_S - (agora - aberto_em)
+    return (restante > 0), max(0.0, restante)
+
+
+def registra_resultado(servidor_id: str, ok: bool) -> None:
+    dados = _circuito()
+    entrada = dados.get(servidor_id) or {"falhas": 0, "aberto_em": 0}
+    if ok:
+        dados[servidor_id] = {"falhas": 0, "aberto_em": 0}
+    else:
+        entrada["falhas"] = int(entrada.get("falhas", 0)) + 1
+        if entrada["falhas"] >= LIMITE_FALHAS:
+            entrada["aberto_em"] = time.time()
+        dados[servidor_id] = entrada
+    _grava_circuito(dados)
+
+
 def _handshake(servidor: dict, timeout: int = 30) -> dict:
     erros = _valida(servidor)
     if erros:
         return {"estado": "INVALIDO", "erros": erros}
+    sid = str(servidor.get("id", "?"))
+    aberto, restante = circuito_aberto(sid)
+    if aberto:
+        return {"estado": "CIRCUITO_ABERTO", "motivo": f"{LIMITE_FALHAS} falhas seguidas",
+                "reabre_em_s": round(restante, 1)}
     env = _env_limpo() if servidor.get("limpar_env", True) else dict(os.environ)
     env.update(servidor.get("env") or {})
     inicio = time.perf_counter()
@@ -256,6 +312,10 @@ def chamar(servidor: dict, ferramenta: str, argumentos: dict, permitir_loopback:
     if ferramenta not in permitidas:
         return {"estado": "RECUSADO", "motivo": f"ferramenta fora da allowlist do servidor: {ferramenta}",
                 "permitidas": permitidas}
+    bruto = json.dumps(argumentos, ensure_ascii=False)
+    if len(bruto) > 64_000:
+        return {"estado": "RECUSADO",
+                "motivo": f"argumentos grandes demais ({len(bruto)} bytes; teto 64000)"}
     escrita = any(x in ferramenta.lower() for x in ("create", "update", "delete", "merge", "post",
                                                      "put", "write", "push", "apply"))
     if escrita and not permitir_escrita:
@@ -284,10 +344,22 @@ def chamar(servidor: dict, ferramenta: str, argumentos: dict, permitir_loopback:
 
 
 def _chamar_stdio(servidor: dict, ferramenta: str, argumentos: dict, timeout: int | None = None) -> dict:
-    """Handshake + tools/call em stdio, com env limpo e encerramento garantido do processo filho."""
+    """Handshake + tools/call em stdio, com env limpo, circuito e encerramento do processo filho."""
     erros = _valida(servidor)
     if erros:
         return {"estado": "INVALIDO", "erros": erros}
+    sid = str(servidor.get("id", "?"))
+    aberto, restante = circuito_aberto(sid)
+    if aberto:
+        return {"estado": "CIRCUITO_ABERTO", "motivo": f"{LIMITE_FALHAS} falhas seguidas",
+                "reabre_em_s": round(restante, 1)}
+    resultado = _chamar_stdio_sem_circuito(servidor, ferramenta, argumentos, timeout)
+    registra_resultado(sid, resultado.get("estado") == "OK")
+    return resultado
+
+
+def _chamar_stdio_sem_circuito(servidor: dict, ferramenta: str, argumentos: dict,
+                               timeout: int | None = None) -> dict:
     env = _env_limpo() if servidor.get("limpar_env", True) else dict(os.environ)
     env.update(servidor.get("env") or {})
     limite = timeout or int(servidor.get("timeout_s", 30))
@@ -434,6 +506,12 @@ def probe(apenas: str | None = None) -> int:
 
 def autoteste() -> int:
     falhas = []
+    # Circuito é estado PERSISTIDO: o autoteste precisa de arquivo próprio para não herdar
+    # (nem contaminar) o estado real da máquina.
+    import tempfile as _tempfile
+    global _ESTADO_CIRCUITO
+    _original_circuito = _ESTADO_CIRCUITO
+    _ESTADO_CIRCUITO = Path(_tempfile.mkdtemp(prefix="dz23-circ-")) / "circuito.json"
     ok = {"id": "x", "comando": [sys.executable, "-c", "print(1)"], "cwd": "."}
     if _valida(ok):
         falhas.append(f"servidor válido reprovado: {_valida(ok)}")
@@ -497,6 +575,34 @@ def autoteste() -> int:
     if recusa.get("estado") != "RECUSADO":
         falhas.append("ferramenta fora da allowlist não foi recusada pela chamada")
 
+    # --- circuito: 3 falhas seguidas abrem; aberto não sobe processo; cooldown fecha ---
+    sid = "quebrado-circuito"
+    for _ in range(3):
+        _chamar_stdio({"id": sid, "comando": ["node", str(RAIZ / "docs/evidence/integracoes/fixtures/mcp-quebrado.mjs")],
+                       "cwd": ".", "timeout_s": 3, "ferramentas_permitidas": ["echo"],
+                       "env": {"MODO": "sai_no_init"}}, "echo", {}, timeout=3)
+    aberto, restante = circuito_aberto(sid)
+    if not aberto:
+        falhas.append("circuito não abriu após 3 falhas")
+    bloqueado = _chamar_stdio({"id": sid, "comando": ["node", "--versao-invalida"], "cwd": ".",
+                               "timeout_s": 3, "ferramentas_permitidas": ["echo"]}, "echo", {})
+    if bloqueado.get("estado") != "CIRCUITO_ABERTO":
+        falhas.append(f"circuito aberto não bloqueou: {bloqueado.get('estado')}")
+    # cooldown vencido: meio-aberto volta a tentar (e o servidor válido reseta)
+    aberto_depois, _ = circuito_aberto(sid, agora=time.time() + COOLDOWN_S + 1)
+    if aberto_depois:
+        falhas.append("circuito não fechou após o cooldown")
+    registra_resultado(sid, True)
+    if circuito_aberto(sid)[0]:
+        falhas.append("sucesso não resetou o circuito")
+    # teto de argumentos
+    grande = chamar({"id": "x", "comando": ["node", "src/index.js", "--stdio"],
+                     "cwd": "mcp/dz23-subagents-universal-mcp", "ferramentas_permitidas": ["list_models"]},
+                    "list_models", {"blob": "x" * 70_000})
+    if grande.get("estado") != "RECUSADO":
+        falhas.append("argumento acima de 64 KB não foi recusado")
+    _ESTADO_CIRCUITO = _original_circuito
+
     # --- modos de falha contra processo real (fixture que quebra de propósito) ---
     fixture = "docs/evidence/integracoes/fixtures/mcp-quebrado.mjs"
     base = {"id": "quebrado", "comando": ["node", str(RAIZ / fixture)], "cwd": ".",
@@ -505,14 +611,17 @@ def autoteste() -> int:
     vistos = {}
     for modo in ("sai_no_init", "sai_na_chamada", "pendura", "lixo"):
         inicio = _t.perf_counter()
-        res_modo = _chamar_stdio({**base, "env": {"MODO": modo}}, "echo", {}, timeout=5)
+        # id distinto por modo: o circuito é POR SERVIDOR; compartilhar id faria o segundo caso
+        # encontrar o circuito já aberto pelo primeiro e medir a coisa errada.
+        res_modo = _chamar_stdio({**base, "id": f"quebrado-{modo}", "env": {"MODO": modo}},
+                                 "echo", {}, timeout=5)
         durou = _t.perf_counter() - inicio
         vistos[modo] = res_modo.get("estado")
         if res_modo.get("estado") != "FALHOU":
             falhas.append(f"modo {modo}: esperado FALHOU, veio {res_modo.get('estado')}")
         if durou > 12:
             falhas.append(f"modo {modo}: não encerrou a tempo ({durou:.1f}s)")
-    res_sem = _handshake({**base, "env": {"MODO": "sem_tools"}}, 5)
+    res_sem = _handshake({**base, "id": "quebrado-sem-tools", "env": {"MODO": "sem_tools"}}, 5)
     if res_sem.get("estado") != "OK" or res_sem.get("ferramentas") != 0:
         falhas.append(f"sem_tools: esperado OK/0 ferramentas, veio {res_sem.get('estado')}/{res_sem.get('ferramentas')}")
     nuke = chamar({**base, "ferramentas_permitidas": ["create_entities"]}, "create_entities", {})
@@ -523,7 +632,9 @@ def autoteste() -> int:
         for f in falhas:
             print(f"FALHA: {f}")
         return 1
-    print(f"OK: autoteste — chamada real de list_models por stdio, recusa de ferramenta fora da allowlist, "
+    print(f"OK: autoteste — circuito abre em {LIMITE_FALHAS} falhas, bloqueia sem subir processo, fecha no "
+          f"cooldown e reseta no sucesso; teto de 64 KB em argumentos; chamada real de list_models por "
+          f"stdio, recusa de ferramenta fora da allowlist, "
           f"4 modos de falha detectados sem pendurar ({vistos}), lista vazia é OK, allowlist recusa "
           f"shell/caminho/executável inválido, env limpo sem DZ23_*, handshake stdio real no núcleo com "
           f"{r['ferramentas']} ferramentas em {r['latencia_ms']} ms, transporte HTTP contra fixture local, "
