@@ -27,17 +27,17 @@
     "commit": "1f83d35",
     "gate": {
       "schema": 1,
-      "log": "docs/evidence/gate-20261129T180137Z.log",
-      "sha256": "c433ebf30b6373814b47cd873c14d1f29c405d4d1e338d519ccfe07df67d3f5f",
-      "executado_em_utc": "2026-11-29T18:01:37+00:00",
-      "commit": "d550d46dbde9efe7114090930b24ceed3a6770a1",
+      "log": "docs/evidence/gate-20261129T183127Z.log",
+      "sha256": "cdf71e7277886b57acc27f196461b2d2a3e50fe78a9ae5d2e5d56bc020e6848e",
+      "executado_em_utc": "2026-11-29T18:31:27+00:00",
+      "commit": "3e0b64c0235373bc211b104c21fdffb770970fb6",
       "arvore_suja": false,
       "comando": "python scripts/quality-gate.py",
       "ambiente": "Windows 11 · Python 3.12.10",
       "passaram": 138,
       "checks": 138,
       "exit_code": 0,
-      "duracao_s": 478.5
+      "duracao_s": 631.5
     },
     "skills": 20,
     "mcp": 2,
@@ -1335,9 +1335,10 @@
       },
       "mcp_gateway": {
         "arquivo": "scripts/dz23-gateway.py",
-        "estado": "PASS local (stdio, HTTP, chamada de ferramenta)",
-        "prova": "handshake e tools/list no núcleo (24 ferramentas); chamada real de `list_models` por stdio (gate 138); HTTP com guarda SSRF; interop com `@modelcontextprotocol/server-memory` 2.2.2 (9 ferramentas, `read_graph` OK, `create_entities` recusada)",
-        "limite": "chamada de ferramenta de escrita não habilitada por padrão"
+        "estado": "PASS local (stdio, HTTP, chamada, falha limpa)",
+        "prova": "handshake e tools/list; chamada real de list_models; interop com server-memory de terceiro; 4 modos de falha (sai no init, sai na chamada, pendura, lixo) detectados sem pendurar",
+        "limite": "chamada de ferramenta de escrita não habilitada por padrão",
+        "bug_corrigido": "readline bloqueante ignorava timeout; leitor único por processo em thread + fila"
       },
       "sandbox": {
         "arquivo": "scripts/dz23-sandbox.py",
@@ -1398,8 +1399,8 @@
       "checks": 138,
       "passaram": 138,
       "exit": 0,
-      "commit": "d550d46",
-      "log": "docs/evidence/gate-20261129T180137Z.log",
+      "commit": "3e0b64c",
+      "log": "docs/evidence/gate-20261129T183127Z.log",
       "arvore_suja": false
     },
     "ci": {
@@ -1413,6 +1414,6 @@
       "memory engine com TTL/export",
       "integrações Supabase/Figma/Linear/Notion/Stripe (sem conta de teste)"
     ],
-    "atualizado_em": "2026-11-29T15:05:00-03:00"
+    "atualizado_em": "2026-11-29T15:45:00-03:00"
   }
 }
