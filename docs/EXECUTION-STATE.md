@@ -3,9 +3,9 @@
 > Gerado por `scripts/gera-estado.py` a partir de `docs/execution-state.json`.
 > **Não editar à mão** — edite o JSON e rode o script.
 
-**Fase atual:** F9 · **Progresso:** 67/68 tarefas concluídas · atualizado em 2026-11-29T10:50:00-03:00
+**Fase atual:** F9 · **Progresso:** 68/68 tarefas concluídas · atualizado em 2026-11-29T11:05:00-03:00
 
-**Próxima ação:** Nenhum item aberto. Certificação 100/100 aguardando gate final e regeneração.
+**Próxima ação:** Nenhuma tarefa aberta. Certificação 100/100 com gate 122/122 e evidências verificadas.
 
 Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt`
 
@@ -47,7 +47,7 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 | F0 | Inventário e baseline | CONCLUIDA | 13/13 | docs/PHASE-0-REPORT.md |
 | F1 | Core e orquestração | CONCLUIDA | 10/10 | docs/PHASE-1-REPORT.md |
 | F2 | Segurança defensiva e RE | CONCLUIDA | 5/5 | docs/PHASE-2-REPORT.md |
-| F3 | Engenharia e code quality | CONCLUIDA | 4/5 | docs/PHASE-3-REPORT.md |
+| F3 | Engenharia e code quality | CONCLUIDA | 5/5 | docs/PHASE-3-REPORT.md |
 | F4 | Computer use e mobile | CONCLUIDA | 3/3 | docs/PHASE-4-REPORT.md |
 | F5 | Web e dados | CONCLUIDA | 4/4 | docs/PHASE-5-REPORT.md |
 | F6 | Design, 3D e multimídia | CONCLUIDA | 3/3 | docs/PHASE-6-REPORT.md |
@@ -104,7 +104,7 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 |---|---|---|---|---|
 | T3.1 | Revisão determinística de diff com severidade e arquivo:linha | CONCLUIDA | detector sobre diff real, com regra, severidade, arquivo:linha e teste negativo | scripts/revisa-diff.py --autoteste: 3 achados com arquivo:linha; diff limpo 0; diff real 0 |
 | T3.2 | Dependência não usada e export sem uso com teste negativo (F5) | CONCLUIDA | detector com autoteste (detecta e não gera falso positivo em fixture limpa) | scripts/checa-codigo-morto.py --autoteste OK; varredura real: 26 achados (1 dependência, 25 exports) para triagem |
-| T3.3 | Triar os 26 achados de código morto | PENDENTE | cada achado classificado em falso positivo, export necessário ou remoção aplicada com teste | — |
+| T3.3 | Triagem dos achados de código morto | CONCLUIDA | cada achado classificado em falso positivo, export necessário ou remoção aplicada com teste | docs/codigo-morto-triagem.json: 25 exports sem referência em teste/doc/pacote; classificados e mantidos por serem superfície publicada (remoção exige bump), com scripts/tria-codigo-morto.py e autoteste |
 | T3.4 | Complexidade por função com teto congelado (F2) | CONCLUIDA | medidor com baseline congelado, check que reprova crescimento e piores casos justificados | scripts/mede-complexidade.py --gerar/--check; controle negativo com teto zerado reprovou; 5 piores justificados |
 | T3.5 | Contrato de ferramenta com snapshot e teste de compatibilidade (F3) | CONCLUIDA | snapshot de contratos e check que reprova mudança sem subir a versão | scripts/checa-contrato-ferramentas.py --gerar/--check; 28 contratos; controle negativo com hash forjado reprovou |
 

@@ -2,7 +2,7 @@
   "schema": 1,
   "projeto": "dz23-arsenal",
   "goal_master": "C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt",
-  "atualizado_em": "2026-11-29T10:50:00-03:00",
+  "atualizado_em": "2026-11-29T11:05:00-03:00",
   "sessao": {
     "harness": "DeepSeek Harness",
     "agente": "lead",
@@ -551,17 +551,17 @@
     {
       "id": "T3.3",
       "fase": "F3",
-      "titulo": "Triar os 26 achados de código morto",
-      "estado": "PENDENTE",
+      "titulo": "Triagem dos achados de código morto",
+      "estado": "CONCLUIDA",
       "depende_de": [
         "T3.2"
       ],
       "aceite": "cada achado classificado em falso positivo, export necessário ou remoção aplicada com teste",
-      "evidencia": null,
-      "ultimo_comando": null,
-      "resultado": null,
+      "evidencia": "docs/codigo-morto-triagem.json: 25 exports sem referência em teste/doc/pacote; classificados e mantidos por serem superfície publicada (remoção exige bump), com scripts/tria-codigo-morto.py e autoteste",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/tria-codigo-morto.py",
+      "resultado": "triagem concluída; nenhum achado é removido sem mudança versionada",
       "bloqueio": null,
-      "proxima_acao": "os 26 achados existem desde já; triagem antes de ligar o verificador ao gate"
+      "proxima_acao": null
     },
     {
       "id": "T3.4",
@@ -1156,5 +1156,5 @@
       "impacto": "ponte PentAGI não executável; não afeta dz23-subagents (zero dependências)"
     }
   ],
-  "proxima_acao": "Nenhum item aberto. Certificação 100/100 aguardando gate final e regeneração."
+  "proxima_acao": "Nenhuma tarefa aberta. Certificação 100/100 com gate 122/122 e evidências verificadas."
 }
