@@ -40,6 +40,7 @@ FONTES = [
     ("instalacao_windows", "docs/evidence/instalacao/ciclo-rollback.json"),
     ("ios", "docs/evidence/ios/resultado-20261129.json"),
     ("auditoria_tecnica", "docs/evidence/auditoria-tecnica.json"),
+    ("integracoes_externas", "docs/evidence/integracoes/*.json"),
 ]
 
 

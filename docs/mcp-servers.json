@@ -5,7 +5,11 @@
     {
       "id": "dz23-subagents",
       "descricao": "Núcleo de orquestração do Arsenal (stdio).",
-      "comando": ["node", "src/index.js", "--stdio"],
+      "comando": [
+        "node",
+        "src/index.js",
+        "--stdio"
+      ],
       "cwd": "mcp/dz23-subagents-universal-mcp",
       "timeout_s": 40,
       "limpar_env": true,
@@ -16,7 +20,10 @@
     {
       "id": "pentagi",
       "descricao": "Integração PentAGI (stdio). Exige PENTAGI_TOKEN e endpoint; sem eles falha com mensagem.",
-      "comando": ["node", "dist/index.js"],
+      "comando": [
+        "node",
+        "dist/index.js"
+      ],
       "cwd": "mcp/pentagi-mcp",
       "timeout_s": 30,
       "limpar_env": false,
@@ -24,6 +31,31 @@
       "estado": "BLOCKED",
       "motivo": "sem endpoint e credencial PentAGI nesta máquina",
       "evidencia": "docs/homologacao-mcp.json"
+    },
+    {
+      "id": "deepwiki",
+      "descricao": "DeepWiki MCP público (somente leitura de repositórios públicos). Sem credencial.",
+      "transporte": "http",
+      "url": "https://mcp.deepwiki.com/mcp",
+      "timeout_s": 25,
+      "estado": "homologado (leitura)",
+      "ferramentas_permitidas": [
+        "read_wiki_structure",
+        "read_wiki_contents",
+        "ask_question"
+      ]
+    },
+    {
+      "id": "context7",
+      "descricao": "Context7 MCP (documentação de bibliotecas). Exige CONTEXT7_API_KEY.",
+      "transporte": "http",
+      "url": "https://mcp.context7.com/mcp",
+      "timeout_s": 25,
+      "estado": "homologado (leitura)",
+      "ferramentas_permitidas": [
+        "resolve-library-id",
+        "get-library-docs"
+      ]
     }
   ]
 }

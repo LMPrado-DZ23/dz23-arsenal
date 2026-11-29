@@ -30,7 +30,7 @@ Dos **38 repositórios** da lista, **28 já estão catalogados**. Os que faltam:
 | `github/github-mcp-server` (zip anexado) | MCP oficial do GitHub em Go | MIT | ativo (v2) | operar PR/issue/código sem shell, com escopo de token | **ADOTAR como opcional** |
 | `modelcontextprotocol/servers` (zip anexado) | servidores de referência (filesystem, memory, sequentialthinking…) | Apache-2.0/MIT | ativo (0.6.2) | referência de contrato MCP; redundante em memória | **CATALOGAR** |
 | `e2b-dev/mcp-server` (zip anexado) | sandbox de execução em nuvem | Apache-2.0 | **descontinuado pelo autor** | execução remota de código, contraria nosso perfil offline | **NÃO ADOTAR** |
-| `upstash/context7` | documentação atualizada de bibliotecas via MCP | MIT | ativo | reduz alucinação de API em backend/frontend | **AVALIAR** (depende de rede) |
+| `upstash/context7` | documentação atualizada de bibliotecas via MCP | MIT | ativo | reduz alucinação de API em backend/frontend | **HOMOLOGADO (leitura)** — chamada real em 2026-11-29 |
 | `xtool-org/xtool` | build de app iOS fora do macOS | verificar no repo | ativo | único caminho para tirar iOS de `NOT_TESTED` sem Mac | **AVALIAR** (toolchain Swift) |
 | `GoogleChrome/modern-web-guidance` (+ `-src`) | guia de web moderna (CLI + dados) | verificar no repo | ativo | já temos `web-design-guidelines` offline; este traz dados novos | **CATALOGAR** (evitar duplicar skill) |
 
@@ -46,7 +46,7 @@ Dos **38 repositórios** da lista, **28 já estão catalogados**. Os que faltam:
 | `mcp.linear.app`, `mcp.notion.com`, `mcp.zapier.com`, `mcp.composio.dev` | governança/produto | OAuth por conta | **CATALOGAR** |
 | `mcp.tavily.com`, `mcp.exa.ai`, `mcp.firecrawl.dev`, `huggingface.co/mcp` | pesquisa | API key paga | **CATALOGAR** |
 | `remote.mcpservers.org/{fetch,sequentialthinking}` | fetch e raciocínio | nenhum | **NÃO ADOTAR** (fetch já coberto pelo harness; raciocínio é do modelo) |
-| `mcp.deepwiki.com/mcp` | leitura de repositórios públicos | nenhum | **AVALIAR** (útil em `dz23-codebase-cartographer`) |
+| `mcp.deepwiki.com/mcp` | leitura de repositórios públicos | nenhum | **HOMOLOGADO (leitura)** — wiki de repositório público retornada |
 | `app.openmemory.dev` | memória | conta | **NÃO ADOTAR** (já temos memória por projeto no núcleo) |
 
 ## 4. O que NÃO vale adotar, e por quê

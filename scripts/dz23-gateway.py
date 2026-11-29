@@ -221,6 +221,40 @@ def _rpc_http(url: str, corpo: dict, timeout: int, permitir_loopback: bool) -> d
         return {"estado": "FALHOU", "motivo": "resposta não-JSON"}
 
 
+def chamar(servidor: dict, ferramenta: str, argumentos: dict, permitir_loopback: bool = False,
+           permitir_escrita: bool = False) -> dict:
+    """Chama uma ferramenta declarada na allowlist do servidor. Escrita exige flag explícita."""
+    permitidas = servidor.get("ferramentas_permitidas") or []
+    if ferramenta not in permitidas:
+        return {"estado": "RECUSADO", "motivo": f"ferramenta fora da allowlist do servidor: {ferramenta}",
+                "permitidas": permitidas}
+    escrita = any(x in ferramenta.lower() for x in ("create", "update", "delete", "merge", "post",
+                                                     "put", "write", "push", "apply"))
+    if escrita and not permitir_escrita:
+        return {"estado": "RECUSADO", "motivo": "ferramenta de escrita exige --permitir-escrita"}
+    if (servidor.get("transporte") or "stdio") != "http":
+        return {"estado": "NAO_SUPORTADO", "motivo": "chamada implementada para transporte HTTP"}
+    url = servidor.get("url") or ""
+    timeout = int(servidor.get("timeout_s", 30))
+
+    def _rpc(corpo: dict) -> dict:
+        return _rpc_http(url, corpo, timeout, permitir_loopback)
+
+    init = _rpc({"jsonrpc": "2.0", "id": 1, "method": "initialize",
+                 "params": {"protocolVersion": "2024-11-05", "capabilities": {},
+                            "clientInfo": {"name": "dz23-gateway", "version": "1.0"}}})
+    if init.get("estado") != "OK":
+        return {"estado": init.get("estado", "FALHOU"), "motivo": init.get("motivo") or init.get("erros")}
+    r = _rpc({"jsonrpc": "2.0", "id": 2, "method": "tools/call",
+              "params": {"name": ferramenta, "arguments": argumentos}})
+    if r.get("estado") != "OK":
+        return {"estado": "FALHOU", "motivo": r.get("motivo")}
+    resultado = (r.get("resposta") or {}).get("result") or {}
+    if resultado.get("isError"):
+        return {"estado": "ERRO_FERRAMENTA", "resultado": resultado}
+    return {"estado": "OK", "ferramenta": ferramenta, "resultado": resultado}
+
+
 def probe_http(servidor: dict, permitir_loopback: bool = False) -> dict:
     url = servidor.get("url") or ""
     timeout = int(servidor.get("timeout_s", 30))
@@ -406,6 +440,13 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("listar")
     pp = sub.add_parser("probe")
     pp.add_argument("--servidor")
+    pc = sub.add_parser("chamar")
+    pc.add_argument("--servidor", required=True)
+    pc.add_argument("--ferramenta", required=True)
+    pc.add_argument("--argumentos", default="{}")
+    pc.add_argument("--permitir-escrita", action="store_true")
+    pc.add_argument("--permitir-loopback", action="store_true")
+    pc.add_argument("--json", action="store_true")
     args = ap.parse_args(argv)
     for s in (sys.stdout, sys.stderr):
         try:
@@ -418,6 +459,19 @@ def main(argv: list[str] | None = None) -> int:
         return listar()
     if args.cmd == "probe":
         return probe(args.servidor)
+    if args.cmd == "chamar":
+        alvo = next((s for s in _allowlist().get("servidores", []) if s.get("id") == args.servidor), None)
+        if not alvo:
+            print(f"ERRO: servidor fora da allowlist: {args.servidor}", file=sys.stderr)
+            return 2
+        try:
+            argumentos = json.loads(args.argumentos)
+        except json.JSONDecodeError as exc:
+            print(f"ERRO: --argumentos não é JSON: {exc}", file=sys.stderr)
+            return 2
+        r = chamar(alvo, args.ferramenta, argumentos, args.permitir_loopback, args.permitir_escrita)
+        print(json.dumps(r, indent=2, ensure_ascii=False)[:4000])
+        return 0 if r.get("estado") == "OK" else 1
     ap.print_help()
     return 2
 

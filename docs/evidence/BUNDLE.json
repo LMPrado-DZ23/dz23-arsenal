@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "gerado_em_utc": "2026-11-29T17:25:30+00:00",
-  "commit": "206874f770277daea853bc9bebacee7ee5314659",
+  "gerado_em_utc": "2026-11-29T17:34:05+00:00",
+  "commit": "ec77578d6a83b7c2f4217d09dff3aa99f2b88199",
   "ambiente": "Windows 11 · Python 3.12.10",
   "itens": [
     {
@@ -99,11 +99,19 @@
       "sha256": "92c5358b11aa7e024e9d04caca9e7c1e8f4c134f9b34b0bfee558bc463e89592",
       "eol_normalizado": false,
       "estado": "OK"
+    },
+    {
+      "nome": "integracoes_externas",
+      "caminho": "docs/evidence/integracoes/deepwiki-context7-20261129.json",
+      "bytes": 3314,
+      "sha256": "98008548d6d60edc36aac0225b37b25e96f6cbd9ff047ec4c387d020a1757a0c",
+      "eol_normalizado": true,
+      "estado": "OK"
     }
   ],
   "resumo": {
-    "fontes": 12,
-    "ok": 12,
+    "fontes": 13,
+    "ok": 13,
     "pendentes": 0
   },
   "veredito": "COMPLETO",

@@ -70,8 +70,19 @@ iOS segue **`BLOCKED`** — não `NOT_TESTED` por omissão, e não `PASS` por to
 
 ## Integrações externas candidatas (não instaladas)
 
-Do inventário de 38 fontes e 16 endpoints (`docs/AVALIACAO-EXPANSAO.md`), nenhuma foi conectada
-nesta rodada. As que dependem de credencial ou rede continuam **candidatas**, com veredito individual:
+### Homologadas por chamada real (somente leitura)
+
+| Integração | Ferramenta chamada | Resultado | Evidência |
+|---|---|---|---|
+| **DeepWiki** (`https://mcp.deepwiki.com/mcp`) | `read_wiki_structure` | páginas da wiki de `modelcontextprotocol/servers` retornadas | `docs/evidence/integracoes/deepwiki-context7-20261129.json` |
+| **Context7** (`https://mcp.context7.com/mcp`) | `resolve-library-id` | 5 entradas de React com score e contagem de snippets | idem |
+
+Ambas rodaram pelo gateway com allowlist de ferramenta, **sem credencial** (DeepWiki é público;
+Context7 respondeu sem chave). O schema foi descoberto por erro real: `resolve-library-id` exige
+`query` **e** `libraryName` — a primeira tentativa mandou só um e a API recusou com mensagem clara.
+
+Do inventário de 38 fontes e 16 endpoints (`docs/AVALIACAO-EXPANSAO.md`), as demais continuam
+**candidatas**, com veredito individual:
 
 - **GitHub MCP** — coberto funcionalmente pelo `dz23-github.py` via OAuth do `gh`; o servidor MCP
   oficial fica como opcional para quem quiser ferramentas MCP em vez de CLI.

@@ -44,6 +44,14 @@ def _sha(p: Path) -> str:
     return h.hexdigest()
 
 
+def _le(p: Path, limite: int = 200_000) -> str:
+    try:
+        with p.open("r", encoding="utf-8", errors="replace") as fh:
+            return fh.read(limite)
+    except OSError:
+        return ""
+
+
 def _idades(p: Path) -> dict:
     ts = p.stat().st_mtime
     return {"mtime_iso": datetime.fromtimestamp(ts, timezone.utc).isoformat(timespec="seconds"),
@@ -201,6 +209,55 @@ def dedup(raiz: Path, projeto: str | None, aplicar: bool) -> int:
     return 0
 
 
+def resumo(raiz: Path, projeto: str | None, max_chars: int) -> int:
+    """Resumo extrativo e determinístico: não há modelo, há seleção de campos.
+
+    Ordem: objetivo → estado → próximos passos → bloqueios → últimas entradas do journal.
+    Texto maior que `max_chars` é cortado com marca explícita; nada é inventado nem parafraseado.
+    """
+    itens = _missoes(raiz, projeto)
+    if not itens:
+        print("sem estado: nenhuma missão encontrada")
+        return 1
+    linhas = []
+    fontes = []
+    for i in itens:
+        base = Path(i["caminho"])
+        estado = base / "state.json"
+        if not estado.is_file():
+            continue
+        fontes.append(str(estado.relative_to(raiz)).replace("\\", "/"))
+        try:
+            dados = json.loads(estado.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            linhas.append(f"[{i['projeto']}/{i['missao']}] state.json ilegível")
+            continue
+        linhas.append(f"[{i['projeto']}/{i['missao']}]")
+        for chave in ("goal", "objetivo", "status", "next_action", "proxima_acao"):
+            valor = dados.get(chave)
+            if isinstance(valor, str) and valor.strip():
+                linhas.append(f"  {chave}: {valor.strip()[:300]}")
+        for chave in ("completed_tasks", "active_tasks", "blocked_tasks", "next_tasks"):
+            lista = dados.get(chave)
+            if isinstance(lista, list) and lista:
+                linhas.append(f"  {chave}: {len(lista)} item(s) · " + "; ".join(str(x)[:80] for x in lista[:3]))
+        diario = base / "journal.jsonl"
+        if diario.is_file():
+            ultimas = [x for x in _le(diario).splitlines() if x.strip()][-3:]
+            if ultimas:
+                linhas.append(f"  journal (últimas {len(ultimas)}):")
+                for linha in ultimas:
+                    linhas.append(f"    {linha[:160]}")
+    texto = "\n".join(linhas)
+    truncado = len(texto) > max_chars
+    if truncado:
+        texto = texto[: max_chars - 40] + "\n… [truncado por limite de caracteres]"
+    print(json.dumps({"estado": "OK", "resumo": texto, "truncado": truncado,
+                      "chars": len(texto), "max_chars": max_chars, "fontes": fontes},
+                     indent=2, ensure_ascii=False))
+    return 0
+
+
 def autoteste() -> int:
     with tempfile.TemporaryDirectory(prefix="dz23-mem-") as td:
         raiz = Path(td)
@@ -214,7 +271,25 @@ def autoteste() -> int:
             (base / "checkpoints" / "c1.json").write_text('{"x":1}', encoding="utf-8")
             (base / "checkpoints" / "c1-copia.json").write_text('{"x":1}', encoding="utf-8")
             os.utime(base, (idade, idade))
+        # state com campos de resumo na missão nova
+        nova = raiz / "projects" / "p1" / "missions" / "m-nova"
+        (nova / "state.json").write_text(json.dumps({
+            "goal": "fechar homologação", "status": "active",
+            "completed_tasks": ["a", "b"], "blocked_tasks": ["c"],
+            "next_action": "rodar gate"}), encoding="utf-8")
+        (nova / "journal.jsonl").write_text('{"seq":1}\n{"seq":2}\n{"seq":3}\n{"seq":4}\n', encoding="utf-8")
         falhas = []
+        import contextlib, io
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            resumo(raiz, "p1", 400)
+        saida = json.loads(buf.getvalue())
+        if "fechar homologação" not in saida["resumo"] or "blocked_tasks" not in saida["resumo"]:
+            falhas.append("resumo não trouxe objetivo/bloqueios")
+        if saida["chars"] > 400:
+            falhas.append("resumo estourou max_chars")
+        if not saida["fontes"]:
+            falhas.append("resumo sem proveniência")
         if len(_missoes(raiz)) != 2:
             falhas.append("listagem não achou as 2 missões")
         saida = raiz / "export"
@@ -247,8 +322,9 @@ def autoteste() -> int:
             for f in falhas:
                 print(f"FALHA: {f}")
             return 1
-    print("OK: autoteste — list/stats, export com manifesto e hash, purge dry-run inócuo, purge com "
-          "corte remove só o antigo e grava auditoria, dedup só remove byte-idêntico")
+    print("OK: autoteste — list/stats, resumo extrativo com limite e proveniência, export com manifesto "
+          "e hash, purge dry-run inócuo, purge com corte remove só o antigo e grava auditoria, dedup só "
+          "remove byte-idêntico")
     return 0
 
 
@@ -259,6 +335,9 @@ def main(argv: list[str] | None = None) -> int:
     sub = ap.add_subparsers(dest="cmd")
     sub.add_parser("list")
     sub.add_parser("stats")
+    pr_ = sub.add_parser("resumo")
+    pr_.add_argument("--projeto")
+    pr_.add_argument("--max-chars", type=int, default=1200)
     pe = sub.add_parser("export")
     pe.add_argument("--saida", required=True)
     pe.add_argument("--projeto")
@@ -282,6 +361,8 @@ def main(argv: list[str] | None = None) -> int:
         return listar(raiz)
     if args.cmd == "stats":
         return stats(raiz)
+    if args.cmd == "resumo":
+        return resumo(raiz, args.projeto, args.max_chars)
     if args.cmd == "export":
         return exportar(raiz, Path(args.saida).expanduser(), args.projeto)
     if args.cmd == "purge":

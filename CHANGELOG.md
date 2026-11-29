@@ -19,6 +19,14 @@
   (hash em `prompts/BASE_MASTER_v2.meta.json`).
 - **`scripts/gera-inventario-publico.py`**, **`gera-readme.py`**, **`gera-llms.py`**,
   **`gera-dependencias.py`**: números publicados passam a ser derivados, com `--check`.
+- **Primeiras integrações externas homologadas por chamada real (somente leitura)**: **DeepWiki**
+  (`read_wiki_structure` devolveu a wiki de `modelcontextprotocol/servers`) e **Context7**
+  (`resolve-library-id` devolveu 5 entradas de React com score e snippets), via gateway HTTP com
+  allowlist de ferramenta e **sem credencial**. Evidência com hashes em
+  `docs/evidence/integracoes/deepwiki-context7-20261129.json`.
+- **`dz23-memory.py resumo`**: resumo **extrativo e determinístico** (objetivo, estado, tarefas
+  concluídas/bloqueadas, próxima ação, últimas linhas do journal), com limite de caracteres,
+  proveniência dos arquivos lidos e marca explícita de truncamento. Sem modelo, sem paráfrase.
 - **`scripts/dz23-evidence.py`**: bundle `docs/evidence/BUNDLE.json` com caminho, bytes e sha256 de
   cada prova, mais `verificar` que reprova arquivo desaparecido ou alterado. Fonte ausente vira
   `PENDENTE` e o veredito cai para `INCOMPLETO` — não há "bundle verde por omissão". Gate 135 → 137;
