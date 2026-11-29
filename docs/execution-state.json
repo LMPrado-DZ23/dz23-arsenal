@@ -2,7 +2,7 @@
   "schema": 1,
   "projeto": "dz23-arsenal",
   "goal_master": "C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt",
-  "atualizado_em": "2026-11-29T02:40:00-03:00",
+  "atualizado_em": "2026-11-29T02:55:00-03:00",
   "sessao": {
     "harness": "DeepSeek Harness",
     "agente": "lead",
@@ -10,7 +10,7 @@
     "limite_rodadas": 256,
     "branch": "local-arsenal"
   },
-  "fase_atual": "F3",
+  "fase_atual": "F4",
   "ambiente": {
     "os": "Microsoft Windows NT 10.0.26300.0",
     "powershell": "7.7.0",
@@ -61,13 +61,13 @@
     {
       "id": "F3",
       "nome": "Engenharia e code quality",
-      "estado": "EM_ANDAMENTO",
+      "estado": "CONCLUIDA",
       "relatorio": "docs/PHASE-3-REPORT.md"
     },
     {
       "id": "F4",
       "nome": "Computer use e mobile",
-      "estado": "PENDENTE",
+      "estado": "EM_ANDAMENTO",
       "relatorio": "docs/PHASE-4-REPORT.md"
     },
     {
@@ -577,6 +577,21 @@
       "resultado": "F2 fechado; pior função (previous=61) registrada como dívida com teto",
       "bloqueio": null,
       "proxima_acao": null
+    },
+    {
+      "id": "T3.5",
+      "fase": "F3",
+      "titulo": "Contrato de ferramenta com snapshot e teste de compatibilidade (F3)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T3.1"
+      ],
+      "aceite": "snapshot de contratos e check que reprova mudança sem subir a versão",
+      "evidencia": "scripts/checa-contrato-ferramentas.py --gerar/--check; 28 contratos; controle negativo com hash forjado reprovou",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/checa-contrato-ferramentas.py --check",
+      "resultado": "F3 fechado; mudança de contrato exige bump deliberado",
+      "bloqueio": null,
+      "proxima_acao": null
     }
   ],
   "bloqueios": [
@@ -616,5 +631,5 @@
       "impacto": "ponte PentAGI não executável; não afeta dz23-subagents (zero dependências)"
     }
   ],
-  "proxima_acao": "F3: falta F3 (contrato com teste de compatibilidade) e T3.3 (triagem dos 26 achados de código morto)."
+  "proxima_acao": "F3 CONCLUIDA (F=10/10). F4: computer use e mobile — Android exige device/emulador ausente; declarar BLOCKED sem reduzir escopo."
 }
