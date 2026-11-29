@@ -3,9 +3,9 @@
 > Gerado por `scripts/gera-estado.py` a partir de `docs/execution-state.json`.
 > **Não editar à mão** — edite o JSON e rode o script.
 
-**Fase atual:** F5 · **Progresso:** 37/39 tarefas concluídas · atualizado em 2026-11-29T04:35:00-03:00
+**Fase atual:** F6 · **Progresso:** 39/40 tarefas concluídas · atualizado em 2026-11-29T04:45:00-03:00
 
-**Próxima ação:** F5: T5.3 (conector autorizado com allowlist) fecha a fase; depois F6 design/3D/multimídia.
+**Próxima ação:** F6: tokens/componentes utilizáveis, auditoria de acessibilidade e artefato 3D/multimídia validado (C6).
 
 Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt`
 
@@ -49,8 +49,8 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 | F2 | Segurança defensiva e RE | CONCLUIDA | 5/5 | docs/PHASE-2-REPORT.md |
 | F3 | Engenharia e code quality | CONCLUIDA | 4/5 | docs/PHASE-3-REPORT.md |
 | F4 | Computer use e mobile | CONCLUIDA | 3/3 | docs/PHASE-4-REPORT.md |
-| F5 | Web e dados | EM_ANDAMENTO | 2/3 | docs/PHASE-5-REPORT.md |
-| F6 | Design, 3D e multimídia | PENDENTE | 0/0 | docs/PHASE-6-REPORT.md |
+| F5 | Web e dados | CONCLUIDA | 4/4 | docs/PHASE-5-REPORT.md |
+| F6 | Design, 3D e multimídia | EM_ANDAMENTO | 0/0 | docs/PHASE-6-REPORT.md |
 | F7 | Compliance, learning e robótica | PENDENTE | 0/0 | docs/PHASE-7-REPORT.md |
 | F8 | Distribuição e compatibilidade | PENDENTE | 0/0 | docs/PHASE-8-REPORT.md |
 | F9 | Certificação | PENDENTE | 0/0 | docs/CERTIFICATION-REPORT.md |
@@ -122,7 +122,8 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 |---|---|---|---|---|
 | T5.1 | Extração web local com schema, dedup e proveniência (C5) | CONCLUIDA | fixture local, schema validado, duplicata registrada, proveniência e export JSON/CSV | docs/evidence/web/extracao.json\|csv; --autoteste com controle negativo de item fora do schema |
 | T5.2 | Reconstrução visual com diff de layout medido | CONCLUIDA | par original/reconstrução medido com localização da diferença | docs/evidence/visual/: par sintético 76,0 (diferença localizada em middle centre) e par de referência 88,5; imgdiff.py em modo layout ignora cor |
-| T5.3 | Conector autorizado com allowlist de origem | PENDENTE | conector que só alcança origens declaradas e recusa o resto, com teste negativo | — |
+| T5.3 | Conector autorizado com allowlist de origem | CONCLUIDA | conector que só alcança origens declaradas e recusa o resto, com teste negativo | scripts/conector-autorizado.py --autoteste: 5 casos (autorizada, não declarada, redirect fora, expirada, esquema file) |
+| T5.4 | Relatório de fase F5 | CONCLUIDA | PHASE-5-REPORT com os três itens do §26 | docs/PHASE-5-REPORT.md |
 
 ## Bloqueios abertos
 
