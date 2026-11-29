@@ -19,6 +19,10 @@
   (hash em `prompts/BASE_MASTER_v2.meta.json`).
 - **`scripts/gera-inventario-publico.py`**, **`gera-readme.py`**, **`gera-llms.py`**,
   **`gera-dependencias.py`**: números publicados passam a ser derivados, com `--check`.
+- **`scripts/dz23-sandbox.py`**: execução isolada em container com fronteira **medida** — rede
+  negada, raiz somente leitura, usuário 65534, `cap-drop ALL`, `no-new-privileges`, limite de
+  memória/CPU/PIDs, timeout com limpeza e recusa de montar home inteiro, diretório de credenciais ou
+  socket do Docker. Autoteste com 10 casos reais executados em container; gate 128 -> 129.
 - **Instalador com ciclo completo**: `plan` (JSON, somente leitura, com gaps do perfil), `verify`
   (hash por skill), `repair`/`update` (recopia só divergente), `install --only` (aprovação parcial) e
   `install --resume` (retomada por journal, revalidando o diretório). Lock por destino contra cópia
