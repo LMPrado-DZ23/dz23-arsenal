@@ -5,7 +5,7 @@
 
 **Fase atual:** F9 · **Progresso:** 68/68 tarefas concluídas · atualizado em 2026-11-29T12:10:00-03:00
 
-**Próxima ação:** V3.1 em andamento: 7 modulos com prova local, gate 134/134 e CI verde no commit 77d4fdb. Faltam memory engine completo, gateway remoto com guarda SSRF e integracoes que exigem conta de teste; iOS bloqueado por libimobiledevice.
+**Próxima ação:** V3.1: 9 modulos com prova (contexto, gateway stdio+HTTP, sandbox, memoria, router, doctor, instalador, toolchain iOS, doctor de perfis) e gate 135/135. Faltam: xtool setup + conta Apple para app iOS, integracoes com conta de teste (Supabase/Figma/Linear/Notion) e resumo/relevancia de memoria.
 
 Goal Master: `<externo>/DZ23_Arsenal_GOAL_MASTER_v2_FINAL.txt`
 

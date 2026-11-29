@@ -1185,7 +1185,7 @@
       "encerrado_em": "2026-11-29"
     }
   ],
-  "proxima_acao": "V3.1 em andamento: 7 modulos com prova local, gate 134/134 e CI verde no commit 77d4fdb. Faltam memory engine completo, gateway remoto com guarda SSRF e integracoes que exigem conta de teste; iOS bloqueado por libimobiledevice.",
+  "proxima_acao": "V3.1: 9 modulos com prova (contexto, gateway stdio+HTTP, sandbox, memoria, router, doctor, instalador, toolchain iOS, doctor de perfis) e gate 135/135. Faltam: xtool setup + conta Apple para app iOS, integracoes com conta de teste (Supabase/Figma/Linear/Notion) e resumo/relevancia de memoria.",
   "goal_master_sha256": "d65142e83044f62aa0c2cca1eb257bdac023f27eecd972bb1f2026fb6aacbac6",
   "adendo": {
     "arquivo": "<externo>/DZ23_Arsenal_ADENDO_01_Auditoria.txt",
@@ -1335,8 +1335,8 @@
       },
       "mcp_gateway": {
         "arquivo": "scripts/dz23-gateway.py",
-        "estado": "PASS local",
-        "prova": "handshake real no núcleo: 24 ferramentas em ~200-900 ms; recusa shell, cwd fora, script ausente, DZ23_* herdado",
+        "estado": "PASS local (stdio + HTTP)",
+        "prova": "stdio: 24 ferramentas no núcleo; HTTP: transporte real contra fixture com guarda SSRF — loopback só com flag, rede privada e 169.254.169.254 recusados sempre, credencial na URL e redirecionamento recusados",
         "limite": "chamada de ferramenta de escrita não habilitada por padrão"
       },
       "sandbox": {
@@ -1345,10 +1345,10 @@
         "prova": "rede negada, raiz ro, uid 65534, caps removidas, memória mata, timeout limpa, socket recusado"
       },
       "memory": {
-        "arquivo": "mcp/dz23-subagents-universal-mcp",
-        "estado": "PARCIAL",
-        "prova": "memória por projeto com isolamento homologada (docs/homologacao-core.json)",
-        "limite": "TTL/exportação/deduplicação não implementados"
+        "arquivo": "scripts/dz23-memory.py",
+        "estado": "PASS local",
+        "prova": "list/stats, export com manifesto e sha256, TTL/purge com corte e manifesto de auditoria, dedup apenas byte-idêntico; dry-run por padrão e --confirmar obrigatório",
+        "limite": "não resume nem classifica relevância; dedup não remove 'parecido'"
       },
       "capability_router": {
         "arquivo": "scripts/dz23-capabilities.py + docs/capacidades.json",
@@ -1364,6 +1364,12 @@
         "arquivo": "scripts/dz23-install.py",
         "estado": "PASS local",
         "prova": "11 casos de selftest: plan, --only, verify, repair, resume, lock, rollback"
+      },
+      "ios_toolchain": {
+        "arquivo": "docs/evidence/ios/",
+        "estado": "PASS (toolchain) / NOT_TESTED (app)",
+        "prova": "pilha libplist→glue→libtatsu→libusbmuxd→libimobiledevice compilada do fonte em Swift 6.2 e xtool compilado com patch de 1 linha; `xtool --help` responde com setup/auth/sdk",
+        "limite": "sem xtool setup (SDK ~GB) e sem conta Apple; nenhum .ipa construído ou instalado"
       }
     },
     "ios": {
@@ -1376,14 +1382,14 @@
       "proximo_passo": "compilar libimobiledevice >= 1.4 do fonte e repetir build do xtool"
     },
     "gate": {
-      "checks": 134,
-      "passaram": 134,
+      "checks": 135,
+      "passaram": 135,
       "exit": 0,
-      "commit": "77d4fdb",
-      "log": "docs/evidence/gate-20261129T142906Z.log"
+      "commit": "854458e",
+      "log": "docs/evidence/gate-20261129T151658Z.log"
     },
     "ci": {
-      "commit": "77d4fdb",
+      "commit": "037e882",
       "quality": "success",
       "gitleaks": "success",
       "codeql": "success"
@@ -1392,6 +1398,7 @@
       "MCP gateway com conexão remota/SSRF guard",
       "memory engine com TTL/export",
       "integrações Supabase/Figma/Linear/Notion/Stripe (sem conta de teste)"
-    ]
+    ],
+    "atualizado_em": "2026-11-29T13:15:00-03:00"
   }
 }
