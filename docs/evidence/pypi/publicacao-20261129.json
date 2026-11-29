@@ -37,5 +37,15 @@
     "que todo harness carrega o pacote automaticamente",
     "que as 20 skills estão homologadas neste pacote — o estado é o mesmo do repo (ver docs/homologacao-individual.json)"
   ],
-  "nota_seguranca": "token colado no chat NÃO foi usado; Trusted Publishing dispensa token e ele deve ser revogado"
+  "nota_seguranca": "token colado no chat NÃO foi usado; Trusted Publishing dispensa token e ele deve ser revogado",
+  "release_automation": {
+    "release_please_job": "REMOVIDO do workflow: reprovava em main com erro de parser GraphQL ('unexpected token')",
+    "estado_atual": "versao bumpada a mao (pyproject + manifest + __init__ + CHANGELOG) e publicacao por disparo manual",
+    "arquivos": [
+      ".github/workflows/release-please.yml",
+      "pyproject.toml",
+      ".release-please-manifest.json"
+    ],
+    "por_que_nao_manter_vermelho": "workflow vermelho em main e pendencia visivel; a publicacao em si nao depende do release-please"
+  }
 }

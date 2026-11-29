@@ -1,56 +1,36 @@
 name: release-please
 
-# Dois trabalhos, deliberadamente separados:
-#   1. release-please — abre PR de versão e cria a tag/release quando o PR é mesclado.
-#   2. publish        — constrói o wheel e publica no PyPI por **Trusted Publishing** (OIDC).
+# Publicação no PyPI por **Trusted Publishing** (OIDC, sem token).
 #
-# Trusted Publishing não usa token: o PyPI confia no par (repositório, workflow, environment).
-# Este arquivo é o workflow publicado no PyPI: LMPrado-DZ23/dz23-arsenal · release-please.yml ·
-# environment `pypi`. Se o nome do arquivo ou do environment mudar, a publicação quebra.
+# Por que só disparo manual: o job do `release-please-action` reprovava em main com erro de parser
+# GraphQL (`unexpected token ' '`), e um workflow vermelho em main é pendência visível. Enquanto a
+# causa não é resolvida, a versão é bumpada de propósito (`pyproject.toml` + `.release-please-manifest.json`)
+# e a publicação é disparada aqui. O PyPI confia no par (repositório, este arquivo, environment `pypi`).
 #
-# Disparo manual com `publicar: true` existe para a PRIMEIRA publicação de uma versão já versionada
-# (o release-please só publica depois de um PR de versão mesclado).
+# Passo a passo da versão nova:
+#   1. editar `version` em `pyproject.toml` e em `.release-please-manifest.json`;
+#   2. atualizar CHANGELOG.md e `src/dz23arsenal/__init__.py`;
+#   3. rodar o gate local (138 checks) e commitar em main;
+#   4. `gh workflow run release-please.yml -f publicar=true`.
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
     inputs:
       publicar:
-        description: "publicar no PyPI agora (sem esperar PR de versão)"
+        description: "publicar a versão atual do pyproject no PyPI"
         type: boolean
-        default: false
+        default: true
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 concurrency:
-  group: release-please-${{ github.ref }}
+  group: pypi-publish
   cancel-in-progress: false
 
 jobs:
-  release-please:
-    if: ${{ github.event_name == 'push' }}
-    runs-on: ubuntu-latest
-    outputs:
-      releases_created: ${{ steps.release.outputs.releases_created }}
-      tag_name: ${{ steps.release.outputs.tag_name }}
-    steps:
-      - name: Release Please
-        id: release
-        uses: googleapis/release-please-action@v4
-        with:
-          config-file: release-please-config.json
-          manifest-file: .release-please-manifest.json
-
   publish:
-    needs: release-please
-    # Publica quando o release-please criou release, ou quando o disparo manual pediu.
-    if: >-
-      always() &&
-      (needs.release-please.outputs.releases_created == 'true' ||
-       (github.event_name == 'workflow_dispatch' && inputs.publicar))
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.publicar }}
     runs-on: ubuntu-latest
     environment: pypi
     permissions:
