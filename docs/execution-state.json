@@ -26,8 +26,8 @@
   "baseline": {
     "commit": "7a1cd62",
     "gate": {
-      "passaram": 120,
-      "checks": 120,
+      "passaram": 122,
+      "checks": 122,
       "exit": 0,
       "log": "docs/evidence/2026-11-29-gate-final.log"
     },

@@ -30,7 +30,7 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 | Item | Valor |
 |---|---|
 | Commit | 7a1cd62 |
-| Gate | 120/120, exit 0 |
+| Gate | 122/122, exit 0 |
 | Log do gate | docs/evidence/2026-11-29-gate-final.log |
 | Skills | 20 |
 | MCP | 2 |

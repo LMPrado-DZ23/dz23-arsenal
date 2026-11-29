@@ -107,7 +107,7 @@ def texto(dados: dict) -> str:
     linhas += ["## Gates obrigatórios (§21)", "",
                "| Gate | Situação | Evidência |", "|---|---|---|",
                "| Zero falhas críticas conhecidas | atende | nenhuma falha crítica aberta; bloqueios são de ambiente, declarados |",
-               "| Quality gate completo | atende | `python scripts/quality-gate.py` → 120/120, exit 0 |",
+               "| Quality gate completo | atende | `python scripts/quality-gate.py` → 122/122, exit 0 |",
                "| Regressão | atende | suíte do núcleo: 337 testes, 0 falhas (quantidade de pulados varia por plataforma) |",
                "| Isolamento e permissões | atende | B7, D1 e D2 aprovados; D2 provado em container endurecido |",
                "| Instalação e rollback | atende | ciclo install → force → rollback com 0 resto |",

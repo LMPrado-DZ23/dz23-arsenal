@@ -30,7 +30,7 @@
           "criterio": "Todo módulo do core tem contrato tipado e versionado, com validador de schema",
           "verificacao": "schema por contrato + teste que rejeita contrato inválido",
           "estado": "PASS",
-          "evidencia": "mcp/.../src/contracts.js: contrato do retrato de missão v1.0.0 com validador próprio (sem dependência); test/contracts.test.js 6 verdes, inclui missionStatus recusando estado persistido fora do contrato"
+          "evidencia": "mcp/dz23-subagents-universal-mcp/src/contracts.js: contrato do retrato de missão v1.0.0 com validador próprio (sem dependência); mcp/dz23-subagents-universal-mcp/test/contracts.test.js 6 verdes, inclui missionStatus recusando estado persistido fora do contrato"
         },
         {
           "id": "A2",
@@ -48,7 +48,7 @@
           "criterio": "Núcleo de orquestração reutiliza o dz23-subagents, com teste de integração provando que não há orquestrador concorrente",
           "verificacao": "teste de integração + busca por construtor concorrente",
           "estado": "PASS",
-          "evidencia": "scripts/checa-orquestrador-unico.py: varre definições de motor de missão fora de mcp/dz23-subagents-universal-mcp e reprova; autoteste prova que o detector fica vermelho com um motor concorrente injetado (scripts/motor-concorrente.js:1)"
+          "evidencia": "scripts/checa-orquestrador-unico.py: varre definições de motor de missão fora de mcp/dz23-subagents-universal-mcp e reprova; o autoteste injeta uma fixture de motor concorrente e prova que o detector fica vermelho (a fixture é chamada motor-concorrente.js e não existe como arquivo do repo)"
         },
         {
           "id": "A4",
