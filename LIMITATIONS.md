@@ -116,5 +116,7 @@ O que também está provado: **empacotamento e assinatura ad-hoc**. O run 463180
 
 O que **continua indisponível**: **assinatura de distribuição** e **instalação**. Exigem Apple Developer Program
 (US$ 99/ano), certificado `.p12` e provisioning profile — credenciais do proprietário, não código.
+O workflow `ios-sign-distribution.yml` já está pronto e falha de forma explícita sem os secrets;
+o procedimento está em [`docs/evidence/ios/SIGNING.md`](docs/evidence/ios/SIGNING.md).
 Nenhum passo do CI finge que assina: as identidades de assinatura do runner são listadas e, sem secret,
 o workflow declara isso.

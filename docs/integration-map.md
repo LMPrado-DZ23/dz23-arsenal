@@ -82,6 +82,7 @@ não for Mach-O arm64 com `platform 2` (iOS) / `7` (simulador). Medido: macOS 26
 SDK iOS 26.5; binários com sha256 registrados e artefato baixado em `docs/evidence/ios/binarios/`.
 
 Isso é o que muda a frase anterior: **não é falta de macOS** — é falta de conta Apple para assinar.
+O passo a passo dos secrets e do disparo está em [`docs/evidence/ios/SIGNING.md`](evidence/ios/SIGNING.md).
 
 ## Integrações externas candidatas (não instaladas)
 
