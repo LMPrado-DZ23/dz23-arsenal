@@ -37,6 +37,21 @@ Dois controles negativos executados:
 - peso de B1 alterado de 3 para 2 → `FALHA: B1: peso 2 difere do fixo 3` (decomposição do §25);
 - critério de B1 enfraquecido → `FALHA: estrutura da matriz mudou (...) exige autorização e nova certificação`.
 
+### 2.3 Inspeção local dos ZIPs das fontes (§27: o texto prevalece)
+
+O proprietário forneceu os pacotes das fontes. `scripts/inspeciona-zips.py` confere o sha256 de cada
+ZIP, extrai **fora do repositório** (nada de terceiro entra na árvore MIT) e lê o texto do `LICENSE`,
+a versão declarada pelo pacote e a contagem de arquivos e de testes. 25 das 28 fontes foram
+inspecionadas; faltam `vxcontrol/pentagi`, `BaaRai/ARTEX` e `caldoai/skills`, sem ZIP fornecido.
+
+Três divergências entre metadado da API e texto jurídico, resolvidas pelo texto:
+
+| Fonte | API dizia | LICENSE diz | Consequência |
+|---|---|---|---|
+| `gadievron/raptor` | NOASSERTION | **MIT** (v3.1.0, 10.544 arquivos, 7.196 de teste) | deixa de ser bloqueio jurídico; segue `REFERENCE_ONLY` por falta de adaptação |
+| `shinyobjectz/raea` | NOASSERTION | **Apache-2.0** | sai de `BLOCKED` para `REFERENCE_ONLY`; resta a exigência de benchmark do §16 |
+| `mjmirza/app-store-compliance` | NOASSERTION | **LicenseRef-OpenRoots-ORA-2.3** | licença própria: royalty de 0,5% acima de USD 20 mi e licença separada para treino de IA; incorporação bloqueada |
+
 ## 3. Requisitos da MATRIX-v2.0 fechados neste lote
 
 | ID | Peso | Evidência |

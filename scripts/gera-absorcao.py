@@ -25,6 +25,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 MEDICAO = RAIZ / "docs" / "fontes-externas.json"
 DECISOES = RAIZ / "docs" / "absorcao-decisoes.json"
+LOCAL = RAIZ / "docs" / "fontes-locais.json"
 ALVO = RAIZ / "docs" / "TECHNOLOGY-ABSORPTION-MATRIX.md"
 
 ESTADOS = {
@@ -53,6 +54,14 @@ def junta() -> list[dict]:
     decisoes = carrega(DECISOES)
     por_repo = {d["repositorio"]: d for d in decisoes.get("decisoes", [])}
 
+    locais: dict[str, dict] = {}
+    if LOCAL.is_file():
+        try:
+            for item in json.loads(LOCAL.read_text(encoding="utf-8")).get("itens", []):
+                locais[item["repositorio"]] = item
+        except json.JSONDecodeError as exc:
+            raise Invalido(f"{LOCAL.name} nao e JSON valido: {exc}") from exc
+
     medidos = [i["repositorio"] for i in medicao.get("itens", [])]
     if len(set(medidos)) != len(medidos):
         raise Invalido("medicao com repositorio repetido")
@@ -67,14 +76,28 @@ def junta() -> list[dict]:
     for item in medicao["itens"]:
         d = por_repo[item["repositorio"]]
         estado = d["estado"]
+        local = locais.get(item["repositorio"]) or {}
+        texto_licenca = local.get("licenca_detectada")
+        # §27: o texto juridico do pacote prevalece sobre o metadado da API.
+        if local.get("inspecionado") and texto_licenca and texto_licenca not in ("AUSENTE", "UNKNOWN"):
+            licenca_final = texto_licenca
+        else:
+            licenca_final = item.get("licenca_spdx")
+
         if estado not in ESTADOS:
             raise Invalido(f"{item['repositorio']}: estado {estado!r} fora do contrato do §5")
-        if estado in EXIGE_LICENCA and (item.get("licenca_spdx") in (None, "NOASSERTION")):
-            raise Invalido(f"{item['repositorio']}: estado {estado} exige licenca identificada, API devolveu {item.get('licenca_spdx')!r}")
+        if estado in EXIGE_LICENCA and licenca_final in (None, "NOASSERTION", "AUSENTE", "UNKNOWN") \
+           or (estado in EXIGE_LICENCA and str(licenca_final).startswith("LicenseRef")):
+            raise Invalido(f"{item['repositorio']}: estado {estado} exige licenca OSI identificada, obtida {licenca_final!r}")
         for campo in ("estrategia", "capacidades", "lacunas", "justificativa", "teste", "componentes"):
             if not (d.get(campo) or "").strip():
                 raise Invalido(f"{item['repositorio']}: decisao sem '{campo}'")
-        linhas.append({**item, **{k: d[k] for k in ("estado", "estrategia", "capacidades", "lacunas", "justificativa", "teste", "componentes")}})
+        linhas.append({
+            **item,
+            **{k: d[k] for k in ("estado", "estrategia", "capacidades", "lacunas", "justificativa", "teste", "componentes")},
+            "licenca_final": licenca_final,
+            "local": local,
+        })
     return linhas, medicao, decisoes
 
 
@@ -110,7 +133,7 @@ def tabela() -> str:
     ]
     for l in linhas:
         out.append(
-            f"| [{l['repositorio']}]({l['url']}) | {l['grupo']} | {l['licenca_spdx'] or '—'} | "
+            f"| [{l['repositorio']}]({l['url']}) | {l['grupo']} | {l['licenca_final'] or '—'} | "
             f"{l['status_manutencao']} | {(l['ultimo_push'] or '—')[:10]} | "
             f"`{(l['commit_head'] or '—')[:12]}` | {l['estrelas'] if l['estrelas'] is not None else '—'} |"
         )
@@ -131,7 +154,44 @@ def tabela() -> str:
             )
         out.append("")
 
-    conflitos = decisoes.get("conflitos") or []
+    out += ["", "## Inspeção local dos ZIPs (texto jurídico e código)", "",
+            "Extração fora do repositório; nenhum arquivo de terceiro entra na árvore MIT.",
+            "", "| Fonte | Versão no pacote | Arquivos | Arquivos de teste | Licença no LICENSE | SHA-256 do ZIP |",
+            "|---|---|---|---|---|---|"]
+    for l in linhas:
+        loc = l.get("local") or {}
+        if not loc.get("inspecionado"):
+            out.append(f"| {l['repositorio']} | — | — | — | — | — |")
+            continue
+        v = (loc.get("versao") or {}).get("valor") or "—"
+        out.append(
+            f"| {l['repositorio']} | {v} | {loc.get('arquivos')} | {loc.get('arquivos_de_teste')} | "
+            f"{loc.get('licenca_detectada')} | `{(loc.get('sha256_zip') or '')[:16]}` |"
+        )
+    out.append("")
+    nao_inspecionadas = [l["repositorio"] for l in linhas if not (l.get("local") or {}).get("inspecionado")]
+    if nao_inspecionadas:
+        out += ["Sem ZIP fornecido nesta rodada (medido só por API): " + ", ".join(nao_inspecionadas) + ".", ""]
+
+    # Divergência entre o metadado da API e o texto do LICENSE é conflito automático, não nota de rodapé.
+    automaticos = []
+    for l in linhas:
+        loc = l.get("local") or {}
+        if not loc.get("inspecionado"):
+            continue
+        texto = loc.get("licenca_detectada")
+        api_lic = l.get("licenca_spdx")
+        if texto and texto not in ("AUSENTE",) and api_lic != texto:
+            automaticos.append({
+                "id": f"AUTO-{len(automaticos) + 1:02d}",
+                "fonte": l["repositorio"],
+                "marcador_no_goal": "licença declarada na API",
+                "medicao": f"API={api_lic} · texto do LICENSE={texto}",
+                "resolucao": f"vale o texto ({texto}) por §27; decisão revista no JSON de decisões",
+                "estado": "RESOLVIDO",
+            })
+
+    conflitos = list((decisoes.get("conflitos") or [])) + automaticos
     out += ["## Conflitos e alegações verificadas", ""]
     if conflitos:
         out += ["| ID | Fonte | Marcador no Goal | Medição | Resolução | Estado |", "|---|---|---|---|---|---|"]

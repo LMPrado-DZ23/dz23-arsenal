@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "goal_master": "C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_v2_FINAL.txt",
-  "politica": "estado medido contra o que já existe no repositório; incorporar código de terceiro exige licença verificada e proveniência versionada",
+  "politica": "estado medido contra o que já existe no repositório; para licença vale o texto do LICENSE do pacote (§27), não o metadado da API; incorporar código exige licença OSI identificada e proveniência versionada",
   "decisoes": [
     {
       "repositorio": "vxcontrol/pentagi",
@@ -28,8 +28,8 @@
       "estado": "REFERENCE_ONLY",
       "estrategia": "referência para análise estática e SCA; adaptar ideias, não código",
       "capacidades": "análise estática, composição de dependências, testes isolados",
-      "lacunas": "licença devolvida pela API como NOASSERTION — texto jurídico não identificado, então não há base para incorporar",
-      "justificativa": "sem licença legível por máquina, incorporação fica bloqueada; leitura manual do LICENSE pendente",
+      "lacunas": "71% dos arquivos são de teste (7.196 de 10.544); nada executado por nós",
+      "justificativa": "o LICENSE do pacote é MIT (v3.1.0) — o NOASSERTION era falha de metadado da API, não restrição jurídica; segue REFERENCE_ONLY por não haver adaptação feita",
       "teste": "nenhum",
       "componentes": "nenhum"
     },
@@ -195,11 +195,11 @@
     },
     {
       "repositorio": "shinyobjectz/raea",
-      "estado": "BLOCKED",
-      "estrategia": "avaliar só depois de benchmark e inspeção, como o §16 exige",
+      "estado": "REFERENCE_ONLY",
+      "estrategia": "avaliar depois de benchmark e inspeção, como o §16 exige; licença agora identificada",
       "capacidades": "renderização e motion",
-      "lacunas": "licença NOASSERTION (texto não identificado) e maturidade não medida",
-      "justificativa": "sem licença legível não há base jurídica para incorporar; §16 trata RAEA como experimental",
+      "lacunas": "maturidade não medida; §16 trata RAEA como experimental até benchmark de VRAM/latência",
+      "justificativa": "o LICENSE do pacote é Apache-2.0 — o bloqueio anterior era licença ilegível na API, resolvido pelo texto; o que resta é a exigência de benchmark",
       "teste": "nenhum",
       "componentes": "nenhum"
     },
@@ -258,8 +258,8 @@
       "estado": "REFERENCE_ONLY",
       "estrategia": "referência para gates de publicação (C7/compliance mobile)",
       "capacidades": "checklist de submissão e políticas de loja",
-      "lacunas": "licença NOASSERTION; nada executado",
-      "justificativa": "sem licença legível não há incorporação; manter como referência consultada",
+      "lacunas": "licença própria OpenRoots ORA-2.3: royalty de 0,5% acima de USD 20 mi de receita e licença separada para treino de IA; 0 arquivos de teste",
+      "justificativa": "texto do LICENSE é LicenseRef-OpenRoots-ORA-2.3, não OSI: consulta é livre no perfil pessoal, incorporação ao repo MIT fica bloqueada",
       "teste": "nenhum",
       "componentes": "nenhum"
     },
@@ -305,9 +305,9 @@
       "id": "CONFLICT-03",
       "fonte": "raptor, raea, app-store-compliance",
       "marcador_no_goal": "[STATUS A VERIFICAR]",
-      "medicao": "API devolve license.spdx_id = NOASSERTION nos três",
-      "resolucao": "licença não identificada por máquina; incorporação bloqueada até leitura manual do LICENSE",
-      "estado": "ABERTO"
+      "medicao": "API devolvia NOASSERTION; o texto do LICENSE diz MIT em raptor, Apache-2.0 em raea e LicenseRef-OpenRoots-ORA-2.3 em app-store-compliance",
+      "resolucao": "licença lida no pacote (§27); incorporação segue permitida em raptor/raea e bloqueada no ORA",
+      "estado": "RESOLVIDO"
     },
     {
       "id": "CONFLICT-04",

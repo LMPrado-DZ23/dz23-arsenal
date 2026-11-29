@@ -2,7 +2,7 @@
   "schema": 1,
   "projeto": "dz23-arsenal",
   "goal_master": "C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt",
-  "atualizado_em": "2026-11-29T00:05:00-03:00",
+  "atualizado_em": "2026-11-29T00:25:00-03:00",
   "sessao": {
     "harness": "DeepSeek Harness",
     "agente": "lead",
@@ -381,6 +381,21 @@
       "resultado": null,
       "bloqueio": null,
       "proxima_acao": "item A1; hoje não existe camada de contrato"
+    },
+    {
+      "id": "T1.7",
+      "fase": "F1",
+      "titulo": "Inspeção local dos ZIPs das fontes (texto jurídico e código)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T0.11"
+      ],
+      "aceite": "sha256 por ZIP, licença lida no LICENSE, versão do pacote, contagem de arquivos e de testes",
+      "evidencia": "docs/fontes-locais.json: 25/28 inspecionadas; 3 sem ZIP (pentagi, ARTEX, caldoai); 3 licenças resolvidas pelo texto",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/inspeciona-zips.py",
+      "resultado": "raptor=MIT, raea=Apache-2.0, app-store-compliance=ORA-2.3 (royalty e restrição de treino)",
+      "bloqueio": null,
+      "proxima_acao": null
     }
   ],
   "bloqueios": [
@@ -420,5 +435,5 @@
       "impacto": "ponte PentAGI não executável; não afeta dz23-subagents (zero dependências)"
     }
   ],
-  "proxima_acao": "F1 (2o lote): T1.3 timeout de missão, T1.4 backoff/failover e T1.5 allowlist por agente; F2 não é liberada até B3/B4/B7 fecharem."
+  "proxima_acao": "F1 (2o lote): timeout de missão (B3), backoff/failover (B4) e allowlist por agente (B7); F2 não é liberada até esses três fecharem."
 }
