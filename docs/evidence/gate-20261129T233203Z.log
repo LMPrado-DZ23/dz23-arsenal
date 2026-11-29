@@ -1,0 +1,4 @@
+
+  File "C:\Users\lmpra\Downloads\dz23 arsenal\dz23-arsenal-main\scripts\quality-gate.py", line 304
+    resultados.append(rodar("secrets", [py, "scripts/check-secrets.py"]))
+IndentationError: unexpected indent

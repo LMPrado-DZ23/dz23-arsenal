@@ -293,9 +293,9 @@ def main(argv: list[str]) -> int:
     # suite dela e mais honesto que escrever um selftest paralelo. Sem node no PATH declara NOT_TESTED (exit 0)
     # em vez de PASS silencioso; com node exige fail 0 E tests > 0 (runner que nao descobriu caso daria 0/0/ok).
     # Versão em quatro fontes (pyproject, manifest, __init__, CHANGELOG). Sem este check, um PR que
-# esquece de bumpar passa verde e a release publica número errado.
-resultados.append(rodar("release:versao", [py, "scripts/dz23-release.py", "verificar", "--offline"]))
-resultados.append(rodar("mcp:subagents-selftest", [py, "scripts/selftest-subagents-mcp.py"]))
+    # esquece de bumpar passa verde e a release publica número errado.
+    resultados.append(rodar("release:versao", [py, "scripts/dz23-release.py", "verificar", "--offline"]))
+    resultados.append(rodar("mcp:subagents-selftest", [py, "scripts/selftest-subagents-mcp.py"]))
     # Repositório PÚBLICO, e até esta rodada nenhum verificador abria um arquivo em busca de
     # credencial: colar um token GitHub válido em `.env.example` dava gate 46/46 verde. Os quatro
     # scripts que mencionam "segredo" no fonte falam de outra coisa (scan descrito em prosa, design
