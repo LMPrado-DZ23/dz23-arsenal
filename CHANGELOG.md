@@ -1,6 +1,42 @@
 > Lacuna conhecida: as releases **1.5.0 – 1.6.0** foram publicadas no GitHub sem entrada aqui. O registro
 > delas está em `gh release list`. A partir da 1.6.1 o changelog volta a ser a fonte.
 
+## [1.7.0] — 2026-11-29
+
+**Documentação publicável, descoberta por IA e diagnóstico funcional — com números medidos do disco.**
+
+### Adicionado
+- **`scripts/dz23-doctor.py`** (+ `dz23-install.py doctor`): diagnóstico **somente leitura** que
+  classifica cada dependência como `PRESENT_OK`, `MISSING`, `INCOMPATIBLE`, `NEEDS_AUTH`,
+  `NEEDS_RESTART`, `NOT_TESTED`, `UNSUPPORTED` ou `BLOCKED`. Não instala, não eleva, não lê credencial.
+  Autoteste cobre ausente, versão antiga, timeout e versão OK.
+- **`AGENTS.md`**: mapa para agentes — identidade, arquivos, fluxo doctor→plano→consentimento→apply→
+  verify→rollback, regras de segurança e política de evidência.
+- **`llms.txt`** e **`README.en.md`**: descoberta e documentação em inglês, gerados.
+- **`QUICKSTART.md`** e **`TROUBLESHOOTING.md`**: caminho de 5 minutos e sintoma→causa→correção.
+- **`DEPENDENCIES.md`**: gerado do doctor, com estado medido por programa.
+- **`prompts/BASE_MASTER_v2.md`**: prompt universal de engenharia preservado **byte a byte** do anexo
+  (hash em `prompts/BASE_MASTER_v2.meta.json`).
+- **`scripts/gera-inventario-publico.py`**, **`gera-readme.py`**, **`gera-llms.py`**,
+  **`gera-dependencias.py`**: números publicados passam a ser derivados, com `--check`.
+- **`scripts/checa-publicacao.py`**: varredura de segredo, caminho do proprietário e binário grande
+  antes de publicar; fixtures de teste com segredo falso são `INFO`, não bloqueio.
+
+### Alterado
+- **README PT e EN reescritos** com números medidos: 20 skills (12 próprias + 8 incorporadas), 2 MCPs,
+  1 bundle de 88 agentes, 28 fontes, 11 prompts — fim dos 20/10/18 e do 73/144 escritos à mão.
+- **Gate: 125 → 128 checks** (doctor, varredura de publicação e autoteste da varredura).
+- **Caminhos absolutos da máquina do proprietário sanitizados** nos documentos e dados publicados;
+  mandatos preservados em `docs/mandato/originais/` com hash verificável.
+- `COMPATIBILITY.md` e `INSTALL.md` reescritos com estado **medido** por plataforma, sem promessa.
+
+### Corrigido
+- `check-numbers.py`: regras alinhadas ao README gerado; regras órfãs do formato antigo removidas
+  com justificativa (badges e títulos que não existem mais).
+- `audita-sensibilidade.py` e `audita-alegacoes.py`: mutações de teste passaram a localizar o número
+  pelo formato atual, em vez de frase fixa — o teste não quebra a cada mudança de texto.
+- `check-licenses.py`: mojibake literal saiu do texto de exemplo do troubleshooting.
+
 ## [1.6.9] — 2026-11-26
 
 **Hallmark instalado nos quatro harnesses e documentado — com a prova de que o linter funciona.**
