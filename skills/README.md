@@ -1,6 +1,6 @@
 # Skills DZ23 — índice
 
-19 skills de engenharia, cada uma com uma responsabilidade clara. Todas seguem o mesmo padrão:
+20 skills de engenharia, cada uma com uma responsabilidade clara. Todas seguem o mesmo padrão:
 `SKILL.md` com as regras, `references/` para conhecimento sob demanda, `templates/` para artefatos,
 `scripts/` quando há código executável e `evals/` com cenários de avaliação.
 
@@ -13,6 +13,7 @@
 | [codebase-cartographer](dz23-codebase-cartographer/) | 1.2.0 | Exploração | intermediate | 15 | 8 | 6 | 15 |
 | [devops-cloud-deployer](dz23-devops-cloud-deployer/) | 1.3.0 | DevOps | advanced | 17 | 3 | 6 | 16 |
 | [e2e-browser-verifier](dz23-e2e-browser-verifier/) | 1.2.0 | QA/E2E | advanced | 10 | 3 | 4 | 16 |
+| [penteste](dz23-penteste/) | 0.1.0 | Segurança/Pentest | advanced | 2 | 0 | 5 | 10 |
 | [performance-scalability-engine](dz23-performance-scalability-engine/) | 1.3.4 | Performance | advanced | 11 | 6 | 7 | 16 |
 | [postgres-prod-preflight](dz23-postgres-prod-preflight/) | 1.2.0 | Banco/Segurança | intermediate | 5 | 1 | 5 | 13 |
 | [project-governance](dz23-project-governance/) | 1.0.0 | Governança | advanced | 1 | 0 | 3 | 8 |
@@ -28,7 +29,7 @@
 | [untangle-codebase](untangle-codebase/) | 1.0.0 | — | — | 4 | 1 | 4 | 6 |
 | [web-design-guidelines](web-design-guidelines/) | 1.0.0 | — | — | 1 | 1 | 4 | 6 |
 
-Totais do disco: **134 referências** e **200 cenários de eval** declarados.
+Totais do disco: **136 referências** e **210 cenários de eval** declarados.
 
 > Esta tabela é gerada -- `python scripts/gera-indice-skills.py` -- e conferida pelo
 > `check-numbers.py` a cada gate. Versões, contagens de refs/templates/scripts/evals vêm do

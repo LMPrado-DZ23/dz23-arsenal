@@ -7,6 +7,7 @@
 | agent-desktop | Apache-2.0 | ✅ | sim (permissiva) | ADAPTAR |
 | agent-skills (vercel-labs) | a-verificar | — | a verificar | REJEITAR |
 | Anthropic Skills | declarada em external/anthropic-skills.md | — | a verificar | REFERENCIA |
+| ARTEX | AGPL-3.0 | — | copyleft — isolar (não redistribuir junto) | INTEGRAR_POR_ADAPTADOR |
 | astryx | MIT | ✅ | sim (permissiva) | REFERENCIA |
 | Caldo Skills | MIT | ✅ | sim (permissiva) | INCORPORAR |
 | Cloudflare Security Audit | declarada em external/cloudflare-security-audit.md | — | a verificar | REFERENCIA |
@@ -28,6 +29,7 @@
 | playwright-mcp | Apache-2.0 | ✅ | sim (permissiva) | REFERENCIA |
 | pomerado | MIT | ✅ | sim (permissiva) | ADAPTAR |
 | Pydantic AI | a-verificar | — | a verificar | CATALOGAR |
+| RAPTOR | MIT | — | sim (permissiva) | INTEGRAR_POR_ADAPTADOR |
 | rea | MIT | ✅ | sim (permissiva) | REFERENCIA |
 | replica-skill | MIT | ✅ | sim (permissiva) | INCORPORAR |
 | Semantic Kernel | a-verificar | — | a verificar | CATALOGAR |

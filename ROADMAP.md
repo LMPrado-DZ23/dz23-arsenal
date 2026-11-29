@@ -7,7 +7,7 @@ o que não foi testado está marcado como `NOT_TESTED`, não como "funciona".
 
 | Componente | Versão | Estado verificado |
 |---|---|---|
-| 11 skills DZ23 | ver [`INDEX.md`](INDEX.md) | estrutura ✅ · validadores ✅ (11/11, antes 10/10) · cobertura de evals 73/152 |
+| 12 skills DZ23 | ver [`INDEX.md`](INDEX.md) | estrutura ✅ · validadores individuais ✅ (12/12) · cobertura de evals registrada 73/162 |
 | `mcp/dz23-subagents-universal-mcp` | 4.4.1 | instalado e configurado no ambiente de origem; **não iniciado em CI** |
 | `bundle/dz23-dsh-agency` | 1.0.0 | estrutura ✅; `build.py` não executado em CI |
 | 13 referências externas + registro de absorção | — | documentadas (não redistribuídas); tabela do README conferida contra o disco |
@@ -48,7 +48,7 @@ uma regra órfã é indistinguível de uma checagem aprovada.
 
 ## O buraco maior: evals não executados
 
-As 11 skills DZ23 declaram **152 cenários** (ledger DZ23). Executados e registrados: **73 (48%)**, todos Camada 1 (autoavaliação, viés do autor). `run-evals.py --report` conta as 19 skills = **200 avaliações** (152 DZ23 + 48 incorporadas, estas 0/48, verificadas pela prova do consultor no gate).
+As 12 skills DZ23 declaram **162 cenários** (ledger DZ23). Executados e registrados: **73 (45,1%)**, autoavaliação, sem prova independente de comportamento. `run-evals.py --report` conta as 20 skills = **210 avaliações** (162 DZ23 + 48 incorporadas, estas 0/48 em registros de eval).
 Os demais seguem `NOT_TESTED`; a tabela por skill abaixo é a fonte, e `scripts/check-numbers.py`
 confere estes números contra o disco.
 
@@ -71,23 +71,21 @@ Fonte: `python scripts/run-evals.py --report` · estado de auditoria: `--audit` 
 
 | Track | Pendentes | Executados | Observação |
 |---|---|---|---|
-| **A — reasoning-only** | 56 | 45 | executável sem infra (inclui 13 do pré-flight de banco) |
-| **B — exige infra** | 40 | 0 | `BLOCKED` por Docker/Postgres/Ghidra/browser/hardware |
-| **Novos (v1.4.5)** | 3 | 0 | OB-03/04/05 — nasceram depois da classificação |
-| **Total pendente** | **71** | — | de 144 declarados |
+| **Classificação por track** | — | — | Os números antigos não cobriam as 12 skills DZ23; recálculo por track pendente. Consultar `run-evals.py --report` para contagens por skill. |
+| **Total pendente** | **89** | — | de 162 declarados pelas skills DZ23 |
 
 ### Cobertura
 
 | Métrica | Valor |
 |---|---|
-| Declarados | **152** |
-| Executados | **73 (50,7%)** |
+| Declarados | **162** |
+| Executados | **73 (45,1%)** |
 | Criticidade A (crítico) identificada | 45 |
 | Críticos executados | **32 (71%)** — os 13 restantes exigem infra |
 | Auditados em literais | **16/16 da amostra** |
 | Camada 4 | 1 tarefa (CI verde) — **não é eval**, não entra em cobertura |
 
-### Por skill
+### Por skill (registro histórico; consultar `python scripts/run-evals.py --report` para estado atual)
 
 | Skill | Total | Executados | PASS | PARTIAL | FAIL |
 |---|---|---|---|---|---|
@@ -147,7 +145,7 @@ nenhum eval).
 
 | # | Dívida | Impacto | Esforço |
 |---|---|---|---|
-| 1 | Evals não executados (79 de 152 cenários) | alto — comportamento não comprovado | alto |
+| 1 | Evals não executados (89 de 162 cenários DZ23) | alto — comportamento não comprovado | alto |
 | 2 | `install-all.sh` nunca rodou em Linux/macOS | médio — caminho Linux não exercitado | baixo |
 | 3 | **CI** — resolvido: rodando desde 2026-11-09 (2 runs verdes). Verificar: `gh run list --limit 5` | — | — |
 | 4 | **Parcialmente resolvido (2026-11-17):** o `bundle/` passou a rodar no gate e no CI -- `check_consistency.py`, `check_sizes.py` e um `build.py --check` que compara `agents/` com as fontes (o flag antigo só media limites de bytes). Continua aberto o `mcp/`: os testes existem (`npm run test:gate`, 293 casos, cobertura 95.4% acima do budget 90/75/80) e foram executados nesta sessão, mas **nenhum passo do `quality.yml` invoca npm** -- verificado por inspeção do workflow. | médio | médio |

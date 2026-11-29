@@ -28,6 +28,7 @@ CATEGORIAS = {
     "dz23-devops-cloud-deployer": ("DevOps", "advanced"),
     "dz23-e2e-browser-verifier": ("QA/E2E", "advanced"),
     "dz23-performance-scalability-engine": ("Performance", "advanced"),
+    "dz23-penteste": ("Segurança/Pentest", "advanced"),
     "dz23-postgres-prod-preflight": ("Banco/Segurança", "intermediate"),
     "dz23-reverse-engineer-anything": ("Eng. reversa", "advanced"),
     "dz23-spec-to-system-engine": ("Especificação", "advanced"),

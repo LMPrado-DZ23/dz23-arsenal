@@ -1,9 +1,9 @@
 # dz23-arsenal
 
-Coleção de 19 skills, 2 MCP e 1 bundle de engenharia para agentes de IA (Claude Code, DeepSeek Harness,
+Coleção de 20 skills, 2 MCP e 1 bundle de engenharia para agentes de IA (Claude Code, DeepSeek Harness,
 Cursor, Codex). Cada item é uma capacidade completa — não um prompt solto.
 
-![Skills](https://img.shields.io/badge/skills-19-blue)
+![Skills](https://img.shields.io/badge/skills-20-blue)
 ![MCP](https://img.shields.io/badge/mcp-2-green)
 ![Bundle](https://img.shields.io/badge/bundle-1-purple)
 ![License](https://img.shields.io/badge/license-MIT-yellow)
@@ -39,7 +39,7 @@ pwsh scripts/verify-cli.ps1
 As skills ficam em `~/.agents/skills/<nome>/` e são descobertas automaticamente por Claude Code, DeepSeek
 Harness, Codex e Cursor (via junction/symlink de `~/.claude/skills` e `~/.codex/skills`).
 
-## Índice — Skills DZ23 (11)
+## Índice — Skills DZ23 (12)
 
 | Skill | Versão | Para quê | Quando usar |
 |---|---|---|---|
@@ -49,6 +49,8 @@ Harness, Codex e Cursor (via junction/symlink de `~/.claude/skills` e `~/.codex/
 | [`dz23-devops-cloud-deployer`](skills/dz23-devops-cloud-deployer/) | 1.2.1 | Deploy, CI/CD, IaC | Container, K8s, cloud |
 | [`dz23-e2e-browser-verifier`](skills/dz23-e2e-browser-verifier/) | 1.1.0 | E2E com Playwright | Verificação de UI |
 | [`dz23-performance-scalability-engine`](skills/dz23-performance-scalability-engine/) | 1.3.0 | Otimização 4 camadas | Performance, latência, budget |
+| [`dz23-penteste`](skills/dz23-penteste/) | 0.1.0 | Pentest autorizado, governança e seleção de motores | Escopo, evidência e aprovação pontual |
+| [`dz23-project-governance`](skills/dz23-project-governance/) | 1.0.0 | Governança de projetos | Decisões, planos e auditoria |
 | [`dz23-postgres-prod-preflight`](skills/dz23-postgres-prod-preflight/) | 1.0.0 | Pré-deploy de banco: 10 gates | Antes de subir schema, RLS ou credencial |
 | [`dz23-reverse-engineer-anything`](skills/dz23-reverse-engineer-anything/) | 1.1.1 | RE de binários/firmware | Análise de binário, CTF, audit |
 | [`dz23-spec-to-system-engine`](skills/dz23-spec-to-system-engine/) | 1.2.0 | Spec executável | PRD, decomposição, Gherkin |
@@ -292,32 +294,29 @@ MIT — ver [`LICENSE`](LICENSE).
 
 ## Créditos
 
-As 9 skills DZ23 foram construídas ao longo de sessões de desenvolvimento iterativo, com auditoria por
+As skills DZ23 foram construídas ao longo de sessões de desenvolvimento iterativo, com auditoria por
 três modelos diferentes (Claude, Gemini, ChatGPT) e verificação empírica contra o ambiente real. As
 referências externas pertencem aos seus respectivos autores e mantêm suas licenças.
 
 ## Aviso honesto sobre evals
 
-As 11 skills DZ23 declaram **152 cenários** (o "ledger DZ23"). Executados e registrados em
-`evals-results/`: **73 (50,7%)**, todos como **Camada 1 — autoavaliação na mesma sessão (viés do
-autor)**, não prova independente. O resto é `NOT_TESTED`/`BLOCKED`, declarado no `CHANGELOG.md` de cada
-skill e no [`ROADMAP.md`](ROADMAP.md).
+As 12 skills DZ23 declaram **162 cenários** no ledger DZ23. Executados e registrados em
+`evals-results/`: **73 (45,1%)**; o restante é `NOT_TESTED` ou `BLOCKED`, não prova de segurança.
+Os registros são autoavaliações, e não validação independente de todas as capacidades.
 
-**Total real vs ledger (transparência):** `python scripts/run-evals.py --report` conta as **19 skills**
-= **200 avaliações** (152 das 11 DZ23 + 48 das 8 incorporadas). As 48 das incorporadas estão em **0/48** no
-ledger — a verificação delas é a **prova do consultor/script no gate**, não o registro de eval. Logo,
-contra as 19 skills a cobertura registrada é **73/200 (36,5%)**; contra o ledger DZ23, **73/152 (48%)**.
-Os dois números são verdadeiros: o 152 é o escopo de verificação histórica das DZ23; o 200 é o que o
-comando soma.
+**Total real vs ledger (transparência):** `python scripts/run-evals.py --report` conta as **20 skills**
+= **210 avaliações** (162 das 12 DZ23 + 48 das 8 incorporadas). As incorporadas têm **0/48**
+registros de eval, apesar de terem verificações estruturais próprias. Logo, a cobertura global
+registrada é **73/210 (34,8%)** e a do ledger DZ23 **73/162 (45,1%)**.
+A skill `dz23-penteste` acrescentou dez casos de avaliação ainda sem execução de agente.
 
 Skill com eval não executado é skill com comportamento **não comprovado**. Trate `evals/evals.json` como
 especificação de comportamento, não como certificado.
 
-O harness `scripts/run-evals.py` já existe: executa `--report`, registra veredito e guarda evidência em
-`evals-results/`. O número honesto hoje é **73/144 registrados (50,7%)** no ledger DZ23, **todos
-Camada 1 (autoavaliação)**. O que falta para fechar a dívida #1 do `ROADMAP.md` é **execução
-independente + infra**: os ~71 pendentes exigem browser, Postgres, Docker, Ghidra, medição ou render —
-executá-los sem a infra seria fabricar, e auto-avaliar não é prova independente.
+O harness `scripts/run-evals.py` produz o relatório do ledger e registra evidências em
+`evals-results/`. O estado atual é **73/162 registrados (45,1%)** nas skills DZ23;
+**restam 89 avaliações sem registro**. Parte exige infraestrutura real e revisão independente.
+Executar sem dependências presentes e declarar PASS seria fabricar evidência.
 
 **Primeiro passo dado:** o [`eval-harness/`](eval-harness/README.md) adapta o `grader-replay` do
 modern-web-guidance e torna **8 vereditos reproduzíveis** — a resposta registrada é re-graduada por um

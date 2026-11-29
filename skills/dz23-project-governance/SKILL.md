@@ -49,7 +49,7 @@ Before a task becomes `🌗`, apply Definition of Ready: acceptance criteria, ve
 
 ## 4. Rituals and artifacts
 
-Use the schemas in [references/project-artifacts.md](references/project-artifacts.md). Keep these symbols unchanged: `⬜ 🌗 ✅ ⚠️ ❌ ➡️ 🟣`.
+Use the schemas in `references/project-artifacts.md` for task, decision, panel and handoff artifacts. Keep these symbols unchanged: `⬜ 🌗 ✅ ⚠️ ❌ ➡️ 🟣`.
 
 The panel is a **derived view** of the canonical plan, not a second source of truth. Generate or update it in the same step that closes a slice; never maintain both manually. If generation is unavailable, document and test the manual procedure once. At session end reconcile plan × repository/environment: close orphan tasks, record work outside the plan, and resolve or preserve divergences.
 
