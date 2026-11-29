@@ -110,7 +110,9 @@ def c04_log(raiz: Path) -> list[str]:
     log = gate.get("log")
     if not log:
         return ["C04: baseline sem log de gate registrado"]
-    caminho = raiz / log
+    # Caminho pode vir com barra invertida (Windows) e no Linux isso não resolve: normalizar é
+    # obrigatório para a regra valer nas duas plataformas. O CI reprovava C04 por isso.
+    caminho = raiz / str(log).replace("\\", "/")
     if not caminho.is_file():
         return [f"C04: log registrado não existe: {log}"]
     linhas = re.findall(r"(\d+)/(\d+) checks passaram", _texto(caminho))
