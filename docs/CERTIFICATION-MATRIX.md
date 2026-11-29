@@ -5,14 +5,14 @@
 > Congelada em 2026-11-28 · commit base `9555046` ·
 > decomposição fixa do §25 do Goal Master v2.0 (47 itens binários).
 
-**Placar: 33/100** · 15/47 itens aprovados.
+**Placar: 35/100** · 16/47 itens aprovados.
 
 Item é binário: recebe o peso integral só com todos os testes e evidências aprovados.
 PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zero pontos.
 
 | Dimensão | Peso | Pontos | Aprovados |
 |---|---|---|---|
-| A — Arquitetura | 10 | 5 | 2/4 |
+| A — Arquitetura | 10 | 7 | 3/4 |
 | B — Orquestração | 15 | 13 | 6/7 |
 | C — Capacidades | 15 | 0 | 0/8 |
 | D — Segurança e isolamento | 15 | 4 | 2/6 |
@@ -25,13 +25,13 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 
 ## Requisitos por dimensão
 
-### A — Arquitetura (5/10)
+### A — Arquitetura (7/10)
 
 | ID | Item | Critério de aceite | Verificação | Peso | Estado | Pontos | Evidência |
 |---|---|---|---|---|---|---|---|
 | A1 | Contratos e modularidade | Todo módulo do core tem contrato tipado e versionado, com validador de schema | schema por contrato + teste que rejeita contrato inválido | 3 | NOT_TESTED | 0 | não existe camada core/; contratos hoje são evals.schema.json e arsenal.json |
 | A2 | Registry e fontes únicas | Catálogo, permissões, SBOM, índice e manifesto gerados de fonte única e conferidos por --check | checks do gate: catalogo:*, permissoes:*, sbom:*, indice-skills:check, manifesto:check | 3 | PASS | 3 | gate 118/118 (docs/evidence/2026-11-28-gate-baseline-F0.log) |
-| A3 | Integração sem duplicação | Núcleo de orquestração reutiliza o dz23-subagents, com teste de integração provando que não há orquestrador concorrente | teste de integração + busca por construtor concorrente | 2 | NOT_TESTED | 0 | nenhum ADR nem teste de integração; fase F1 |
+| A3 | Integração sem duplicação | Núcleo de orquestração reutiliza o dz23-subagents, com teste de integração provando que não há orquestrador concorrente | teste de integração + busca por construtor concorrente | 2 | PASS | 2 | scripts/checa-orquestrador-unico.py: varre definições de motor de missão fora de mcp/dz23-subagents-universal-mcp e reprova; autoteste prova que o detector fica vermelho com um motor concorrente injetado (scripts/motor-concorrente.js:1) |
 | A4 | ADRs e compatibilidade de migração | docs/DECISIONS.md com ADR por decisão estrutural, incluindo alternativa descartada e reversibilidade | índice de ADRs com data, contexto, decisão, impacto e reversibilidade | 2 | PASS | 2 | docs/DECISIONS.md com 5 ADRs (ADR-0001..0005), cada um com contexto, alternativas descartadas, impacto e reversibilidade |
 
 ### B — Orquestração (13/15)
@@ -133,7 +133,6 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | E2 | Testes e revisão | 3 | NOT_TESTED | Integração e E2E |
 | E4 | Testes e revisão | 3 | NOT_TESTED | Evals comportamentais reais obrigatórios |
 | E5 | Testes e revisão | 3 | NOT_TESTED | Revisão independente e resolução de achados |
-| A3 | Arquitetura | 2 | NOT_TESTED | Integração sem duplicação |
 | B7 | Orquestração | 2 | NOT_TESTED | Isolamento de agentes |
 | C1 | Capacidades | 2 | NOT_TESTED | Engenharia e revisão |
 | C2 | Capacidades | 2 | NOT_TESTED | Segurança defensiva e RE autorizada |

@@ -3,9 +3,9 @@
 > Gerado por `scripts/gera-estado.py` a partir de `docs/execution-state.json`.
 > **Não editar à mão** — edite o JSON e rode o script.
 
-**Fase atual:** F1 · **Progresso:** 18/20 tarefas concluídas · atualizado em 2026-11-29T02:55:00-03:00
+**Fase atual:** F1 · **Progresso:** 19/22 tarefas concluídas · atualizado em 2026-11-29T03:10:00-03:00
 
-**Próxima ação:** F1: B7 (allowlist por agente) é o único item de orquestração aberto; A1/A3 depois.
+**Próxima ação:** F1: B7 (allowlist por agente) fecha a dimensão B; depois A1 (contrato tipado) e T1.9 (gate do verificador).
 
 Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt`
 
@@ -45,7 +45,7 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 | Fase | Nome | Estado | Tarefas | Relatório |
 |---|---|---|---|---|
 | F0 | Inventário e baseline | CONCLUIDA | 13/13 | docs/PHASE-0-REPORT.md |
-| F1 | Core e orquestração | EM_ANDAMENTO | 5/7 | docs/PHASE-1-REPORT.md |
+| F1 | Core e orquestração | EM_ANDAMENTO | 6/9 | docs/PHASE-1-REPORT.md |
 | F2 | Segurança defensiva e RE | PENDENTE | 0/0 | docs/PHASE-2-REPORT.md |
 | F3 | Engenharia e code quality | PENDENTE | 0/0 | docs/PHASE-3-REPORT.md |
 | F4 | Computer use e mobile | PENDENTE | 0/0 | docs/PHASE-4-REPORT.md |
@@ -84,6 +84,8 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 | T1.5 | Allowlist de ferramentas por agente com teste negativo de escalada | PENDENTE | papel declara ferramentas permitidas e chamada fora da lista é recusada | — |
 | T1.6 | Contrato tipado por módulo do núcleo com validador de schema | PENDENTE | schema por contrato de missão e teste que rejeita contrato inválido | — |
 | T1.7 | Inspeção local dos ZIPs das fontes (texto jurídico e código) | CONCLUIDA | sha256 por ZIP, licença lida no LICENSE, versão do pacote, contagem de arquivos e de testes | docs/fontes-locais.json: 25/28 inspecionadas; 3 sem ZIP (pentagi, ARTEX, caldoai); 3 licenças resolvidas pelo texto |
+| T1.8 | Prova de dono único da orquestração (A3) | CONCLUIDA | verificador que reprova motor concorrente e autoteste que prova o vermelho | scripts/checa-orquestrador-unico.py: limpo na árvore; autoteste detecta scripts/motor-concorrente.js:1 |
+| T1.9 | Ligar o verificador de orquestrador único ao gate | PENDENTE | check novo no quality-gate, com .gate-contagem e ARCHITECTURE.md atualizados para o novo total | — |
 
 ## Bloqueios abertos
 

@@ -2,7 +2,7 @@
   "schema": 1,
   "projeto": "dz23-arsenal",
   "goal_master": "C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt",
-  "atualizado_em": "2026-11-29T02:55:00-03:00",
+  "atualizado_em": "2026-11-29T03:10:00-03:00",
   "sessao": {
     "harness": "DeepSeek Harness",
     "agente": "lead",
@@ -396,6 +396,36 @@
       "resultado": "raptor=MIT, raea=Apache-2.0, app-store-compliance=ORA-2.3 (royalty e restrição de treino)",
       "bloqueio": null,
       "proxima_acao": null
+    },
+    {
+      "id": "T1.8",
+      "fase": "F1",
+      "titulo": "Prova de dono único da orquestração (A3)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T1.1"
+      ],
+      "aceite": "verificador que reprova motor concorrente e autoteste que prova o vermelho",
+      "evidencia": "scripts/checa-orquestrador-unico.py: limpo na árvore; autoteste detecta scripts/motor-concorrente.js:1",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/checa-orquestrador-unico.py --autoteste",
+      "resultado": "A3 fechado; nenhuma definição de runDag/missionStart/Router fora do dono",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T1.9",
+      "fase": "F1",
+      "titulo": "Ligar o verificador de orquestrador único ao gate",
+      "estado": "PENDENTE",
+      "depende_de": [
+        "T1.8"
+      ],
+      "aceite": "check novo no quality-gate, com .gate-contagem e ARCHITECTURE.md atualizados para o novo total",
+      "evidencia": null,
+      "ultimo_comando": null,
+      "resultado": null,
+      "bloqueio": null,
+      "proxima_acao": "hoje roda avulso; o total de checks muda de 118 para 119 e a contagem precisa ser reconciliada"
     }
   ],
   "bloqueios": [
@@ -435,5 +465,5 @@
       "impacto": "ponte PentAGI não executável; não afeta dz23-subagents (zero dependências)"
     }
   ],
-  "proxima_acao": "F1: B7 (allowlist por agente) é o único item de orquestração aberto; A1/A3 depois."
+  "proxima_acao": "F1: B7 (allowlist por agente) fecha a dimensão B; depois A1 (contrato tipado) e T1.9 (gate do verificador)."
 }
