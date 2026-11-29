@@ -109,6 +109,31 @@ jobs:
           } > out/RELATORIO.md
           cat out/RELATORIO.md
 
+      - name: Empacota .app, assina ad-hoc e gera .ipa (Payload)
+        run: |
+          set -euo pipefail
+          APP="out/Payload/Dz23Fixture.app"
+          mkdir -p "$APP"
+          SDK_SIM="$(xcrun --sdk iphonesimulator --show-sdk-path)"
+          swiftc -target arm64-apple-ios17.0-simulator -sdk "$SDK_SIM" -parse-as-library -O \
+            docs/evidence/ios/fixture-app/Sources/Dz23FixtureApp/App.swift \
+            -o "$APP/Dz23Fixture"
+          cp docs/evidence/ios/fixture-app/Info.plist "$APP/Info.plist"
+          plutil -lint "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$APP/Info.plist"
+          file "$APP/Dz23Fixture"
+          mkdir -p out
+          ( cd out && zip -qry Dz23Fixture-unsigned.ipa Payload )
+          # Assinatura AD-HOC: não usa conta Apple e NÃO instala em dispositivo físico.
+          # Serve para provar que a etapa de codesign roda e que o bundle é válido.
+          codesign --force --sign - --timestamp=none "$APP"
+          codesign -dv --verbose=2 "$APP" 2>&1 | tee out/codesign-adhoc.txt
+          codesign --verify --verbose=2 "$APP"
+          ( cd out && rm -f Dz23Fixture-adhoc.ipa && zip -qry Dz23Fixture-adhoc.ipa Payload )
+          ls -la out/*.ipa "$APP"
+          shasum -a 256 out/*.ipa | tee out/hash-ipa.txt
+          echo "OK: .app empacotado, assinado ad-hoc e .ipa gerado (não instalável em device sem conta Apple)"
+
       - name: Publica artefatos
         uses: actions/upload-artifact@v7
         with:
