@@ -23,6 +23,154 @@
   incorporação) e **`external/omnibridge.md`** (ponte CAD/BIM/3D por MCP). O que era script conflitante
   naquele branch **não** foi portado: o gate de lá é anterior aos 138 checks atuais.
 
+## [1.7.1] — 2026-11-29
+
+### Adicionado
+
+- dz23-release.py versiona as quatro fontes e gera nota; workflow usa o script
+- pacote dz23arsenal com CLI dz23 e publicacao por Trusted Publishing no release-please.yml
+- .app empacotado e assinado ad-hoc com .ipa gerado (run 46318001900)
+- compilacao iOS provada em macOS na nuvem (run 46310711087) e status PARTIAL com limites
+- circuit breaker (3 falhas/300s) e teto de 64 KB nos argumentos
+- falha limpa com servidor quebrado (4 modos) e correcao do leitor bloqueante
+- chamada de ferramenta por stdio e interop com server-memory de terceiro (gate 138)
+- DeepWiki e Context7 homologados por chamada real read-only; memoria com resumo extrativo
+- bundle verificavel com hash por prova e causa raiz do bloqueio iOS (gate 137)
+- toolchain iOS compila em Linux com pilha libimobiledevice do fonte (app ainda NOT_TESTED)
+- HTTP com guarda SSRF e memoria com TTL/export/dedup (gate 135)
+- MCP gateway por allowlist com handshake real e recusas (gate 134)
+- github, contexto e registro com 27 capacidades; gate 133 verde
+- registro canonico com roteador, github OAuth read-only e contexto offline-first (gate 133)
+- execucao isolada com fronteira medida e gate 129 + roda-gate versionado
+- plan, verify, repair, aprovação parcial, retomada e lock (GOAL V3.1 §12)
+- perfis, VRAM/RAM medidos e plano de instalação sem execução (GOAL V3.1 §8/§16)
+- BASE MASTER v3 substitui a v2 (preservado byte a byte)
+- README PT/EN gerado, AGENTS, llms.txt, doctor e documentacao de instalacao
+- I2 provado em host Linux nativo e bateria comportamental executada — 100/100
+- homologação individual — 20 skills, 24 ferramentas MCP, núcleo e 28 fontes medidos
+- Cursor instalado com autorização; matriz 4/4 — CERTIFICAÇÃO 100/100
+- verificador de evidências citadas — gate vai a 122 checks
+- feedback vira proposta versionada com eval antes/depois e rollback — H3 fechado (98/100)
+- degradação com caminho registrado — G3 fechado, 96/100
+- evals com modelo real (E4) — 95/100; e um script meu sobrescreveu outro
+- revisão independente real do Codex — E5 e I2 fechados; 3 achados corrigidos (92/100)
+- Docker subiu — imagem mínima, isolamento provado; C8 e D2 fechados (87/100)
+- retenção, exportação e exclusão por projeto — H2 fechado, 83/100
+- benchmark reproduzível com baseline congelado — G1 fechado, 72/100
+- ciclo instalar -> atualizar -> rollback verificado — J2 fechado e FASE 8 CONCLUIDA (70/100)
+- três homologações separadas — C7 fechado e FASE 7 CONCLUIDA (68/100)
+- artefato 3D validado no Blender headless — FASE 6 CONCLUIDA
+- tokens com contraste medido e artefato multimídia validado — C6 fechado, 66/100
+- conector com allowlist explícita — FASE 5 CONCLUIDA
+- extração web local com schema, dedup e proveniência — C5 fechado, 64/100
+- computer use controlado com limite de diretório — C3 fechado e FASE 4 CONCLUIDA (62/100)
+- E2E Android real no emulador — C4 fechado, 60/100
+- contrato de ferramenta com snapshot — F3 fechado e FASE 3 CONCLUIDA (F=10/10)
+- complexidade por função com teto congelado — F2 fechado, 56/100
+- verificador de dependência não usada e export sem uso — F5 fechado, 54/100
+- revisão determinística de diff — F4 fechado, 52/100
+- autorização declarada e escopo verificável no dispatcher — D1 fechado, 50/100
+- análise estática de artefato benigno com confiança declarada — C2 fechado, 47/100
+- defesa contra injeção de instrução no núcleo — D4 fechado, 45/100
+- análise defensiva com ciclo de achado completo — D6 fechado, 42/100
+- missão ponta a ponta pelo servidor — FASE 1 FECHADA (GO)
+- verificador de dono único entra no gate — 120/120, T1.9 fechada
+- contrato tipado do núcleo com falha fechada — A1 fechado, 40/100
+- 28/28 fontes inspecionadas no texto — ARTEX é AGPL, pentagi é MIT
+- escopo por papel de agente — B7 fechado, dimensão B completa (15/15)
+- prova de dono único da orquestração — A3 fechado, 35/100
+- backoff exponencial com teto no núcleo — B4 fechado, 33/100
+- inspeção local das 28 fontes — o texto da licença prevalece sobre a API
+- baseline v2.0 com matriz de certificacao congelada e 28 fontes medidas
+- skill dz23-penteste v0.1.0 e manifestos regenerados
+- Hallmark instalado nos quatro harnesses + documentado
+- add project governance skill
+
+### Corrigido
+
+- workflow vira disparo manual (release-please reprovava em main) mantendo OIDC
+- publica somente wheel (dados vem do repo por force-include, sdist nao os carrega)
+- caminho do log em barras normais e C04 normaliza separador (CI Linux)
+- consistencia imprime os IDs das regras violadas na linha de resumo
+- isola o circuito durante todo o autoteste (teste nao envenena estado real)
+- plataforma por codigo do load command (2=iOS, 7=simulador)
+- aceitar LC_VERSION_MIN_IPHONEOS alem de platform IOS na prova
+- fichas portadas com fonte no catalogo (41 fontes) e licenca marcada como nao verificada
+- backoff testavel por agendamento deterministico — resolve R-FLAKE-1 com controle negativo
+- selftest do nucleo imprime o nome do teste que falhou; flake registrado em LIMITATIONS
+- hash com EOL normalizado (bundle mudava entre Windows e Linux)
+- fixture de credencial montada em runtime; script iOS em LF
+- teto interno da prova de encoding 600 -> 1800s
+- gate valida contrato do sandbox sem Docker; contencao real fica como homologacao local
+- montagem legivel para uid 65534 (CI Ubuntu falhava por permissao, nao por isolamento)
+- teto proprio para a prova de encoding apos o gate passar de 500s
+- comando do gate sem caminho do interpretador e estado saneado
+- .gate-contagem versionado — sem ele o CI não consegue validar consistência
+- fixtures sintéticas não parecem credencial e gitleaks ganha allowlist estreita
+- revisão nº 3 derrubou o 100/100 — I2 rebaixado, nota real 98/100
+- seis achados do ADENDO 01 corrigidos com validação semântica — gate 125/125
+- segunda revisão independente — 2 achados corrigidos, 1 aceito com justificativa
+- perfil de recursos declarava 3 retries e o código usava 1 — G2 fechado, 82/100
+- checker de código morto confundia import() dinâmico com dependência morta — C1 fechado, 77/100
+- suite herdava DZ23_* da maquina e derrubava o gate
+
+### Documentação
+
+- dz23arsenal 1.7.0 publicado por OIDC com evidencia; README ganha instalacao via pip
+- procedimento de assinatura de distribuicao (secrets e disparo) sem senha/2FA
+- sondagem do Codemagic registrada sem credencial; nao adotado
+- porta fichas app-store-compliance e omnibridge do PR #7 (superado) com proveniencia
+- riscos abertos (flake do nucleo e bloqueio iOS) e CI verde em 51cc65e
+- gateway com falha limpa e leitor corrigido; gate 138/138 em 3e0b64c
+- gateway com chamada stdio e interop de terceiro; gate 138/138 em d550d46
+- integracoes DeepWiki/Context7 homologadas e resumo de memoria; gate 137/137 em 2b55da7
+- rodada 4 — bundle de evidencias, iOS com causa raiz e gate 137/137
+- rodada 3 — gateway HTTP/SSRF, memoria com TTL/export e toolchain iOS provada
+- V3.1 com 7 modulos provados localmente, gate 134/134 e CI verde
+- mapa de integracao, guias Windows/Linux e TABELA de docs no README
+- registra BASE MASTER v3, avaliação de expansão e CI verde
+- avaliação das 38 fontes e 16 endpoints MCP, com veredito por item
+- registra a publicação (PR #8, merge 68d16e3) e o anexo ausente
+- 1.7.0 — documentação publicável, descoberta por IA e doctor
+- inventario de capacidades, commits e decisao GO/NO-GO no relatorio
+- relatório de certificação — 83/100, fases F0-F9 executadas
+- fechamento da Fase 2 com GO e D2 bloqueado com causa medida
+
+### CI e automação
+
+- workflow de assinatura de distribuicao (dispatch manual, secrets do proprietario)
+- empacota .app, assina ad-hoc e gera .ipa no runner macOS (sem conta Apple)
+- prova de compilacao iOS em macOS na nuvem (GitHub Actions), unsigned e sem Apple account
+- reexecucao para verificar flakiness de mcp:subagents-selftest (falhou 1 de 337 no run anterior)
+- evidência do gate sobrevive à falha
+- bump actions/checkout from 4 to 7
+- bump actions/setup-python from 5 to 7
+- bump github/codeql-action from 3 to 4
+- bump actions/upload-artifact from 4 to 7
+- bump gitleaks/gitleaks-action from 2 to 3
+
+### Manutenção
+
+- evidencia local 138/138 (commit 4fc5fdf) e baseline atualizado
+- evidencia 138/138 no commit ae57436 (log derivado da mesma execucao --json)
+- fila zerada (0 PRs, 1 branch), gate 138/138 no commit integrado e flake medido em 16 execucoes
+- evidencia final 138/138 em arvore limpa (43969f9) apos correcao do flake
+- baseline e bundle regenerados apos calibracao de 138 checks
+- evidencia final 137/137 exit 0 em arvore limpa (a075c95)
+- bundle e estado regenerados; gate 137/137 no commit 76d37ba
+- gate 128/128 e documentos regenerados
+- triagem dos achados de código morto — última tarefa aberta fechada
+
+### Testes
+
+- gate final no commit auditado — 125/125 com árvore limpa
+- matriz harness x capacidade medida — I1 segue aberto com causa precisa (96/100)
+- E2E de interface com Playwright sobre fixture própria — E2 fechado, 80/100
+- memória persistente e isolada por projeto — H1 e I3 fechados, 75/100
+- diff de layout medido e localizado — reconstrução visual comprovada
+- timeout de missão provado — B3 fechado, 31/100
+- ciclo de vida do núcleo provado — DAG, concorrência, cancelamento, checkpoint e retomada
+
 ## [1.7.0] — 2026-11-29
 
 **Documentação publicável, descoberta por IA e diagnóstico funcional — com números medidos do disco.**
