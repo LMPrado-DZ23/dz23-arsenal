@@ -1,0 +1,321 @@
+{
+  "schema": 1,
+  "goal_master": "C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_v2_FINAL.txt",
+  "politica": "estado medido contra o que já existe no repositório; incorporar código de terceiro exige licença verificada e proveniência versionada",
+  "decisoes": [
+    {
+      "repositorio": "vxcontrol/pentagi",
+      "estado": "OPTIONAL_ADAPTER",
+      "estrategia": "manter a ponte MCP existente como adaptador opcional; não incorporar o serviço",
+      "capacidades": "coordenação de fluxo, memória de missão, observabilidade de tarefas defensivas",
+      "lacunas": "node_modules ausente em mcp/pentagi-mcp; sem engine Docker; nenhuma execução validada",
+      "justificativa": "MIT, porém exige stack própria (Docker, Postgres, LLM); hoje é referência executável, não capacidade nossa",
+      "teste": "nenhum teste de execução; catálogo e README da ponte apenas",
+      "componentes": "mcp/pentagi-mcp (ponte MIT já no repo)"
+    },
+    {
+      "repositorio": "BaaRai/ARTEX",
+      "estado": "REFERENCE_ONLY",
+      "estrategia": "usar como referência de grafo de evidências e approval gate; não copiar código",
+      "capacidades": "grafo de ativos, evidência HTTP/MITM, aprovação humana",
+      "lacunas": "AGPL-3.0 impede incorporação em repo MIT; serviço exige infraestrutura de teste autorizada",
+      "justificativa": "relato de remoção do enunciado não se confirma: repositório responde e recebeu push em 2026-11-28 (ver CONFLICT-01)",
+      "teste": "nenhum; nenhum artefato nosso depende dele",
+      "componentes": "nenhum"
+    },
+    {
+      "repositorio": "gadievron/raptor",
+      "estado": "REFERENCE_ONLY",
+      "estrategia": "referência para análise estática e SCA; adaptar ideias, não código",
+      "capacidades": "análise estática, composição de dependências, testes isolados",
+      "lacunas": "licença devolvida pela API como NOASSERTION — texto jurídico não identificado, então não há base para incorporar",
+      "justificativa": "sem licença legível por máquina, incorporação fica bloqueada; leitura manual do LICENSE pendente",
+      "teste": "nenhum",
+      "componentes": "nenhum"
+    },
+    {
+      "repositorio": "morluto/rea",
+      "estado": "OPTIONAL_ADAPTER",
+      "estrategia": "usar o CLI/MCP instalado para RE autorizada; não empacotar o motor",
+      "capacidades": "PE/ELF/Mach-O, Electron, .NET, APK, firmware; análise estática com evidência",
+      "lacunas": "engines (Ghidra/JADX) não verificados nesta rodada; doctor global já reportou healthy=false no histórico",
+      "justificativa": "MIT, binário instalado (rea 6.10.1) e exposto como MCP nesta sessão; a capacidade é real e externa ao repo",
+      "teste": "rea --version = 6.10.1; nenhuma análise de artefato executada nesta trilha",
+      "componentes": "CLI externo + MCP rea"
+    },
+    {
+      "repositorio": "wonderwhy-er/DesktopCommanderMCP",
+      "estado": "OPTIONAL_ADAPTER",
+      "estrategia": "reaproveitar como ferramenta de terminal/arquivos do harness; não duplicar",
+      "capacidades": "arquivos, terminal, processos, busca, sessões",
+      "lacunas": "contrato de limites e confirmação é do servidor, não nosso; sem teste nosso de negação",
+      "justificativa": "MIT, já conectado neste harness; duplicar seria criar segunda fonte de verdade",
+      "teste": "uso real nesta sessão (leitura, listagem); sem teste automatizado",
+      "componentes": "MCP desktop-commander (externo)"
+    },
+    {
+      "repositorio": "mobile-next/mobile-mcp",
+      "estado": "OPTIONAL_ADAPTER",
+      "estrategia": "adaptador opcional de mobile quando houver dispositivo/emulador",
+      "capacidades": "acessibilidade e automação Android/iOS",
+      "lacunas": "sem dispositivo Android conectado e sem macOS; C4 permanece BLOCKED",
+      "justificativa": "Apache-2.0 e ativo; a lacuna é de ambiente, não de licença",
+      "teste": "nenhum — nada a executar sem device",
+      "componentes": "nenhum instalado"
+    },
+    {
+      "repositorio": "google/artemis",
+      "estado": "REFERENCE_ONLY",
+      "estrategia": "referência para diagnóstico ADB/Logcat; instalar só quando houver device",
+      "capacidades": "ADB, Logcat, diagnóstico de app",
+      "lacunas": "sem device; não homologado",
+      "justificativa": "Apache-2.0 ativo; sem ambiente para provar funcionamento",
+      "teste": "nenhum",
+      "componentes": "nenhum"
+    },
+    {
+      "repositorio": "bytedance/UI-TARS-desktop",
+      "estado": "REFERENCE_ONLY",
+      "estrategia": "referência de interpretação visual de GUI; não depender",
+      "capacidades": "agente visual de desktop",
+      "lacunas": "ARQUIVADO (archived=true, último push 2026-10-09) confirmado pela API",
+      "justificativa": "arquivamento confirmado; dependência de projeto arquivado não entra em capacidade estável",
+      "teste": "nenhum",
+      "componentes": "nenhum"
+    },
+    {
+      "repositorio": "ayoubmep/omnibridge-mcp",
+      "estado": "OPTIONAL_ADAPTER",
+      "estrategia": "adaptador CAD/BIM/3D opcional, com detecção de software antes de prometer suporte",
+      "capacidades": "ponte para AutoCAD, Revit, Blender, SketchUp e afins",
+      "lacunas": "47 estrelas, maturidade baixa; nenhum app CAD instalado para testar; não homologado",
+      "justificativa": "MIT e ativo, mas §11 exige teste em documento próprio antes de marcar estável",
+      "teste": "nenhum",
+      "componentes": "MCP omnibridge (externo, conectado no harness)"
+    },
+    {
+      "repositorio": "apify/apify-mcp-server",
+      "estado": "REFERENCE_ONLY",
+      "estrategia": "referência de contrato de extração estruturada; manter extração local",
+      "capacidades": "crawling, atores, extração com schema",
+      "lacunas": "depende de cloud e créditos; §13 proíbe dependência obrigatória",
+      "justificativa": "MIT ativo, mas o desenho exige offline-first e custo zero por padrão",
+      "teste": "nenhum",
+      "componentes": "nenhum"
+    },
+    {
+      "repositorio": "Pomerado/pomerado",
+      "estado": "REFERENCE_ONLY",
+      "estrategia": "referência de conectores determinísticos",
+      "capacidades": "conectores autorizados por app",
+      "lacunas": "maturidade e contrato não inspecionados a fundo; nada executado",
+      "justificativa": "MIT ativo; sem necessidade demonstrada no perfil atual",
+      "teste": "nenhum",
+      "componentes": "nenhum"
+    },
+    {
+      "repositorio": "JCodesMore/ai-website-cloner-template",
+      "estado": "REFERENCE_ONLY",
+      "estrategia": "referência de reconstrução visual; a capacidade própria são as skills replica-*",
+      "capacidades": "template de reconstrução de interface",
+      "lacunas": "não é biblioteca; exige disciplina de escopo autorizado",
+      "justificativa": "MIT ativo; duplicaria o que replica-recon/diff/brand/launch já fazem com evidência",
+      "teste": "nenhum",
+      "componentes": "nenhum"
+    },
+    {
+      "repositorio": "obra/superpowers",
+      "estado": "ADAPTED",
+      "estrategia": "disciplina de requisitos/TDD/worktree absorvida nas skills e no SDLC",
+      "capacidades": "brainstorming com verificação, TDD, worktrees, revisão",
+      "lacunas": "sem instalação própria; fluxo vive nas skills DZ23",
+      "justificativa": "MIT; o repositório já tem skills equivalentes (spec-to-system-engine, project-governance)",
+      "teste": "gate valida as skills que carregam o fluxo; nenhum teste de integração com o repo original",
+      "componentes": "skills dz23-spec-to-system-engine, dz23-project-governance"
+    },
+    {
+      "repositorio": "affaan-m/ECC",
+      "estado": "ADAPTED",
+      "estrategia": "acervo tabular e heurísticas absorvidas em dados-*/ e references/",
+      "capacidades": "memória de contexto, workflows, tabelas de decisão",
+      "lacunas": "absorção parcial: 8 skills incorporadas segundo o ledger",
+      "justificativa": "MIT; absorção já registrada em CHANGELOG e no gate (cobertura:incorporadas)",
+      "teste": "gate cobertura:incorporadas e claims por skill",
+      "componentes": "dados-backend/, dados-performance/, dados-design/, references/*"
+    },
+    {
+      "repositorio": "anthropics/claude-plugins-official",
+      "estado": "REFERENCE_ONLY",
+      "estrategia": "catálogo de referência; instalar plugin só com necessidade e licença conferida",
+      "capacidades": "plugins oficiais de harness",
+      "lacunas": "cada plugin tem licença própria; instalação indiscriminada é anti-goal",
+      "justificativa": "Apache-2.0 no repositório, licenças por plugin variam",
+      "teste": "nenhum",
+      "componentes": "nenhum"
+    },
+    {
+      "repositorio": "vercel-labs/skills",
+      "estado": "REFERENCE_ONLY",
+      "estrategia": "referência de discovery/instalação; o instalador próprio é scripts/dz23-install.py",
+      "capacidades": "add/check/update de skills em múltiplos harnesses",
+      "lacunas": "não adotado: teria duas fontes de verdade de instalação",
+      "justificativa": "MIT ativo; instalador próprio já tem dry-run, rollout e autoteste no gate",
+      "teste": "gate install:autoteste",
+      "componentes": "nenhum"
+    },
+    {
+      "repositorio": "openai/codex-plugin-cc",
+      "estado": "REFERENCE_ONLY",
+      "estrategia": "referência de delegação cruzada; DSH já tem subagentes próprios",
+      "capacidades": "delegação e revisão cruzada entre modelos",
+      "lacunas": "último push 2026-07-08 (≈143 dias); sem teste",
+      "justificativa": "Apache-2.0; adoção criaria segunda camada de orquestração (anti-goal §24)",
+      "teste": "nenhum",
+      "componentes": "nenhum"
+    },
+    {
+      "repositorio": "caldoai/skills",
+      "estado": "ADAPTED",
+      "estrategia": "prune-tests e untangle-codebase incorporados como skills próprias",
+      "capacidades": "poda de testes sem valor, desemaranhamento de codebase",
+      "lacunas": "sem teste de integração com a fonte original",
+      "justificativa": "MIT; skills já existem com validador e evals próprios no gate",
+      "teste": "gate validate:prune-tests, validate:untangle-codebase, consulta e autotestes",
+      "componentes": "skills/prune-tests, skills/untangle-codebase"
+    },
+    {
+      "repositorio": "nexu-io/open-design",
+      "estado": "REFERENCE_ONLY",
+      "estrategia": "referência de workspace de design system",
+      "capacidades": "workspace, tokens, componentes",
+      "lacunas": "nada executado; sem necessidade demonstrada",
+      "justificativa": "Apache-2.0 ativo; a camada de design própria já usa ui-ux-pro-max + hallmark",
+      "teste": "nenhum",
+      "componentes": "nenhum"
+    },
+    {
+      "repositorio": "shinyobjectz/raea",
+      "estado": "BLOCKED",
+      "estrategia": "avaliar só depois de benchmark e inspeção, como o §16 exige",
+      "capacidades": "renderização e motion",
+      "lacunas": "licença NOASSERTION (texto não identificado) e maturidade não medida",
+      "justificativa": "sem licença legível não há base jurídica para incorporar; §16 trata RAEA como experimental",
+      "teste": "nenhum",
+      "componentes": "nenhum"
+    },
+    {
+      "repositorio": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "estado": "ADAPTED",
+      "estrategia": "acervo de tokens/tipografia absorvido no dados-design e na skill de UI",
+      "capacidades": "design intelligence por segmento e stack",
+      "lacunas": "absorção por tabela, não por código",
+      "justificativa": "MIT; skill dz23-ultimate-pro-max consome o acervo com consulta própria",
+      "teste": "gate validate:dz23-ultimate-pro-max, design:consulta, gate:autoteste-consulta-design",
+      "componentes": "dados-design/, skills/dz23-ultimate-pro-max"
+    },
+    {
+      "repositorio": "Nutlope/hallmark",
+      "estado": "REFERENCE_ONLY",
+      "estrategia": "skill externa instalada nos harnesses; não reimplementar o linter",
+      "capacidades": "piso de 48 regras, 51 temas, sloplint",
+      "lacunas": "vive fora do repo; versionamento é do harness",
+      "justificativa": "MIT verificado; instalação registrada em external/hallmark.md",
+      "teste": "linter executado em projeto de teste na instalação (registro em external/hallmark.md)",
+      "componentes": "external/hallmark.md + instalação em ~/.agents/skills"
+    },
+    {
+      "repositorio": "arjun988/blender-skills",
+      "estado": "REFERENCE_ONLY",
+      "estrategia": "referência de pipeline 3D; Blender é opcional e via MCP",
+      "capacidades": "pipeline de modelagem/render",
+      "lacunas": "hardware T600 4 GB limita cena; nada executado nesta trilha",
+      "justificativa": "MIT ativo; §16 exige artefato validado antes de declarar suporte",
+      "teste": "nenhum",
+      "componentes": "nenhum"
+    },
+    {
+      "repositorio": "alibaba/open-code-review",
+      "estado": "REFERENCE_ONLY",
+      "estrategia": "candidato a motor de revisão da F3/F4, após inspeção",
+      "capacidades": "revisão determinística e contextual",
+      "lacunas": "não inspecionado; F4 exige motor próprio com falso positivo medido",
+      "justificativa": "Apache-2.0 ativo e grande, mas adotar antes de medir falso positivo contraria §15",
+      "teste": "nenhum",
+      "componentes": "nenhum"
+    },
+    {
+      "repositorio": "Human-Agent-Society/reef",
+      "estado": "REFERENCE_ONLY",
+      "estrategia": "referência para o loop de aprendizado versionado (H3)",
+      "capacidades": "feedback, evolução de prompts, avaliação de rollouts",
+      "lacunas": "nada executado; H3 exige proposta versionada com rollback",
+      "justificativa": "Apache-2.0 ativo; a capacidade é obrigatória em H3, então a fonte fica mapeada",
+      "teste": "nenhum",
+      "componentes": "nenhum"
+    },
+    {
+      "repositorio": "mjmirza/app-store-compliance",
+      "estado": "REFERENCE_ONLY",
+      "estrategia": "referência para gates de publicação (C7/compliance mobile)",
+      "capacidades": "checklist de submissão e políticas de loja",
+      "lacunas": "licença NOASSERTION; nada executado",
+      "justificativa": "sem licença legível não há incorporação; manter como referência consultada",
+      "teste": "nenhum",
+      "componentes": "nenhum"
+    },
+    {
+      "repositorio": "ob-f/OpenBot",
+      "estado": "REFERENCE_ONLY",
+      "estrategia": "referência de arquitetura de hardware e simulação; sem hardware, NOT_TESTED",
+      "capacidades": "plataforma robótica de baixo custo, telemetria",
+      "lacunas": "sem hardware; §17 permite só simulação primeiro",
+      "justificativa": "MIT ativo; nenhum robô disponível para homologar",
+      "teste": "nenhum",
+      "componentes": "nenhum"
+    },
+    {
+      "repositorio": "deepseek-ai/awesome-deepseek-integration",
+      "estado": "REFERENCE_ONLY",
+      "estrategia": "catálogo de consulta; nunca motor executável",
+      "capacidades": "lista de integrações",
+      "lacunas": "não é código próprio de capacidade",
+      "justificativa": "CC0-1.0 e o próprio §5 diz que é catálogo, não motor",
+      "teste": "nenhum",
+      "componentes": "nenhum"
+    }
+  ],
+  "conflitos": [
+    {
+      "id": "CONFLICT-01",
+      "fonte": "BaaRai/ARTEX",
+      "marcador_no_goal": "[RELATO DE REMOÇÃO; verificar acesso e forks autorizados]",
+      "medicao": "API responde 200; archived=false; último push 2026-11-28T23:19:18Z; commit HEAD becc47a5",
+      "resolucao": "relato não se confirma hoje; estado REFERENCE_ONLY por licença AGPL, não por indisponibilidade",
+      "estado": "RESOLVIDO"
+    },
+    {
+      "id": "CONFLICT-02",
+      "fonte": "bytedance/UI-TARS-desktop",
+      "marcador_no_goal": "[RELATO DE ARQUIVAMENTO EM NOV/2026; verificar]",
+      "medicao": "API declara archived=true; último push 2026-10-09T01:29:53Z; HEAD 3ac2cb8d",
+      "resolucao": "arquivamento confirmado; dependência de projeto arquivado não entra em capacidade estável",
+      "estado": "RESOLVIDO"
+    },
+    {
+      "id": "CONFLICT-03",
+      "fonte": "raptor, raea, app-store-compliance",
+      "marcador_no_goal": "[STATUS A VERIFICAR]",
+      "medicao": "API devolve license.spdx_id = NOASSERTION nos três",
+      "resolucao": "licença não identificada por máquina; incorporação bloqueada até leitura manual do LICENSE",
+      "estado": "ABERTO"
+    },
+    {
+      "id": "CONFLICT-04",
+      "fonte": "contagem de fontes",
+      "marcador_no_goal": "§22 diz 28 fontes; o prompt anterior dizia 26",
+      "medicao": "28 URLs distintas na lista do §5 (count verificado por regex)",
+      "resolucao": "matriz cobre 28; divergência encerrada pela versão 2.0",
+      "estado": "RESOLVIDO"
+    }
+  ]
+}

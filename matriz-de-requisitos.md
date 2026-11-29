@@ -1,5 +1,11 @@
 # Matriz de requisitos — mandato dz23-arsenal
 
+> **Histórico (2026-11-28).** Esta matriz pertence ao mandato anterior (109 checks, 18 skills,
+> 35 fontes) e não é mais a régua do projeto. A régua vigente é
+> [`docs/CERTIFICATION-MATRIX.md`](docs/CERTIFICATION-MATRIX.md), gerada de
+> `docs/certification.json`, com os 100 pontos do Goal Master atual. Mantida como registro do que
+> foi declarado naquela fase; os estados abaixo não foram atualizados.
+
 Estado honesto de cada requisito do mandato, com critério verificável, evidência e estado.
 Legenda: **PASS** (feito, com evidência) · **PARTIAL** (parcial) · **NOT_TESTED** (não exercitado) ·
 **BLOCKED** (depende de fonte/infra/autorização externa).

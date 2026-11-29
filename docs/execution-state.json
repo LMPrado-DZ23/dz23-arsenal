@@ -1,0 +1,281 @@
+{
+  "schema": 1,
+  "projeto": "dz23-arsenal",
+  "goal_master": "C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt",
+  "atualizado_em": "2026-11-28T22:45:00-03:00",
+  "sessao": {
+    "harness": "DeepSeek Harness",
+    "agente": "lead",
+    "rodada": 1,
+    "limite_rodadas": 256,
+    "branch": "local-arsenal"
+  },
+  "fase_atual": "F1",
+  "ambiente": {
+    "os": "Microsoft Windows NT 10.0.26300.0",
+    "powershell": "7.7.0",
+    "python": ".venv com Python 3.12.10 e jsonschema 4.23.0",
+    "git": "2.56.0.windows.4",
+    "node": "v26.13.1",
+    "ram_gb": 63.8,
+    "gpu": ["Intel UHD Graphics 630", "NVIDIA T600 4 GB"]
+  },
+  "baseline": {
+    "commit": "9555046",
+    "gate": {"checks": 118, "passaram": 118, "exit": 0, "log": "docs/evidence/2026-11-28-gate-baseline-F0.log"},
+    "skills": 20,
+    "mcp": 2,
+    "bundles": 1,
+    "fontes_catalogo": 39,
+    "evals_declarados": 162,
+    "evals_executados": 73,
+    "certificacao": "18/100 (MATRIX-v2.0, 47 itens binários)"
+  },
+  "fases": [
+    {"id": "F0", "nome": "Inventário e baseline", "estado": "CONCLUIDA", "relatorio": "docs/PHASE-0-REPORT.md"},
+    {"id": "F1", "nome": "Core e orquestração", "estado": "PENDENTE", "relatorio": "docs/PHASE-1-REPORT.md"},
+    {"id": "F2", "nome": "Segurança defensiva e RE", "estado": "PENDENTE", "relatorio": "docs/PHASE-2-REPORT.md"},
+    {"id": "F3", "nome": "Engenharia e code quality", "estado": "PENDENTE", "relatorio": "docs/PHASE-3-REPORT.md"},
+    {"id": "F4", "nome": "Computer use e mobile", "estado": "PENDENTE", "relatorio": "docs/PHASE-4-REPORT.md"},
+    {"id": "F5", "nome": "Web e dados", "estado": "PENDENTE", "relatorio": "docs/PHASE-5-REPORT.md"},
+    {"id": "F6", "nome": "Design, 3D e multimídia", "estado": "PENDENTE", "relatorio": "docs/PHASE-6-REPORT.md"},
+    {"id": "F7", "nome": "Compliance, learning e robótica", "estado": "PENDENTE", "relatorio": "docs/PHASE-7-REPORT.md"},
+    {"id": "F8", "nome": "Distribuição e compatibilidade", "estado": "PENDENTE", "relatorio": "docs/PHASE-8-REPORT.md"},
+    {"id": "F9", "nome": "Certificação", "estado": "PENDENTE", "relatorio": "docs/CERTIFICATION-REPORT.md"}
+  ],
+  "tarefas": [
+    {
+      "id": "T0.1",
+      "fase": "F0",
+      "titulo": "Reconfirmar ambiente do Goal Master",
+      "estado": "CONCLUIDA",
+      "depende_de": [],
+      "aceite": "OS, PowerShell, Python, Git, Node, RAM e GPU medidos e registrados",
+      "evidencia": "Get-CimInstance + versões: Windows 10.0.26300, PS 7.7.0, Python 3.12.10, Git 2.56.0, Node 26.13.1, 63,8 GB, T600 4 GB presente",
+      "ultimo_comando": "Get-CimInstance Win32_VideoController; python --version; git --version; node --version",
+      "resultado": "ambiente confere com o histórico; NVIDIA T600 existe (não é só Intel)",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T0.2",
+      "fase": "F0",
+      "titulo": "Verificar Git e preservar alterações locais",
+      "estado": "CONCLUIDA",
+      "depende_de": [],
+      "aceite": "árvore sem perda; alterações locais preservadas em commit próprio",
+      "evidencia": "git status limpo após 9555046; commits 8ed9244 e 9555046 na branch local-arsenal",
+      "ultimo_comando": "git status --short; git log --oneline -3",
+      "resultado": "nenhum push; worktree limpo",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T0.3",
+      "fase": "F0",
+      "titulo": "Reproduzir o quality gate com .venv, log persistente e exit code",
+      "estado": "CONCLUIDA",
+      "depende_de": ["T0.2"],
+      "aceite": "exit 0 e log versionado em docs/evidence/",
+      "evidencia": "docs/evidence/2026-11-28-gate-baseline-F0.log · 118/118 · exit 0",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/quality-gate.py",
+      "resultado": "118/118, exit 0",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T0.4",
+      "fase": "F0",
+      "titulo": "Corrigir bloqueio comprovado: suíte da MCP herdava DZ23_* da máquina",
+      "estado": "CONCLUIDA",
+      "depende_de": ["T0.3"],
+      "aceite": "gate verde com a variável presente no ambiente; regressão automatizada",
+      "evidencia": "commit 8ed9244; test/isolation.test.js; 295 pass · 0 fail com ambiente hostil",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/quality-gate.py",
+      "resultado": "116/118 para 118/118",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T0.5",
+      "fase": "F0",
+      "titulo": "Commitar baseline da skill dz23-penteste que estava sem commit",
+      "estado": "CONCLUIDA",
+      "depende_de": ["T0.4"],
+      "aceite": "árvore limpa e gate ainda verde",
+      "evidencia": "commit 9555046 (29 arquivos, +1191/−41)",
+      "ultimo_comando": "git add -A; git commit -F <mensagem>",
+      "resultado": "worktree limpo",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T0.6",
+      "fase": "F0",
+      "titulo": "Decompor a matriz de certificação de 100 pontos em requisitos verificáveis",
+      "estado": "CONCLUIDA",
+      "depende_de": ["T0.3"],
+      "aceite": "pesos somam 100; cada requisito tem critério, verificação, peso e evidência; estado medido",
+      "evidencia": "docs/certification.json + docs/CERTIFICATION-MATRIX.md gerados; placar 57/100",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/gera-certificacao.py --check",
+      "resultado": "OK, 57/100, pesos validados",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T0.7",
+      "fase": "F0",
+      "titulo": "Criar estado de execução estruturado e sua vista humana",
+      "estado": "CONCLUIDA",
+      "depende_de": ["T0.6"],
+      "aceite": "JSON com fase, tarefa, dependência, aceite, evidência, comando, resultado, bloqueio e próxima ação; MD derivado",
+      "evidencia": "docs/execution-state.json + docs/EXECUTION-STATE.md gerados por scripts/gera-estado.py",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/gera-estado.py --check",
+      "resultado": "estado em dia",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T0.8",
+      "fase": "F0",
+      "titulo": "Relatório de fase F0 com baseline, mapa de dependências e bloqueios",
+      "estado": "CONCLUIDA",
+      "depende_de": ["T0.3", "T0.6"],
+      "aceite": "docs/PHASE-0-REPORT.md com problema/causa/arquivo/linha/correção/impacto/resultado e mapa de dependências",
+      "evidencia": "docs/PHASE-0-REPORT.md (11 seções, incluindo placar 57/100 e o que a fase não prova)",
+      "ultimo_comando": "Get-Content docs\\PHASE-0-REPORT.md",
+      "resultado": "relatório escrito e coerente com as medições",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T0.9",
+      "fase": "F0",
+      "titulo": "Corrigir números defasados do ARCHITECTURE.md",
+      "estado": "CONCLUIDA",
+      "depende_de": ["T0.3"],
+      "aceite": "ARCHITECTURE.md sem 109 checks, 18 skills e 35 fontes; coerente com o disco",
+      "evidencia": "ARCHITECTURE.md:9,10,14,20,24 agora dizem 118 verificadores, 20 skills e 39 fontes",
+      "ultimo_comando": "Select-String -Path ARCHITECTURE.md -Pattern '118|20 skills|39 fontes'",
+      "resultado": "nenhuma ocorrência dos números antigos",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T0.10",
+      "fase": "F0",
+      "titulo": "Reconfirmar bloqueios históricos (Docker, deps da MCP, REA, PID 14220)",
+      "estado": "CONCLUIDA",
+      "depende_de": [],
+      "aceite": "cada bloqueio com comando, saída e estado atual; PID verificado antes de qualquer ação",
+      "evidencia": "docker CLI 29.9.3 com servidor inacessível; pentagi-mcp sem node_modules com 3 deps; PID 14220 inexistente; rea 6.10.1",
+      "ultimo_comando": "docker version; Test-Path mcp\\pentagi-mcp\\node_modules; Get-Process -Id 14220; rea --version",
+      "resultado": "Docker e deps do pentagi seguem abertos; PID encerrado; REA presente sem engines verificados",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T0.11",
+      "fase": "F0",
+      "titulo": "Matriz de absorção das 28 fontes com commit e licença verificados",
+      "estado": "CONCLUIDA",
+      "depende_de": ["T0.8"],
+      "aceite": "docs/TECHNOLOGY-ABSORPTION-MATRIX.md com fonte, commit, data, licença, manutenção, estratégia, testes e estado",
+      "evidencia": "28 fontes medidas (27 ATIVO, 1 ARQUIVADO); 4 conflitos registrados; 0 VENDORED; docs/fontes-externas.json + docs/absorcao-decisoes.json",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/verifica-fontes.py --reusar-api; .venv\\Scripts\\python.exe scripts/gera-absorcao.py --check",
+      "resultado": "ARTEX não está removido (push 2026-11-28); UI-TARS arquivado confirmado; 3 licenças NOASSERTION bloqueiam incorporação",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T0.12",
+      "fase": "F0",
+      "titulo": "Congelar a matriz de certificação MATRIX-v2.0",
+      "estado": "CONCLUIDA",
+      "depende_de": ["T0.11"],
+      "aceite": "decomposição fixa do §25 (47 itens), binária, com hash de congelamento",
+      "evidencia": "docs/certification.json validado contra a decomposição fixa; docs/matriz-congelada.json com sha256; placar 18/100",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/gera-certificacao.py --check",
+      "resultado": "MATRIX-v2.0 congelada; pesos do §25 conferidos item a item",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T0.13",
+      "fase": "F0",
+      "titulo": "Índice de ADRs e perfil de recursos",
+      "estado": "CONCLUIDA",
+      "depende_de": ["T0.12"],
+      "aceite": "docs/DECISIONS.md com 5 ADRs (contexto, alternativas, impacto, reversibilidade) e docs/RESOURCE-PROFILE.md medido",
+      "evidencia": "docs/DECISIONS.md (ADR-0001..0005) e docs/RESOURCE-PROFILE.md (i5-9500T, 63,8 GB, T600 4 GB, limites do §28)",
+      "ultimo_comando": "Get-CimInstance Win32_Processor; Get-PSDrive C",
+      "resultado": "recursos medidos; limites declarados como teto, não como resultado",
+      "bloqueio": null,
+      "proxima_acao": null
+    },
+    {
+      "id": "T1.1",
+      "fase": "F1",
+      "titulo": "ADR do reuso do dz23-subagents como núcleo de orquestração",
+      "estado": "PENDENTE",
+      "depende_de": ["T0.8"],
+      "aceite": "docs/adr/0001 com contexto, decisão, alternativas descartadas e consequências",
+      "evidencia": null,
+      "ultimo_comando": null,
+      "resultado": null,
+      "bloqueio": null,
+      "proxima_acao": "escrever ADR citando mission-dag.js e mission-manager.js inspecionados"
+    },
+    {
+      "id": "T1.2",
+      "fase": "F1",
+      "titulo": "Mapear os 11 estados do §7 sobre os estados reais do pacote de orquestração",
+      "estado": "PENDENTE",
+      "depende_de": ["T1.1"],
+      "aceite": "tabela de transição com teste negativo de transição inválida",
+      "evidencia": null,
+      "ultimo_comando": null,
+      "resultado": null,
+      "bloqueio": null,
+      "proxima_acao": "implementar adapter de estados sem duplicar orquestrador"
+    }
+  ],
+  "bloqueios": [
+    {
+      "id": "B-01",
+      "descricao": "Evals de agente não executados: 73 de 162 registros",
+      "causa": "exigem execução real por LLM, não só verificação estrutural",
+      "estado": "ABERTO",
+      "impacto": "E5.2 fica PARTIAL"
+    },
+    {
+      "id": "B-02",
+      "descricao": "Sem revisão independente por revisor identificado nesta rodada",
+      "causa": "não executada ainda; exige revisor real, não simulação",
+      "estado": "ABERTO",
+      "impacto": "E5.4 zero; gate obrigatório da certificação"
+    },
+    {
+      "id": "B-03",
+      "descricao": "Sem isolamento de execução (sandbox/worktree) para binário e comando não confiável",
+      "causa": "camada não implementada; hoje é regra de prosa",
+      "estado": "ABERTO",
+      "impacto": "D4.3 zero"
+    },
+    {
+      "id": "B-04",
+      "descricao": "Docker engine indisponível (CLI 29.9.3 presente, servidor inacessível em npipe)",
+      "causa": "Docker Desktop sem engine Linux ativa na máquina",
+      "estado": "ABERTO",
+      "impacto": "bloqueia sandbox de contêiner, instalação limpa em imagem e parte de F4/F8"
+    },
+    {
+      "id": "B-05",
+      "descricao": "pentagi-mcp sem node_modules (@modelcontextprotocol/sdk, undici, zod)",
+      "causa": "dependências declaradas e nunca instaladas; instalar exige rede e ambiente isolado",
+      "estado": "ABERTO",
+      "impacto": "ponte PentAGI não executável; não afeta dz23-subagents (zero dependências)"
+    }
+  ],
+  "proxima_acao": "F1: mapear os 11 estados do §7 sobre os estados reais do núcleo, allowlist de ferramentas por agente (B7) e teste de DAG com ordem provada (B1)."
+}

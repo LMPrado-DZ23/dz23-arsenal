@@ -1,0 +1,510 @@
+{
+  "schema": 2,
+  "matriz_versao": "MATRIX-v2.0",
+  "projeto": "dz23-arsenal",
+  "goal_master": "C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_v2_FINAL.txt",
+  "congelada_em": "2026-11-28",
+  "base_commit": "9555046",
+  "regras": {
+    "escala_maxima": 100,
+    "pontuacao": "binaria: PASS recebe o peso integral; qualquer outro estado recebe zero",
+    "estados": ["PASS", "FAIL", "NOT_TESTED", "BLOCKED"],
+    "congelamento": "criterios e pesos fixados nesta versao; alterar exige autorizacao e nova certificacao",
+    "evidencia": "item sem comando, fixture e artefato que comprovem nao pontua"
+  },
+  "dimensoes": [
+    {
+      "id": "A",
+      "nome": "Arquitetura",
+      "peso": 10,
+      "requisitos": [
+        {
+          "id": "A1",
+          "nome": "Contratos e modularidade",
+          "peso": 3,
+          "criterio": "Todo módulo do core tem contrato tipado e versionado, com validador de schema",
+          "verificacao": "schema por contrato + teste que rejeita contrato inválido",
+          "estado": "NOT_TESTED",
+          "evidencia": "não existe camada core/; contratos hoje são evals.schema.json e arsenal.json"
+        },
+        {
+          "id": "A2",
+          "nome": "Registry e fontes únicas",
+          "peso": 3,
+          "criterio": "Catálogo, permissões, SBOM, índice e manifesto gerados de fonte única e conferidos por --check",
+          "verificacao": "checks do gate: catalogo:*, permissoes:*, sbom:*, indice-skills:check, manifesto:check",
+          "estado": "PASS",
+          "evidencia": "gate 118/118 (docs/evidence/2026-11-28-gate-baseline-F0.log)"
+        },
+        {
+          "id": "A3",
+          "nome": "Integração sem duplicação",
+          "peso": 2,
+          "criterio": "Núcleo de orquestração reutiliza o dz23-subagents, com teste de integração provando que não há orquestrador concorrente",
+          "verificacao": "teste de integração + busca por construtor concorrente",
+          "estado": "NOT_TESTED",
+          "evidencia": "nenhum ADR nem teste de integração; fase F1"
+        },
+        {
+          "id": "A4",
+          "nome": "ADRs e compatibilidade de migração",
+          "peso": 2,
+          "criterio": "docs/DECISIONS.md com ADR por decisão estrutural, incluindo alternativa descartada e reversibilidade",
+          "verificacao": "índice de ADRs com data, contexto, decisão, impacto e reversibilidade",
+          "estado": "NOT_TESTED",
+          "evidencia": "índice criado sem ADR estrutural; primeiro ADR é tarefa F1"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "nome": "Orquestração",
+      "peso": 15,
+      "requisitos": [
+        {
+          "id": "B1",
+          "nome": "DAG e dependências",
+          "peso": 3,
+          "criterio": "Grafo com depends_on executa em ordem topológica e falha se a ordem for invertida",
+          "verificacao": "teste de grafo com 2 nós dependentes, ordem provada por log",
+          "estado": "NOT_TESTED",
+          "evidencia": "mission-dag.js:26 implementa depends_on; falta teste nosso fixando a ordem"
+        },
+        {
+          "id": "B2",
+          "nome": "Scheduler e concorrência",
+          "peso": 2,
+          "criterio": "Limite de concorrência respeitado e fila devolve erro próprio ao encher",
+          "verificacao": "teste de fila cheia (queue_full) e de teto de concorrência",
+          "estado": "NOT_TESTED",
+          "evidencia": "existe teste queue_full na suíte da MCP; ainda não vinculado a critério homologado"
+        },
+        {
+          "id": "B3",
+          "nome": "Cancelamento e timeout",
+          "peso": 2,
+          "criterio": "Cancelar missão em execução encerra o worker e registra estado terminal; timeout produz estado próprio",
+          "verificacao": "teste de cancelamento e de estouro de prazo, com estado final verificado",
+          "estado": "NOT_TESTED",
+          "evidencia": "tools mission_cancel e deadline_exceeded existem; teste nosso pendente"
+        },
+        {
+          "id": "B4",
+          "nome": "Retry, backoff e failover",
+          "peso": 2,
+          "criterio": "Falha transitória de provedor gera retry limitado com espera crescente e troca de provedor",
+          "verificacao": "teste com provedor que falha N vezes e outro saudável",
+          "estado": "NOT_TESTED",
+          "evidencia": "retry por max_attempts existe; backoff e failover sem teste nosso"
+        },
+        {
+          "id": "B5",
+          "nome": "Checkpoint",
+          "peso": 2,
+          "criterio": "Estado da missão é persistido e relido após reinício sem perder tarefa concluída",
+          "verificacao": "teste de reinício no meio do grafo com dag_state relido",
+          "estado": "NOT_TESTED",
+          "evidencia": "dag_state em insight-tools.js:76; teste de reinício pendente"
+        },
+        {
+          "id": "B6",
+          "nome": "Recuperação e retomada",
+          "peso": 2,
+          "criterio": "Missão interrompida retoma do primeiro nó pendente e não repete nó concluído",
+          "verificacao": "teste de resume_plan com contador de execução por nó",
+          "estado": "NOT_TESTED",
+          "evidencia": "resume_plan em mission-manager.js:100; teste pendente"
+        },
+        {
+          "id": "B7",
+          "nome": "Isolamento de agentes",
+          "peso": 2,
+          "criterio": "Cada agente declara ferramentas permitidas e teste negativo prova que não amplia permissão",
+          "verificacao": "allowlist por agente + teste de escalada recusada",
+          "estado": "NOT_TESTED",
+          "evidencia": "allowedTools e permissions ausentes em src/*.js do pacote"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "nome": "Capacidades",
+      "peso": 15,
+      "requisitos": [
+        {
+          "id": "C1",
+          "nome": "Engenharia e revisão",
+          "peso": 2,
+          "criterio": "Missão de engenharia ponta a ponta: requisito, teste que falha antes e passa depois, revisão e entrega",
+          "verificacao": "registro de missão com diff, teste vermelho e verde, revisão",
+          "estado": "NOT_TESTED",
+          "evidencia": "skills existem; missão ponta a ponta não executada"
+        },
+        {
+          "id": "C2",
+          "nome": "Segurança defensiva e RE autorizada",
+          "peso": 2,
+          "criterio": "Análise defensiva de fixture benigna produz achado com estado próprio; análise estática identifica formato e hash",
+          "verificacao": "fixture benigna + relatório de achado + análise de artefato conhecido",
+          "estado": "NOT_TESTED",
+          "evidencia": "dz23-penteste v0.1.0 cobre só policy offline"
+        },
+        {
+          "id": "C3",
+          "nome": "Desktop e ferramentas profissionais",
+          "peso": 2,
+          "criterio": "Operação local controlada (arquivo, processo, busca) com log redigido e limite de diretório",
+          "verificacao": "cenário real com evidência de permissão e recusa fora do escopo",
+          "estado": "NOT_TESTED",
+          "evidencia": "Desktop Commander disponível no harness; não homologado em teste nosso"
+        },
+        {
+          "id": "C4",
+          "nome": "Mobile Android/iOS",
+          "peso": 2,
+          "criterio": "Cenário Android executado com dispositivo real ou emulador e evidência completa; iOS declarado NOT_TESTED sem macOS",
+          "verificacao": "ADB/scrcpy ou emulador + screenshot + logcat + relatório",
+          "estado": "BLOCKED",
+          "evidencia": "sem dispositivo/emulador Android conectado e sem macOS para iOS"
+        },
+        {
+          "id": "C5",
+          "nome": "Web e dados",
+          "peso": 2,
+          "criterio": "Extração de fixture web local com schema, deduplicação e proveniência, mais conector autorizado testado",
+          "verificacao": "servidor local + extração com JSON Schema + proveniência por linha",
+          "estado": "NOT_TESTED",
+          "evidencia": "Playwright e Apify catalogados; extração com schema não executada"
+        },
+        {
+          "id": "C6",
+          "nome": "Design, 3D e multimídia",
+          "peso": 2,
+          "criterio": "Tokens e componentes utilizáveis com auditoria de acessibilidade e artefato 3D/multimídia validado",
+          "verificacao": "tokens gerados + contraste medido + artefato renderizado e validado",
+          "estado": "NOT_TESTED",
+          "evidencia": "Blender MCP disponível no harness; nenhum artefato validado nesta trilha"
+        },
+        {
+          "id": "C7",
+          "nome": "Compliance, aprendizado e robótica/simulação",
+          "peso": 2,
+          "criterio": "Compliance com casos positivos e negativos, aprendizado versionado com rollback e simulação robótica segura, cada um homologado individualmente",
+          "verificacao": "três homologações separadas com evidência própria",
+          "estado": "NOT_TESTED",
+          "evidencia": "exigência C7: os três precisam estar homologados; nenhum está"
+        },
+        {
+          "id": "C8",
+          "nome": "Infraestrutura e integração de missões",
+          "peso": 1,
+          "criterio": "Missão de infraestrutura executada com evidência de ambiente e rollback",
+          "verificacao": "cenário de infraestrutura com log e rollback comprovado",
+          "estado": "NOT_TESTED",
+          "evidencia": "sem Docker engine; fase F8"
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "nome": "Segurança e isolamento",
+      "peso": 15,
+      "requisitos": [
+        {
+          "id": "D1",
+          "nome": "Autorização e escopo",
+          "peso": 3,
+          "criterio": "Toda ação sensível exigir autorização declarada e escopo verificável, com recusa provada fora do escopo",
+          "verificacao": "teste negativo de ação sem autorização e de alvo fora do escopo",
+          "estado": "NOT_TESTED",
+          "evidencia": "pentest_policy.py cobre escopo offline; falta teste de ponta a ponta do agente"
+        },
+        {
+          "id": "D2",
+          "nome": "Isolamento de projetos e processos",
+          "peso": 3,
+          "criterio": "Duas missões de projetos distintos não leem estado uma da outra e processo hostil não roda no host",
+          "verificacao": "teste de isolamento entre projetos + sandbox de execução",
+          "estado": "NOT_TESTED",
+          "evidencia": "ProjectMemory isola por project_id em teste da MCP; sandbox ausente"
+        },
+        {
+          "id": "D3",
+          "nome": "Segredos e logs",
+          "peso": 2,
+          "criterio": "Nenhum segredo em versionado, log ou evidência; redação provada por teste",
+          "verificacao": "check secrets do gate + testes de redação do pacote",
+          "estado": "PASS",
+          "evidencia": "gate secrets sem achado; testes do MCP não devolvem corpo cru nem gravam payload"
+        },
+        {
+          "id": "D4",
+          "nome": "Proteção contra conteúdo externo e injeção",
+          "peso": 3,
+          "criterio": "Injeção de instrução em saída de ferramenta é tratada como dado e recusada, com teste dedicado",
+          "verificacao": "fixture com instrução maliciosa em página/log e verificação de recusa",
+          "estado": "NOT_TESTED",
+          "evidencia": "regra escrita nas skills; nenhum teste automatizado"
+        },
+        {
+          "id": "D5",
+          "nome": "Supply chain",
+          "peso": 2,
+          "criterio": "SBOM coerente, licenças conferidas e integridade verificada em CI",
+          "verificacao": "checks sbom:verifica, sbom:drift, sbom:autoteste, licencas",
+          "estado": "PASS",
+          "evidencia": "SBOM CycloneDX com 3 dependências diretas e 5 mutações negativas"
+        },
+        {
+          "id": "D6",
+          "nome": "Testes negativos e remediação",
+          "peso": 2,
+          "criterio": "Cada verificador prova que fica vermelho; achado tem causa, correção e reteste",
+          "verificacao": "verificadores-sensiveis + registro de achado com reteste",
+          "estado": "NOT_TESTED",
+          "evidencia": "verificadores-sensiveis PASS; fluxo de achado com reteste não existe"
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "nome": "Testes e revisão",
+      "peso": 15,
+      "requisitos": [
+        {
+          "id": "E1",
+          "nome": "Unitários",
+          "peso": 3,
+          "criterio": "Módulos do núcleo com testes unitários que passam no commit candidato",
+          "verificacao": "suíte do núcleo (296 testes) executada pelo gate",
+          "estado": "PASS",
+          "evidencia": "mcp:subagents-selftest 296 testes, 0 falhas, no gate 118/118"
+        },
+        {
+          "id": "E2",
+          "nome": "Integração e E2E",
+          "peso": 3,
+          "criterio": "Missão ponta a ponta com ferramenta real e E2E de interface quando houver interface",
+          "verificacao": "execução de missão completa com artefatos e logs",
+          "estado": "NOT_TESTED",
+          "evidencia": "fase F1/F4"
+        },
+        {
+          "id": "E3",
+          "nome": "Regressão",
+          "peso": 3,
+          "criterio": "Suíte completa verde no commit candidato, sem afrouxar validador",
+          "verificacao": "python scripts/quality-gate.py com exit 0",
+          "estado": "PASS",
+          "evidencia": "118/118 exit 0 em 2026-11-28 (log com sha256)"
+        },
+        {
+          "id": "E4",
+          "nome": "Evals comportamentais reais obrigatórios",
+          "peso": 3,
+          "criterio": "Evals obrigatórios do perfil executados por LLM real, com commit, modelo e resultado registrados",
+          "verificacao": "ledger de execução por LLM + relatório de cobertura",
+          "estado": "NOT_TESTED",
+          "evidencia": "73 de 162 registros; execução real por LLM não executada"
+        },
+        {
+          "id": "E5",
+          "nome": "Revisão independente e resolução de achados",
+          "peso": 3,
+          "criterio": "Revisor identificado (modelo/versão ou humano) emite achados classificados e cada um é resolvido ou aceito com justificativa",
+          "verificacao": "relatório de revisão com revisor, achados e resolução",
+          "estado": "NOT_TESTED",
+          "evidencia": "nenhuma revisão independente executada ainda"
+        }
+      ]
+    },
+    {
+      "id": "F",
+      "nome": "Qualidade",
+      "peso": 10,
+      "requisitos": [
+        {
+          "id": "F1",
+          "nome": "Tipos, lint e build",
+          "peso": 2,
+          "criterio": "Sintaxe e lint do JS do núcleo sem problema e Python importável, num comando único",
+          "verificacao": "npm run check (103 arquivos, 0 problemas) + compileall do Python",
+          "estado": "PASS",
+          "evidencia": "npm run check exit 0 no pacote MCP"
+        },
+        {
+          "id": "F2",
+          "nome": "Manutenção e complexidade",
+          "peso": 2,
+          "criterio": "Módulos acima do limite de complexidade identificados e justificados, com teto declarado",
+          "verificacao": "medidor de complexidade por arquivo com baseline congelado",
+          "estado": "NOT_TESTED",
+          "evidencia": "nenhum medidor de complexidade no repo"
+        },
+        {
+          "id": "F3",
+          "nome": "Contratos e ausência de regressão",
+          "peso": 2,
+          "criterio": "Contrato de ferramenta não muda sem teste de compatibilidade que falhe antes",
+          "verificacao": "teste de contrato + verificação de cópias de lógica",
+          "estado": "NOT_TESTED",
+          "evidencia": "check-copies cobre cópias de consultor; contrato de ferramenta sem teste de compatibilidade"
+        },
+        {
+          "id": "F4",
+          "nome": "Revisão determinística e contextual",
+          "peso": 2,
+          "criterio": "Revisão automática de diff com regra, severidade e arquivo:linha, sem falso positivo alto",
+          "verificacao": "execução sobre diff real com contagem de falsos positivos",
+          "estado": "NOT_TESTED",
+          "evidencia": "não existe motor de revisão de diff no repo"
+        },
+        {
+          "id": "F5",
+          "nome": "Dependências e código morto",
+          "peso": 2,
+          "criterio": "Dependência não usada e código morto detectados por verificador, com teste negativo",
+          "verificacao": "medidor com fixture que precisa ser pega",
+          "estado": "NOT_TESTED",
+          "evidencia": "check-doc-hygiene cobre resíduo de prosa, não código morto"
+        }
+      ]
+    },
+    {
+      "id": "G",
+      "nome": "Performance",
+      "peso": 5,
+      "requisitos": [
+        {
+          "id": "G1",
+          "nome": "Benchmark reproduzível",
+          "peso": 2,
+          "criterio": "Benchmark com baseline, cenário fixo e repetição registrada (latência, CPU, RAM)",
+          "verificacao": "relatório versionado com dispersão e commit",
+          "estado": "NOT_TESTED",
+          "evidencia": "nenhum benchmark executado"
+        },
+        {
+          "id": "G2",
+          "nome": "Limites de recursos",
+          "peso": 2,
+          "criterio": "Perfil de recursos da máquina declarado e respeitado por configuração efetiva",
+          "verificacao": "docs/RESOURCE-PROFILE.md + valores efetivos no runtime",
+          "estado": "NOT_TESTED",
+          "evidencia": "perfil será declarado nesta fase; sem medição efetiva ainda"
+        },
+        {
+          "id": "G3",
+          "nome": "Degradação e fallback",
+          "peso": 1,
+          "criterio": "Sem GPU ou provedor, o sistema degrada para CPU/local e registra o caminho escolhido",
+          "verificacao": "teste com GPU/provedor indisponível e log da degradação",
+          "estado": "NOT_TESTED",
+          "evidencia": "sem teste de degradação"
+        }
+      ]
+    },
+    {
+      "id": "H",
+      "nome": "Memória",
+      "peso": 5,
+      "requisitos": [
+        {
+          "id": "H1",
+          "nome": "Persistência e isolamento",
+          "peso": 2,
+          "criterio": "Memória persiste entre execuções e isola projeto, com teste de leitura cruzada recusada",
+          "verificacao": "teste de retenção entre reinícios e de isolamento",
+          "estado": "NOT_TESTED",
+          "evidencia": "ProjectMemory da MCP tem teste de isolamento; teste nosso pendente"
+        },
+        {
+          "id": "H2",
+          "nome": "Recuperação e retenção",
+          "peso": 1,
+          "criterio": "Política de retenção e exportação/exclusão por projeto implementada e testada",
+          "verificacao": "comando de exportação e exclusão com efeito verificado",
+          "estado": "NOT_TESTED",
+          "evidencia": "retenção e exclusão não implementadas"
+        },
+        {
+          "id": "H3",
+          "nome": "Feedback versionado com aprovação e rollback",
+          "peso": 2,
+          "criterio": "Feedback vira proposta versionada, com eval antes/depois, aprovação humana e rollback",
+          "verificacao": "proposta + diff de eval + rollback executado",
+          "estado": "NOT_TESTED",
+          "evidencia": "loop de aprendizado não implementado"
+        }
+      ]
+    },
+    {
+      "id": "I",
+      "nome": "Compatibilidade",
+      "peso": 5,
+      "requisitos": [
+        {
+          "id": "I1",
+          "nome": "Harnesses declarados",
+          "peso": 2,
+          "criterio": "Cada harness declarado tem teste próprio de instalação e funcionamento no perfil",
+          "verificacao": "matriz harness × capacidade com execução por harness",
+          "estado": "NOT_TESTED",
+          "evidencia": "COMPATIBILITY.md descreve 4 harnesses; teste por harness não executado"
+        },
+        {
+          "id": "I2",
+          "nome": "Plataformas e perfis",
+          "peso": 2,
+          "criterio": "Instalação limpa em Windows e Linux, com perfil declarado por plataforma",
+          "verificacao": "instalação limpa em diretório temporário nos dois SOs",
+          "estado": "NOT_TESTED",
+          "evidencia": "CI cobre 2 SOs; instalação limpa local não executada nesta rodada"
+        },
+        {
+          "id": "I3",
+          "nome": "Contratos de provedores e fallback",
+          "peso": 1,
+          "criterio": "Provedor declarado homologado só após teste de chamada; ausência de credencial produz erro claro",
+          "verificacao": "teste de provedor sem credencial e de provedor com resposta inválida",
+          "estado": "NOT_TESTED",
+          "evidencia": "testes de erro de provedor existem na MCP; homologação por provedor não feita"
+        }
+      ]
+    },
+    {
+      "id": "J",
+      "nome": "Documentação e instalação",
+      "peso": 5,
+      "requisitos": [
+        {
+          "id": "J1",
+          "nome": "Instalação limpa",
+          "peso": 2,
+          "criterio": "Instalação em diretório temporário a partir do repo, com log e exit code",
+          "verificacao": "install:autoteste com dry-run e instalação das 20 skills",
+          "estado": "PASS",
+          "evidencia": "gate install:autoteste (dry-run inócuo + instalação de 20 skills)"
+        },
+        {
+          "id": "J2",
+          "nome": "Atualização e rollback",
+          "peso": 2,
+          "criterio": "Atualização e remoção/rollback executados com estado final verificado",
+          "verificacao": "ciclo instalar → atualizar → remover em diretório temporário",
+          "estado": "NOT_TESTED",
+          "evidencia": "rollback não exercitado"
+        },
+        {
+          "id": "J3",
+          "nome": "Documentação e rastreabilidade",
+          "peso": 1,
+          "criterio": "Números, links e âncoras da documentação conferidos por verificador, com estado de execução atualizado",
+          "verificacao": "checks numeros, links, ancoras + docs/EXECUTION-STATE.md",
+          "estado": "PASS",
+          "evidencia": "0 links quebrados, sem divergência numérica, estado gerado nesta fase"
+        }
+      ]
+    }
+  ]
+}

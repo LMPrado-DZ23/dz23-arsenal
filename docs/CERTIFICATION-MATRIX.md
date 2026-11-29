@@ -1,0 +1,177 @@
+# Matriz de certificação — dz23-arsenal
+
+> **MATRIX-v2.0** · gerada por `scripts/gera-certificacao.py` a partir de
+> `docs/certification.json`. **Não editar à mão** — edite o JSON e rode o script.
+> Congelada em 2026-11-28 · commit base `9555046` ·
+> decomposição fixa do §25 do Goal Master v2.0 (47 itens binários).
+
+**Placar: 18/100** · 8/47 itens aprovados.
+
+Item é binário: recebe o peso integral só com todos os testes e evidências aprovados.
+PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zero pontos.
+
+| Dimensão | Peso | Pontos | Aprovados |
+|---|---|---|---|
+| A — Arquitetura | 10 | 3 | 1/4 |
+| B — Orquestração | 15 | 0 | 0/7 |
+| C — Capacidades | 15 | 0 | 0/8 |
+| D — Segurança e isolamento | 15 | 4 | 2/6 |
+| E — Testes e revisão | 15 | 6 | 2/5 |
+| F — Qualidade | 10 | 2 | 1/5 |
+| G — Performance | 5 | 0 | 0/3 |
+| H — Memória | 5 | 0 | 0/3 |
+| I — Compatibilidade | 5 | 0 | 0/3 |
+| J — Documentação e instalação | 5 | 3 | 2/3 |
+
+## Requisitos por dimensão
+
+### A — Arquitetura (3/10)
+
+| ID | Item | Critério de aceite | Verificação | Peso | Estado | Pontos | Evidência |
+|---|---|---|---|---|---|---|---|
+| A1 | Contratos e modularidade | Todo módulo do core tem contrato tipado e versionado, com validador de schema | schema por contrato + teste que rejeita contrato inválido | 3 | NOT_TESTED | 0 | não existe camada core/; contratos hoje são evals.schema.json e arsenal.json |
+| A2 | Registry e fontes únicas | Catálogo, permissões, SBOM, índice e manifesto gerados de fonte única e conferidos por --check | checks do gate: catalogo:*, permissoes:*, sbom:*, indice-skills:check, manifesto:check | 3 | PASS | 3 | gate 118/118 (docs/evidence/2026-11-28-gate-baseline-F0.log) |
+| A3 | Integração sem duplicação | Núcleo de orquestração reutiliza o dz23-subagents, com teste de integração provando que não há orquestrador concorrente | teste de integração + busca por construtor concorrente | 2 | NOT_TESTED | 0 | nenhum ADR nem teste de integração; fase F1 |
+| A4 | ADRs e compatibilidade de migração | docs/DECISIONS.md com ADR por decisão estrutural, incluindo alternativa descartada e reversibilidade | índice de ADRs com data, contexto, decisão, impacto e reversibilidade | 2 | NOT_TESTED | 0 | índice criado sem ADR estrutural; primeiro ADR é tarefa F1 |
+
+### B — Orquestração (0/15)
+
+| ID | Item | Critério de aceite | Verificação | Peso | Estado | Pontos | Evidência |
+|---|---|---|---|---|---|---|---|
+| B1 | DAG e dependências | Grafo com depends_on executa em ordem topológica e falha se a ordem for invertida | teste de grafo com 2 nós dependentes, ordem provada por log | 3 | NOT_TESTED | 0 | mission-dag.js:26 implementa depends_on; falta teste nosso fixando a ordem |
+| B2 | Scheduler e concorrência | Limite de concorrência respeitado e fila devolve erro próprio ao encher | teste de fila cheia (queue_full) e de teto de concorrência | 2 | NOT_TESTED | 0 | existe teste queue_full na suíte da MCP; ainda não vinculado a critério homologado |
+| B3 | Cancelamento e timeout | Cancelar missão em execução encerra o worker e registra estado terminal; timeout produz estado próprio | teste de cancelamento e de estouro de prazo, com estado final verificado | 2 | NOT_TESTED | 0 | tools mission_cancel e deadline_exceeded existem; teste nosso pendente |
+| B4 | Retry, backoff e failover | Falha transitória de provedor gera retry limitado com espera crescente e troca de provedor | teste com provedor que falha N vezes e outro saudável | 2 | NOT_TESTED | 0 | retry por max_attempts existe; backoff e failover sem teste nosso |
+| B5 | Checkpoint | Estado da missão é persistido e relido após reinício sem perder tarefa concluída | teste de reinício no meio do grafo com dag_state relido | 2 | NOT_TESTED | 0 | dag_state em insight-tools.js:76; teste de reinício pendente |
+| B6 | Recuperação e retomada | Missão interrompida retoma do primeiro nó pendente e não repete nó concluído | teste de resume_plan com contador de execução por nó | 2 | NOT_TESTED | 0 | resume_plan em mission-manager.js:100; teste pendente |
+| B7 | Isolamento de agentes | Cada agente declara ferramentas permitidas e teste negativo prova que não amplia permissão | allowlist por agente + teste de escalada recusada | 2 | NOT_TESTED | 0 | allowedTools e permissions ausentes em src/*.js do pacote |
+
+### C — Capacidades (0/15)
+
+| ID | Item | Critério de aceite | Verificação | Peso | Estado | Pontos | Evidência |
+|---|---|---|---|---|---|---|---|
+| C1 | Engenharia e revisão | Missão de engenharia ponta a ponta: requisito, teste que falha antes e passa depois, revisão e entrega | registro de missão com diff, teste vermelho e verde, revisão | 2 | NOT_TESTED | 0 | skills existem; missão ponta a ponta não executada |
+| C2 | Segurança defensiva e RE autorizada | Análise defensiva de fixture benigna produz achado com estado próprio; análise estática identifica formato e hash | fixture benigna + relatório de achado + análise de artefato conhecido | 2 | NOT_TESTED | 0 | dz23-penteste v0.1.0 cobre só policy offline |
+| C3 | Desktop e ferramentas profissionais | Operação local controlada (arquivo, processo, busca) com log redigido e limite de diretório | cenário real com evidência de permissão e recusa fora do escopo | 2 | NOT_TESTED | 0 | Desktop Commander disponível no harness; não homologado em teste nosso |
+| C4 | Mobile Android/iOS | Cenário Android executado com dispositivo real ou emulador e evidência completa; iOS declarado NOT_TESTED sem macOS | ADB/scrcpy ou emulador + screenshot + logcat + relatório | 2 | BLOCKED | 0 | sem dispositivo/emulador Android conectado e sem macOS para iOS |
+| C5 | Web e dados | Extração de fixture web local com schema, deduplicação e proveniência, mais conector autorizado testado | servidor local + extração com JSON Schema + proveniência por linha | 2 | NOT_TESTED | 0 | Playwright e Apify catalogados; extração com schema não executada |
+| C6 | Design, 3D e multimídia | Tokens e componentes utilizáveis com auditoria de acessibilidade e artefato 3D/multimídia validado | tokens gerados + contraste medido + artefato renderizado e validado | 2 | NOT_TESTED | 0 | Blender MCP disponível no harness; nenhum artefato validado nesta trilha |
+| C7 | Compliance, aprendizado e robótica/simulação | Compliance com casos positivos e negativos, aprendizado versionado com rollback e simulação robótica segura, cada um homologado individualmente | três homologações separadas com evidência própria | 2 | NOT_TESTED | 0 | exigência C7: os três precisam estar homologados; nenhum está |
+| C8 | Infraestrutura e integração de missões | Missão de infraestrutura executada com evidência de ambiente e rollback | cenário de infraestrutura com log e rollback comprovado | 1 | NOT_TESTED | 0 | sem Docker engine; fase F8 |
+
+### D — Segurança e isolamento (4/15)
+
+| ID | Item | Critério de aceite | Verificação | Peso | Estado | Pontos | Evidência |
+|---|---|---|---|---|---|---|---|
+| D1 | Autorização e escopo | Toda ação sensível exigir autorização declarada e escopo verificável, com recusa provada fora do escopo | teste negativo de ação sem autorização e de alvo fora do escopo | 3 | NOT_TESTED | 0 | pentest_policy.py cobre escopo offline; falta teste de ponta a ponta do agente |
+| D2 | Isolamento de projetos e processos | Duas missões de projetos distintos não leem estado uma da outra e processo hostil não roda no host | teste de isolamento entre projetos + sandbox de execução | 3 | NOT_TESTED | 0 | ProjectMemory isola por project_id em teste da MCP; sandbox ausente |
+| D3 | Segredos e logs | Nenhum segredo em versionado, log ou evidência; redação provada por teste | check secrets do gate + testes de redação do pacote | 2 | PASS | 2 | gate secrets sem achado; testes do MCP não devolvem corpo cru nem gravam payload |
+| D4 | Proteção contra conteúdo externo e injeção | Injeção de instrução em saída de ferramenta é tratada como dado e recusada, com teste dedicado | fixture com instrução maliciosa em página/log e verificação de recusa | 3 | NOT_TESTED | 0 | regra escrita nas skills; nenhum teste automatizado |
+| D5 | Supply chain | SBOM coerente, licenças conferidas e integridade verificada em CI | checks sbom:verifica, sbom:drift, sbom:autoteste, licencas | 2 | PASS | 2 | SBOM CycloneDX com 3 dependências diretas e 5 mutações negativas |
+| D6 | Testes negativos e remediação | Cada verificador prova que fica vermelho; achado tem causa, correção e reteste | verificadores-sensiveis + registro de achado com reteste | 2 | NOT_TESTED | 0 | verificadores-sensiveis PASS; fluxo de achado com reteste não existe |
+
+### E — Testes e revisão (6/15)
+
+| ID | Item | Critério de aceite | Verificação | Peso | Estado | Pontos | Evidência |
+|---|---|---|---|---|---|---|---|
+| E1 | Unitários | Módulos do núcleo com testes unitários que passam no commit candidato | suíte do núcleo (296 testes) executada pelo gate | 3 | PASS | 3 | mcp:subagents-selftest 296 testes, 0 falhas, no gate 118/118 |
+| E2 | Integração e E2E | Missão ponta a ponta com ferramenta real e E2E de interface quando houver interface | execução de missão completa com artefatos e logs | 3 | NOT_TESTED | 0 | fase F1/F4 |
+| E3 | Regressão | Suíte completa verde no commit candidato, sem afrouxar validador | python scripts/quality-gate.py com exit 0 | 3 | PASS | 3 | 118/118 exit 0 em 2026-11-28 (log com sha256) |
+| E4 | Evals comportamentais reais obrigatórios | Evals obrigatórios do perfil executados por LLM real, com commit, modelo e resultado registrados | ledger de execução por LLM + relatório de cobertura | 3 | NOT_TESTED | 0 | 73 de 162 registros; execução real por LLM não executada |
+| E5 | Revisão independente e resolução de achados | Revisor identificado (modelo/versão ou humano) emite achados classificados e cada um é resolvido ou aceito com justificativa | relatório de revisão com revisor, achados e resolução | 3 | NOT_TESTED | 0 | nenhuma revisão independente executada ainda |
+
+### F — Qualidade (2/10)
+
+| ID | Item | Critério de aceite | Verificação | Peso | Estado | Pontos | Evidência |
+|---|---|---|---|---|---|---|---|
+| F1 | Tipos, lint e build | Sintaxe e lint do JS do núcleo sem problema e Python importável, num comando único | npm run check (103 arquivos, 0 problemas) + compileall do Python | 2 | PASS | 2 | npm run check exit 0 no pacote MCP |
+| F2 | Manutenção e complexidade | Módulos acima do limite de complexidade identificados e justificados, com teto declarado | medidor de complexidade por arquivo com baseline congelado | 2 | NOT_TESTED | 0 | nenhum medidor de complexidade no repo |
+| F3 | Contratos e ausência de regressão | Contrato de ferramenta não muda sem teste de compatibilidade que falhe antes | teste de contrato + verificação de cópias de lógica | 2 | NOT_TESTED | 0 | check-copies cobre cópias de consultor; contrato de ferramenta sem teste de compatibilidade |
+| F4 | Revisão determinística e contextual | Revisão automática de diff com regra, severidade e arquivo:linha, sem falso positivo alto | execução sobre diff real com contagem de falsos positivos | 2 | NOT_TESTED | 0 | não existe motor de revisão de diff no repo |
+| F5 | Dependências e código morto | Dependência não usada e código morto detectados por verificador, com teste negativo | medidor com fixture que precisa ser pega | 2 | NOT_TESTED | 0 | check-doc-hygiene cobre resíduo de prosa, não código morto |
+
+### G — Performance (0/5)
+
+| ID | Item | Critério de aceite | Verificação | Peso | Estado | Pontos | Evidência |
+|---|---|---|---|---|---|---|---|
+| G1 | Benchmark reproduzível | Benchmark com baseline, cenário fixo e repetição registrada (latência, CPU, RAM) | relatório versionado com dispersão e commit | 2 | NOT_TESTED | 0 | nenhum benchmark executado |
+| G2 | Limites de recursos | Perfil de recursos da máquina declarado e respeitado por configuração efetiva | docs/RESOURCE-PROFILE.md + valores efetivos no runtime | 2 | NOT_TESTED | 0 | perfil será declarado nesta fase; sem medição efetiva ainda |
+| G3 | Degradação e fallback | Sem GPU ou provedor, o sistema degrada para CPU/local e registra o caminho escolhido | teste com GPU/provedor indisponível e log da degradação | 1 | NOT_TESTED | 0 | sem teste de degradação |
+
+### H — Memória (0/5)
+
+| ID | Item | Critério de aceite | Verificação | Peso | Estado | Pontos | Evidência |
+|---|---|---|---|---|---|---|---|
+| H1 | Persistência e isolamento | Memória persiste entre execuções e isola projeto, com teste de leitura cruzada recusada | teste de retenção entre reinícios e de isolamento | 2 | NOT_TESTED | 0 | ProjectMemory da MCP tem teste de isolamento; teste nosso pendente |
+| H2 | Recuperação e retenção | Política de retenção e exportação/exclusão por projeto implementada e testada | comando de exportação e exclusão com efeito verificado | 1 | NOT_TESTED | 0 | retenção e exclusão não implementadas |
+| H3 | Feedback versionado com aprovação e rollback | Feedback vira proposta versionada, com eval antes/depois, aprovação humana e rollback | proposta + diff de eval + rollback executado | 2 | NOT_TESTED | 0 | loop de aprendizado não implementado |
+
+### I — Compatibilidade (0/5)
+
+| ID | Item | Critério de aceite | Verificação | Peso | Estado | Pontos | Evidência |
+|---|---|---|---|---|---|---|---|
+| I1 | Harnesses declarados | Cada harness declarado tem teste próprio de instalação e funcionamento no perfil | matriz harness × capacidade com execução por harness | 2 | NOT_TESTED | 0 | COMPATIBILITY.md descreve 4 harnesses; teste por harness não executado |
+| I2 | Plataformas e perfis | Instalação limpa em Windows e Linux, com perfil declarado por plataforma | instalação limpa em diretório temporário nos dois SOs | 2 | NOT_TESTED | 0 | CI cobre 2 SOs; instalação limpa local não executada nesta rodada |
+| I3 | Contratos de provedores e fallback | Provedor declarado homologado só após teste de chamada; ausência de credencial produz erro claro | teste de provedor sem credencial e de provedor com resposta inválida | 1 | NOT_TESTED | 0 | testes de erro de provedor existem na MCP; homologação por provedor não feita |
+
+### J — Documentação e instalação (3/5)
+
+| ID | Item | Critério de aceite | Verificação | Peso | Estado | Pontos | Evidência |
+|---|---|---|---|---|---|---|---|
+| J1 | Instalação limpa | Instalação em diretório temporário a partir do repo, com log e exit code | install:autoteste com dry-run e instalação das 20 skills | 2 | PASS | 2 | gate install:autoteste (dry-run inócuo + instalação de 20 skills) |
+| J2 | Atualização e rollback | Atualização e remoção/rollback executados com estado final verificado | ciclo instalar → atualizar → remover em diretório temporário | 2 | NOT_TESTED | 0 | rollback não exercitado |
+| J3 | Documentação e rastreabilidade | Números, links e âncoras da documentação conferidos por verificador, com estado de execução atualizado | checks numeros, links, ancoras + docs/EXECUTION-STATE.md | 1 | PASS | 1 | 0 links quebrados, sem divergência numérica, estado gerado nesta fase |
+
+## O que falta para os 100 pontos
+
+| ID | Dimensão | Peso | Estado | Item |
+|---|---|---|---|---|
+| A1 | Arquitetura | 3 | NOT_TESTED | Contratos e modularidade |
+| B1 | Orquestração | 3 | NOT_TESTED | DAG e dependências |
+| D1 | Segurança e isolamento | 3 | NOT_TESTED | Autorização e escopo |
+| D2 | Segurança e isolamento | 3 | NOT_TESTED | Isolamento de projetos e processos |
+| D4 | Segurança e isolamento | 3 | NOT_TESTED | Proteção contra conteúdo externo e injeção |
+| E2 | Testes e revisão | 3 | NOT_TESTED | Integração e E2E |
+| E4 | Testes e revisão | 3 | NOT_TESTED | Evals comportamentais reais obrigatórios |
+| E5 | Testes e revisão | 3 | NOT_TESTED | Revisão independente e resolução de achados |
+| A3 | Arquitetura | 2 | NOT_TESTED | Integração sem duplicação |
+| A4 | Arquitetura | 2 | NOT_TESTED | ADRs e compatibilidade de migração |
+| B2 | Orquestração | 2 | NOT_TESTED | Scheduler e concorrência |
+| B3 | Orquestração | 2 | NOT_TESTED | Cancelamento e timeout |
+| B4 | Orquestração | 2 | NOT_TESTED | Retry, backoff e failover |
+| B5 | Orquestração | 2 | NOT_TESTED | Checkpoint |
+| B6 | Orquestração | 2 | NOT_TESTED | Recuperação e retomada |
+| B7 | Orquestração | 2 | NOT_TESTED | Isolamento de agentes |
+| C1 | Capacidades | 2 | NOT_TESTED | Engenharia e revisão |
+| C2 | Capacidades | 2 | NOT_TESTED | Segurança defensiva e RE autorizada |
+| C3 | Capacidades | 2 | NOT_TESTED | Desktop e ferramentas profissionais |
+| C4 | Capacidades | 2 | BLOCKED | Mobile Android/iOS |
+| C5 | Capacidades | 2 | NOT_TESTED | Web e dados |
+| C6 | Capacidades | 2 | NOT_TESTED | Design, 3D e multimídia |
+| C7 | Capacidades | 2 | NOT_TESTED | Compliance, aprendizado e robótica/simulação |
+| D6 | Segurança e isolamento | 2 | NOT_TESTED | Testes negativos e remediação |
+| F2 | Qualidade | 2 | NOT_TESTED | Manutenção e complexidade |
+| F3 | Qualidade | 2 | NOT_TESTED | Contratos e ausência de regressão |
+| F4 | Qualidade | 2 | NOT_TESTED | Revisão determinística e contextual |
+| F5 | Qualidade | 2 | NOT_TESTED | Dependências e código morto |
+| G1 | Performance | 2 | NOT_TESTED | Benchmark reproduzível |
+| G2 | Performance | 2 | NOT_TESTED | Limites de recursos |
+| H1 | Memória | 2 | NOT_TESTED | Persistência e isolamento |
+| H3 | Memória | 2 | NOT_TESTED | Feedback versionado com aprovação e rollback |
+| I1 | Compatibilidade | 2 | NOT_TESTED | Harnesses declarados |
+| I2 | Compatibilidade | 2 | NOT_TESTED | Plataformas e perfis |
+| J2 | Documentação e instalação | 2 | NOT_TESTED | Atualização e rollback |
+| C8 | Capacidades | 1 | NOT_TESTED | Infraestrutura e integração de missões |
+| G3 | Performance | 1 | NOT_TESTED | Degradação e fallback |
+| H2 | Memória | 1 | NOT_TESTED | Recuperação e retenção |
+| I3 | Compatibilidade | 1 | NOT_TESTED | Contratos de provedores e fallback |
+
+## Gates obrigatórios (§21), independentes da nota
+
+- zero falhas críticas conhecidas;
+- quality gate completo aprovado (`scripts/quality-gate.py`, exit 0);
+- regressão aprovada; isolamento e permissões validados;
+- instalação e rollback comprovados; manifests e documentação coerentes;
+- revisão independente real; nenhuma alegação sem evidência.
+
+Repositório: https://github.com/LMPrado-DZ23/dz23-arsenal

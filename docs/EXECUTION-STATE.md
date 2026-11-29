@@ -1,0 +1,98 @@
+# Estado de execução — dz23-arsenal
+
+> Gerado por `scripts/gera-estado.py` a partir de `docs/execution-state.json`.
+> **Não editar à mão** — edite o JSON e rode o script.
+
+**Fase atual:** F1 · **Progresso:** 13/15 tarefas concluídas · atualizado em 2026-11-28T22:45:00-03:00
+
+**Próxima ação:** F1: mapear os 11 estados do §7 sobre os estados reais do núcleo, allowlist de ferramentas por agente (B7) e teste de DAG com ordem provada (B1).
+
+Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt`
+
+## Sessão e ambiente
+
+| Item | Valor |
+|---|---|
+| Harness | DeepSeek Harness |
+| Agente | lead |
+| Rodada | 1/256 |
+| Branch | local-arsenal |
+| SO | Microsoft Windows NT 10.0.26300.0 |
+| PowerShell | 7.7.0 |
+| Python | .venv com Python 3.12.10 e jsonschema 4.23.0 |
+| Git | 2.56.0.windows.4 |
+| Node | v26.13.1 |
+| RAM | 63.8 GB |
+| GPU | Intel UHD Graphics 630 + NVIDIA T600 4 GB |
+
+## Baseline medido
+
+| Item | Valor |
+|---|---|
+| Commit | 9555046 |
+| Gate | 118/118, exit 0 |
+| Log do gate | docs/evidence/2026-11-28-gate-baseline-F0.log |
+| Skills | 20 |
+| MCP | 2 |
+| Bundles | 1 |
+| Fontes de catálogo | 39 |
+| Evals declarados | 162 |
+| Evals executados | 73 |
+| Certificação | 18/100 (MATRIX-v2.0, 47 itens binários) |
+
+## Fases
+
+| Fase | Nome | Estado | Tarefas | Relatório |
+|---|---|---|---|---|
+| F0 | Inventário e baseline | CONCLUIDA | 13/13 | docs/PHASE-0-REPORT.md |
+| F1 | Core e orquestração | PENDENTE | 0/2 | docs/PHASE-1-REPORT.md |
+| F2 | Segurança defensiva e RE | PENDENTE | 0/0 | docs/PHASE-2-REPORT.md |
+| F3 | Engenharia e code quality | PENDENTE | 0/0 | docs/PHASE-3-REPORT.md |
+| F4 | Computer use e mobile | PENDENTE | 0/0 | docs/PHASE-4-REPORT.md |
+| F5 | Web e dados | PENDENTE | 0/0 | docs/PHASE-5-REPORT.md |
+| F6 | Design, 3D e multimídia | PENDENTE | 0/0 | docs/PHASE-6-REPORT.md |
+| F7 | Compliance, learning e robótica | PENDENTE | 0/0 | docs/PHASE-7-REPORT.md |
+| F8 | Distribuição e compatibilidade | PENDENTE | 0/0 | docs/PHASE-8-REPORT.md |
+| F9 | Certificação | PENDENTE | 0/0 | docs/CERTIFICATION-REPORT.md |
+
+### F0 — Inventário e baseline
+
+| ID | Tarefa | Estado | Aceite | Evidência |
+|---|---|---|---|---|
+| T0.1 | Reconfirmar ambiente do Goal Master | CONCLUIDA | OS, PowerShell, Python, Git, Node, RAM e GPU medidos e registrados | Get-CimInstance + versões: Windows 10.0.26300, PS 7.7.0, Python 3.12.10, Git 2.56.0, Node 26.13.1, 63,8 GB, T600 4 GB presente |
+| T0.2 | Verificar Git e preservar alterações locais | CONCLUIDA | árvore sem perda; alterações locais preservadas em commit próprio | git status limpo após 9555046; commits 8ed9244 e 9555046 na branch local-arsenal |
+| T0.3 | Reproduzir o quality gate com .venv, log persistente e exit code | CONCLUIDA | exit 0 e log versionado em docs/evidence/ | docs/evidence/2026-11-28-gate-baseline-F0.log · 118/118 · exit 0 |
+| T0.4 | Corrigir bloqueio comprovado: suíte da MCP herdava DZ23_* da máquina | CONCLUIDA | gate verde com a variável presente no ambiente; regressão automatizada | commit 8ed9244; test/isolation.test.js; 295 pass · 0 fail com ambiente hostil |
+| T0.5 | Commitar baseline da skill dz23-penteste que estava sem commit | CONCLUIDA | árvore limpa e gate ainda verde | commit 9555046 (29 arquivos, +1191/−41) |
+| T0.6 | Decompor a matriz de certificação de 100 pontos em requisitos verificáveis | CONCLUIDA | pesos somam 100; cada requisito tem critério, verificação, peso e evidência; estado medido | docs/certification.json + docs/CERTIFICATION-MATRIX.md gerados; placar 57/100 |
+| T0.7 | Criar estado de execução estruturado e sua vista humana | CONCLUIDA | JSON com fase, tarefa, dependência, aceite, evidência, comando, resultado, bloqueio e próxima ação; MD derivado | docs/execution-state.json + docs/EXECUTION-STATE.md gerados por scripts/gera-estado.py |
+| T0.8 | Relatório de fase F0 com baseline, mapa de dependências e bloqueios | CONCLUIDA | docs/PHASE-0-REPORT.md com problema/causa/arquivo/linha/correção/impacto/resultado e mapa de dependências | docs/PHASE-0-REPORT.md (11 seções, incluindo placar 57/100 e o que a fase não prova) |
+| T0.9 | Corrigir números defasados do ARCHITECTURE.md | CONCLUIDA | ARCHITECTURE.md sem 109 checks, 18 skills e 35 fontes; coerente com o disco | ARCHITECTURE.md:9,10,14,20,24 agora dizem 118 verificadores, 20 skills e 39 fontes |
+| T0.10 | Reconfirmar bloqueios históricos (Docker, deps da MCP, REA, PID 14220) | CONCLUIDA | cada bloqueio com comando, saída e estado atual; PID verificado antes de qualquer ação | docker CLI 29.9.3 com servidor inacessível; pentagi-mcp sem node_modules com 3 deps; PID 14220 inexistente; rea 6.10.1 |
+| T0.11 | Matriz de absorção das 28 fontes com commit e licença verificados | CONCLUIDA | docs/TECHNOLOGY-ABSORPTION-MATRIX.md com fonte, commit, data, licença, manutenção, estratégia, testes e estado | 28 fontes medidas (27 ATIVO, 1 ARQUIVADO); 4 conflitos registrados; 0 VENDORED; docs/fontes-externas.json + docs/absorcao-decisoes.json |
+| T0.12 | Congelar a matriz de certificação MATRIX-v2.0 | CONCLUIDA | decomposição fixa do §25 (47 itens), binária, com hash de congelamento | docs/certification.json validado contra a decomposição fixa; docs/matriz-congelada.json com sha256; placar 18/100 |
+| T0.13 | Índice de ADRs e perfil de recursos | CONCLUIDA | docs/DECISIONS.md com 5 ADRs (contexto, alternativas, impacto, reversibilidade) e docs/RESOURCE-PROFILE.md medido | docs/DECISIONS.md (ADR-0001..0005) e docs/RESOURCE-PROFILE.md (i5-9500T, 63,8 GB, T600 4 GB, limites do §28) |
+
+### F1 — Core e orquestração
+
+| ID | Tarefa | Estado | Aceite | Evidência |
+|---|---|---|---|---|
+| T1.1 | ADR do reuso do dz23-subagents como núcleo de orquestração | PENDENTE | docs/adr/0001 com contexto, decisão, alternativas descartadas e consequências | — |
+| T1.2 | Mapear os 11 estados do §7 sobre os estados reais do pacote de orquestração | PENDENTE | tabela de transição com teste negativo de transição inválida | — |
+
+## Bloqueios abertos
+
+| ID | Bloqueio | Causa | Estado | Impacto |
+|---|---|---|---|---|
+| B-01 | Evals de agente não executados: 73 de 162 registros | exigem execução real por LLM, não só verificação estrutural | ABERTO | E5.2 fica PARTIAL |
+| B-02 | Sem revisão independente por revisor identificado nesta rodada | não executada ainda; exige revisor real, não simulação | ABERTO | E5.4 zero; gate obrigatório da certificação |
+| B-03 | Sem isolamento de execução (sandbox/worktree) para binário e comando não confiável | camada não implementada; hoje é regra de prosa | ABERTO | D4.3 zero |
+| B-04 | Docker engine indisponível (CLI 29.9.3 presente, servidor inacessível em npipe) | Docker Desktop sem engine Linux ativa na máquina | ABERTO | bloqueia sandbox de contêiner, instalação limpa em imagem e parte de F4/F8 |
+| B-05 | pentagi-mcp sem node_modules (@modelcontextprotocol/sdk, undici, zod) | dependências declaradas e nunca instaladas; instalar exige rede e ambiente isolado | ABERTO | ponte PentAGI não executável; não afeta dz23-subagents (zero dependências) |
+
+## Contrato do registro
+
+- Tarefa `CONCLUIDA` sem evidência é recusada pelo validador; `BLOQUEADA` sem causa também.
+- Evidência é comando, saída, arquivo:linha ou commit — nunca intenção.
+- O estado não substitui o relatório de fase: ele diz onde estamos, o relatório diz o que foi
+  provado e o que sobrou.
