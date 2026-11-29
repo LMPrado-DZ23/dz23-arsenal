@@ -151,8 +151,8 @@
           "peso": 2,
           "criterio": "Análise defensiva de fixture benigna produz achado com estado próprio; análise estática identifica formato e hash",
           "verificacao": "fixture benigna + relatório de achado + análise de artefato conhecido",
-          "estado": "NOT_TESTED",
-          "evidencia": "dz23-penteste v0.1.0 cobre só policy offline"
+          "estado": "PASS",
+          "evidencia": "scripts/analisa-defensiva.py (achado com estado em fixture benigna) + scripts/re-analisa.py (formato, SHA-256, confiança declarada e UNKNOWN em vez de chute); ambos com --autoteste verde"
         },
         {
           "id": "C3",

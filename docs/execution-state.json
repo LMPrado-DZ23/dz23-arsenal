@@ -2,7 +2,7 @@
   "schema": 1,
   "projeto": "dz23-arsenal",
   "goal_master": "C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt",
-  "atualizado_em": "2026-11-29T01:10:00-03:00",
+  "atualizado_em": "2026-11-29T01:25:00-03:00",
   "sessao": {
     "harness": "DeepSeek Harness",
     "agente": "lead",
@@ -472,6 +472,21 @@
       "resultado": "D4 fechado; dado permanece no prompt, obediência é negada por construção",
       "bloqueio": null,
       "proxima_acao": null
+    },
+    {
+      "id": "T2.3",
+      "fase": "F2",
+      "titulo": "Análise estática de artefato benigno (formato, hash, confiança)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T2.1"
+      ],
+      "aceite": "identifica formato por assinatura, calcula hash, declara confiança e recusa adivinhar",
+      "evidencia": "scripts/re-analisa.py --autoteste: ELF/ZIP/PDF identificados, bytes sem assinatura -> UNKNOWN/baixa, nada executado",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/re-analisa.py --autoteste",
+      "resultado": "C2 fechado: defensiva com achado + RE com formato/hash e confiança declarada",
+      "bloqueio": null,
+      "proxima_acao": null
     }
   ],
   "bloqueios": [
@@ -511,5 +526,5 @@
       "impacto": "ponte PentAGI não executável; não afeta dz23-subagents (zero dependências)"
     }
   ],
-  "proxima_acao": "F2: RE autorizada sobre artefato benigno (C2) e análise estática com raptor; depois D1 (escopo) e D2 (isolamento, travado por Docker)."
+  "proxima_acao": "F2: D1 (autorização e escopo de ponta a ponta). D2 segue BLOCKED por falta de engine Docker."
 }
