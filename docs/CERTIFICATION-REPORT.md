@@ -51,12 +51,12 @@ Declarar perfil não é reduzir escopo: requisito fora do perfil continua no den
 | Gate | Situação | Evidência |
 |---|---|---|
 | Zero falhas críticas conhecidas | atende | 0 aberta(s), 1 encerrada(s) — `docs/falhas-criticas.json` |
-| Quality gate completo | **não atende** | baseline registra 135/135, exit ? |
+| Quality gate completo | **não atende** | baseline registra 137/137, exit ? |
 | Isolamento e permissões | atende | D2 = PASS |
 | Revisão independente | atende | E5 = PASS |
 | Plataformas (Linux nativo) | atende | I2 = PASS |
 | Manifests e documentação | atende | 8 check(s) no último log do gate |
-| Nenhuma alegação sem evidência | atende | 2 check(s) de evidência no último log do gate |
+| Nenhuma alegação sem evidência | atende | 3 check(s) de evidência no último log do gate |
 
 ## O que este número não significa
 
