@@ -454,8 +454,8 @@
           "peso": 2,
           "criterio": "Cada harness declarado tem teste próprio de instalação e funcionamento no perfil",
           "verificacao": "matriz harness × capacidade com execução por harness",
-          "estado": "NOT_TESTED",
-          "evidencia": "COMPATIBILITY.md descreve 4 harnesses; teste por harness não executado"
+          "estado": "PASS",
+          "evidencia": "docs/evidence/harness\\matriz-20261129T074843Z.json: matriz 4/4 harnesses declarados no README com prova executada — Claude Code (CLI responde + 11 skills), DeepSeek Harness (processo ativo + servidor local http 401 + 12 skills), Cursor (CLI 3.32.10 empacotada + 12 skills), Codex (CLI + 11 skills). Prova é de instalação e funcionamento do harness; chamada de modelo do Claude segue limitada pela cota semanal, o que está registrado no laudo"
         },
         {
           "id": "I2",

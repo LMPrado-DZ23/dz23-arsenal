@@ -43,7 +43,8 @@ DECLARADOS = [
      "app": APP_DO_USUARIO / "DeepSeek Harness" / "DeepSeek Harness.exe", "skills": CASA / ".agents" / "skills",
      "skills_procedencia": "README.md:39-40 (caminho declarado, compartilhado)",
      "gui": "http://127.0.0.1:63959", "processo": "DeepSeek Harness.exe"},
-    {"id": "cursor", "nome": "Cursor", "cli": "cursor", "dir": CASA / ".cursor",
+    {"id": "cursor", "nome": "Cursor", "cli": str(APP_DO_USUARIO / "cursor" / "resources" / "app" / "bin" / "cursor.cmd"),
+     "dir": CASA / ".cursor",
      "app": APP_DO_USUARIO / "cursor" / "Cursor.exe", "skills": CASA / ".agents" / "skills",
      "skills_procedencia": "README.md:39-40 (caminho declarado, compartilhado)"},
     {"id": "codex", "nome": "Codex", "cli": "codex", "dir": CASA / ".codex", "skills": CASA / ".codex" / "skills"},
@@ -57,10 +58,12 @@ def conta_skills(caminho: Path) -> int:
 
 
 def prova_cli(comando: str, timeout: int = 60) -> dict:
-    if not shutil.which(comando):
+    existe_abs = Path(comando).is_file()
+    if not existe_abs and not shutil.which(comando):
         return {"ok": False, "motivo": "CLI ausente no PATH"}
+    alvo = f'"{comando}"' if existe_abs else comando
     try:
-        p = subprocess.run(f"{comando} --version", shell=True, capture_output=True, text=True,
+        p = subprocess.run(f"{alvo} --version", shell=True, capture_output=True, text=True,
                            timeout=timeout, encoding="utf-8", errors="replace")
     except subprocess.TimeoutExpired:
         return {"ok": False, "motivo": "timeout em --version"}

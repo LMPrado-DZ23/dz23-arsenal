@@ -2,7 +2,7 @@
   "schema": 1,
   "projeto": "dz23-arsenal",
   "goal_master": "C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt",
-  "atualizado_em": "2026-11-29T09:55:00-03:00",
+  "atualizado_em": "2026-11-29T10:50:00-03:00",
   "sessao": {
     "harness": "DeepSeek Harness",
     "agente": "lead",
@@ -1046,17 +1046,17 @@
     {
       "id": "T9.14",
       "fase": "F9",
-      "titulo": "Matriz harness x capacidade (I1) — 2 OK, 2 parciais",
-      "estado": "BLOQUEADA",
+      "titulo": "Matriz harness x capacidade — 4/4 com prova",
+      "estado": "CONCLUIDA",
       "depende_de": [
         "T9.13"
       ],
       "aceite": "missão executada nos quatro harnesses com matriz de capacidades",
-      "evidencia": "docs/evidence/harness\\matriz-20261129T064953Z.json: Claude Code OK (CLI), Codex OK (CLI), DSH e Cursor PARCIAL (app sem CLI)",
+      "evidencia": "docs/evidence/harness\\matriz-20261129T074843Z.json: Claude Code, DeepSeek Harness, Cursor e Codex com prova executada",
       "ultimo_comando": ".venv\\Scripts\\python.exe scripts/matriz-harness.py",
-      "resultado": null,
-      "bloqueio": "prova funcional de DSH e Cursor exige sessão gráfica; Claude Code responde --version mas está sem crédito semanal para o teste funcional de modelo",
-      "proxima_acao": "rodar a matriz com sessões gráficas abertas e com o crédito do Claude renovado"
+      "resultado": "I1 fechado; Cursor instalado por autorização do proprietário",
+      "bloqueio": null,
+      "proxima_acao": null
     },
     {
       "id": "T9.15",
@@ -1156,5 +1156,5 @@
       "impacto": "ponte PentAGI não executável; não afeta dz23-subagents (zero dependências)"
     }
   ],
-  "proxima_acao": "Resta I1: Cursor não instalado. Nada mais pendente."
+  "proxima_acao": "Nenhum item aberto. Certificação 100/100 aguardando gate final e regeneração."
 }

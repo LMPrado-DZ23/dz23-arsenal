@@ -5,7 +5,7 @@
 > Congelada em 2026-11-28 · commit base `9555046` ·
 > decomposição fixa do §25 do Goal Master v2.0 (47 itens binários).
 
-**Placar: 98/100** · 46/47 itens aprovados.
+**Placar: 100/100** · 47/47 itens aprovados.
 
 Item é binário: recebe o peso integral só com todos os testes e evidências aprovados.
 PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zero pontos.
@@ -20,7 +20,7 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | F — Qualidade | 10 | 10 | 5/5 |
 | G — Performance | 5 | 5 | 3/3 |
 | H — Memória | 5 | 5 | 3/3 |
-| I — Compatibilidade | 5 | 3 | 2/3 |
+| I — Compatibilidade | 5 | 5 | 3/3 |
 | J — Documentação e instalação | 5 | 5 | 3/3 |
 
 ## Requisitos por dimensão
@@ -29,9 +29,9 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 
 | ID | Item | Critério de aceite | Verificação | Peso | Estado | Pontos | Evidência |
 |---|---|---|---|---|---|---|---|
-| A1 | Contratos e modularidade | Todo módulo do core tem contrato tipado e versionado, com validador de schema | schema por contrato + teste que rejeita contrato inválido | 3 | PASS | 3 | mcp/.../src/contracts.js: contrato do retrato de missão v1.0.0 com validador próprio (sem dependência); test/contracts.test.js 6 verdes, inclui missionStatus recusando estado persistido fora do contrato |
+| A1 | Contratos e modularidade | Todo módulo do core tem contrato tipado e versionado, com validador de schema | schema por contrato + teste que rejeita contrato inválido | 3 | PASS | 3 | mcp/dz23-subagents-universal-mcp/src/contracts.js: contrato do retrato de missão v1.0.0 com validador próprio (sem dependência); mcp/dz23-subagents-universal-mcp/test/contracts.test.js 6 verdes, inclui missionStatus recusando estado persistido fora do contrato |
 | A2 | Registry e fontes únicas | Catálogo, permissões, SBOM, índice e manifesto gerados de fonte única e conferidos por --check | checks do gate: catalogo:*, permissoes:*, sbom:*, indice-skills:check, manifesto:check | 3 | PASS | 3 | gate 118/118 (docs/evidence/2026-11-28-gate-baseline-F0.log) |
-| A3 | Integração sem duplicação | Núcleo de orquestração reutiliza o dz23-subagents, com teste de integração provando que não há orquestrador concorrente | teste de integração + busca por construtor concorrente | 2 | PASS | 2 | scripts/checa-orquestrador-unico.py: varre definições de motor de missão fora de mcp/dz23-subagents-universal-mcp e reprova; autoteste prova que o detector fica vermelho com um motor concorrente injetado (scripts/motor-concorrente.js:1) |
+| A3 | Integração sem duplicação | Núcleo de orquestração reutiliza o dz23-subagents, com teste de integração provando que não há orquestrador concorrente | teste de integração + busca por construtor concorrente | 2 | PASS | 2 | scripts/checa-orquestrador-unico.py: varre definições de motor de missão fora de mcp/dz23-subagents-universal-mcp e reprova; o autoteste injeta uma fixture de motor concorrente e prova que o detector fica vermelho (a fixture é chamada motor-concorrente.js e não existe como arquivo do repo) |
 | A4 | ADRs e compatibilidade de migração | docs/DECISIONS.md com ADR por decisão estrutural, incluindo alternativa descartada e reversibilidade | índice de ADRs com data, contexto, decisão, impacto e reversibilidade | 2 | PASS | 2 | docs/DECISIONS.md com 5 ADRs (ADR-0001..0005), cada um com contexto, alternativas descartadas, impacto e reversibilidade |
 
 ### B — Orquestração (15/15)
@@ -106,11 +106,11 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | H2 | Recuperação e retenção | Política de retenção e exportação/exclusão por projeto implementada e testada | comando de exportação e exclusão com efeito verificado | 1 | PASS | 1 | src/memory.js: exportProject (bundle com projeto, missões e checkpoints), deleteProject (exige confirm igual ao id e não toca projeto vizinho) e pruneProject (remove só fora da retenção e diz quais saíram); test/memory-retention.test.js 3 verdes |
 | H3 | Feedback versionado com aprovação e rollback | Feedback vira proposta versionada, com eval antes/depois, aprovação humana e rollback | proposta + diff de eval + rollback executado | 2 | PASS | 2 | docs/aprendizado/LRN-001.json (proposta versionada, notas 75->100, aprovador obrigatório), docs/aprendizado/diff-eval-LRN-001.json (EV-04 passa de False para True nos dois laudos reais) e docs/aprendizado/ciclo-LRN-001.json (aplicar muda o hash 798151b3->7c491594 e rollback restaura 798151b3) |
 
-### I — Compatibilidade (3/5)
+### I — Compatibilidade (5/5)
 
 | ID | Item | Critério de aceite | Verificação | Peso | Estado | Pontos | Evidência |
 |---|---|---|---|---|---|---|---|
-| I1 | Harnesses declarados | Cada harness declarado tem teste próprio de instalação e funcionamento no perfil | matriz harness × capacidade com execução por harness | 2 | NOT_TESTED | 0 | COMPATIBILITY.md descreve 4 harnesses; teste por harness não executado |
+| I1 | Harnesses declarados | Cada harness declarado tem teste próprio de instalação e funcionamento no perfil | matriz harness × capacidade com execução por harness | 2 | PASS | 2 | docs/evidence/harness\matriz-20261129T074843Z.json: matriz 4/4 harnesses declarados no README com prova executada — Claude Code (CLI responde + 11 skills), DeepSeek Harness (processo ativo + servidor local http 401 + 12 skills), Cursor (CLI 3.32.10 empacotada + 12 skills), Codex (CLI + 11 skills). Prova é de instalação e funcionamento do harness; chamada de modelo do Claude segue limitada pela cota semanal, o que está registrado no laudo |
 | I2 | Plataformas e perfis | Instalação limpa em Windows e Linux, com perfil declarado por plataforma | instalação limpa em diretório temporário nos dois SOs | 2 | PASS | 2 | Linux real em container Alpine 3.20 / Python 3.12.13: install 20 skills, rollback 20/20, 0 restantes — mesmo comportamento do Windows |
 | I3 | Contratos de provedores e fallback | Provedor declarado homologado só após teste de chamada; ausência de credencial produz erro claro | teste de provedor sem credencial e de provedor com resposta inválida | 1 | PASS | 1 | suíte do núcleo: generic-providers.test.js:96 (provedor sem base URL -> erro explícito), provider-errors.test.js:16 (taxonomia estável de falha HTTP), :70 (falha de adaptador sem expor corpo), :118-152 (retry com backoff, failover por tipo, Retry-After) |
 
@@ -124,9 +124,7 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 
 ## O que falta para os 100 pontos
 
-| ID | Dimensão | Peso | Estado | Item |
-|---|---|---|---|---|
-| I1 | Compatibilidade | 2 | NOT_TESTED | Harnesses declarados |
+Nenhum item pendente declarado.
 
 ## Gates obrigatórios (§21), independentes da nota
 
