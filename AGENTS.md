@@ -16,7 +16,7 @@ framework: é um conjunto de capacidades com verificadores, evidência e limites
 | Bundle de agentes | **1** (88 perfis) | `bundle/dz23-dsh-agency/` |
 | Fontes de referência | **28** | `docs/fontes-externas.json` |
 | Prompts | **10** | `prompts/` |
-| Checks do quality gate | **125** | `scripts/quality-gate.py` |
+| Checks do quality gate | **128** | `scripts/quality-gate.py` |
 
 ## Mapa de arquivos
 
@@ -25,7 +25,7 @@ skills/                 20 capacidades, cada uma com SKILL.md, references/, scri
 mcp/dz23-subagents-universal-mcp/   núcleo de orquestração (24 ferramentas expostas por padrão)
 mcp/pentagi-mcp/         integração PentAGI (não instalar para uso ofensivo)
 bundle/dz23-dsh-agency/  88 perfis de especialistas
-prompts/                 BASE_MASTER_v2.md + prompts de engenharia
+prompts/                 BASE_MASTER_v3.md + prompts de engenharia
 scripts/                 instalador, doctor, quality gate e verificadores
 docs/                    certificação, homologação, evidências, decisões (ADR)
 catalog/                 metadados de fontes
@@ -47,7 +47,7 @@ Sem `doctor` limpo, o agente **não instala**: apresenta o plano e espera.
 
 - Catálogo legível por máquina: `docs/inventario-publico.json` e `catalog/`.
 - Índice humano: `docs/skills-overview.md` e o README.
-- Prompt universal de engenharia: `prompts/BASE_MASTER_v2.md` (não é o GOAL de construção).
+- Prompt universal de engenharia: `prompts/BASE_MASTER_v3.md` (não é o GOAL de construção).
 - Para escolher skill: leia o `SKILL.md` da candidata, confira gatilhos e **quando não usar**.
 
 ## Regras de segurança (não negociáveis)
@@ -74,7 +74,7 @@ Verificadores disponíveis:
 
 | Verificador | Comando | O que garante |
 |---|---|---|
-| Qualidade | `python scripts/quality-gate.py` | 125 checks, offline |
+| Qualidade | `python scripts/quality-gate.py` | 128 checks, offline |
 | Consistência | `python scripts/valida-consistencia.py` | documentos contra dados |
 | Evidências | `python scripts/verifica-evidencias.py` | caminho citado existe |
 | Contrato de ferramentas | `python scripts/checa-contrato-ferramentas.py --check` | schema não muda sem versão |

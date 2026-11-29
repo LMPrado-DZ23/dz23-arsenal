@@ -77,7 +77,7 @@ def texto() -> str:
         "",
         "## Prompts",
         "",
-        f"- [BASE MASTER v2]({BASE}/prompts/BASE_MASTER_v2.md): prompt universal de engenharia (hash em .meta.json)",
+        f"- [BASE MASTER v3]({BASE}/prompts/BASE_MASTER_v3.md): prompt universal de engenharia (hash em .meta.json)",
         "",
         "## Verificação",
         "",

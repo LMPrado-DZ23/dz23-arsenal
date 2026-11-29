@@ -101,7 +101,8 @@ def main(argv: list[str] | None = None) -> int:
         "evals": mede_evals(),
         "fontes": mede_fontes(),
         "nucleo": mede_nucleo(),
-        "prompts": len(list((RAIZ / "prompts").glob("*.md"))) if (RAIZ / "prompts").is_dir() else 0,
+        "prompts": len([x for x in (RAIZ / "prompts").glob("*.md") if x.name != "README.md"])
+        if (RAIZ / "prompts").is_dir() else 0,
         "scripts": len([x for x in (RAIZ / "scripts").glob("*") if x.is_file()]),
         "mcps": sorted(p.name for p in (RAIZ / "mcp").iterdir() if p.is_dir()) if (RAIZ / "mcp").is_dir() else [],
         "bundles": sorted(p.name for p in (RAIZ / "bundle").iterdir() if p.is_dir()) if (RAIZ / "bundle").is_dir() else [],

@@ -63,7 +63,7 @@
 
 ## Prompts de origem
 
-- [`BASE_MASTER_v2.md`](prompts/BASE_MASTER_v2.md)
+- [`BASE_MASTER_v3.md`](prompts/BASE_MASTER_v3.md)
 - [`agentes-skills-mcp.md`](prompts/agentes-skills-mcp.md)
 - [`arquitetura-escalabilidade.md`](prompts/arquitetura-escalabilidade.md)
 - [`banco-de-dados.md`](prompts/banco-de-dados.md)

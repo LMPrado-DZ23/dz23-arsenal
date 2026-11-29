@@ -2,7 +2,7 @@
 
 **20 skills (12 own + 8 bundled), 2 MCP servers and 1 bundle with 88 agents** for AI coding agents. Every capability ships with a verifier, evidence and declared limits — not a promise.
 
-`128 checks` in the quality gate · `28` catalogued sources · `11` prompts · `210` declared eval cases
+`128 checks` in the quality gate · `28` catalogued sources · `10` prompts · `210` declared eval cases
 
 ## What this is
 
@@ -91,7 +91,7 @@ flowchart LR
 
 ## Prompts
 
-11 prompts in [`prompts/`](prompts/), including [BASE MASTER v2](prompts/BASE_MASTER_v2.md) — a universal engineering prompt preserved byte-for-byte from the attachment (hash in [`BASE_MASTER_v2.meta.json`](prompts/BASE_MASTER_v2.meta.json)).
+10 prompts in [`prompts/`](prompts/), including [BASE MASTER v3](prompts/BASE_MASTER_v3.md) — a universal engineering prompt preserved byte-for-byte from the attachment (hash in [`BASE_MASTER_v3.meta.json`](prompts/BASE_MASTER_v3.meta.json)).
 
 ## Dependencies
 

@@ -169,8 +169,8 @@ def texto(idioma: str) -> str:
             "## Prompts",
             "",
             f"{prompts} prompts em [`prompts/`](prompts/), incluindo o "
-            "[BASE MASTER v2](prompts/BASE_MASTER_v2.md) — prompt universal de engenharia, preservado "
-            "byte a byte do anexo (hash em [`BASE_MASTER_v2.meta.json`](prompts/BASE_MASTER_v2.meta.json)).",
+            "[BASE MASTER v3](prompts/BASE_MASTER_v3.md) — prompt universal de engenharia, preservado "
+            "byte a byte do anexo (hash em [`BASE_MASTER_v3.meta.json`](prompts/BASE_MASTER_v3.meta.json)).",
             "",
             "## Dependências",
             "",
@@ -313,9 +313,9 @@ def texto(idioma: str) -> str:
         "## Prompts",
         "",
         f"{prompts} prompts in [`prompts/`](prompts/), including "
-        "[BASE MASTER v2](prompts/BASE_MASTER_v2.md) — a universal engineering prompt preserved "
+        "[BASE MASTER v3](prompts/BASE_MASTER_v3.md) — a universal engineering prompt preserved "
         "byte-for-byte from the attachment (hash in "
-        "[`BASE_MASTER_v2.meta.json`](prompts/BASE_MASTER_v2.meta.json)).",
+        "[`BASE_MASTER_v3.meta.json`](prompts/BASE_MASTER_v3.meta.json)).",
         "",
         "## Dependencies",
         "",

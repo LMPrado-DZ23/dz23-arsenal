@@ -343,7 +343,7 @@
     }
   ],
   "prompts": [
-    "prompts/BASE_MASTER_v2.md",
+    "prompts/BASE_MASTER_v3.md",
     "prompts/agentes-skills-mcp.md",
     "prompts/arquitetura-escalabilidade.md",
     "prompts/banco-de-dados.md",

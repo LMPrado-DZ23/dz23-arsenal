@@ -2,7 +2,7 @@
 
 **20 skills (12 próprias + 8 incorporadas), 2 MCPs e 1 bundle de 88 agentes** para agentes de IA que trabalham em engenharia de software. Cada capacidade vem com verificador, evidência e limites declarados — não com promessa.
 
-`128 checks` no quality gate · `28` fontes catalogadas · `11` prompts · `210` casos de eval declarados
+`128 checks` no quality gate · `28` fontes catalogadas · `10` prompts · `210` casos de eval declarados
 
 ## O que é isto
 
@@ -91,7 +91,7 @@ flowchart LR
 
 ## Prompts
 
-11 prompts em [`prompts/`](prompts/), incluindo o [BASE MASTER v2](prompts/BASE_MASTER_v2.md) — prompt universal de engenharia, preservado byte a byte do anexo (hash em [`BASE_MASTER_v2.meta.json`](prompts/BASE_MASTER_v2.meta.json)).
+10 prompts em [`prompts/`](prompts/), incluindo o [BASE MASTER v3](prompts/BASE_MASTER_v3.md) — prompt universal de engenharia, preservado byte a byte do anexo (hash em [`BASE_MASTER_v3.meta.json`](prompts/BASE_MASTER_v3.meta.json)).
 
 ## Dependências
 
