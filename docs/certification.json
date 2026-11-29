@@ -266,8 +266,8 @@
           "peso": 2,
           "criterio": "Cada verificador prova que fica vermelho; achado tem causa, correção e reteste",
           "verificacao": "verificadores-sensiveis + registro de achado com reteste",
-          "estado": "NOT_TESTED",
-          "evidencia": "verificadores-sensiveis PASS; fluxo de achado com reteste não existe"
+          "estado": "PASS",
+          "evidencia": "scripts/analisa-defensiva.py: achado com causa, correção e reteste (autoteste CONFIRMED->FIXED), controle negativo limpo; falso positivo de .exec() corrigido e core com 0 achados após o ajuste"
         }
       ]
     },

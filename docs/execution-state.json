@@ -2,7 +2,7 @@
   "schema": 1,
   "projeto": "dz23-arsenal",
   "goal_master": "C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt",
-  "atualizado_em": "2026-11-29T00:40:00-03:00",
+  "atualizado_em": "2026-11-29T00:55:00-03:00",
   "sessao": {
     "harness": "DeepSeek Harness",
     "agente": "lead",
@@ -10,7 +10,7 @@
     "limite_rodadas": 256,
     "branch": "local-arsenal"
   },
-  "fase_atual": "F1",
+  "fase_atual": "F2",
   "ambiente": {
     "os": "Microsoft Windows NT 10.0.26300.0",
     "powershell": "7.7.0",
@@ -55,7 +55,7 @@
     {
       "id": "F2",
       "nome": "Segurança defensiva e RE",
-      "estado": "PENDENTE",
+      "estado": "EM_ANDAMENTO",
       "relatorio": "docs/PHASE-2-REPORT.md"
     },
     {
@@ -442,6 +442,21 @@
       "resultado": "missão ponta a ponta comprovada pelo servidor, não só pelo módulo",
       "bloqueio": null,
       "proxima_acao": null
+    },
+    {
+      "id": "T2.1",
+      "fase": "F2",
+      "titulo": "Análise defensiva com ciclo de achado (causa, correção, reteste)",
+      "estado": "CONCLUIDA",
+      "depende_de": [
+        "T1.9"
+      ],
+      "aceite": "detector com prova redigida, causa, correção, reteste FIXED e controle negativo",
+      "evidencia": "scripts/analisa-defensiva.py --autoteste: 3 achados, FIXED após correção, fixture limpa sem achado; core 0 achados",
+      "ultimo_comando": ".venv\\Scripts\\python.exe scripts/analisa-defensiva.py --autoteste",
+      "resultado": "D6 fechado; falso positivo de .exec() de child_process/regex corrigido com lookbehind",
+      "bloqueio": null,
+      "proxima_acao": null
     }
   ],
   "bloqueios": [
@@ -481,5 +496,5 @@
       "impacto": "ponte PentAGI não executável; não afeta dz23-subagents (zero dependências)"
     }
   ],
-  "proxima_acao": "F2: análise defensiva de fixtures benignas e análise estática, com raptor (MIT) e mcp-memory-service (Apache) como fontes."
+  "proxima_acao": "F2: RE autorizada sobre artefato benigno (hash/formato/relatório) e análise estática com raptor (MIT)."
 }

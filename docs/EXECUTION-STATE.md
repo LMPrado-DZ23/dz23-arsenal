@@ -3,9 +3,9 @@
 > Gerado por `scripts/gera-estado.py` a partir de `docs/execution-state.json`.
 > **Não editar à mão** — edite o JSON e rode o script.
 
-**Fase atual:** F1 · **Progresso:** 23/23 tarefas concluídas · atualizado em 2026-11-29T00:40:00-03:00
+**Fase atual:** F2 · **Progresso:** 24/24 tarefas concluídas · atualizado em 2026-11-29T00:55:00-03:00
 
-**Próxima ação:** F2: análise defensiva de fixtures benignas e análise estática, com raptor (MIT) e mcp-memory-service (Apache) como fontes.
+**Próxima ação:** F2: RE autorizada sobre artefato benigno (hash/formato/relatório) e análise estática com raptor (MIT).
 
 Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.txt`
 
@@ -46,7 +46,7 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 |---|---|---|---|---|
 | F0 | Inventário e baseline | CONCLUIDA | 13/13 | docs/PHASE-0-REPORT.md |
 | F1 | Core e orquestração | CONCLUIDA | 10/10 | docs/PHASE-1-REPORT.md |
-| F2 | Segurança defensiva e RE | PENDENTE | 0/0 | docs/PHASE-2-REPORT.md |
+| F2 | Segurança defensiva e RE | EM_ANDAMENTO | 1/1 | docs/PHASE-2-REPORT.md |
 | F3 | Engenharia e code quality | PENDENTE | 0/0 | docs/PHASE-3-REPORT.md |
 | F4 | Computer use e mobile | PENDENTE | 0/0 | docs/PHASE-4-REPORT.md |
 | F5 | Web e dados | PENDENTE | 0/0 | docs/PHASE-5-REPORT.md |
@@ -87,6 +87,12 @@ Goal Master: `C:/Users/lmpra/Downloads/DZ23_Arsenal_GOAL_MASTER_10-10_corrigido.
 | T1.8 | Prova de dono único da orquestração (A3) | CONCLUIDA | verificador que reprova motor concorrente e autoteste que prova o vermelho | scripts/checa-orquestrador-unico.py: limpo na árvore; autoteste detecta scripts/motor-concorrente.js:1 |
 | T1.9 | Ligar o verificador de orquestrador único ao gate | CONCLUIDA | check novo no quality-gate, com .gate-contagem e ARCHITECTURE.md atualizados para o novo total | gate 120/120: orquestrador:unico e orquestrador:autoteste verdes; .gate-contagem e ARCHITECTURE.md em 120 |
 | T1.10 | Missão ponta a ponta pelo servidor (critério §26 de F1) | CONCLUIDA | missão real pelo caminho MCP (stack): DAG, cancelamento, falha de provedor, retomada e evidência, com artefato | test/e2e-mission.test.js: DAG de 3 nós pelo caminho MCP com dependência propagada no prompt e cancelamento até estado terminal |
+
+### F2 — Segurança defensiva e RE
+
+| ID | Tarefa | Estado | Aceite | Evidência |
+|---|---|---|---|---|
+| T2.1 | Análise defensiva com ciclo de achado (causa, correção, reteste) | CONCLUIDA | detector com prova redigida, causa, correção, reteste FIXED e controle negativo | scripts/analisa-defensiva.py --autoteste: 3 achados, FIXED após correção, fixture limpa sem achado; core 0 achados |
 
 ## Bloqueios abertos
 

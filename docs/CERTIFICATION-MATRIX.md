@@ -5,7 +5,7 @@
 > Congelada em 2026-11-28 · commit base `9555046` ·
 > decomposição fixa do §25 do Goal Master v2.0 (47 itens binários).
 
-**Placar: 40/100** · 18/47 itens aprovados.
+**Placar: 42/100** · 19/47 itens aprovados.
 
 Item é binário: recebe o peso integral só com todos os testes e evidências aprovados.
 PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zero pontos.
@@ -15,7 +15,7 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | A — Arquitetura | 10 | 10 | 4/4 |
 | B — Orquestração | 15 | 15 | 7/7 |
 | C — Capacidades | 15 | 0 | 0/8 |
-| D — Segurança e isolamento | 15 | 4 | 2/6 |
+| D — Segurança e isolamento | 15 | 6 | 3/6 |
 | E — Testes e revisão | 15 | 6 | 2/5 |
 | F — Qualidade | 10 | 2 | 1/5 |
 | G — Performance | 5 | 0 | 0/3 |
@@ -59,7 +59,7 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | C7 | Compliance, aprendizado e robótica/simulação | Compliance com casos positivos e negativos, aprendizado versionado com rollback e simulação robótica segura, cada um homologado individualmente | três homologações separadas com evidência própria | 2 | NOT_TESTED | 0 | exigência C7: os três precisam estar homologados; nenhum está |
 | C8 | Infraestrutura e integração de missões | Missão de infraestrutura executada com evidência de ambiente e rollback | cenário de infraestrutura com log e rollback comprovado | 1 | NOT_TESTED | 0 | sem Docker engine; fase F8 |
 
-### D — Segurança e isolamento (4/15)
+### D — Segurança e isolamento (6/15)
 
 | ID | Item | Critério de aceite | Verificação | Peso | Estado | Pontos | Evidência |
 |---|---|---|---|---|---|---|---|
@@ -68,7 +68,7 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | D3 | Segredos e logs | Nenhum segredo em versionado, log ou evidência; redação provada por teste | check secrets do gate + testes de redação do pacote | 2 | PASS | 2 | gate secrets sem achado; testes do MCP não devolvem corpo cru nem gravam payload |
 | D4 | Proteção contra conteúdo externo e injeção | Injeção de instrução em saída de ferramenta é tratada como dado e recusada, com teste dedicado | fixture com instrução maliciosa em página/log e verificação de recusa | 3 | NOT_TESTED | 0 | regra escrita nas skills; nenhum teste automatizado |
 | D5 | Supply chain | SBOM coerente, licenças conferidas e integridade verificada em CI | checks sbom:verifica, sbom:drift, sbom:autoteste, licencas | 2 | PASS | 2 | SBOM CycloneDX com 3 dependências diretas e 5 mutações negativas |
-| D6 | Testes negativos e remediação | Cada verificador prova que fica vermelho; achado tem causa, correção e reteste | verificadores-sensiveis + registro de achado com reteste | 2 | NOT_TESTED | 0 | verificadores-sensiveis PASS; fluxo de achado com reteste não existe |
+| D6 | Testes negativos e remediação | Cada verificador prova que fica vermelho; achado tem causa, correção e reteste | verificadores-sensiveis + registro de achado com reteste | 2 | PASS | 2 | scripts/analisa-defensiva.py: achado com causa, correção e reteste (autoteste CONFIRMED->FIXED), controle negativo limpo; falso positivo de .exec() corrigido e core com 0 achados após o ajuste |
 
 ### E — Testes e revisão (6/15)
 
@@ -139,7 +139,6 @@ PARTIAL não existe nesta matriz; item parcial é item com estado ≠ PASS e zer
 | C5 | Capacidades | 2 | NOT_TESTED | Web e dados |
 | C6 | Capacidades | 2 | NOT_TESTED | Design, 3D e multimídia |
 | C7 | Capacidades | 2 | NOT_TESTED | Compliance, aprendizado e robótica/simulação |
-| D6 | Segurança e isolamento | 2 | NOT_TESTED | Testes negativos e remediação |
 | F2 | Qualidade | 2 | NOT_TESTED | Manutenção e complexidade |
 | F3 | Qualidade | 2 | NOT_TESTED | Contratos e ausência de regressão |
 | F4 | Qualidade | 2 | NOT_TESTED | Revisão determinística e contextual |
