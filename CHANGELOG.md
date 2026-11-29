@@ -19,6 +19,11 @@
   (hash em `prompts/BASE_MASTER_v2.meta.json`).
 - **`scripts/gera-inventario-publico.py`**, **`gera-readme.py`**, **`gera-llms.py`**,
   **`gera-dependencias.py`**: números publicados passam a ser derivados, com `--check`.
+- **`docs/AVALIACAO-EXPANSAO.md`**: mapeamento das 38 fontes e 16 endpoints MCP propostos contra os
+  28 já catalogados, com licença, estado, valor esperado, risco e veredito (adotar/avaliar/catalogar/
+  não adotar) — nenhum item instalado, decisão de adoção fica explícita.
+- `scripts/dz23-doctor.py`: detectores de **uv, yarn, gh, playwright, ollama e qemu** (diagnóstico
+  segue somente leitura).
 - **`scripts/checa-publicacao.py`**: varredura de segredo, caminho do proprietário e binário grande
   antes de publicar; fixtures de teste com segredo falso são `INFO`, não bloqueio.
 

@@ -49,6 +49,12 @@ PROGRAMAS = [
     ("blender", "Blender", ["blender", "--version"], (3, 0), False),
     ("ffmpeg", "FFmpeg", ["ffmpeg", "-version"], (5, 0), False),
     ("adb", "Android platform-tools", ["adb", "--version"], (30, 0), False),
+    ("uv", "uv", ["uv", "--version"], (0, 4), False),
+    ("yarn", "Yarn", ["yarn", "--version"], (1, 22), False),
+    ("gh", "GitHub CLI", ["gh", "--version"], (2, 40), False),
+    ("playwright", "Playwright CLI", ["npx", "playwright", "--version"], (1, 40), False),
+    ("ollama", "Ollama", ["ollama", "--version"], (0, 1), False),
+    ("qemu", "QEMU", ["qemu-system-x86_64", "--version"], (6, 0), False),
 ]
 
 HARNESSES = [

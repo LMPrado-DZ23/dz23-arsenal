@@ -32,6 +32,12 @@ instalado sem render é `PRESENT_OK` para o binário e `NOT_TESTED` para a capac
 | Blender | 3D e multimídia headless | arte 3D / blender-asset | `<caminho> Files\Blender Foundation\Blender 5.3\blender.exe --version` | PRESENT_OK (5.3.0) |
 | FFmpeg | vídeo e áudio | multimídia | `ffmpeg -version` | PRESENT_OK (9.1) |
 | Android platform-tools | Android real ou emulado | cenário mobile | `adb --version` | PRESENT_OK (Android Debug Bridge version 1.0.41) |
+| uv | — | — | `uv --version` | PRESENT_OK (0.13.9) |
+| Yarn | — | — | `yarn --version` | MISSING |
+| GitHub CLI | — | — | `gh --version` | PRESENT_OK (2.105.0) |
+| Playwright CLI | — | — | `npx playwright --version` | PRESENT_OK (1.65.1) |
+| Ollama | — | — | `ollama --version` | PRESENT_OK (0.40.16) |
+| QEMU | — | — | `qemu-system-x86_64 --version` | MISSING |
 | Docker engine | serviço que precisa estar ativo | MCP e isolamento | `docker info` | PRESENT_OK (29.9.3) |
 
 ## Harnesses (agentes)
@@ -55,4 +61,4 @@ x64) | CLI responde; login não detectado |
 O repositório **não instala dependências de sistema automaticamente** — nem com `sudo`, nem com
 `curl | sh`. O instalador copia skills; dependência é decisão sua, com plano aprovado.
 
-> Inventário medido: `docs/inventario-publico.json` (commit 203513d685e2).
+> Inventário medido: `docs/inventario-publico.json` (commit fbd0c1885a51).
