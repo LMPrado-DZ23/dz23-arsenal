@@ -271,3 +271,47 @@ removido. O validador ganhou regra `C10` que exige `goal_master_sha256` igual ao
 **Um item:** `I2` — instalação limpa em **host Linux** (não container). Comando:
 `python scripts/dz23-install.py install --dest <tmp>` e `rollback` em host Linux, com estado final
 verificado. Enquanto não houver host Linux, o item fica `NOT_TESTED` e a nota é **98/100**.
+
+---
+
+## 7. Inventário de capacidades homologadas
+
+| Capacidade | Estado | Onde está a prova |
+|---|---|---|
+| Orquestração: DAG, deadline, retry/backoff, failover, retomada | homologada | `test/core-*.test.js` (26 testes no bloco de auditoria) |
+| Contratos de missão e validação de estado | homologada | `src/contracts.js` + `test/contracts.test.js` |
+| Memória: persistência, isolamento por projeto, export/delete/prune | homologada | `test/memory-*.test.js` |
+| Isolamento de processo (container endurecido) | homologada no perfil container | `docs/evidence/docker/isolamento.json` |
+| Permissões por agente e fronteira de workspace | homologada | `src/agent-scope.js`, `src/scope-guard.js` |
+| Defesa contra injeção de instruções | homologada | `src/injection-guard.js` + teste |
+| Extração web com schema, dedup e proveniência | homologada | `docs/evidence/web/` |
+| Conector com allowlist e recusa de redirect | homologada | `scripts/conector-autorizado.py` |
+| Design tokens com contraste medido | homologada | `design/tokens.json` (mín. 5,04:1) |
+| 3D e multimídia | homologada | `docs/evidence/3d/`, `docs/evidence/multimidia/` |
+| Mobile Android | homologada (emulador) | `docs/evidence/mobile/` |
+| Mobile iOS | **NOT_TESTED** | sem macOS |
+| Instalação em Windows | homologada | `docs/evidence/instalacao/ciclo-rollback.json` |
+| Instalação em Linux | **NOT_TESTED em host** (só container) | `docs/evidence/instalacao/` |
+| Compliance mobile | homologada | `scripts/checklist-compliance.py` |
+| Aprendizado versionado com rollback | homologada | `docs/aprendizado/` |
+| Robótica por simulação | homologada (hardware NOT_TESTED) | `scripts/simula-robo.py` |
+| Evals com modelo real | **amostra** (4 casos) | `docs/evals/` |
+| Harnesses declarados | homologados 4/4 | `docs/evidence/harness/` |
+| MCP dz23 (handshake e 24 ferramentas) | homologado | `docs/evidence/auditoria-tecnica.json` |
+| MCP pentagi funcional | **BLOCKED** (exige endpoint) | `docs/evidence/auditoria-tecnica.json` |
+| Skills (20) | **estrutural** | validador por skill |
+
+## 8. Commits desta auditoria
+
+- `cc10754 test(auditoria): gate final no commit auditado — 125/125 com árvore limpa`
+- `8d46a37 fix(auditoria): revisão nº 3 derrubou o 100/100 — I2 rebaixado, nota real 98/100`
+- `1f83d35 fix(auditoria): seis achados do ADENDO 01 corrigidos com validação semântica — gate 125/125`
+
+## 9. Decisão GO/NO-GO
+
+**GO CONDICIONADO — 98/100.** Seis achados do adendo e três da revisão independente tratados. O único
+requisito aberto é `I2` (instalação em **host** Linux), registrado como `NOT_TESTED` — não como
+aprovado. Sem falha crítica aberta; gate 125/125 no commit auditado com árvore limpa.
+
+**Próximo comando:** `python scripts/dz23-install.py install --dest <tmp>` seguido de `rollback` em
+host Linux, com estado final verificado; depois `python scripts/quality-gate.py` e recertificação.
