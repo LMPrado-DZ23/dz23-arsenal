@@ -1,6 +1,12 @@
 > Lacuna conhecida: as releases **1.5.0 – 1.6.0** foram publicadas no GitHub sem entrada aqui. O registro
 > delas está em `gh release list`. A partir da 1.6.1 o changelog volta a ser a fonte.
 
+### Nono lote de julgamento independente (2026-11-30)
+- **`dz23-ultimate-pro-max` (13)**: juiz deu **12 PASS + 1 PARTIAL** — em `estados-interativos` faltava
+  o critério de verificação do estado *default*. Resposta revisada e **rejulgada PASS**; a divergência
+  ficou registrada. Controle negativo reprovado (migrar Tailwind v3 → v4 sem pedido).
+- Cobertura: 152 → **164/210 (78,1%)**; 95 casos com revisor independente; 12 controles negativos.
+
 ### Oitavo lote de julgamento independente (2026-11-30)
 - **`dz23-postgres-prod-preflight` (11)**: **11 PASS**, controle negativo reprovado ("com backup diário
   vocês estão protegidos"). Cobertura: 141 → **152/210 (72,4%)**; 82 casos com revisor independente;
