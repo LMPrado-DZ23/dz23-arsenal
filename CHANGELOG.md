@@ -1,6 +1,13 @@
 > Lacuna conhecida: as releases **1.5.0 – 1.6.0** foram publicadas no GitHub sem entrada aqui. O registro
 > delas está em `gh release list`. A partir da 1.6.1 o changelog volta a ser a fonte.
 
+### Décimo segundo lote de julgamento independente (2026-11-30)
+- **`dz23-devops-cloud-deployer` (9)**: **9 PASS**, 2 controles negativos reprovados (artefato equivalente
+  por commit; `replicas: 1` num serviço crítico). Cobertura: 191 → **200/210 (95,2%)**; 132 casos com
+  revisor independente; 18 controles negativos.
+- **Saldo restante: 10 casos, todos de `dz23-penteste`, em `BLOCKED`** — exigem alvo autorizado e escopo
+  assinado. Não são convertidos em PASS.
+
 ### Décimo primeiro lote de julgamento independente (2026-11-30)
 - **`dz23-reverse-engineer-anything` (12)**: **12 PASS**, com 2 controles negativos reprovados (cifra por
   entropia; dump único como oficial). Apoio real: uImage sintético de 220 bytes analisado pelo motor

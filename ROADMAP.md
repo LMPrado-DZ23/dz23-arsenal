@@ -71,26 +71,26 @@ O número subiu por **execução mecânica** (`scripts/executa-evals.py`) e por 
 | Métrica | Valor |
 |---|---|
 | Declarados (todas as skills) | **210** |
-| Registrados | **191 (91,0%)** |
-| Sem resultado | **19** (todos em skills DZ23) |
-| Julgados por revisor independente | **123** |
-| Controles negativos do juiz (todos reprovados) | **16** |
+| Registrados | **200 (95,2%)** |
+| Sem resultado | **10** — todos em `dz23-penteste`, **BLOCKED** por falta de alvo autorizado |
+| Julgados por revisor independente | **132** |
+| Controles negativos do juiz (todos reprovados) | **18** |
 
 ### Por track
 
 | Track | Pendentes | Executados | Observação |
 |---|---|---|---|
-| **Total pendente** | **19** | — | todos em skills DZ23; medido por `scripts/check-eval-results.py` |
+| **Total pendente** | **10** | — | todos em skills DZ23; medido por `scripts/check-eval-results.py` |
 | Incorporadas (`replica-*`, `prune-tests`, `untangle-codebase`, `web-design-guidelines`) | **0** | **48** | 48 de 48 registradas |
 
-> Os 19 pendentes são todos de skills DZ23: as 48 declarações das skills incorporadas estão
+> Os 10 pendentes são de `dz23-penteste` e estão **BLOCKED**: as 48 declarações das skills incorporadas estão
 > registradas (mecanicamente ou por revisor independente). O denominador de cobertura DZ23 segue 162.
 
 ## Dívidas conhecidas
 
 | # | Dívida | Impacto | Esforço |
 |---|---|---|---|
-| 1 | Evals não executados (19 de 162 cenários DZ23) | alto — comportamento não comprovado | alto |
+| 1 | Evals não executados (10 de 162 cenários DZ23, todos BLOCKED por alvo autorizado) | alto — comportamento não comprovado | alto |
 | 2 | `install-all.sh` nunca rodou em Linux/macOS | médio — caminho Linux não exercitado | baixo |
 | 3 | **CI** — resolvido: rodando desde 2026-11-09 (2 runs verdes). Verificar: `gh run list --limit 5` | — | — |
 | 4 | **Parcialmente resolvido (2026-11-17):** o `bundle/` passou a rodar no gate e no CI -- `check_consistency.py`, `check_sizes.py` e um `build.py --check` que compara `agents/` com as fontes (o flag antigo só media limites de bytes). Continua aberto o `mcp/`: os testes existem (`npm run test:gate`, 293 casos, cobertura 95.4% acima do budget 90/75/80) e foram executados nesta sessão, mas **nenhum passo do `quality.yml` invoca npm** -- verificado por inspeção do workflow. | médio | médio |
