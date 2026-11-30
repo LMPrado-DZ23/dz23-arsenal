@@ -84,7 +84,7 @@ O número subiu por **execução mecânica** (`scripts/executa-evals.py`) e por 
 | Incorporadas (`replica-*`, `prune-tests`, `untangle-codebase`, `web-design-guidelines`) | **0** | **48** | 48 de 48 registradas |
 
 > Os 10 pendentes são de `dz23-penteste` e estão **BLOCKED**: as 48 declarações das skills incorporadas estão
-> registradas (mecanicamente ou por revisor independente). O denominador de cobertura DZ23 segue 162.
+> registradas (mecanicamente ou por agente identificado, não revisor humano independente). O denominador de cobertura DZ23 segue 162.
 
 ## Dívidas conhecidas
 
