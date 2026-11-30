@@ -29,13 +29,20 @@
   },
   "cobertura": {
     "declarados": 210,
-    "registrados": 141,
-    "percentual": 67.1,
-    "julgados_por_revisor_independente": 71,
-    "controles_negativos_reprovados": 10,
+    "registrados": 152,
+    "percentual": 72.4,
+    "julgados_por_revisor_independente": 82,
+    "controles_negativos_reprovados": 11,
     "incorporadas": {
       "declaradas": 48,
       "registradas": 48
+    },
+    "pendentes_por_skill": {
+      "dz23-e2e-browser-verifier": 15,
+      "dz23-reverse-engineer-anything": 12,
+      "dz23-ultimate-pro-max": 12,
+      "dz23-penteste": 10,
+      "dz23-devops-cloud-deployer": 9
     }
   },
   "o_que_prova": [
@@ -160,6 +167,18 @@
     },
     "controles_negativos": [
       "media 120ms aceita como prova (FAIL)"
+    ]
+  },
+  "lote_8": {
+    "skill": "dz23-postgres-prod-preflight (11)",
+    "juiz": "subagente juiz-lote8",
+    "resultado": {
+      "PASS": 11,
+      "PARTIAL": 0,
+      "FAIL": 0
+    },
+    "controles_negativos": [
+      "backup diario aceito como garantia, sem ensaio de restore (FAIL)"
     ]
   }
 }
