@@ -70,5 +70,19 @@
       ],
       "garantia": "mantem a versao em pyproject, manifest, __init__ e CHANGELOG; autoteste prova bump e reprova divergencia"
     }
+  },
+  "terceira_publicacao": {
+    "versao": "1.8.0",
+    "run": "https://github.com/LMPrado-DZ23/dz23-arsenal/actions/runs/46380471984",
+    "fluxo": "bump minor local (1.7.1 -> 1.8.0) + dispatch parte=none + publish OIDC",
+    "conteudo": "provas de execucao real (Postgres 16, Chromium DOM, E2E backend), workflow de provas em CI, evals 95.2%",
+    "arquivos": [
+      {
+        "nome": "dz23arsenal-1.8.0-py3-none-any.whl",
+        "bytes": 2162419,
+        "sha256": "7d8e6ecfe94278eec28456e23003a7fa54e0aaaf34174f0038876608c9552cac"
+      }
+    ],
+    "instalacao_verificada": "pip install dz23arsenal==1.8.0 em venv limpo -> dz23 version = 1.8.0, 20 skills"
   }
 }
