@@ -135,6 +135,13 @@
   incorporação) e **`external/omnibridge.md`** (ponte CAD/BIM/3D por MCP). O que era script conflitante
   naquele branch **não** foi portado: o gate de lá é anterior aos 138 checks atuais.
 
+### Matriz consolidada do GOAL V3.1 (2026-11-30)
+- `docs/MATRIZ-GOAL-V3.1.md`: os 15 requisitos com estado, arquivos, checks e evidências — 11 PASS,
+  2 PARTIAL (Integration Hub e endpoints MCP, por escopo de execução), 0 FAIL, 10 evals BLOCKED.
+- **38 referências do GOAL reconciliadas**: `docs/fontes-externas.json` passou de 29 para **39** (38 do
+  GOAL + `HKUDS/CLI-Anything`, fonte anterior preservada), com metadados reais via GitHub API —
+  incluindo `e2b-dev/mcp-server` **arquivado** e `modelcontextprotocol/servers` **NOASSERTION**.
+
 ## [1.8.0] — 2026-11-30
 
 ### Adicionado

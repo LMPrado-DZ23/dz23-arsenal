@@ -1501,6 +1501,23 @@
     },
     "gate_checks_novos": {
       "release:versao": "confere as quatro fontes de versao antes de publicar"
+    },
+    "matriz_consolidada": {
+      "arquivo": "docs/MATRIZ-GOAL-V3.1.md",
+      "gerado_em": "2026-11-30",
+      "pendencias_executaveis": 0,
+      "bloqueios": {
+        "B1": "assinatura iOS de distribuicao (Apple Developer + certificado)",
+        "B2": "dz23-penteste: 10 evals exigem alvo autorizado",
+        "B3": "Supabase especifico (projeto + chaves)",
+        "B4": "12 endpoints MCP sem credencial de teste",
+        "B5": "E2B remoto (conta)"
+      }
+    },
+    "fontes_reconciliadas": {
+      "no_goal": 38,
+      "catalogadas": 39,
+      "extra_preservada": "HKUDS/CLI-Anything"
     }
   }
 }
