@@ -481,6 +481,22 @@
       "commit_head": "172dc8b74a0d549f4bce9850f7fe6a25b37a5ac7",
       "erro_api": null,
       "http_api": null
+    },
+    {
+      "grupo": "computer-use-desktop",
+      "repositorio": "HKUDS/CLI-Anything",
+      "url": "https://github.com/HKUDS/CLI-Anything",
+      "funcao_declarada": "CLIs agent-native para softwares sem API",
+      "status_manutencao": "ATIVO",
+      "motivo_status": "registry atualizado em 2026-06-19",
+      "licenca_spdx": "Apache-2.0",
+      "arquivado": false,
+      "fork": false,
+      "ultimo_push": "2026-06-19T00:00:00Z",
+      "branch_padrao": "main",
+      "estrelas": null,
+      "commit_head": null,
+      "erro_api": "nao consultado nesta rodada"
     }
   ]
 }

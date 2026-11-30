@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "gerado_em_utc": "2026-11-30T00:17:31+00:00",
-  "commit": "b8d9cd67482852c578a892cfd6d8decd2ae8edcf",
+  "gerado_em_utc": "2026-11-30T00:31:21+00:00",
+  "commit": "f8230c3be8e8fda0ea838ceb5ebd415d03f8d878",
   "ambiente": "Windows 11 · Python 3.12.10",
   "itens": [
     {
       "nome": "gate",
-      "caminho": "docs/evidence/gate-20261129T235539Z.log",
-      "bytes": 14599,
-      "sha256": "eb64c3573521609b438be2b8a592f46fe894395eb95212d711ac870265e567a7",
+      "caminho": "docs/evidence/gate-20261130T001735Z.log",
+      "bytes": 14872,
+      "sha256": "b3a5d30d22e21227bf48e6ff95a91d44f0920c793c476893a499152b3768dba4",
       "eol_normalizado": true,
       "estado": "OK"
     },
@@ -56,7 +56,7 @@
       "nome": "inventario",
       "caminho": "docs/inventario-publico.json",
       "bytes": 5684,
-      "sha256": "4eff645689e0f68914280a81b31586a6bed746a4af44346c5803059ad4a972f4",
+      "sha256": "dac6091664b21dc4d1c6dd6e1b64ee8f5e28e58b78367613c6d23f7e52a909e1",
       "eol_normalizado": true,
       "estado": "OK"
     },

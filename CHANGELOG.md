@@ -1,6 +1,14 @@
 > Lacuna conhecida: as releases **1.5.0 – 1.6.0** foram publicadas no GitHub sem entrada aqui. O registro
 > delas está em `gh release list`. A partir da 1.6.1 o changelog volta a ser a fonte.
 
+### CLIs agent-native e evals mecânicos (2026-11-30)
+- **CLI-Anything (HKUDS, Apache-2.0)** catalogado como `REFERENCIA` com ficha própria e **prova de
+  interoperabilidade**: o harness `cli-anything-mermaid` rodou no nosso venv, criou projeto e devolveu
+  JSON de estado. Nada vendorizado; só 1 dos ~80 harnesses foi exercitado.
+- **`scripts/executa-evals.py`**: evals **mecânicos** (exit code + texto), 6 casos, registrados com
+  método declarado. Cobertura medida sobe de 73/210 (34,8%) para **77/210 (36,7%)**.
+- Novo check **`evals:mecanicos`** no gate (contagem 140).
+
 ### Release automatizado próprio (2026-11-29)
 - `scripts/dz23-release.py` substitui o `release-please-action` (que reprovava em main com erro de
   parser GraphQL). Mantém a versão em **quatro fontes** — `pyproject.toml`, `.release-please-manifest.json`,

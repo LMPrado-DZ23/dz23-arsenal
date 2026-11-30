@@ -11,6 +11,7 @@
 | ARTEX | AGPL-3.0 | — | copyleft — isolar (não redistribuir junto) | INTEGRAR_POR_ADAPTADOR |
 | astryx | MIT | ✅ | sim (permissiva) | REFERENCIA |
 | Caldo Skills | MIT | ✅ | sim (permissiva) | INCORPORAR |
+| CLI-Anything | Apache-2.0 | — | sim (permissiva) | REFERENCIA |
 | Cloudflare Security Audit | declarada em external/cloudflare-security-audit.md | — | a verificar | REFERENCIA |
 | ECC (easy-claude-code) | MIT | ✅ | sim (permissiva) | ADAPTAR |
 | GitHub Awesome Copilot | a-verificar | — | a verificar | CATALOGAR |

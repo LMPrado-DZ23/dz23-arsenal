@@ -22,6 +22,7 @@
 | Anthropic Skills | https://github.com/anthropics/skills | declarada em external/anthropic-skills.md | não (a-verificar) | REFERENCIA | external/anthropic-skills.md |
 | App Store Compliance | https://github.com/mjmirza/app-store-compliance | LicenseRef-OpenRoots-ORA-2.3 | não (a-verificar) | REFERENCIA | external/app-store-compliance.md |
 | ARTEX | https://github.com/BaaRai/ARTEX | AGPL-3.0 | não (a-verificar) | INTEGRAR_POR_ADAPTADOR | — |
+| CLI-Anything | https://github.com/HKUDS/CLI-Anything | Apache-2.0 | não (a-verificar) | REFERENCIA | external/cli-anything.md |
 | Cloudflare Security Audit | https://github.com/cloudflare/cloudflare-security-audit | declarada em external/cloudflare-security-audit.md | não (a-verificar) | REFERENCIA | external/cloudflare-security-audit.md |
 | GitHub Awesome Copilot | https://github.com/github/awesome-copilot | a-verificar | não (a-verificar) | CATALOGAR | — |
 | LangGraph | https://github.com/langchain-ai/langgraph | a-verificar | não (a-verificar) | CATALOGAR | — |

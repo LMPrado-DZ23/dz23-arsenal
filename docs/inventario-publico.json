@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "medido_em_utc": "2026-11-30T00:17:23+00:00",
-  "commit": "b8d9cd67482852c578a892cfd6d8decd2ae8edcf",
+  "medido_em_utc": "2026-11-30T00:21:19+00:00",
+  "commit": "f8230c3be8e8fda0ea838ceb5ebd415d03f8d878",
   "skills": {
     "total": 20,
     "proprias": [
@@ -198,7 +198,7 @@
   },
   "fontes": {
     "fontes_externas_total": 28,
-    "fontes_itens": 28,
+    "fontes_itens": 29,
     "catalog_arquivos": 1
   },
   "nucleo": {

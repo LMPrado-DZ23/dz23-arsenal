@@ -2,7 +2,7 @@
 
 **20 skills (12 próprias + 8 incorporadas), 2 MCPs e 1 bundle de 88 agentes** para agentes de IA que trabalham em engenharia de software. Cada capacidade vem com verificador, evidência e limites declarados — não com promessa.
 
-`140 checks` no quality gate · `28` fontes catalogadas · `10` prompts · `210` casos de eval declarados
+`140 checks` no quality gate · `29` fontes catalogadas · `10` prompts · `210` casos de eval declarados
 
 ## O que é isto
 

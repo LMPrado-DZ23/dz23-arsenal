@@ -544,6 +544,20 @@
       "fallback_local": "checklist proprio de publicacao mobile; nao copia conteudo do pacote",
       "doc": "external/app-store-compliance.md",
       "observacao_licenca": "licenca lida no LICENSE/NOTICE do repositorio upstream; sem hash de pacote nesta rodada, por isso nao conta como verificada"
+    },
+    {
+      "nome": "CLI-Anything",
+      "url": "https://github.com/HKUDS/CLI-Anything",
+      "licenca": "Apache-2.0",
+      "licenca_verificada": false,
+      "sha256_zip": null,
+      "funcao": "~80 CLIs agent-native para softwares sem API (Blender, GIMP, FreeCAD, OBS, QGIS, LibreOffice...)",
+      "decisao": "REFERENCIA",
+      "dependencias": "click/prompt-toolkit por harness; alguns exigem o app alvo instalado",
+      "risco": "medio — instalar muitos harnesses vira peso; cada um tem dependencias proprias",
+      "fallback_local": "skills dz23 cobrem o essencial via MCP; adotar harness sob demanda",
+      "doc": "external/cli-anything.md",
+      "observacao_licenca": "Apache-2.0 lida no LICENSE do zip; sem hash de pacote, nao conta como verificada"
     }
   ]
 }

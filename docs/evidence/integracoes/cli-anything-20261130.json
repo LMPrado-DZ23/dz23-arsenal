@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "executado_em_utc": "2026-11-30T00:45:00+00:00",
+  "objetivo": "avaliar CLI-Anything (HKUDS) como fonte e provar interoperabilidade com um harness real",
+  "fonte": {
+    "repo": "https://github.com/HKUDS/CLI-Anything",
+    "licenca": "Apache-2.0",
+    "o_que_e": "~80 CLIs agent-native para softwares (Blender, FreeCAD, GIMP, Inkscape, LibreOffice, OBS, QGIS, Zotero, n8n...) com registry proprio (cli-hub)",
+    "por_que_interessa": "cobre apps que nosso arsenal nao alcanca; formato SKILL.md por harness combina com nossas skills"
+  },
+  "avaliacao": {
+    "adotar_como": "REFERENCIA catalogada + prova de interoperabilidade (nao vendorizar: sao ~80 pacotes com dependencias proprias)",
+    "risco": "cada harness instala dependencias (click, prompt-toolkit, e por vezes o app alvo); instalar tudo seria pesado e sem uso",
+    "licenca": "Apache-2.0 compativel com uso e citacao; nao copiamos codigo para o repo MIT"
+  },
+  "prova_executada": {
+    "harness": "cli-anything-mermaid 1.0.0 (subdirectory mermaid/agent-harness)",
+    "metodo": "PYTHONPATH no harness extraido (sem instalar pacote), venv do arsenal com click/prompt-toolkit",
+    "passos": [
+      "python -m cli_anything.mermaid --help -> comandos diagram/export/project",
+      "project new --sample flowchart -o fluxo.json -> arquivo criado",
+      "diagram show --json -> JSON com o codigo mermaid"
+    ],
+    "saida": {
+      "projeto_bytes": 240,
+      "json": {
+        "action": "show_diagram",
+        "code": "flowchart TD\\n  A[Start] --> B{Ready?}\\n  B -->|Yes| C[Run test]\\n  B -->|No| D[Fix input]\\n"
+      }
+    },
+    "sha256_projeto": "b9c916cfcf9adfb76becf6310df60d8be089c7b0a0898880ff3e8307d9594a05"
+  },
+  "o_que_prova": [
+    "o formato de harness deles roda no nosso ambiente sem adaptacao",
+    "um agente nosso consegue dirigir um app via CLI deles e ler JSON de estado"
+  ],
+  "o_que_nao_prova": [
+    "que os ~80 harnesses funcionam nesta maquina (so 1 foi exercitado)",
+    "integracao automatica no gateway/skills: exigiria um adaptador por harness"
+  ],
+  "decisao": "catalogar como referencia, documentar em external/cli-anything.md, exercitar 1 harness e nao vendorizar"
+}
