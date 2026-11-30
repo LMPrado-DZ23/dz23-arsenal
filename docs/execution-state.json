@@ -27,17 +27,17 @@
     "commit": "1f83d35",
     "gate": {
       "schema": 1,
-      "log": "docs/evidence/gate-20261129T234356Z.log",
-      "sha256": "3a5a692e583bf277be5870cc3dda2d2d04724b056e01c2e32d9e1137b0b8db83",
-      "executado_em_utc": "2026-11-29T23:43:56+00:00",
-      "commit": "eb2a0e889502304ddfe29b6bd6b0ff3f62a602ec",
-      "arvore_suja": true,
+      "log": "docs/evidence/gate-20261129T235539Z.log",
+      "sha256": "31c6c8a74ff80bb8b25d18968d2c3d734a0abc2d1ac629562e06f7efe6617935",
+      "executado_em_utc": "2026-11-29T23:55:39+00:00",
+      "commit": "4cdea0e676ca1fb7a597ac771f47dfd01818767b",
+      "arvore_suja": false,
       "comando": "python scripts/quality-gate.py",
       "ambiente": "Windows 11 · Python 3.12.10",
-      "passaram": 137,
+      "passaram": 139,
       "checks": 139,
-      "exit_code": 1,
-      "duracao_s": 697.5
+      "exit_code": 0,
+      "duracao_s": 728.1
     },
     "skills": 20,
     "mcp": 2,
@@ -1414,7 +1414,7 @@
       "memory engine com TTL/export",
       "integrações Supabase/Figma/Linear/Notion/Stripe (sem conta de teste)"
     ],
-    "atualizado_em": "2026-11-29T16:12:00-03:00",
+    "atualizado_em": "2026-11-29T21:10:00-03:00",
     "riscos_abertos": [
       {
         "id": "R-FLAKE-1",
@@ -1497,6 +1497,9 @@
       "evidencia": "docs/evidence/pypi/publicacao-20261129.json",
       "limite": "publica o mesmo codigo do repo; homologacao das skills segue a do repositorio",
       "release": "scripts/dz23-release.py + workflow dispatch; bump commit tag e GitHub release automaticos"
+    },
+    "gate_checks_novos": {
+      "release:versao": "confere as quatro fontes de versao antes de publicar"
     }
   }
 }
