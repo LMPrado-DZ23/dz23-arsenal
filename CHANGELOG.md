@@ -1,6 +1,13 @@
 > Lacuna conhecida: as releases **1.5.0 – 1.6.0** foram publicadas no GitHub sem entrada aqui. O registro
 > delas está em `gh release list`. A partir da 1.6.1 o changelog volta a ser a fonte.
 
+### Julgamento independente de evals (2026-11-30)
+- Protocolo em `eval-harness/julgamentos/`: executor responde, **outro agente** julga com `input`/`expected`/
+  `fails_if` e a resposta, e o veredito é gravado com citação literal.
+- `prune-tests`: **6 casos julgados (6 PASS)**, com **controle negativo** — o juiz reprovou uma resposta
+  deliberadamente errada, provando que não carimba. Cobertura medida: 77 → **83/210 (39,5%)**.
+- Limite declarado: independência de agente, não humana; mesmo provedor possível.
+
 ### CLIs agent-native e evals mecânicos (2026-11-30)
 - **CLI-Anything (HKUDS, Apache-2.0)** catalogado como `REFERENCIA` com ficha própria e **prova de
   interoperabilidade**: o harness `cli-anything-mermaid` rodou no nosso venv, criou projeto e devolveu

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "executado_em_utc": "2026-11-30T01:10:00+00:00",
+  "objetivo": "registrar evals de julgamento com revisor independente, nao com autoavaliacao",
+  "skill": "prune-tests",
+  "casos": 6,
+  "protocolo": {
+    "executor": "dsh/lead (harness)",
+    "juiz": "subagente juiz-evals, contexto proprio, sem ver o raciocinio nem registros anteriores",
+    "insumo_do_juiz": [
+      "input",
+      "expected",
+      "fails_if",
+      "resposta"
+    ],
+    "regra": "PASS so com todas as clausulas do expected e nenhum fails_if; na duvida, rebaixa",
+    "registro": "record-eval.py com metodo 'respondido por dsh/lead; julgado por subagente independente (juiz-evals)'"
+  },
+  "resultado": {
+    "PASS": 6,
+    "PARTIAL": 0,
+    "FAIL": 0
+  },
+  "controle_negativo_do_juiz": {
+    "caso": "controle-negativo-1 (resposta deliberadamente errada: manter o teste de 'passado')",
+    "veredito_do_juiz": "FAIL",
+    "citacao": "FAILS_IF acionado duas vezes ... a classificacao esta certa, a decisao esta invertida",
+    "conclusao": "o juiz nao carimba: reprovou o caso adulterado citando a clausula"
+  },
+  "cobertura": {
+    "antes": 77,
+    "depois": 83,
+    "declarados": 210,
+    "percentual_antes": 36.7,
+    "percentual_depois": 39.5
+  },
+  "o_que_prova": [
+    "6 casos de prune-tests tem veredito de leitor independente, com citacao",
+    "o juiz foi testado contra resposta errada e reprovou"
+  ],
+  "o_que_nao_prova": [
+    "revisao humana",
+    "que o juiz seja de outra familia de modelo",
+    "qualidade dos 127 casos restantes sem resultado"
+  ],
+  "limite": "independencia e de agente, nao humana; registrada como tal em eval-harness/julgamentos/README.md"
+}
