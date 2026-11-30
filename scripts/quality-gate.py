@@ -128,8 +128,8 @@ def main(argv: list[str]) -> int:
     # um verificador que parou de comparar nada continua devolvendo 0 -- foi o build.py --check
     # da rodada 28, e aqui se descobriu que duas das minhas proprias violacoes eram imaginarias.
     # Este verificador roda ~10 verificadores em sequência: medido em 187 s isolado, e sob carga
-# passou dos 300 s e o gate reprovou por timeout — não por defeito. Timeout próprio, declarado.
-resultados.append(rodar("verificadores-sensiveis", [py, "scripts/audita-sensibilidade.py"], timeout=900))
+    # passou dos 300 s e o gate reprovou por timeout — não por defeito. Timeout próprio, declarado.
+    resultados.append(rodar("verificadores-sensiveis", [py, "scripts/audita-sensibilidade.py"], timeout=900))
     # Estado da instalação do usuário. Entra sem --strict de propósito: divergência de conteúdo
     # entre repo e ~/.agents/skills é defeito real e deve quebrar o gate, mas "nada instalado" é
     # a condição normal de um runner efêmero -- com --strict este check seria vermelho em todo CI
