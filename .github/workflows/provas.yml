@@ -1,0 +1,93 @@
+name: provas
+
+# Prova de EXECUÇÃO real dos verificadores — o que o gate offline não pode rodar.
+#
+# O gate é offline por desenho: não sobe container nem navegador. Isso deixava três provas dependentes de
+# alguém rodar na mão. Este workflow as roda a cada push em main e semanalmente, e falha se qualquer uma
+# deixar de detectar o defeito plantado:
+#
+#   1. postgres  — Postgres 16 real: schema com defeitos -> 2 FAIL -> correção -> 0 FAIL
+#   2. e2e-dom   — fixture estática com 6 defeitos -> 6/6 detectados em Chromium
+#   3. e2e-app   — backend com login e isolamento entre tenants -> 9/9 passos, 404 entre tenants
+#
+# Se um dia um verificador parar de ficar vermelho, é aqui que aparece.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * 1"  # toda segunda, 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  postgres:
+    name: prova postgres
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Prova o preflight contra Postgres real (2 FAIL -> 0 FAIL)
+        run: python scripts/prova-preflight-postgres.py --json | tee /tmp/prova-postgres.json
+
+      - name: Confere o veredito
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          d = json.load(open("/tmp/prova-postgres.json"))
+          assert d["veredito"] == "PASS", d
+          assert d["antes"]["fail"] >= 1, "o schema com defeito precisa reprovar"
+          assert d["depois"]["fail"] == 0, "depois da correção não pode haver FAIL"
+          assert d["depois"]["manual"] >= 1, "backup/restore é MANUAL por definição"
+          print("postgres:", d["antes"]["fail"], "FAIL ->", d["depois"]["fail"], "FAIL")
+          PY
+
+  e2e:
+    name: prova e2e
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Instala Playwright e Chromium
+        run: |
+          npm install -g @playwright/test@1.65.1
+          npx --yes playwright@1.65.1 install --with-deps chromium
+
+      - name: Prova DOM (6 defeitos plantados)
+        run: python scripts/prova-e2e-local.py --json | tee /tmp/prova-dom.json
+
+      - name: Prova app com backend (9 passos, isolamento entre tenants)
+        run: python scripts/prova-e2e-backend.py --json | tee /tmp/prova-app.json
+
+      - name: Confere os vereditos
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          dom = json.load(open("/tmp/prova-dom.json"))
+          app = json.load(open("/tmp/prova-app.json"))
+          assert dom["veredito"] == "PASS", dom
+          assert dom["auditoria"]["regras_encontradas"] == 6, dom["auditoria"]
+          assert app["veredito"] == "PASS", app
+          assert app["relatorio"]["passos"] == 9 and app["relatorio"]["falharam"] == 0, app["relatorio"]
+          print("dom: 6/6 regras · app: 9/9 passos")
+          PY
