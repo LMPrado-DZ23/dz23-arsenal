@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "fonte": "traducoes curtas das descricoes de docs/capacidades.json",
+  "descricoes": {
+    "dz23-autonomous-improvement-ultimate": "Autonomous /goal cycles: audit, root-cause, implement, test, adversarial review and retest.",
+    "dz23-backend-data-architect": "Backend, schema, API contracts, safe migrations, multi-tenancy and observability.",
+    "dz23-codebase-cartographer": "Turns an unknown repo into a verifiable map before any change, with file:line evidence.",
+    "dz23-devops-cloud-deployer": "Containers, CI gates, secrets per environment, progressive deploy and rehearsed rollback.",
+    "dz23-e2e-browser-verifier": "Real-browser E2E: critical flows, artifacts, accessibility audit and PASS/PARTIAL/FAIL/BLOCKED verdict.",
+    "dz23-penteste": "Governance for authorized security assessments: scope, approvals and evidence (no default offensive install).",
+    "dz23-performance-scalability-engine": "Measure first, set a budget, attack the real bottleneck and prove with before/after.",
+    "dz23-postgres-prod-preflight": "10 pre-production Postgres/Supabase gates read from the catalog, not memory.",
+    "dz23-project-governance": "L1–L3 decision gate, evidence-based plan, execution and a panel derived from the plan.",
+    "dz23-reverse-engineer-anything": "Native/firmware reverse engineering with a pure-Python engine (uImage CRC, ESP, UF2, DTB, ELF).",
+    "dz23-spec-to-system-engine": "Request to executable spec: verifiable requirements, slices, contracts, risks and traceability.",
+    "dz23-ultimate-pro-max": "Premium art direction, UX, interface architecture, accessibility and visual QA.",
+    "prune-tests": "Removes tests that do not guard behavior; keeps the ones that fail on regression.",
+    "replica-brand": "Names and rebrands a clone: trademark/domain checks, palette with contrast, logo brief, voice.",
+    "replica-diff": "Feature parity score and screenshot layout diff that ignores color.",
+    "replica-entrepreneur": "Researches the original app and real user reviews to produce a fix plan and positioning angle.",
+    "replica-launch": "Launch copy, pricing against the public original and store listing within platform limits.",
+    "replica-recon": "Black-box recon map of an app: screens, flows, components, data model and feature matrix.",
+    "untangle-codebase": "Untangles a whole codebase in one pass so agents read less and break less.",
+    "web-design-guidelines": "Reviews UI code against 104 Web Interface Guidelines rules, offline, with file:line output."
+  }
+}

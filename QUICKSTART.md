@@ -59,10 +59,10 @@ Escolha uma skill pelo problema, não pelo nome:
 
 | Harness | Como as skills aparecem |
 |---|---|
-| Claude Code | `~/.claude/skills` (junction para `~/.agents/skills`) |
-| Codex | `~/.codex/skills` |
+| Claude Code | `~/.claude/skills` (diretório próprio; ver `docs/harness-matriz.md`) |
+| Codex | `~/.agents/skills` (alvo universal) |
 | DeepSeek Harness | `~/.agents/skills` |
-| Cursor | `~/.agents/skills` |
+| Cursor | diretório próprio — `NOT_TESTED` |
 
 Se o seu harness não estiver na lista, leia `docs/harness-integration.md` antes de assumir suporte.
 

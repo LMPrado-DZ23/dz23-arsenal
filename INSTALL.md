@@ -11,7 +11,7 @@ Contrato: **diagnóstico → plano → consentimento → instalação → verifi
 python scripts/dz23-install.py doctor          # relatório humano
 python scripts/dz23-install.py doctor --json   # saída de máquina (schema 1)
 python scripts/dz23-install.py doctor --deep   # + handshake do MCP (mais lento)
-python scripts/dz23-install.py doctor --plan --perfil enterprise   # plano, sem executar
+python scripts/dz23-doctor.py --plan --perfil enterprise   # plano, sem executar
 ```
 
 O doctor **não instala, não eleva, não abre rede por conta própria e não lê credencial**. Ele classifica

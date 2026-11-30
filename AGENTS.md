@@ -14,7 +14,7 @@ framework: é um conjunto de capacidades com verificadores, evidência e limites
 | Skills | **20** (12 próprias + 8 incorporadas) | `skills/<nome>/SKILL.md` |
 | MCPs | **2** | `mcp/dz23-subagents-universal-mcp/`, `mcp/pentagi-mcp/` |
 | Bundle de agentes | **1** (88 perfis) | `bundle/dz23-dsh-agency/` |
-| Fontes de referência | **28** | `docs/fontes-externas.json` |
+| Fontes de referência | **39** (38 do GOAL + 1 preservada) | `docs/fontes-externas.json` |
 | Prompts | **10** | `prompts/` |
 | Checks do quality gate | **140** | `scripts/quality-gate.py` |
 
@@ -36,8 +36,8 @@ catalog/                 metadados de fontes
 1. **Diagnóstico, somente leitura:** `python scripts/dz23-install.py doctor --json`
 2. **Plano:** mostrar o que está `MISSING`/`INCOMPATIBLE`/`NEEDS_AUTH` com origem, versão e privilégio.
 3. **Consentimento:** pedir autorização explícita ao usuário **antes** de instalar qualquer coisa.
-4. **Instalação:** `python scripts/dz23-install.py install` (dry-run por padrão? não: use `--dry-run`
-   primeiro e só depois sem a flag).
+4. **Instalação:** rode `python scripts/dz23-install.py install --dry-run` primeiro; só depois repita
+   sem `--dry-run`, com a lista aprovada.
 5. **Verificação:** `python scripts/dz23-install.py doctor --deep` + smoke test da skill escolhida.
 6. **Rollback:** `python scripts/dz23-install.py rollback` remove apenas o que o manifesto registrou.
 

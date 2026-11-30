@@ -1,6 +1,6 @@
 # Limitações — dz23-arsenal
 
-Retrato honesto, **atualizado na auditoria de 2026-11-29**. O arsenal **não** é universal nem
+Retrato honesto, **atualizado em 2026-11-30**. O arsenal **não** é universal nem
 "superior a tudo"; é forte em governança e densidade de verificadores, e limitado onde a prova exige
 infra, hardware, juízo independente ou adoção externa. Superioridade só é declarada com benchmark
 comparável e evidência — nunca por volume.
@@ -145,3 +145,21 @@ CI — a fixture é estática e a execução é local.
 para pedido de outro tenant por API e por clique na UI, **401** sem token e estado vazio. O que segue
 fora: persistência real (dados em memória; o preflight de Postgres cobre banco) e trace/vídeo em CI.
 
+## Capacidades condicionais — os cinco bloqueios externos
+
+| ID | Item | Estado | Bloqueio | Destrava com |
+|---|---|---|---|---|
+| B1 | Assinatura iOS de distribuição | `BLOCKED` | conta Apple Developer + certificado `.p12` + provisioning | 5 secrets; workflow `ios-sign-distribution.yml` pronto |
+| B2 | `dz23-penteste` (10 evals) | `BLOCKED` | alvo autorizado e escopo por escrito | autorização formal com alvo e janela |
+| B3 | Supabase específico (anon/authenticated, PostgREST) | `NOT_TESTED` | projeto + chaves | projeto descartável + DSN read-only |
+| B4 | 12 endpoints MCP | `NOT_TESTED` | conta/chave por serviço | credencial de teste por serviço |
+| B5 | E2B remoto | `NOT_TESTED` | conta E2B | chave de sandbox |
+
+## iOS: três estados, não um
+
+| Etapa | Estado | Evidência |
+|---|---|---|
+| compilar para `arm64-apple-ios17.0` e simulador | **PASS** | `docs/evidence/ios/resultado-macos-ci-20261129.json` |
+| empacotar `.app` + `.ipa` e assinar **ad-hoc** | **PASS** | `docs/evidence/ios/resultado-pacote-20261129.json` |
+| assinar para distribuição (App Store/TestFlight) | **BLOCKED** | `docs/evidence/ios/SIGNING.md` |
+| instalar e executar em aparelho iOS | **NOT_TESTED** | sem dispositivo neste ambiente |

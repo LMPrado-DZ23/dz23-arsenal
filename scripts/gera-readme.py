@@ -74,9 +74,19 @@ def bloco_skills(idioma: str, skills: list[dict]) -> str:
     inc = {"pt": "incorporada", "en": "bundled"}[idioma]
     linhas = [f"### {titulo}", "", f"| {col_nome} | {col_versao} | {col_tipo} | {col_desc} |",
               "|---|---|---|---|"]
+    en = {}
+    arquivo_en = Path(__file__).resolve().parent.parent / "docs" / "capacidades-en.json"
+    if idioma == "en" and arquivo_en.is_file():
+        try:
+            en = json.loads(arquivo_en.read_text(encoding="utf-8")).get("descricoes", {})
+        except (OSError, json.JSONDecodeError):
+            en = {}
     for s in skills:
         tipo = dono if s["propria"] else inc
-        linhas.append(f"| [`{s['nome']}`]({s['link']}) | {s['versao']} | {tipo} | {s['descricao']} |")
+        desc = en.get(s["nome"], s["descricao"]) if idioma == "en" else s["descricao"]
+        if len(desc) > 200:
+            desc = desc[:197].rstrip(" ,.;:-") + "…"
+        linhas.append(f"| [`{s['nome']}`]({s['link']}) | {s['versao']} | {tipo} | {desc} |")
     return "\n".join(linhas)
 
 
@@ -140,7 +150,7 @@ def texto(idioma: str) -> str:
             "python scripts/dz23-install.py doctor        # diagnóstico, somente leitura",
             "python scripts/dz23-install.py install --dry-run   # plano, sem efeito",
             "python scripts/dz23-install.py install       # instala as skills aprovadas",
-            "python scripts/quality-gate.py               # 125 checagens offline",
+            f"python scripts/quality-gate.py               # {checks} checagens offline",
             "```",
             "",
             "## Instalação assistida por IA (copie e cole)",
@@ -167,7 +177,7 @@ def texto(idioma: str) -> str:
             "  M --> D[(Memória por projeto)]",
             "  S --> V[Verificadores]",
             "  M --> V",
-            "  V --> G[Quality gate: 125 checks]",
+            f"  V --> G[Quality gate: {checks} checks]",
             "  G --> E[Evidência versionada]",
             "```",
             "",
@@ -193,17 +203,6 @@ def texto(idioma: str) -> str:
             "| `scripts/dz23-gateway.py` | gateway MCP por allowlist: handshake, ferramentas e latência | `python scripts/dz23-gateway.py --autoteste` |",
             "| `scripts/dz23-memory.py` | memória do núcleo: export com hash, TTL/purge e dedup exato | `python scripts/dz23-memory.py --autoteste` |",
             "",
-            "## Arsenal tools",
-            "",
-            "| Tool | What it does | Verification |",
-            "|---|---|---|",
-            "| `scripts/dz23-install.py` | doctor, plan, install, verify, repair, rollback, lock and resume | `python scripts/dz23-install.py --selftest` |",
-            "| `scripts/dz23-sandbox.py` | isolated run (no network, read-only root, limits, cleanup) | `python scripts/dz23-sandbox.py --autoteste` |",
-            "| `scripts/dz23-capabilities.py` | canonical registry + capability router | `python scripts/dz23-capabilities.py --autoteste` |",
-            "| `scripts/dz23-github.py` | read-only GitHub through `gh` OAuth | `python scripts/dz23-github.py --autoteste` |",
-            "| `scripts/dz23-context.py` | offline-first dependency context, cache and injection filter | `python scripts/dz23-context.py --autoteste` |",
-            "| `scripts/dz23-gateway.py` | allowlisted MCP gateway: handshake, tools and latency | `python scripts/dz23-gateway.py --autoteste` |",
-            "| `scripts/dz23-memory.py` | core memory: hashed export, TTL/purge and exact dedup | `python scripts/dz23-memory.py --autoteste` |",
             "",
             "## Documentação",
             "",
@@ -216,29 +215,17 @@ def texto(idioma: str) -> str:
             "| [COMPATIBILITY.md](COMPATIBILITY.md) | plataforma e harness, com o que não foi testado |",
             "| [TROUBLESHOOTING.md](TROUBLESHOOTING.md) | sintoma → causa → correção |",
             "| [docs/integration-map.md](docs/integration-map.md) | o que está conectado e como foi provado |",
+            "| [docs/harness-matriz.md](docs/harness-matriz.md) | instalado / configurado / descoberto / exercitado por harness |",
             "| [docs/RESOURCE-PROFILE.md](docs/RESOURCE-PROFILE.md) | RAM, VRAM e limites adotados |",
             "| [cli/install-windows.md](cli/install-windows.md) · [cli/install-linux.md](cli/install-linux.md) | instalação por sistema |",
             "",
-            "## Documentation",
             "",
-            "| Document | Purpose |",
-            "|---|---|",
-            "| [AGENTS.md](AGENTS.md) | agent map: flow, security, evidence |",
-            "| [INSTALL.md](INSTALL.md) | install contract, plan, verify and rollback |",
-            "| [QUICKSTART.md](QUICKSTART.md) | five minutes to the first capability |",
-            "| [DEPENDENCIES.md](DEPENDENCIES.md) | dependency per capability with measured state |",
-            "| [COMPATIBILITY.md](COMPATIBILITY.md) | platform and harness, including what was not tested |",
-            "| [TROUBLESHOOTING.md](TROUBLESHOOTING.md) | symptom → cause → fix |",
-            "| [docs/integration-map.md](docs/integration-map.md) | what is connected and how it was proven |",
-        "| [docs/harness-matriz.md](docs/harness-matriz.md) | installed / configured / discovered / exercised per harness |",
-            "| [docs/RESOURCE-PROFILE.md](docs/RESOURCE-PROFILE.md) | RAM, VRAM and adopted limits |",
-            "| [cli/install-windows.md](cli/install-windows.md) · [cli/install-linux.md](cli/install-linux.md) | per-OS install |",
-            "",
-            "## Prompts",
+        "",
+        "## Prompts",
             "",
             f"{prompts} prompts em [`prompts/`](prompts/), incluindo o "
             "[BASE MASTER v3](prompts/BASE_MASTER_v3.md) — prompt universal de engenharia, preservado "
-            "byte a byte do anexo (hash em [`BASE_MASTER_v3.meta.json`](prompts/BASE_MASTER_v3.meta.json)).",
+            "byte a byte do anexo — SHA-256 `83158ff0…` em [`BASE_MASTER_v3.meta.json`](prompts/BASE_MASTER_v3.meta.json).",
             "",
             "## Dependências",
             "",
@@ -290,7 +277,7 @@ def texto(idioma: str) -> str:
             "404 entre tenants); uImage com CRC; pacote `dz23arsenal` publicado por OIDC; iOS compilado e",
             "assinado **ad-hoc** em macOS na nuvem.",
             "",
-                "## Evidência e certificação",
+                "## Evidência e certificação (interna, autoavaliação)",
             "",
             f"- Matriz MATRIX-v2.0: [CERTIFICATION-MATRIX.md](docs/CERTIFICATION-MATRIX.md) · relatório: "
             "[CERTIFICATION-REPORT.md](docs/CERTIFICATION-REPORT.md)",
@@ -300,7 +287,8 @@ def texto(idioma: str) -> str:
             "",
             "## Limitações",
             "",
-            "Leia [LIMITATIONS.md](LIMITATIONS.md). Resumo: iOS e GPU como workload são `NOT_TESTED`; "
+            "Leia [LIMITATIONS.md](LIMITATIONS.md). Resumo: build/empacotamento/assinatura ad-hoc de iOS **provados** em CI macOS; "
+            "distribuição assinada `BLOCKED`; instalação/execução em aparelho `NOT_TESTED`; GPU como workload `NOT_TESTED`; "
             "ferramentas de efeito do MCP não foram todas exercitadas; nenhuma avaliação externa de "
             "produto; nenhuma adoção externa registrada.",
             "",
@@ -356,8 +344,23 @@ def texto(idioma: str) -> str:
         "python scripts/dz23-install.py doctor        # read-only diagnosis",
         "python scripts/dz23-install.py install --dry-run   # plan, no effect",
         "python scripts/dz23-install.py install       # install approved skills",
-        "python scripts/quality-gate.py               # 125 offline checks",
+        f"python scripts/quality-gate.py               # {checks} offline checks",
         "```",
+        "",
+        "## Install from PyPI (package `dz23arsenal`)",
+        "",
+        "Same code as the repository, packaged with skills, prompts, MCP and scripts:",
+        "",
+        "```bash",
+        "pip install dz23arsenal        # wheel published via Trusted Publishing (OIDC, no token)",
+        "dz23 version                   # version + data root + skill count",
+        "dz23 doctor                    # read-only diagnosis",
+        "dz23 doctor --plan --perfil developer",
+        "dz23 capabilities rota \"review a database migration\"",
+        "```",
+        "",
+        "The CLI is a thin shell: every command calls the packaged original verifier and **keeps the exit",
+        "code**. Nothing is reimplemented for PyPI — what runs there is the same code as the repo.",
         "",
         "## AI-assisted installation (copy and paste)",
         "",
@@ -383,7 +386,7 @@ def texto(idioma: str) -> str:
         "  M --> D[(Per-project memory)]",
         "  S --> V[Verifiers]",
         "  M --> V",
-        "  V --> G[Quality gate: 125 checks]",
+        f"  V --> G[Quality gate: {checks} checks]",
         "  G --> E[Versioned evidence]",
         "```",
         "",
@@ -397,12 +400,37 @@ def texto(idioma: str) -> str:
         "| [`pentagi-mcp`](mcp/pentagi-mcp/) | PentAGI integration — **not** part of the default install; needs an endpoint and authorized scope | `python scripts/dz23-doctor.py` |",
         f"| [`dz23-dsh-agency`](bundle/dz23-dsh-agency/) | {agentes} specialist profiles + Director | `python bundle/dz23-dsh-agency/build.py --check` |",
         "",
+                "## Arsenal tools",
+            "",
+            "| Tool | What it does | Verification |",
+            "|---|---|---|",
+            "| `scripts/dz23-install.py` | doctor, plan, install, verify, repair, rollback, lock and resume | `python scripts/dz23-install.py --selftest` |",
+            "| `scripts/dz23-sandbox.py` | isolated run (no network, read-only root, limits, cleanup) | `python scripts/dz23-sandbox.py --autoteste` |",
+            "| `scripts/dz23-capabilities.py` | canonical registry + capability router | `python scripts/dz23-capabilities.py --autoteste` |",
+            "| `scripts/dz23-github.py` | read-only GitHub through `gh` OAuth | `python scripts/dz23-github.py --autoteste` |",
+            "| `scripts/dz23-context.py` | offline-first dependency context, cache and injection filter | `python scripts/dz23-context.py --autoteste` |",
+            "| `scripts/dz23-gateway.py` | allowlisted MCP gateway: handshake, tools and latency | `python scripts/dz23-gateway.py --autoteste` |",
+        "",
+            "## Documentation",
+            "",
+            "| Document | Purpose |",
+            "|---|---|",
+            "| [AGENTS.md](AGENTS.md) | agent map: flow, security, evidence |",
+            "| [INSTALL.md](INSTALL.md) | install contract, plan, verify and rollback |",
+            "| [QUICKSTART.md](QUICKSTART.md) | five minutes to the first capability |",
+            "| [DEPENDENCIES.md](DEPENDENCIES.md) | dependency per capability with measured state |",
+            "| [COMPATIBILITY.md](COMPATIBILITY.md) | platform and harness, including what was not tested |",
+            "| [TROUBLESHOOTING.md](TROUBLESHOOTING.md) | symptom → cause → fix |",
+            "| [docs/integration-map.md](docs/integration-map.md) | what is connected and how it was proven |",
+        "| [docs/harness-matriz.md](docs/harness-matriz.md) | installed / configured / discovered / exercised per harness |",
+            "| [docs/RESOURCE-PROFILE.md](docs/RESOURCE-PROFILE.md) | RAM, VRAM and adopted limits |",
+        "",
         "## Prompts",
         "",
         f"{prompts} prompts in [`prompts/`](prompts/), including "
-        "[BASE MASTER v3](prompts/BASE_MASTER_v3.md) — a universal engineering prompt preserved "
+        "[BASE MASTER v3](prompts/BASE_MASTER_v3.md) — universal engineering prompt preserved "
         "byte-for-byte from the attachment (hash in "
-        "[`BASE_MASTER_v3.meta.json`](prompts/BASE_MASTER_v3.meta.json)).",
+        "[`BASE_MASTER_v3.meta.json`](prompts/BASE_MASTER_v3.meta.json) — SHA-256 `83158ff0…`).",
         "",
         "## Dependencies",
         "",
@@ -446,7 +474,7 @@ def texto(idioma: str) -> str:
         "| B3 | Supabase specifics | `NOT_TESTED` | project + keys | disposable read-only DSN |",
         "| B4 | 12 MCP endpoints | `NOT_TESTED` | account/key per service | test credential |",
         "| B5 | Remote E2B | `NOT_TESTED` | E2B account | sandbox key |",
-        "## Evidence and certification",
+        "## Evidence and certification (internal, self-assessment)",
         "",
         "- MATRIX-v2.0: [CERTIFICATION-MATRIX.md](docs/CERTIFICATION-MATRIX.md) · report: "
         "[CERTIFICATION-REPORT.md](docs/CERTIFICATION-REPORT.md)",
@@ -456,7 +484,8 @@ def texto(idioma: str) -> str:
         "",
         "## Limitations",
         "",
-        "Read [LIMITATIONS.md](LIMITATIONS.md). Summary: iOS and GPU-as-workload are `NOT_TESTED`; not "
+        "Read [LIMITATIONS.md](LIMITATIONS.md). Summary: iOS build/packaging/ad-hoc signing **proven** on macOS CI; "
+        "signed distribution `BLOCKED`; on-device install/run `NOT_TESTED`; GPU-as-workload `NOT_TESTED`; not "
         "every side-effect MCP tool has been exercised; no external product evaluation; no external "
         "adoption recorded.",
         "",

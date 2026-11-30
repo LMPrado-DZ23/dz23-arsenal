@@ -3,10 +3,10 @@
 # O token NAO e copiado: os configs apontam para PENTAGI_TOKEN_FILE (segredo em um lugar so).
 [CmdletBinding()]
 param(
-  [string]$TokenFile = "D:\IA-Workspace\Deepseek\projects\pentagi\api-token.txt",
+  [string]$TokenFile = "<workspace>\projects\pentagi\api-token.txt",
   [string]$Url = "https://127.0.0.1:8443",
-  [string]$ServerJs = "D:\IA-Workspace\Deepseek\projects\pentagi-mcp\src\index.js",
-  [string]$DshPatch = "D:\IA-Workspace\Deepseek\.dsh\profiles\desktop\cordis.patch.yml"
+  [string]$ServerJs = "<workspace>\projects\pentagi-mcp\src\index.js",
+  [string]$DshPatch = "<perfil-dsh>\profiles\desktop\cordis.patch.yml"
 )
 
 $nodeExe = (Get-Command node).Source

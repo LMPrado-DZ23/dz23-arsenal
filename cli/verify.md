@@ -8,7 +8,7 @@ pwsh scripts/verify-cli.ps1
 
 ```bash
 # Linux/macOS
-bash scripts/verify-cli.sh 2>/dev/null || echo "use o one-liner abaixo"
+bash scripts/verify-cli.ps1 (não há variante `.sh`; use o one-liner abaixo) 2>/dev/null || echo "use o one-liner abaixo"
 ```
 
 ## O que o script faz

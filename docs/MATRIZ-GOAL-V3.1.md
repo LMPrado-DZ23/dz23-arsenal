@@ -4,7 +4,9 @@
 > está, como foi provado e o que **não** foi provado. Gate verde **não** significa item aprovado; a
 > coluna "Evidência" é o que vale.
 >
-> Medido em 2026-11-30 · HEAD `09a98a3` (ver `docs/inventario-publico.json`) · gate 140/140 · CI verde.
+> Medido em 2026-11-30 no commit `8a16b6d` (gate 140/140, log `docs/evidence/gate-20261130T090016Z.log`).
+> O inventário é regenerado a cada checkpoint; números abaixo vêm de `docs/inventario-publico.json`.
+> CI: execuções `quality`, `provas`, `gitleaks` e `codeql` verdes no mesmo commit.
 
 ## Legenda
 
@@ -126,7 +128,7 @@ do requisito · `FAIL` não atende · `BLOCKED` depende de credencial/autorizaç
 | | |
 |---|---|
 | Base | `docs/homologacao-individual.json` (5 categorias: skills, mcp, core, behavioral, fontes) |
-| Evals | **200/210 (95,2%)** registradas · **132** por revisor independente · **18** controles negativos rejeitados |
+| Evals | **200/210 (95,2%)** registradas · **132** julgados por **agente identificado** (`eval-harness/julgamentos/`), que **não** é revisor humano independente · **18** controles negativos rejeitados |
 | Restante | **10 casos de `dz23-penteste` → `BLOCKED`** (exigem alvo autorizado e escopo por escrito) |
 | Matriz de certificação | `docs/certification.json` (MATRIX-v2.0, 47 requisitos binários) — 100/100 **no perfil homologado**, com os limites de `LIMITATIONS.md` |
 
@@ -156,8 +158,9 @@ do requisito · `FAIL` não atende · `BLOCKED` depende de credencial/autorizaç
 
 ## Conclusão
 
-**Todos os requisitos executáveis sem credencial externa estão comprovados** — 11 dos 15 itens em
-`PASS`, 2 em `PARTIAL` (Integration Hub e endpoints MCP, por escopo de execução), 0 `FAIL`, e
+**Todos os requisitos executáveis sem credencial externa estão comprovados** — **13 dos 15 itens em
+`PASS`** (11 plenos + 2 com limites declarados: Sandbox sem E2B e Homologação com 10 evals bloqueadas),
+**2 em `PARTIAL`** (Integration Hub e endpoints MCP, por escopo de execução), **0 `FAIL`**, e
 **10 evals em `BLOCKED`** por falta de alvo autorizado.
 
 Isto **não é 100/100 universal**: é o máximo demonstrável com o ambiente atual, com cada lacuna

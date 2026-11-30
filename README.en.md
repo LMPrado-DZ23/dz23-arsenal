@@ -26,8 +26,23 @@ cd dz23-arsenal
 python scripts/dz23-install.py doctor        # read-only diagnosis
 python scripts/dz23-install.py install --dry-run   # plan, no effect
 python scripts/dz23-install.py install       # install approved skills
-python scripts/quality-gate.py               # 125 offline checks
+python scripts/quality-gate.py               # 140 offline checks
 ```
+
+## Install from PyPI (package `dz23arsenal`)
+
+Same code as the repository, packaged with skills, prompts, MCP and scripts:
+
+```bash
+pip install dz23arsenal        # wheel published via Trusted Publishing (OIDC, no token)
+dz23 version                   # version + data root + skill count
+dz23 doctor                    # read-only diagnosis
+dz23 doctor --plan --perfil developer
+dz23 capabilities rota "review a database migration"
+```
+
+The CLI is a thin shell: every command calls the packaged original verifier and **keeps the exit
+code**. Nothing is reimplemented for PyPI — what runs there is the same code as the repo.
 
 ## AI-assisted installation (copy and paste)
 
@@ -52,7 +67,7 @@ flowchart LR
   M --> D[(Per-project memory)]
   S --> V[Verifiers]
   M --> V
-  V --> G[Quality gate: 125 checks]
+  V --> G[Quality gate: 140 checks]
   G --> E[Versioned evidence]
 ```
 
@@ -60,26 +75,26 @@ flowchart LR
 
 | Skill | Version | Type | Description and triggers |
 |---|---|---|---|
-| [`dz23-autonomous-improvement-ultimate`](skills/dz23-autonomous-improvement-ultimate/SKILL.md) | 2.2.0 | own | Orquestra objetivos /goal em ciclos autônomos e verificáveis de auditoria, diagnóstico de causa raiz, implementação, testes, revisão adversarial, correção e reteste. Usar em desenvolvimento, depuração, refatoração, QA e  |
-| [`dz23-backend-data-architect`](skills/dz23-backend-data-architect/SKILL.md) | 1.1.2 | own | Skill de engenharia de backend, banco de dados, contratos de API, migrações seguras, multi-tenancy, segurança de aplicação e observabilidade. Ative ao criar, revisar, refatorar ou depurar serviços, endpoints, schemas, mi |
-| [`dz23-codebase-cartographer`](skills/dz23-codebase-cartographer/SKILL.md) | 1.2.0 | own | Engenharia de contexto e mapeamento de codebase: transforma um repositório desconhecido em mapa verificável antes de qualquer mudança — topologia, entry points, grafo real de dependências, fluxo de dados, convenções do r |
-| [`dz23-devops-cloud-deployer`](skills/dz23-devops-cloud-deployer/SKILL.md) | 1.3.0 | own | DevSecOps, containers e deploy autônomo com evidência: imagem mínima e reproduzível, pipeline com gates, configuração e segredos por ambiente, identidade sem chave estática, deploy progressivo (blue-green/canary), rollba |
-| [`dz23-e2e-browser-verifier`](skills/dz23-e2e-browser-verifier/SKILL.md) | 1.2.0 | own | Automação de testes E2E com browser real (Playwright + cross-browser). Verifica fluxos críticos de UI, captura evidências (screenshot, vídeo, trace, network, console), audita acessibilidade (axe + WCAG 2.2 AA) e emite ve |
-| [`dz23-penteste`](skills/dz23-penteste/SKILL.md) | 0.1.0 | own | - Governança e triagem de avaliações de segurança autorizadas com seleção dos motores PentAGI, ARTEX, RAPTOR e REA; valida escopo, aprovações e evidências. |
-| [`dz23-performance-scalability-engine`](skills/dz23-performance-scalability-engine/SKILL.md) | 1.3.4 | own | Plano cirúrgico de otimização de performance e escalabilidade em 4 camadas — Frontend/Interface (UX e renderização), Comunicação/Rede (APIs e fluxos), Backend/Banco (arquitetura) e Infraestrutura/Deploy (DevOps e observa |
-| [`dz23-postgres-prod-preflight`](skills/dz23-postgres-prod-preflight/SKILL.md) | 1.2.0 | own | - Auditoria de pré-produção para Postgres e Supabase: 10 gates de segurança e integridade que a IA costuma deixar passar (RLS sem FORCE, statement_timeout ausente, search_path mutável, constraints fora do banco, view exp |
-| [`dz23-project-governance`](skills/dz23-project-governance/SKILL.md) | 1.0.0 | own | Govern L1-L3 project work with a decision gate, evidence-based planning, architecture, execution, verification, and a panel derived from the canonical plan. |
-| [`dz23-reverse-engineer-anything`](skills/dz23-reverse-engineer-anything/SKILL.md) | 1.2.0 | own | Engenharia reversa de binários nativos e firmware com motor próprio em Python puro (zero dependências, offline): parser de U-Boot uImage com CRC, tabela de partição ESP com MD5, UF2 com reconstrução, FIT/Devicetree, Inte |
-| [`dz23-spec-to-system-engine`](skills/dz23-spec-to-system-engine/SKILL.md) | 1.3.0 | own | Transforma pedido, ideia ou documento em especificação executável e plano de construção: requisitos verificáveis, critério de aceite, decomposição em fatias verticais, contratos de interface antes de paralelizar, riscos/ |
-| [`dz23-ultimate-pro-max`](skills/dz23-ultimate-pro-max/SKILL.md) | 2.2.6 | own | Skill de direção de arte premium, UX, frontend, arquitetura de interface, segurança, acessibilidade, performance, QA visual e entrega verificável para sites, SaaS, CRM, ERP, B-3PO, desktop e mobile. Ative ao criar, revis |
-| [`prune-tests`](skills/prune-tests/SKILL.md) | 1.0.0 | bundled | Poda todo teste que não guarda comportamento. Uma suíte cheia de testes que não falham numa regressão (ou que falham sem regressão) custa manutenção e dá falsa confiança: o agente confia num verde que não prova nada. Dia |
-| [`replica-brand`](skills/replica-brand/SKILL.md) | 1.0.0 | bundled | Nomeia e rebranda um clone de app para ser o do próprio usuário: candidatos a nome com as checagens de trademark, domínio, loja e handle a rodar; uma paleta nova conferida para contraste; um brief de logo; um guia de voz |
-| [`replica-diff`](skills/replica-diff/SKILL.md) | 1.0.0 | bundled | Compara um clone contra o app original: um score de paridade de features a partir da matriz (pesado por must/should/could) com a lista do que falta em ordem de construção, mais um diff de layout por screenshot que ignora |
-| [`replica-entrepreneur`](skills/replica-entrepreneur/SKILL.md) | 1.0.0 | bundled | Pesquisa o app que está sendo clonado e lê o que os usuários reais dizem em avaliações públicas (App Store, Google Play, G2, Capterra, Trustpilot, Reddit, Hacker News, o board de feature-request dele), ranqueia o que ode |
-| [`replica-launch`](skills/replica-launch/SKILL.md) | 1.0.0 | bundled | Escreve o lançamento de um clone: a landing page construída sobre o ângulo de posicionamento, o preço fixado contra o preço público do original e as reclamações dos usuários, e a listagem de App Store e Google Play confe |
-| [`replica-recon`](skills/replica-recon/SKILL.md) | 1.0.0 | bundled | Engenharia reversa black-box de um app em um mapa de recon: inventário de telas, fluxos de usuário, lista de componentes, modelo de dados inferido e matriz de features — a partir de páginas públicas, screenshots, listage |
-| [`untangle-codebase`](skills/untangle-codebase/SKILL.md) | 1.0.0 | bundled | Desembaraça um codebase inteiro num passe só, para que agentes que trabalham nele leiam menos por mudança, quebrem menos sem perceber e depurem mais rápido. Diagnóstico estrutural por "estas peças mudam juntas?": catalog |
-| [`web-design-guidelines`](skills/web-design-guidelines/SKILL.md) | 1.0.0 | bundled | Revisa código de UI contra as Web Interface Guidelines (104 regras em 17 categorias: acessibilidade, foco, formulários, animação, tipografia, performance, dark mode, i18n, hidratação, anti-padrões e mais). O conhecimento |
+| [`dz23-autonomous-improvement-ultimate`](skills/dz23-autonomous-improvement-ultimate/SKILL.md) | 2.2.0 | own | Autonomous /goal cycles: audit, root-cause, implement, test, adversarial review and retest. |
+| [`dz23-backend-data-architect`](skills/dz23-backend-data-architect/SKILL.md) | 1.1.2 | own | Backend, schema, API contracts, safe migrations, multi-tenancy and observability. |
+| [`dz23-codebase-cartographer`](skills/dz23-codebase-cartographer/SKILL.md) | 1.2.0 | own | Turns an unknown repo into a verifiable map before any change, with file:line evidence. |
+| [`dz23-devops-cloud-deployer`](skills/dz23-devops-cloud-deployer/SKILL.md) | 1.3.0 | own | Containers, CI gates, secrets per environment, progressive deploy and rehearsed rollback. |
+| [`dz23-e2e-browser-verifier`](skills/dz23-e2e-browser-verifier/SKILL.md) | 1.2.0 | own | Real-browser E2E: critical flows, artifacts, accessibility audit and PASS/PARTIAL/FAIL/BLOCKED verdict. |
+| [`dz23-penteste`](skills/dz23-penteste/SKILL.md) | 0.1.0 | own | Governance for authorized security assessments: scope, approvals and evidence (no default offensive install). |
+| [`dz23-performance-scalability-engine`](skills/dz23-performance-scalability-engine/SKILL.md) | 1.3.4 | own | Measure first, set a budget, attack the real bottleneck and prove with before/after. |
+| [`dz23-postgres-prod-preflight`](skills/dz23-postgres-prod-preflight/SKILL.md) | 1.2.0 | own | 10 pre-production Postgres/Supabase gates read from the catalog, not memory. |
+| [`dz23-project-governance`](skills/dz23-project-governance/SKILL.md) | 1.0.0 | own | L1–L3 decision gate, evidence-based plan, execution and a panel derived from the plan. |
+| [`dz23-reverse-engineer-anything`](skills/dz23-reverse-engineer-anything/SKILL.md) | 1.2.0 | own | Native/firmware reverse engineering with a pure-Python engine (uImage CRC, ESP, UF2, DTB, ELF). |
+| [`dz23-spec-to-system-engine`](skills/dz23-spec-to-system-engine/SKILL.md) | 1.3.0 | own | Request to executable spec: verifiable requirements, slices, contracts, risks and traceability. |
+| [`dz23-ultimate-pro-max`](skills/dz23-ultimate-pro-max/SKILL.md) | 2.2.6 | own | Premium art direction, UX, interface architecture, accessibility and visual QA. |
+| [`prune-tests`](skills/prune-tests/SKILL.md) | 1.0.0 | bundled | Removes tests that do not guard behavior; keeps the ones that fail on regression. |
+| [`replica-brand`](skills/replica-brand/SKILL.md) | 1.0.0 | bundled | Names and rebrands a clone: trademark/domain checks, palette with contrast, logo brief, voice. |
+| [`replica-diff`](skills/replica-diff/SKILL.md) | 1.0.0 | bundled | Feature parity score and screenshot layout diff that ignores color. |
+| [`replica-entrepreneur`](skills/replica-entrepreneur/SKILL.md) | 1.0.0 | bundled | Researches the original app and real user reviews to produce a fix plan and positioning angle. |
+| [`replica-launch`](skills/replica-launch/SKILL.md) | 1.0.0 | bundled | Launch copy, pricing against the public original and store listing within platform limits. |
+| [`replica-recon`](skills/replica-recon/SKILL.md) | 1.0.0 | bundled | Black-box recon map of an app: screens, flows, components, data model and feature matrix. |
+| [`untangle-codebase`](skills/untangle-codebase/SKILL.md) | 1.0.0 | bundled | Untangles a whole codebase in one pass so agents read less and break less. |
+| [`web-design-guidelines`](skills/web-design-guidelines/SKILL.md) | 1.0.0 | bundled | Reviews UI code against 104 Web Interface Guidelines rules, offline, with file:line output. |
 
 ## MCP servers and bundle
 
@@ -89,9 +104,34 @@ flowchart LR
 | [`pentagi-mcp`](mcp/pentagi-mcp/) | PentAGI integration — **not** part of the default install; needs an endpoint and authorized scope | `python scripts/dz23-doctor.py` |
 | [`dz23-dsh-agency`](bundle/dz23-dsh-agency/) | 88 specialist profiles + Director | `python bundle/dz23-dsh-agency/build.py --check` |
 
+## Arsenal tools
+
+| Tool | What it does | Verification |
+|---|---|---|
+| `scripts/dz23-install.py` | doctor, plan, install, verify, repair, rollback, lock and resume | `python scripts/dz23-install.py --selftest` |
+| `scripts/dz23-sandbox.py` | isolated run (no network, read-only root, limits, cleanup) | `python scripts/dz23-sandbox.py --autoteste` |
+| `scripts/dz23-capabilities.py` | canonical registry + capability router | `python scripts/dz23-capabilities.py --autoteste` |
+| `scripts/dz23-github.py` | read-only GitHub through `gh` OAuth | `python scripts/dz23-github.py --autoteste` |
+| `scripts/dz23-context.py` | offline-first dependency context, cache and injection filter | `python scripts/dz23-context.py --autoteste` |
+| `scripts/dz23-gateway.py` | allowlisted MCP gateway: handshake, tools and latency | `python scripts/dz23-gateway.py --autoteste` |
+
+## Documentation
+
+| Document | Purpose |
+|---|---|
+| [AGENTS.md](AGENTS.md) | agent map: flow, security, evidence |
+| [INSTALL.md](INSTALL.md) | install contract, plan, verify and rollback |
+| [QUICKSTART.md](QUICKSTART.md) | five minutes to the first capability |
+| [DEPENDENCIES.md](DEPENDENCIES.md) | dependency per capability with measured state |
+| [COMPATIBILITY.md](COMPATIBILITY.md) | platform and harness, including what was not tested |
+| [TROUBLESHOOTING.md](TROUBLESHOOTING.md) | symptom → cause → fix |
+| [docs/integration-map.md](docs/integration-map.md) | what is connected and how it was proven |
+| [docs/harness-matriz.md](docs/harness-matriz.md) | installed / configured / discovered / exercised per harness |
+| [docs/RESOURCE-PROFILE.md](docs/RESOURCE-PROFILE.md) | RAM, VRAM and adopted limits |
+
 ## Prompts
 
-10 prompts in [`prompts/`](prompts/), including [BASE MASTER v3](prompts/BASE_MASTER_v3.md) — a universal engineering prompt preserved byte-for-byte from the attachment (hash in [`BASE_MASTER_v3.meta.json`](prompts/BASE_MASTER_v3.meta.json)).
+10 prompts in [`prompts/`](prompts/), including [BASE MASTER v3](prompts/BASE_MASTER_v3.md) — universal engineering prompt preserved byte-for-byte from the attachment (hash in [`BASE_MASTER_v3.meta.json`](prompts/BASE_MASTER_v3.meta.json) — SHA-256 `83158ff0…`).
 
 ## Dependencies
 
@@ -132,7 +172,7 @@ what is missing and what unlocks each one.
 | B3 | Supabase specifics | `NOT_TESTED` | project + keys | disposable read-only DSN |
 | B4 | 12 MCP endpoints | `NOT_TESTED` | account/key per service | test credential |
 | B5 | Remote E2B | `NOT_TESTED` | E2B account | sandbox key |
-## Evidence and certification
+## Evidence and certification (internal, self-assessment)
 
 - MATRIX-v2.0: [CERTIFICATION-MATRIX.md](docs/CERTIFICATION-MATRIX.md) · report: [CERTIFICATION-REPORT.md](docs/CERTIFICATION-REPORT.md)
 - Individual homologation (skills, tools, core, behavior, sources): [HOMOLOGACAO-INDIVIDUAL.md](docs/HOMOLOGACAO-INDIVIDUAL.md)
@@ -140,7 +180,7 @@ what is missing and what unlocks each one.
 
 ## Limitations
 
-Read [LIMITATIONS.md](LIMITATIONS.md). Summary: iOS and GPU-as-workload are `NOT_TESTED`; not every side-effect MCP tool has been exercised; no external product evaluation; no external adoption recorded.
+Read [LIMITATIONS.md](LIMITATIONS.md). Summary: iOS build/packaging/ad-hoc signing **proven** on macOS CI; signed distribution `BLOCKED`; on-device install/run `NOT_TESTED`; GPU-as-workload `NOT_TESTED`; not every side-effect MCP tool has been exercised; no external product evaluation; no external adoption recorded.
 
 ## Security
 

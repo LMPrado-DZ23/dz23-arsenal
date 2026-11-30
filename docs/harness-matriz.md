@@ -13,7 +13,7 @@
 |---|---|---|---|---|
 | **DeepSeek Harness (DSH)** | sim | `~/.agents/skills` (convenção universal) | perfil do DSH | **exercitado** — skills instaladas e usadas nesta sessão |
 | **Codex CLI** | sim (`~/.codex/config.toml`, `auth.json`) | `~/.agents/skills` | `[mcp_servers.*]` | **instalado** · configuração do Arsenal **não exercitada** |
-| **Claude Code** | sim (`~/.claude.json`, `~/.claude/skills`) | `~/.claude/skills` + plugin | `mcpServers` | **instalado** · configuração do Arsenal **não exercitada** |
+| **Claude Code** | sim (`~/.claude.json`, `~/.claude/skills` com 123 entradas) | `~/.claude/skills` (diretório próprio) | `mcpServers` | **instalado** · configuração do Arsenal **não exercitada** |
 | **Gemini CLI** | diretório presente | próprio | próprio | **NOT_TESTED** |
 | **Qwen Code** | diretório presente | próprio / `~/.agents/skills` | próprio | **NOT_TESTED** |
 | **OpenCode** | diretório presente | próprio | `mcp` | **NOT_TESTED** |
@@ -30,7 +30,7 @@ outras coleções usam o mesmo alvo universal. O instalador do Arsenal registra 
 
 | Capacidade | DSH | Codex | Claude Code | Outros |
 |---|---|---|---|---|
-| 20 skills (`~/.agents/skills`) | **descoberto + exercitado** | **descoberto** (mesmo diretório) | não (usa `~/.claude/skills`) | NOT_TESTED |
+| 20 skills (`~/.agents/skills`) | **descoberto + exercitado** | **descoberto** (mesmo diretório) | **não** — usa `~/.claude/skills`, que não recebeu esta instalação | NOT_TESTED |
 | Núcleo MCP (24 ferramentas) | **exercitado** (handshake + chamada real) | não configurado | não configurado | — |
 | `refsrv-memory` (terceiro, stdio) | **exercitado** (leitura; escrita recusada) | — | — | — |
 | DeepWiki / Context7 (HTTP) | **exercitado** (leitura) | — | — | — |
@@ -57,6 +57,7 @@ não instalação automática: o Arsenal não edita configuração de harness se
 
 - Cobre **uma máquina**. Em outra máquina, os estados precisam ser remedidos com
   `python scripts/dz23-install.py doctor --json`.
-- "Descoberto" para Codex e Claude Code significa que o diretório de skills é lido por eles; **não**
-  significa que eu tenha aberto cada harness e confirmado a listagem nesta rodada.
+- "Descoberto" para Codex significa que ele lê o mesmo `~/.agents/skills` medido; para Claude Code,
+  significa que `~/.claude/skills` existe como diretório próprio com 123 entradas. **Não** significa que eu
+  tenha aberto cada harness e conferido a listagem nesta rodada.
 - Nenhuma capacidade ofensiva é configurada por padrão em nenhum harness.

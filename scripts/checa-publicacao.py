@@ -40,6 +40,8 @@ PADROES_BLOQUEADORES = [
 # Caminho DO PROPRIETÁRIO (usuário real) é o que não se publica. Caminho genérico de exemplo
 # (C:\Users\<usuário>, /home/ubuntu) é documentação portátil e vira INFO, não bloqueio.
 PADRAO_CAMINHO = re.compile(r"[A-Za-z]:[\\/]+Users[\\/]+lmpra[^\s\"']*")
+PADRAO_WORKSPACE = re.compile(r"[A-Za-z]:[\\/]+IA-Workspace[^\s\"']*")
+PADRAO_PROJETO = re.compile(r"[A-Za-z]:[\\/]+Users[\\/]+[A-Za-z0-9._-]+[\\/]+Downloads")
 PADRAO_HOME = re.compile(r"/home/lmpra/")
 PADRAO_GENERICO = re.compile(r"[A-Za-z]:[\\/]+Users[\\/]+[^\s\"']+|/home/[a-z0-9_-]+/")
 
@@ -87,7 +89,8 @@ def varre(arquivos: list[str]) -> dict:
                                     "arquivo": rel, "linha": n,
                                     "detalhe": "padrão de segredo em fixture de teste" if fixture else "padrão de segredo"})
             auto_referencia = rel.endswith("checa-publicacao.py")
-            if (PADRAO_CAMINHO.search(linha) or PADRAO_HOME.search(linha)) and not auto_referencia:
+            if (PADRAO_CAMINHO.search(linha) or PADRAO_HOME.search(linha)
+            or PADRAO_WORKSPACE.search(linha) or PADRAO_PROJETO.search(linha)) and not auto_referencia:
                 achados.append({"tipo": "caminho_do_proprietario",
                                 "nivel": "AVISO" if (evidencia or origem_preservada) else "ALTO",
                                 "arquivo": rel, "linha": n,

@@ -233,7 +233,7 @@ Do `quality.yml`, por leitura:
 | `README.md:204` | "O mesmo gate roda em CI a cada push" — falso: faltam `audit-zips`, `verify-cli`, `--report`, `--verify-quotes` isolados |
 | `README.md:65` | linha do pentagi-mcp tem 3 celulas para cabecalho de 4 colunas — renderiza deslocado |
 | `README.md:140` | "7 skills externas empacotadas" — nada em `external/` e empacotado; sao 13 documentos explicitamente nao redistribuidos (`ROADMAP.md:120`) |
-| `installation.md` da ultimate | manda "descobrir o diretorio, nao presumir"; as outras 7 hardcodam `C:\Users\<user>\.agents\skills` — que **nem e** o caminho deste ambiente (`D:\IA-Workspace\Deepseek`) |
+| `installation.md` da ultimate | manda "descobrir o diretorio, nao presumir"; as outras 7 hardcodam `C:\Users\<user>\.agents\skills` — que **nem e** o caminho deste ambiente (`<workspace>`) |
 | `cli/required.md` × `verify-cli.ps1:12-26` | duas listas independentes de CLI que divergem; nada liga uma a outra |
 | `docs/harness-integration.md` | cita `agent-desktop skills get desktop` e MCPs que existem no ambiente do autor, nao no repo clonado — promessa vazia para terceiros |
 | `SECURITY.md` | promete canal privado sem CODEOWNERS nem step que o sustente |

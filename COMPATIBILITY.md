@@ -15,7 +15,7 @@
 | iOS | `NOT_TESTED` | — | — | `NOT_TESTED` | sem macOS/Xcode |
 | GPU como workload | `NOT_TESTED` | `NOT_TESTED` | `NOT_TESTED` | `NOT_TESTED` | render 3D saiu em CPU (WORKBENCH) |
 
-**O que isso não significa:** macOS é suportado pelo código (Python/Node portáveis), mas **não foi
+**O que isso não significa:** o código é portável para macOS (Python/Node), mas **não foi
 executado** — não entra como aprovado. Container Linux **não** substitui host Linux; o host foi medido
 em WSL2 com kernel real (`6.18.58.1-microsoft-standard-WSL2`).
 
@@ -30,12 +30,14 @@ em WSL2 com kernel real (`6.18.58.1-microsoft-standard-WSL2`).
 
 | Harness | Instalado | Configurado | Descoberto | Exercitado | Evidência |
 |---|---|---|---|---|---|
-| Claude Code | ✅ | ✅ (credencial presente) | ✅ 11 skills | ⚠️ chamada de modelo limitada por cota | `docs/evidence/harness/` |
-| Codex | ✅ | ✅ | ✅ 11 skills | ✅ revisão + evals + bateria comportamental | `docs/REVIEWS/`, `docs/evals/` |
-| DeepSeek Harness | ✅ | ✅ | ✅ 12 skills | ✅ sessão real (este trabalho) | `docs/evidence/harness/` |
-| Cursor | ✅ | ✅ | ✅ 12 skills | ⚠️ CLI responde; autenticação não detectada | `docs/evidence/harness/` |
+| Claude Code | ✅ | ✅ (credencial presente) | ⚠️ diretório próprio (123 entradas), não junction | ⚠️ chamada de modelo limitada por cota | `docs/evidence/harness/` |
+| Codex | ✅ | ✅ | ✅ lê `~/.agents/skills` (descoberto; config do Arsenal não exercitada) | ✅ revisão + evals + bateria comportamental | `docs/REVIEWS/`, `docs/evals/` |
+| DeepSeek Harness | ✅ | ✅ | ✅ 20 skills instaladas e exercitadas | ✅ sessão real (este trabalho) | `docs/evidence/harness/` |
+| Cursor | ✅ | ✅ | ⚠️ `NOT_TESTED` no estado desta rodada | ⚠️ CLI responde; autenticação não detectada | `docs/evidence/harness/` |
 
-Skills são descobertas em `~/.agents/skills`, com junction/symlink para `~/.claude/skills` e
+Skills do Arsenal são instaladas em `~/.agents/skills`. Nesta máquina `~/.claude/skills` é um
+**diretório próprio** (123 entradas, não junction) e `~/.agents/skills` tem 122 entradas — inclusive de
+outras coleções. Estado medido por harness em [`docs/harness-matriz.md`](docs/harness-matriz.md). Legado:
 `~/.codex/skills`. O CLI `skills` (Vercel) instala para ~70 harnesses — adesão a esse padrão é item
 **ADAPTAR** em [`matriz-de-requisitos.md`](matriz-de-requisitos.md).
 

@@ -34,7 +34,7 @@ cp -r skills/dz23-devops-cloud-deployer ~/.agents/skills/dz23-devops-cloud-deplo
 ```powershell
 New-Item -ItemType Junction `
   -Path "$env:USERPROFILE\.agents\skills\dz23-devops-cloud-deployer" `
-  -Target "D:\IA-Workspace\dz23-arsenal\skills\dz23-devops-cloud-deployer"
+  -Target "<repo>\skills\dz23-devops-cloud-deployer"
 ```
 
 **Linux / macOS:**

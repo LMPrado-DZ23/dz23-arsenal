@@ -21,7 +21,7 @@ O PentAGI não é MCP por si só: expõe REST + GraphQL com Bearer token (o MCP 
 
 ```powershell
 # 1. PentAGI no ar (stack Docker)
-cd D:\IA-Workspace\Deepseek\projects\pentagi
+cd <workspace>\projects\pentagi
 docker compose up -d          # https://127.0.0.1:8443
 
 # 2. dependências da ponte
@@ -29,7 +29,7 @@ cd ..\pentagi-mcp
 npm install
 
 # 3. token (Settings → API Tokens no PentAGI) num arquivo
-#    D:\IA-Workspace\Deepseek\projects\pentagi\api-token.txt
+#    <workspace>\projects\pentagi\api-token.txt
 
 # 4. registrar nos harnesses (idempotente; faz backup manual antes)
 pwsh -File install-harnesses.ps1
@@ -51,7 +51,7 @@ node scripts/selftest.js
 
 | Harness | Onde foi registrado | Como valida |
 |---|---|---|
-| **DSH** | `D:\IA-Workspace\Deepseek\.dsh\profiles\desktop\cordis.patch.yml` (`mcp-pentagi`) | ferramentas `mcp__pentagi__*` na sessão |
+| **DSH** | `<perfil-dsh>\profiles\desktop\cordis.patch.yml` (`mcp-pentagi`) | ferramentas `mcp__pentagi__*` na sessão |
 | **Codex CLI** | `~/.codex/config.toml` (`[mcp_servers.pentagi]`) | `codex` → `/mcp` |
 | **Claude Code** | `~/.claude.json` (`mcpServers.pentagi`) | `claude` → `/mcp` |
 | Gemini CLI / Qwen Code / OpenCode / Cursor / Copilot | snippet em `harnesses-snippets.txt` | colar no config do harness |

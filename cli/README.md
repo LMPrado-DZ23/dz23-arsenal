@@ -27,10 +27,10 @@ pwsh scripts/verify-cli.ps1 -Json
 
 | Arquivo | Conteúdo |
 |---|---|
-| [`required.md`](required.md) | as 58 disponíveis, por categoria, e o que cada skill exige |
-| [`recommended.md`](recommended.md) | as 56 ausentes, com prioridade ALTA/MÉDIA/BAIXA |
+| [`required.md`](required.md) | as 59 disponíveis, por categoria, e o que cada skill exige |
+| [`recommended.md`](recommended.md) | as 58 ausentes, com prioridade ALTA/MÉDIA/BAIXA |
 | [`install-windows.md`](install-windows.md) | `winget` / `choco` / `scoop`, comando por CLI |
-| [`install-linux.md`](install-linux.md) | `apt` / `brew` / `curl \| sh` |
+| [`install-linux.md`](install-linux.md) | `apt` + Docker; sem `curl \| sh` |
 | [`install-macos.md`](install-macos.md) | `brew`, Command Line Tools (macOS) |
 | [`verify.md`](verify.md) | como rodar a verificação automatizada |
 | [`known-limitations.md`](known-limitations.md) | ferramentas instaladas que **não** entregam a capacidade (REA, kubectl sem contexto) |
@@ -55,10 +55,10 @@ segue com o que for possível sem ela, declarando o que ficou de fora.
 |---|---|---|
 | `git` | versionamento, diff, blame | sim |
 | `python` (3.10+) | scripts das skills | sim |
-| `node` (20+) | MCP, Playwright, tooling JS | sim |
-| `rg` (ripgrep) | busca de código | sim |
-| `jq` | parse de JSON | sim |
-| `curl` | HTTP, health check | sim |
+| `node` (20+) | MCP, Playwright, tooling JS | nas skills que usam MCP/Playwright |
+| `rg` (ripgrep) | busca de código | nas skills de codebase |
+| `jq` | parse de JSON | nas skills de pipeline |
+| `curl` | HTTP, health check | nas skills de integração |
 
 ## Ferramentas por domínio
 

@@ -7,7 +7,7 @@ coluna vertebral comum — o que foi **verificado** nesta máquina e o que é re
 
 | Harness | Skills | MCP | Onde |
 |---|---|---|---|
-| **DSH** | `~/.agents/skills/<nome>/SKILL.md` | `dsh-mcp-client` no `cordis.patch.yml` do perfil | `D:\IA-Workspace\Deepseek\.dsh\profiles\desktop\cordis.patch.yml` |
+| **DSH** | `~/.agents/skills/<nome>/SKILL.md` | `dsh-mcp-client` no `cordis.patch.yml` do perfil | `<perfil-dsh>/cordis.patch.yml` |
 | **Codex CLI** | `~/.agents/skills` (alvo universal) | `~/.codex/config.toml` → `[mcp_servers.<nome>]` | `~/.codex/` |
 | **Claude Code** | `~/.claude/skills` + plugin/marketplace | `~/.claude.json` → `mcpServers` | `~/.claude*` |
 | Gemini CLI · Qwen Code · OpenCode · Cursor · Copilot | diretórios próprios, ou `~/.agents/skills` via alvo universal | config próprio (`mcpServers` / `mcp`) | ver receitas abaixo |

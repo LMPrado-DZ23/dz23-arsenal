@@ -26,7 +26,7 @@ do processo que vai executar.
 
 **Como iniciar:**
 
-- Windows/WSL: `. D:\IA-Workspace\Deepseek\tools\rea-env.ps1` · `source /mnt/d/.../tools/rea-env.sh`
+- Windows/WSL: `. <perfil-dsh>\tools\rea-env.ps1` · `source /mnt/d/.../tools/rea-env.sh`
 - Confira: `rea doctor` (Ghidra e jadx `ok: true`) antes de declarar `AVAILABLE`
 - No DSH, os servers MCP `rea` e `rea-linux` já recebem a env pela config
   (`.dsh\cordis.patch.yml` e `.dsh\profiles\desktop\cordis.patch.yml`)

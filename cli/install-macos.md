@@ -12,8 +12,7 @@
 
 ```bash
 xcode-select --install          # Command Line Tools (git, make, compilador)
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"   # se ainda não houver Homebrew
-brew --version
+brew --version                 # se faltar, instale o Homebrew com o comando oficial do site (não é um script do Arsenal)
 ```
 
 O Arsenal **não** roda `curl | sh` nem instala nada sozinho: o Homebrew entra por decisão sua, e a
@@ -36,7 +35,7 @@ verifica versão e executabilidade, não se a ferramenta faz o que promete.
 ## 3. Plano por perfil (sem efeito)
 
 ```bash
-python scripts/dz23-install.py doctor --plan --perfil developer
+python scripts/dz23-doctor.py --plan --perfil developer
 python scripts/dz23-install.py install --dry-run --only dz23-codebase-cartographer
 ```
 
@@ -76,7 +75,7 @@ python scripts/dz23-install.py rollback          # remove apenas o que o manifes
 | `doctor` diz `MISSING` para Docker | Docker Desktop não iniciado | abrir o app; o CLI existe sem o engine |
 | skill não aparece no harness | harness lê diretório próprio | configurar `~/.agents/skills` ou o diretório do harness |
 | `NEEDS_RESTART` | runtime instalado nesta sessão | fechar e reabrir o harness |
-| MCP não conecta | transporte/args errados | conferir a receita do harness; `sdterr` do servidor |
+| MCP não conecta | transporte/args errados | conferir a receita do harness; `stderr` do servidor |
 
 ## O que **não** é feito aqui
 

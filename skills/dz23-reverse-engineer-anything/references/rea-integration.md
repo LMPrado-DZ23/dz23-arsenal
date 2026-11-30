@@ -61,8 +61,8 @@ O bootstrap único carrega as variáveis de provider:
 
 | Shell | Comando |
 |---|---|
-| PowerShell (Windows) | `. D:\IA-Workspace\Deepseek\tools\rea-env.ps1` |
-| WSL bash | `source /mnt/d/IA-Workspace/Deepseek/tools/rea-env.sh` |
+| PowerShell (Windows) | `. <workspace>\tools\rea-env.ps1` |
+| WSL bash | `source <workspace>/tools/rea-env.sh` |
 | Conferir sem aplicar | `pwsh -File ...\rea-env.ps1 -Check` · `bash .../rea-env.sh check` |
 
 Abrir alvo e analisar (o caminho é **posicional**, não `--path`):
