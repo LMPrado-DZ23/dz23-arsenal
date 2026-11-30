@@ -55,7 +55,7 @@ Declarar perfil não é reduzir escopo: requisito fora do perfil continua no den
 | Isolamento e permissões | atende | D2 = PASS |
 | Revisão independente | atende | E5 = PASS |
 | Plataformas (Linux nativo) | atende | I2 = PASS |
-| Manifests e documentação | atende | 8 check(s) no último log do gate |
+| Manifests e documentação | **não atende** | 8 check(s) no último log do gate |
 | Nenhuma alegação sem evidência | atende | 3 check(s) de evidência no último log do gate |
 
 ## O que este número não significa

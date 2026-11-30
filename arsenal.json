@@ -3,7 +3,7 @@
   "generated_by": "scripts/build-manifest.py",
   "counts": {
     "skills": 20,
-    "external": 20,
+    "external": 21,
     "prompts": 10,
     "mcp": 2,
     "bundle": 1
@@ -270,6 +270,11 @@
       "file": "external/caldoai-skills.md",
       "autor": "caldoai",
       "repo": "https://github.com/caldoai/skills"
+    },
+    {
+      "file": "external/cli-anything.md",
+      "autor": "HKUDS (University of Hong Kong Data Intelligence Lab)",
+      "repo": "https://github.com/HKUDS/CLI-Anything"
     },
     {
       "file": "external/cloudflare-security-audit.md",
