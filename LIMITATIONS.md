@@ -131,3 +131,10 @@ nenhum responde.
 O que continua fora: **Supabase específico** (roles `anon`/`authenticated`, PostgREST, chaves) — exige
 projeto e credenciais do proprietário, e segue `NOT_TESTED`.
 
+## E2E: verificador provado em Chromium real (2026-11-30)
+
+`scripts/prova-e2e-local.py` serve `docs/evidence/e2e/fixture-app/index.html` (seis defeitos plantados)
+e audita com Chromium: **6/6 regras encontradas, 0 erros de console**, e o script **sai 1** se alguma
+regra passar batido. O que continua fora: fluxo autenticado/multi-tenant real e trace/vídeo de falha em
+CI — a fixture é estática e a execução é local.
+

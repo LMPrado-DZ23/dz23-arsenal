@@ -1,6 +1,14 @@
 > Lacuna conhecida: as releases **1.5.0 – 1.6.0** foram publicadas no GitHub sem entrada aqui. O registro
 > delas está em `gh release list`. A partir da 1.6.1 o changelog volta a ser a fonte.
 
+### Prova E2E contra fixture local (2026-11-30)
+- **`scripts/prova-e2e-local.py`** + `docs/evidence/e2e/fixture-app/`: serve uma app com **seis defeitos
+  plantados** (botão só-ícone, `div onClick`, input sem label, `img` sem `alt`, contraste < 4,5:1, link
+  para recurso de outro tenant), audita em **Chromium real** e exige que os seis sejam encontrados.
+  Resultado: **6/6, console errors 0, exit 0**; se qualquer regra passar batido, o script sai 1.
+- Evidência: `docs/evidence/e2e/prova-local-20261130.json`. Roda sob demanda (usa Playwright global);
+  o gate segue offline.
+
 ### Preflight contra Postgres real (2026-11-30)
 - **`scripts/prova-preflight-postgres.py`**: sobe um Postgres 16 isolado (container próprio, porta
   127.0.0.1 aleatória, removido no fim), cria schema com defeitos, roda o preflight, corrige e roda de

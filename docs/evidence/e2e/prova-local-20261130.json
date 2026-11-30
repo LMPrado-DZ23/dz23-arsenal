@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "executado_em_utc": "2026-11-30T07:15:00+00:00",
+  "objetivo": "provar o verificador E2E contra uma app fixture servida localmente, com Chromium real",
+  "metodo": {
+    "script": "scripts/prova-e2e-local.py",
+    "fixture": "docs\\evidence\\e2e\\fixture-app",
+    "url": "http://127.0.0.1:<porta>/index.html",
+    "viewport": "1440x900",
+    "auditor": "docs/evidence/e2e/fixture-app/audita-fixture.mjs",
+    "servidor": "python -m http.server em 127.0.0.1, porta livre, encerrado no fim"
+  },
+  "resultado": {
+    "regras_esperadas": 6,
+    "regras_encontradas": 6,
+    "faltando": [],
+    "console_errors": 0,
+    "achados": [
+      {
+        "regra": "icon-only buttons need aria-label",
+        "seletor": "button",
+        "node": "fechar"
+      },
+      {
+        "regra": "<button> for actions (not <div onClick>)",
+        "seletor": "div[onclick]",
+        "node": "enviar"
+      },
+      {
+        "regra": "form controls need <label> or aria-label",
+        "seletor": "input",
+        "node": "busca"
+      },
+      {
+        "regra": "images need alt",
+        "seletor": "img",
+        "node": "data:image/gif;base64,R0"
+      },
+      {
+        "regra": "text contrast >= 4.5:1",
+        "seletor": "p",
+        "node": "aviso",
+        "razao": 1.96
+      },
+      {
+        "regra": "tenant isolation: no cross-tenant URL without check",
+        "seletor": "a[href]",
+        "node": "cross",
+        "href": "/api/pedidos/42"
+      }
+    ],
+    "exit_node": 0,
+    "veredito": "PASS"
+  },
+  "o_que_prova": [
+    "o auditor encontra os SEIS defeitos plantados em DOM real (não em HTML estático)",
+    "sem defeito passando batido: o script sai 1 se qualquer regra faltar",
+    "grep de acessibilidade e de IDOR por URL funciona com Chromium de verdade"
+  ],
+  "o_que_nao_prova": [
+    "fluxo autenticado e multi-tenant real (fixture é estática, sem backend)",
+    "trace/video de falha em CI (aqui roda local, sem pipeline de artifact)"
+  ]
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>DZ23 fixture E2E — app com defeitos de propósito</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; }
+    .low { color: #b9b9b9; background: #ffffff; }
+    .icon-btn { border: 1px solid #ccc; padding: 4px 6px; }
+  </style>
+</head>
+<body>
+  <h1>Pedidos</h1>
+
+  <!-- DEFEITO 1: botão só-ícone sem aria-label -->
+  <button class="icon-btn" id="fechar" onclick="document.body.dataset.fechado='1'">✕</button>
+
+  <!-- DEFEITO 2: div com onclick no lugar de <button> -->
+  <div id="enviar" onclick="document.body.dataset.enviado='1'">Enviar pedido</div>
+
+  <!-- DEFEITO 3: input sem label associado -->
+  <input id="busca" placeholder="buscar" onkeydown="void 0">
+
+  <!-- DEFEITO 4: imagem sem alt -->
+  <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="16" height="16">
+
+  <!-- DEFEITO 5: texto com contraste baixo -->
+  <p class="low" id="aviso">Aviso com contraste abaixo de 4,5:1</p>
+
+  <!-- DEFEITO 6: link que aponta para recurso de outro tenant (vazamento de IDOR) -->
+  <a id="cross" href="/api/pedidos/42">Ver pedido 42 (tenant B)</a>
+
+  <!-- Controle positivo: botão correto -->
+  <button id="ok" aria-label="Salvar pedido">Salvar</button>
+</body>
+</html>
