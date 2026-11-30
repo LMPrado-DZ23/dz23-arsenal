@@ -138,3 +138,10 @@ e audita com Chromium: **6/6 regras encontradas, 0 erros de console**, e o scrip
 regra passar batido. O que continua fora: fluxo autenticado/multi-tenant real e trace/vídeo de falha em
 CI — a fixture é estática e a execução é local.
 
+## E2E com backend: fluxo autenticado provado (2026-11-30)
+
+`scripts/prova-e2e-backend.py` fecha a lacuna que a fixture estática não cobria: sobe um backend real
+(login por token, autorização por tenant) e roda 9 passos em Chromium — **9/9 PASS**, incluindo **404**
+para pedido de outro tenant por API e por clique na UI, **401** sem token e estado vazio. O que segue
+fora: persistência real (dados em memória; o preflight de Postgres cobre banco) e trace/vídeo em CI.
+

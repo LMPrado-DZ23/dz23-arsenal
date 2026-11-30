@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "executado_em_utc": "2026-11-30T07:55:00+00:00",
+  "objetivo": "provar E2E com backend real: login por token, isolamento entre tenants e estados de tela",
+  "metodo": {
+    "script": "scripts/prova-e2e-backend.py",
+    "fixture": "docs\\evidence\\e2e\\fixture-app-full",
+    "base": "http://127.0.0.1:<porta>",
+    "app": "app.py (stdlib, token + autorização por tenant, dados em memória)",
+    "spec": "e2e-backend.mjs (Chromium via @playwright/test)"
+  },
+  "resultado": {
+    "passos": 9,
+    "passaram": 9,
+    "falharam": 0,
+    "console_errors": 1,
+    "veredito": "PASS",
+    "passos_detalhe": [
+      {
+        "passo": "login_ok",
+        "ok": true,
+        "detalhe": "status=200 tenant=tenant-a"
+      },
+      {
+        "passo": "listagem_so_do_tenant",
+        "ok": true,
+        "detalhe": "itens=[\"caneca — 35.00\",\"camiseta — 79.00\"]"
+      },
+      {
+        "passo": "cross_tenant_404",
+        "ok": true,
+        "detalhe": "status=404"
+      },
+      {
+        "passo": "proprio_pedido_200",
+        "ok": true,
+        "detalhe": "status=200"
+      },
+      {
+        "passo": "sem_token_401",
+        "ok": true,
+        "detalhe": "status=401"
+      },
+      {
+        "passo": "listagem_do_b_so_com_o_dele",
+        "ok": true,
+        "detalhe": "idsB=[\"3\"]"
+      },
+      {
+        "passo": "estado_vazio_do_c",
+        "ok": true,
+        "detalhe": "itensC=0"
+      },
+      {
+        "passo": "ui_link_cruzado_bloqueado",
+        "ok": true,
+        "detalhe": "texto=status 404"
+      },
+      {
+        "passo": "login_acessivel",
+        "ok": true,
+        "detalhe": "labels=2 inputsComLabel=true"
+      }
+    ]
+  },
+  "o_que_prova": [
+    "login pela UI com labels reais e botão acessível",
+    "listagem filtra por tenant (A vê 2 itens; B vê só o dele)",
+    "pedido de outro tenant responde 404 — por API e por clique na UI",
+    "sem token responde 401 (não 200, não 500)",
+    "tenant sem pedidos mostra estado vazio, não tabela em branco"
+  ],
+  "o_que_nao_prova": [
+    "persistência real (dados em memória; o preflight de Postgres cobre banco)",
+    "trace/vídeo de falha em CI (aqui é execução local)"
+  ],
+  "nota": "console_errors=1 é o 404 esperado do fetch cruzado; o teste exige o status, não silêncio de console"
+}

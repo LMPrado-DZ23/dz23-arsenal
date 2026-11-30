@@ -1,6 +1,13 @@
 > Lacuna conhecida: as releases **1.5.0 – 1.6.0** foram publicadas no GitHub sem entrada aqui. O registro
 > delas está em `gh release list`. A partir da 1.6.1 o changelog volta a ser a fonte.
 
+### Prova E2E com backend real e isolamento entre tenants (2026-11-30)
+- **`scripts/prova-e2e-backend.py`** sobe `docs/evidence/e2e/fixture-app-full/app.py` (token + autorização
+  por tenant) e roda **9 passos** em Chromium: login pela UI, listagem filtrada, **404** para pedido de
+  outro tenant (API e clique), **200** para o próprio, **401** sem token, isolamento na direção inversa,
+  estado vazio de tenant sem pedidos e acessibilidade do login. Resultado: **9/9 PASS**.
+- Evidência: `docs/evidence/e2e/prova-backend-20261130.json`.
+
 ### Prova E2E contra fixture local (2026-11-30)
 - **`scripts/prova-e2e-local.py`** + `docs/evidence/e2e/fixture-app/`: serve uma app com **seis defeitos
   plantados** (botão só-ícone, `div onClick`, input sem label, `img` sem `alt`, contraste < 4,5:1, link
