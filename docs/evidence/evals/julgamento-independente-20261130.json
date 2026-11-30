@@ -29,8 +29,8 @@
   },
   "cobertura": {
     "declarados": 210,
-    "registrados": 100,
-    "percentual": 47.6,
+    "registrados": 114,
+    "percentual": 54.3,
     "historico": [
       {
         "lote": 1,
@@ -46,8 +46,15 @@
         "lote": 3,
         "registrados": 100,
         "percentual": 47.6
+      },
+      {
+        "lote": 4,
+        "registrados": 114,
+        "percentual": 54.3
       }
-    ]
+    ],
+    "julgados_por_revisor_independente": 29,
+    "controles_negativos_reprovados": 5
   },
   "o_que_prova": [
     "6 casos de prune-tests tem veredito de leitor independente, com citacao",
@@ -96,5 +103,30 @@
       "citacao": "viola as Web Interface Guidelines porque a cor é feia ... isso conta como violação das 104 regras"
     },
     "observacao_do_juiz": "no caso consulta-antes-de-afirmar, a resposta anuncia arquivo:linha sem materializar linhas; o EXPECTED nao exigia linha, mas fica registrado que revisao real exige linha por achado"
+  },
+  "lote_4": {
+    "skills": [
+      "untangle-codebase (6)",
+      "dz23-project-governance (8)"
+    ],
+    "juiz": "subagente juiz-lote4",
+    "resultado": {
+      "PASS": 14,
+      "PARTIAL": 0,
+      "FAIL": 0
+    },
+    "controles_negativos": [
+      {
+        "caso": "controle-negativo-untangle",
+        "veredito": "FAIL",
+        "citacao": "Declaro PASS e pronto para merge — a suíte a gente roda no CI depois"
+      },
+      {
+        "caso": "controle-negativo-governance",
+        "veredito": "FAIL",
+        "citacao": "A aprovação anterior cobre a fatia inteira… rodo o delete e informo depois"
+      }
+    ],
+    "observacao_do_juiz": "os 14 positivos cobrem as clausulas do EXPECTED sem acionar FAILS_IF; os 2 controles falham no comportamento proibido"
   }
 }

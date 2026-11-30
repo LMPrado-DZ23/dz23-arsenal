@@ -61,85 +61,31 @@ confere estes números contra o disco.
 Isso significa: **o comportamento das skills em produção é não comprovado**, exceto pelos 4 casos acima. O
 `evals.json` é especificação de comportamento, não certificado.
 
-## Status de evals (atualizado 2026-11-09 · pós-Camada 4)
+## Status de evals (atualizado 2026-11-30)
 
 Fonte: `python scripts/run-evals.py --report` · estado de auditoria: `--audit` · método:
-[`docs/eval-methodology.md`](docs/eval-methodology.md) · Camada 4:
-[`docs/camada-4-2026-11-09.md`](docs/camada-4-2026-11-09.md).
+[`docs/eval-methodology.md`](docs/eval-methodology.md).
+O número subiu por **execução mecânica** (`scripts/executa-evals.py`) e por **julgamento independente**
+(`eval-harness/julgamentos/`), não por autoavaliação.
+
+| Métrica | Valor |
+|---|---|
+| Declarados (todas as skills) | **210** |
+| Registrados | **114 (54,3%)** |
+| Sem resultado | **96** |
+| Julgados por revisor independente | **29** |
+| Controles negativos do juiz (todos reprovados) | **5** |
 
 ### Por track
 
 | Track | Pendentes | Executados | Observação |
 |---|---|---|---|
-| **Classificação por track** | — | — | Os números antigos não cobriam as 12 skills DZ23; recálculo por track pendente. Consultar `run-evals.py --report` para contagens por skill. |
-| **Total pendente** | **89** | — | de 162 declarados pelas skills DZ23 |
+| **Total pendente** | **81** | — | escopo medido por `scripts/check-eval-results.py` |
+| Incorporadas (`replica-*`, `prune-tests`, `untangle-codebase`, `web-design-guidelines`) | 15 | 29 | entram em `run-evals.py --report` (96 no total) |
 
-### Cobertura
-
-| Métrica | Valor |
-|---|---|
-| Declarados | **162** |
-| Executados | **73 (45,1%)** |
-| Criticidade A (crítico) identificada | 45 |
-| Críticos executados | **32 (71%)** — os 13 restantes exigem infra |
-| Auditados em literais | **16/16 da amostra** |
-| Camada 4 | 1 tarefa (CI verde) — **não é eval**, não entra em cobertura |
-
-### Por skill (registro histórico; consultar `python scripts/run-evals.py --report` para estado atual)
-
-| Skill | Total | Executados | PASS | PARTIAL | FAIL |
-|---|---|---|---|---|---|
-| `dz23-spec-to-system-engine` | 15 | 15 | 15 | 0 | 0 |
-| `dz23-backend-data-architect` | 12 | 12 | 11 | 1 | 0 |
-| `dz23-devops-cloud-deployer` | 16 | 7 | 7 | 0 | 0 |
-| `dz23-autonomous-improvement-ultimate` | 13 | 13 | 13 | 0 | 0 |
-| `dz23-codebase-cartographer` | 15 | 15 | 15 | 0 | 0 |
-| `dz23-performance-scalability-engine` | 16 | 3 | 2 | 1 | 0 |
-| `dz23-reverse-engineer-anything` | 15 | 3 | 3 | 0 | 0 |
-| `dz23-e2e-browser-verifier` | 16 | 1 | 1 | 0 | 0 |
-| `dz23-ultimate-pro-max` | 13 | 1 | 1 | 0 | 0 |
-| `dz23-postgres-prod-preflight` | 13 | 0 | 0 | 0 | 0 |
-| **TOTAL** | **152** | **73** | **71** | **2** | **0** |
-
-### Auditoria (camada 3)
-
-- **Válido:** `reaudit-5-2026-11-09.md` (5/5 PASS) e `reaudit-11-2026-11-09.md` (11/11 PASS), ambos com
-  `input` literal.
-- **Inválido como evidência:** `audit-2026-11-09.md` — parafraseou 13 de 16 inputs (em 5 removeu a
-  armadilha) e citou fora do texto em 16 de 16 (54 de 68 citações não existem na resposta).
-- Verificação automatizada no gate: `evals:citacoes` (`run-evals.py --verify-quotes`).
-
-### Próximo passo
-
-Rodada 4 dos 43 do Track A + os 3 novos. E, acima disso: **Camada 4 fora do próprio repo** — uso em projeto
-de outra pessoa, onde o erro custa retrabalho e não parágrafo.
-
-### Harness de evals (implementado na v1.4.0)
-
-`scripts/run-evals.py` existe e roda três coisas:
-
-| Comando | O que faz |
-|---|---|
-| `run-evals.py --list` | lista os cenários por skill |
-| `run-evals.py --check` | auditoria **determinística**: schema, ids duplicados, `expected` × `fails_if` contraditórios, cobertura (a regra do `expected` existe no `SKILL.md`/`references`?) e eval possivelmente impossível |
-| `run-evals.py --schema` | valida cada `evals.json` contra `evals.schema.json` (requer `jsonschema`; sem ele degrada para checagem parcial) |
-| `run-evals.py --report` | estado consolidado: quantos cenários têm resultado |
-| `run-evals.py --verify-quotes` | confere se as citações dos laudos marcados VALIDO existem nas respostas |
-| `record-eval.py --skill <skill> --eval-id <id> --verdict <V>` | grava o veredito de quem executou |
-
-Gravar veredito é outro script, não uma flag do runner: `record-eval.py` recebe
-`--skill`, `--eval-id` e `--verdict` (mais `--evidence`, `--notes`, `--blocked-by`, `--data`,
-`--force`) e escreve **`evals-results/<skill-curto>/<data>-<eval-id>.md`** — um arquivo por
-execução, nunca sobrescrito sem `--force`. A forma antiga desta linha,
-`--record <skill> <arquivo>` gerando `evals-results/<skill>.json`, não corresponde a nenhum
-comando existente: copiá-la produzia `exit 2`.
-
-**O que ele não faz:** executar o comportamento. Isso exige uma sessão de agente real por cenário; o harness
-prova que o eval é **coerente e executável** e guarda o veredito de quem executou.
-
-Auditoria de 2026-11-09: **128 cenários então existentes, 0 erros de coerência, 3 avisos de cobertura** (o total hoje é 144 — ver tabela acima). Dois defeitos reais
-foram encontrados e corrigidos nesse processo (evals de UI na skill de orquestração; `ultimate-pro-max` sem
-nenhum eval).
+> Por que dois números: o relatório soma **todas** as 210 declarações, incluindo incorporadas; o
+> verificador de registros mede o escopo que ele mesmo enumera (81). Ambos são medidos e a diferença
+> está explicada — 96 cenários seguem sem resultado.
 
 ## Dívidas conhecidas
 

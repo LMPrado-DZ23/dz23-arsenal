@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "gerado_em_utc": "2026-11-30T02:07:00+00:00",
-  "commit": "1e2dd2c5d7134bd9e786d9439b53addecdc9163e",
+  "gerado_em_utc": "2026-11-30T02:16:18+00:00",
+  "commit": "c4f9a46b5baf88c8efb43edd8601b78c9b2e389c",
   "ambiente": "Windows 11 · Python 3.12.10",
   "itens": [
     {
@@ -56,7 +56,7 @@
       "nome": "inventario",
       "caminho": "docs/inventario-publico.json",
       "bytes": 5684,
-      "sha256": "f02406caf7c00599196bdce4931c1360204c58b0c124816b461a4f67a5cc06aa",
+      "sha256": "fe2b82632f1fa71b5831384afb29ebb7fcf93f074ea195551aa54dc3879b7e2b",
       "eol_normalizado": true,
       "estado": "OK"
     },

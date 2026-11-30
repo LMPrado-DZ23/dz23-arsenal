@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "medido_em_utc": "2026-11-30T01:48:49+00:00",
-  "commit": "74e4164ffc0e6f7d8a47dd7b9c39ce04c3fb6353",
+  "medido_em_utc": "2026-11-30T02:16:17+00:00",
+  "commit": "c4f9a46b5baf88c8efb43edd8601b78c9b2e389c",
   "skills": {
     "total": 20,
     "proprias": [
@@ -194,7 +194,7 @@
       "web-design-guidelines": 6
     },
     "relatorio_exit": 1,
-    "relatorio_trecho": "           6     6        0     0        0\nreplica-recon                                       6           0     0        0     0        0\nuntangle-codebase                                   6           0     0        0     0        0\nweb-design-guidelines                               6           6     6        0     0        0\n\nTOTAL: 210 declarados · 100 registrados (47.6%) · 110 sem resultado\n"
+    "relatorio_trecho": "6           6     6        0     0        0\nreplica-recon                                       6           0     0        0     0        0\nuntangle-codebase                                   6           6     6        0     0        0\nweb-design-guidelines                               6           6     6        0     0        0\n\nTOTAL: 210 declarados · 114 registrados (54.3%) · 96 sem resultado\n"
   },
   "fontes": {
     "fontes_externas_total": 28,
