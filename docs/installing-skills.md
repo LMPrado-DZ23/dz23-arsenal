@@ -57,8 +57,8 @@ ln -s ~/.agents/skills ~/.codex/skills     # Codex
 | Agente | Caminho padrão | Observação |
 |---|---|---|
 | DeepSeek Harness | `~/.agents/skills/` e `.dsh/profiles/*/` | lê o diretório direto |
-| Claude Code | `~/.claude/skills/` | normalmente junction para `~/.agents/skills` |
-| Codex | `~/.codex/skills/` | idem |
+| Claude Code | `~/.claude/skills/` | diretório próprio nesta máquina (123 entradas), não junction |
+| Codex | `~/.agents/skills/` | lê o alvo universal |
 | Cursor | `~/.cursor/skills/` | suporta subdiretórios |
 
 ## Verificar se foi instalada

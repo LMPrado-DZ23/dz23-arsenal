@@ -1,7 +1,8 @@
 # Pacote de auditoria — dz23-arsenal
 
-Este pacote contém **16 avaliações** produzidas pelo autor do repositório `dz23-arsenal`. Serve para
-auditoria independente da **camada 3**: um agente sem histórico decide se os vereditos do autor se sustentam.
+Este pacote contém **16 avaliações** produzidas pelo autor do repositório `dz23-arsenal`. Serve para uma
+**segunda leitura por agente sem histórico** (camada 2): outro agente decide se os vereditos do autor se
+sustentam. **Não é camada 3** — juiz humano independente segue `NOT_TESTED`, como declara `LIMITATIONS.md`.
 
 ## O que contém
 

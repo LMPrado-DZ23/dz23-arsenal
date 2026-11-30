@@ -51,9 +51,9 @@ As skills são descobertas por convenção de diretório:
 
 | Agente | Onde ele procura |
 |---|---|
-| Claude Code | `~/.claude/skills/` (costuma ser junction para `~/.agents/skills`) |
+| Claude Code | `~/.claude/skills/` (diretório próprio, **não** junction; ver `docs/harness-matriz.md`) |
 | DeepSeek Harness | `~/.agents/skills/` e `.dsh/profiles/*/` |
-| Codex | `~/.codex/skills/` (junction para `~/.agents/skills`) |
+| Codex | `~/.agents/skills/` (alvo universal) |
 | Cursor | `~/.cursor/skills/` ou MCP |
 
 Se o seu agente não listar as skills, verifique se o caminho dele aponta para `~/.agents/skills`.

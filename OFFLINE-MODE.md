@@ -6,7 +6,7 @@ O que funciona sem rede, e o que honestamente **não** funciona.
 
 - **Instalação:** `scripts/dz23-install.py` é cópia de arquivos pura — zero rede (garantido pelo
   `install:autoteste`). O caminho `install-all.sh/.ps1` também.
-- **Quality gate:** `scripts/quality-gate.py` roda os 109 checks offline — validação de skills,
+- **Quality gate:** `scripts/quality-gate.py` roda os 140 checks offline — validação de skills,
   evals, estrutura, links, números, licenças, segredos, catálogo, SBOM, permissões, instalador,
   replay. Nada chama a rede.
 - **Scripts do arsenal:** Python stdlib puro; nenhuma dependência de runtime a baixar.

@@ -13,7 +13,7 @@ comparável e evidência — nunca por volume.
 - "Instalada ≠ exercitada": uma ferramenta no PATH não é capacidade comprovada até ser exercitada
   nesta sessão. `verify-cli` mede o que existe; o estado real é declarado por skill.
 - **Evals com modelo real (2026-11-29):** 4 casos executados no Codex CLI 0.171.0, 4/4. Isso é
-  **amostra**, não cobertura: 4 casos não provam os 162 registros estruturais do harness, e o laudo
+  **amostra**, não cobertura: 4 casos não provam os 162 registros estruturais do harness (núcleo + 48 cenários incorporados = 210 declarados), e o laudo
   registra que o CLI não expõe id de modelo nem custo.
 
 ## Ferramentas necessárias e não garantidas

@@ -6,7 +6,7 @@
 >
 > Medido em 2026-11-30 no commit `8a16b6d` (gate 140/140, log `docs/evidence/gate-20261130T090016Z.log`).
 > O inventário é regenerado a cada checkpoint; números abaixo vêm de `docs/inventario-publico.json`.
-> CI: execuções `quality`, `provas`, `gitleaks` e `codeql` verdes no mesmo commit.
+> CI: execuções `quality`, `provas`, `gitleaks` e `codeql` verdes em `e66ca3b` (ids em `docs/execution-state.json`).
 
 ## Legenda
 
@@ -128,7 +128,7 @@ do requisito · `FAIL` não atende · `BLOCKED` depende de credencial/autorizaç
 | | |
 |---|---|
 | Base | `docs/homologacao-individual.json` (5 categorias: skills, mcp, core, behavioral, fontes) |
-| Evals | **200/210 (95,2%)** registradas · **132** julgados por **agente identificado** (`eval-harness/julgamentos/`), que **não** é revisor humano independente · **18** controles negativos rejeitados |
+| Evals | **200/210 (95,2%)** registradas · **132** julgados por **agente identificado** (10 lotes em `eval-harness/julgamentos/`, cada veredito com evidência literal), que **não** é revisor humano independente · **18** controles negativos rejeitados |
 | Restante | **10 casos de `dz23-penteste` → `BLOCKED`** (exigem alvo autorizado e escopo por escrito) |
 | Matriz de certificação | `docs/certification.json` (MATRIX-v2.0, 47 requisitos binários) — 100/100 **no perfil homologado**, com os limites de `LIMITATIONS.md` |
 

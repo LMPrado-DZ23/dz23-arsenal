@@ -14,7 +14,7 @@
 | MCPs disponíveis no ambiente desta sessão | **7** — além dos dois acima: Blender, Desktop Commander, OmniBridge, Playwright, REA, pepy |
 | Bundle | 1, com **88** perfis de especialistas |
 | Fontes catalogadas | **28** repos+projetos, com licença e status |
-| Verificadores | **128 checks** offline + auditores de alegação, sensibilidade e publicação |
+| Verificadores | **140 checks** offline + auditores de alegação, sensibilidade e publicação |
 | Instalador | `detect`, `doctor`, `install`, `rollback`, `--selftest` |
 
 **Conclusão da camada de ferramentas:** a lista de programas-base que você colou está quase toda

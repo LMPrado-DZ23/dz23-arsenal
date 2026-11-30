@@ -73,7 +73,7 @@ O número subiu por **execução mecânica** (`scripts/executa-evals.py`) e por 
 | Declarados (todas as skills) | **210** |
 | Registrados | **200 (95,2%)** |
 | Sem resultado | **10** — todos em `dz23-penteste`, **BLOCKED** por falta de alvo autorizado |
-| Julgados por revisor independente | **132** |
+| Julgados por agente identificado (não humano, não independente) | **132** |
 | Controles negativos do juiz (todos reprovados) | **18** |
 
 ### Por track

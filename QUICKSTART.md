@@ -40,7 +40,7 @@ python scripts/dz23-install.py install             # instala em ~/.agents/skills
 
 ```bash
 python scripts/dz23-install.py doctor --deep   # ambiente + handshake do MCP
-python scripts/quality-gate.py                 # 125 checks offline (~8 min)
+python scripts/quality-gate.py                 # 140 checks offline (~8 min)
 ```
 
 ## 5. Primeira capacidade

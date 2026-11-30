@@ -65,9 +65,12 @@ def texto() -> str:
         "",
     ]
     for s in skills:
-        desc = descricao_skill(s)
+        desc = " ".join(descricao_skill(s).split())
+        if desc.startswith("- "):
+            desc = desc[2:]
         if len(desc) > 150:
-            desc = desc[:147].rstrip(" ,.;:-") + "…"
+            corte = desc[:150].rsplit(" ", 1)[0].rstrip(" ,.;:-")
+            desc = (corte or desc[:147]) + "…"
         linhas.append(f"- [{s.name}]({BASE}/skills/{s.name}/SKILL.md): {desc}")
     linhas += [
         "",

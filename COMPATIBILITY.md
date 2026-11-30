@@ -1,7 +1,7 @@
 # Compatibilidade — dz23-arsenal
 
 > Estado **medido**, não presumido. Onde não houve execução, está `NOT_TESTED`.
-> Última medição: 2026-11-29 (ver `docs/inventario-publico.json` e `docs/evidence/instalacao/`).
+> Última medição: 2026-11-30 (ver `docs/inventario-publico.json` e `docs/evidence/instalacao/`).
 
 ## Sistemas operacionais
 
@@ -9,10 +9,12 @@
 |---|---|---|---|---|---|
 | Instalador `dz23-install.py` | ✅ testado | ✅ testado (WSL2) | ✅ testado (Alpine) | `NOT_TESTED` | `docs/evidence/instalacao/` |
 | Rollback | ✅ 20/20 | ✅ 20/20 | ✅ 20/20 | `NOT_TESTED` | idem |
-| Quality gate (125 checks) | ✅ | ✅ (CI Ubuntu) | — | `NOT_TESTED` | `docs/evidence/gate-*.log` |
+| Quality gate (140 checks) | ✅ | ✅ (CI Ubuntu) | — | `NOT_TESTED` | `docs/evidence/gate-*.log` |
 | MCP núcleo (Node) | ✅ | ✅ | ✅ | `NOT_TESTED` | `docs/homologacao-mcp.json` |
 | Android (emulador) | ✅ | — | — | — | `docs/evidence/mobile/` |
-| iOS | `NOT_TESTED` | — | — | `NOT_TESTED` | sem macOS/Xcode |
+| iOS (build em CI macOS) | ✅ `PASS` | — | — | ✅ `PASS` | `docs/evidence/ios/` |
+| iOS (host macOS local) | `NOT_TESTED` | — | — | `NOT_TESTED` | sem hardware macOS |
+| iOS (distribuição assinada) | `BLOCKED` | — | — | `BLOCKED` | 5 secrets Apple |
 | GPU como workload | `NOT_TESTED` | `NOT_TESTED` | `NOT_TESTED` | `NOT_TESTED` | render 3D saiu em CPU (WORKBENCH) |
 
 **O que isso não significa:** o código é portável para macOS (Python/Node), mas **não foi

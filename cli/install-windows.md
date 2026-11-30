@@ -46,15 +46,15 @@ Retomada após interrupção: `install --resume`.
 ```powershell
 python scripts/dz23-install.py verify                # hash do instalado contra o repo
 python scripts/dz23-install.py doctor --deep         # ambiente + handshake do MCP
-python scripts/quality-gate.py                        # 133 checks
+python scripts/quality-gate.py                        # 140 checks
 ```
 
 ## 6. Descoberta pelos harnesses
 
 | Harness | Diretório lido |
 |---|---|
-| Claude Code | `%USERPROFILE%\.claude\skills` (junction para `.agents\skills`) |
-| Codex | `%USERPROFILE%\.codex\skills` |
+| Claude Code | `%USERPROFILE%\.claude\skills` (diretório próprio, **não** junction, nesta máquina) |
+| Codex | `%USERPROFILE%\.agents\skills` (alvo universal) |
 | DeepSeek Harness | `%USERPROFILE%\.agents\skills` |
 | Cursor | `%USERPROFILE%\.agents\skills` |
 

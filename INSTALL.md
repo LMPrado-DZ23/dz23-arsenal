@@ -88,7 +88,7 @@ rollback depende.
 
 ```bash
 python scripts/dz23-install.py doctor --deep      # ambiente + handshake MCP
-python scripts/quality-gate.py                    # 125 checks offline
+python scripts/quality-gate.py                    # 140 checks offline
 ```
 
 Smoke test por skill: cada `skills/<nome>/evals/evals.json` lista casos; `python scripts/run-evals.py

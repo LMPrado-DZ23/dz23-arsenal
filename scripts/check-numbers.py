@@ -201,10 +201,19 @@ REGRAS: list[tuple[str, str, str, str]] = [
     # Ferramentas do MCP: medida por tools/list real (instalação mínima).
     ("README.md", r"(\d+) ferramentas expostas", "mcp_tools_padrao",
      "ferramentas visíveis sem configuração extra"),
-    # Sem regra para "N checks do gate": o README agora diz "o total sai da própria saída",
-    # então não há número digitado a conferir. A regra existiu, ficou órfã quando o número
-    # saiu do texto, e é exatamente o caso que o detector de regra órfã abaixo passou a
-    # denunciar em vez de dar verde mentiroso.
+    # O número do gate aparece digitado em vários documentos públicos e já divergiu (125/133/140).
+    # A regra confere o total em cada arquivo que o anuncia; o esperado vem de .gate-contagem.
+    ("README.md", r"(\d+) checks", "quality_gate_checks", "total do quality gate (README PT)"),
+    ("README.en.md", r"(\d+) checks", "quality_gate_checks", "total do quality gate (README EN)"),
+    ("AGENTS.md", r"Checks do quality gate \| \*\*(\d+)\*\*", "quality_gate_checks", "total no AGENTS"),
+    ("INSTALL.md", r"# (\d+) checks offline", "quality_gate_checks", "total no INSTALL"),
+    ("QUICKSTART.md", r"# (\d+) checks offline", "quality_gate_checks", "total no QUICKSTART"),
+    ("COMPATIBILITY.md", r"Quality gate \((\d+) checks\)", "quality_gate_checks", "total no COMPATIBILITY"),
+    ("ARCHITECTURE.md", r"roda \*\*(\d+) checks\*\*", "quality_gate_checks", "total no ARCHITECTURE"),
+    ("OFFLINE-MODE.md", r"roda os (\d+) checks", "quality_gate_checks", "total no OFFLINE-MODE"),
+    # ROADMAP não digita o número por desenho (manda ler a saída do gate); regra seria órfã.
+    ("cli/install-windows.md", r"# (\d+) checks", "quality_gate_checks", "total no guia Windows"),
+    ("docs/AVALIACAO-EXPANSAO.md", r"\*\*(\d+) checks\*\*", "quality_gate_checks", "total na avaliação de expansão"),
     ("ROADMAP.md", r"(\d+) skills DZ23", "skills_dz23", "tabela 'Onde estamos'"),
 ]
 
