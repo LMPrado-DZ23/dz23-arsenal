@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "executado_em_utc": "2026-11-30T06:45:00+00:00",
+  "objetivo": "provar o dz23-postgres-prod-preflight contra um Postgres real e descartavel, com antes/depois",
+  "metodo": {
+    "script": "scripts/prova-preflight-postgres.py",
+    "container": "dz23-prova-preflight-pg",
+    "imagem": "postgres:16-alpine",
+    "porta_local": 55639,
+    "isolamento": "container proprio, porta 127.0.0.1 aleatoria, removido no fim",
+    "comando": "python scripts/prova-preflight-postgres.py --json"
+  },
+  "antes": {
+    "exit": 1,
+    "gates": 10,
+    "pass": 7,
+    "fail": 2,
+    "manual": 1,
+    "falhas": [
+      {
+        "gate": "P1",
+        "titulo": "FORCE ROW LEVEL SECURITY",
+        "infratores": 3
+      },
+      {
+        "gate": "P8",
+        "titulo": "trilha de auditoria de leitura",
+        "infratores": 1
+      }
+    ],
+    "manuais": [
+      {
+        "gate": "P7",
+        "titulo": "backup/restore + RTO/RPO"
+      }
+    ]
+  },
+  "depois": {
+    "exit": 0,
+    "gates": 10,
+    "pass": 9,
+    "fail": 0,
+    "manual": 1,
+    "falhas": [],
+    "manuais": [
+      {
+        "gate": "P7",
+        "titulo": "backup/restore + RTO/RPO"
+      }
+    ]
+  },
+  "veredito": "PASS",
+  "o_que_prova": [
+    "o verificador detecta FORCE RLS ausente (P1) e trilha de auditoria ausente (P8) em banco real",
+    "apos a correcao, 9 gates PASS e 0 FAIL, com exit 0",
+    "backup/restore aparece como MANUAL — catalogo nao responde, e a skill nao finge PASS"
+  ],
+  "o_que_nao_prova": [
+    "Supabase especifico (anon/authenticated, PostgREST) — exige projeto e chaves do proprietario",
+    "restore medido com RTO/RPO reais — MANUAL por definicao"
+  ],
+  "nota": "a prova roda sob demanda porque exige Docker; o gate continua offline por desenho"
+}

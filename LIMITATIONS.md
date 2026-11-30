@@ -120,3 +120,14 @@ O workflow `ios-sign-distribution.yml` já está pronto e falha de forma explíc
 o procedimento está em [`docs/evidence/ios/SIGNING.md`](docs/evidence/ios/SIGNING.md).
 Nenhum passo do CI finge que assina: as identidades de assinatura do runner são listadas e, sem secret,
 o workflow declara isso.
+
+## Postgres: preflight provado em banco real (2026-11-30)
+
+O `dz23-postgres-prod-preflight` deixou de ser prova só de julgamento: `scripts/prova-preflight-postgres.py`
+sobe um Postgres 16 descartável, cria os defeitos e mostra **antes 7 PASS / 2 FAIL / 1 MANUAL** →
+**depois 9 PASS / 0 FAIL / 1 MANUAL** (exit 0). O único MANUAL é backup/restore + RTO/RPO, que catálogo
+nenhum responde.
+
+O que continua fora: **Supabase específico** (roles `anon`/`authenticated`, PostgREST, chaves) — exige
+projeto e credenciais do proprietário, e segue `NOT_TESTED`.
+

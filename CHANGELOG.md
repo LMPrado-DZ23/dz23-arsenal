@@ -1,6 +1,14 @@
 > Lacuna conhecida: as releases **1.5.0 – 1.6.0** foram publicadas no GitHub sem entrada aqui. O registro
 > delas está em `gh release list`. A partir da 1.6.1 o changelog volta a ser a fonte.
 
+### Preflight contra Postgres real (2026-11-30)
+- **`scripts/prova-preflight-postgres.py`**: sobe um Postgres 16 isolado (container próprio, porta
+  127.0.0.1 aleatória, removido no fim), cria schema com defeitos, roda o preflight, corrige e roda de
+  novo. Resultado: **antes 7 PASS / 2 FAIL / 1 MANUAL** (P1 FORCE RLS, P8 auditoria) → **depois 9 PASS /
+  0 FAIL / 1 MANUAL**, exit 0, veredito PASS. O MANUAL é backup/restore, que catálogo não responde.
+- Evidência: `docs/evidence/postgres/preflight-real-20261130.json`. Roda sob demanda porque exige Docker;
+  o gate segue offline.
+
 ### Décimo segundo lote de julgamento independente (2026-11-30)
 - **`dz23-devops-cloud-deployer` (9)**: **9 PASS**, 2 controles negativos reprovados (artefato equivalente
   por commit; `replicas: 1` num serviço crítico). Cobertura: 191 → **200/210 (95,2%)**; 132 casos com
