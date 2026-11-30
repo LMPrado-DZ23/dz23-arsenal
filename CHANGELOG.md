@@ -142,6 +142,10 @@
   GOAL + `HKUDS/CLI-Anything`, fonte anterior preservada), com metadados reais via GitHub API —
   incluindo `e2b-dev/mcp-server` **arquivado** e `modelcontextprotocol/servers` **NOASSERTION**.
 
+> **Nota de terminologia:** nas entradas abaixo, "revisor independente" designa um **agente de IA
+> identificado, sem histórico da conversa** (camada 2), que julgou respostas com evidência literal. Não é
+> juiz humano independente (camada 3), que segue `NOT_TESTED` conforme `LIMITATIONS.md`.
+
 ## [1.8.0] — 2026-11-30
 
 ### Adicionado
