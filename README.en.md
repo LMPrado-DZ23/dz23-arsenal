@@ -121,6 +121,17 @@ Required: Python ≥ 3.10 and Git. Optional per capability (Node, Docker, Blende
 | authorized defensive security | `dz23-penteste`, `dz23-reverse-engineer-anything` |
 | clone an app with measured parity | `replica-recon`, `replica-diff` |
 
+## Conditional capabilities (5 external blocks)
+Five items are **not** homologated and are not turned into PASS by omission: 
+[MATRIZ-GOAL-V3.1.md](docs/MATRIZ-GOAL-V3.1.md) and [LIMITATIONS.md](LIMITATIONS.md) list 
+what is missing and what unlocks each one.
+| ID | Item | State | Block | Unlocked by |
+|---|---|---|---|---|
+| B1 | iOS distribution signing | `BLOCKED` | Apple Developer + `.p12` + provisioning | 5 secrets |
+| B2 | `dz23-penteste` (10 evals) | `BLOCKED` | authorized target and written scope | formal authorization |
+| B3 | Supabase specifics | `NOT_TESTED` | project + keys | disposable read-only DSN |
+| B4 | 12 MCP endpoints | `NOT_TESTED` | account/key per service | test credential |
+| B5 | Remote E2B | `NOT_TESTED` | E2B account | sandbox key |
 ## Evidence and certification
 
 - MATRIX-v2.0: [CERTIFICATION-MATRIX.md](docs/CERTIFICATION-MATRIX.md) · report: [CERTIFICATION-REPORT.md](docs/CERTIFICATION-REPORT.md)

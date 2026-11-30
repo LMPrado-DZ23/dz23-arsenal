@@ -153,6 +153,7 @@ flowchart LR
 | [COMPATIBILITY.md](COMPATIBILITY.md) | platform and harness, including what was not tested |
 | [TROUBLESHOOTING.md](TROUBLESHOOTING.md) | symptom → cause → fix |
 | [docs/integration-map.md](docs/integration-map.md) | what is connected and how it was proven |
+| [docs/harness-matriz.md](docs/harness-matriz.md) | installed / configured / discovered / exercised per harness |
 | [docs/RESOURCE-PROFILE.md](docs/RESOURCE-PROFILE.md) | RAM, VRAM and adopted limits |
 | [cli/install-windows.md](cli/install-windows.md) · [cli/install-linux.md](cli/install-linux.md) | per-OS install |
 
@@ -187,6 +188,25 @@ Obrigatórias: Python ≥ 3.10 e Git. Opcionais por capacidade (Node, Docker, Bl
 | performance e orçamento | `dz23-performance-scalability-engine` |
 | segurança defensiva com escopo | `dz23-penteste`, `dz23-reverse-engineer-anything` |
 | clonar um app com paridade medida | `replica-recon`, `replica-diff` |
+
+## Capacidades condicionais (5 bloqueios externos)
+
+Cinco itens **não** estão homologados e não viram PASS por omissão. Cada um tem o que falta e
+o que destrava — detalhe em [`docs/MATRIZ-GOAL-V3.1.md`](docs/MATRIZ-GOAL-V3.1.md) e
+[`LIMITATIONS.md`](LIMITATIONS.md).
+
+| ID | Item | Estado | Bloqueio | Destrava com |
+|---|---|---|---|---|
+| B1 | Assinatura iOS de distribuição | `BLOCKED` | Apple Developer + certificado `.p12` + provisioning | 5 secrets; workflow pronto |
+| B2 | `dz23-penteste` (10 evals) | `BLOCKED` | alvo autorizado e escopo por escrito | autorização formal |
+| B3 | Supabase específico | `NOT_TESTED` | projeto + chaves | DSN read-only descartável |
+| B4 | 12 endpoints MCP | `NOT_TESTED` | conta/chave por serviço | credencial de teste |
+| B5 | E2B remoto | `NOT_TESTED` | conta E2B | chave de sandbox |
+
+O que **está** provado por execução: quality gate 140/140 em Ubuntu e Windows; preflight contra
+Postgres 16 real (2 FAIL → 0 FAIL); E2E em Chromium (6/6 defeitos) e com backend (9/9 passos,
+404 entre tenants); uImage com CRC; pacote `dz23arsenal` publicado por OIDC; iOS compilado e
+assinado **ad-hoc** em macOS na nuvem.
 
 ## Evidência e certificação
 

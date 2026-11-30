@@ -94,3 +94,5 @@ Mesmo formato do Claude Code (`mcpServers`), em `~/.cursor/mcp.json` e `~/.copil
 `modern-web-guidance` e `astryx` são **skills + CLI**, não servidores: o agente roda o comando
 (`npx modern-web-guidance search …`, `astryx docs …`) e lê a saída. Registrar como MCP seria errado — o custo
 seria um processo residente para servir o mesmo que um comando responde em 200 ms.
+
+> Estado medido de **instalado / configurado / descoberto / exercitado** por harness: [`harness-matriz.md`](harness-matriz.md).

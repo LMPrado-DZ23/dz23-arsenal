@@ -126,7 +126,7 @@ rm -rf ~/.agents/skills        # opcional: só se o diretório for só do Arsena
 |---|---|---|
 | Windows | PowerShell ou `cmd`, Python no PATH | testado |
 | Linux / WSL2 | `python3` | testado (host WSL2 e container) |
-| macOS | `python3` | **não testado** |
+| macOS | `python3` | **não testado** — passo a passo em [`cli/install-macos.md`](cli/install-macos.md) |
 
 ## 10. Segurança
 

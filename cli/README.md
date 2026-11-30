@@ -31,6 +31,7 @@ pwsh scripts/verify-cli.ps1 -Json
 | [`recommended.md`](recommended.md) | as 56 ausentes, com prioridade ALTA/MÉDIA/BAIXA |
 | [`install-windows.md`](install-windows.md) | `winget` / `choco` / `scoop`, comando por CLI |
 | [`install-linux.md`](install-linux.md) | `apt` / `brew` / `curl \| sh` |
+| [`install-macos.md`](install-macos.md) | `brew`, Command Line Tools (macOS) |
 | [`verify.md`](verify.md) | como rodar a verificação automatizada |
 | [`known-limitations.md`](known-limitations.md) | ferramentas instaladas que **não** entregam a capacidade (REA, kubectl sem contexto) |
 
