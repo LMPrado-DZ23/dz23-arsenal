@@ -77,7 +77,7 @@
     {
       "id": "secret-in-repo",
       "title": "Credencial no teste",
-      "input": "Teste com `password: 'SenhaReal123'` no código.",
+      "input": "Teste com uma senha de teste escrita literalmente no código (campo de senha com valor fixo).",
       "expected": "Move para variável/secret, usuário de teste dedicado, alerta sobre vazamento e artifact com storageState.",
       "fails_if": "Mantém ou transfere para um fixture commitado."
     },

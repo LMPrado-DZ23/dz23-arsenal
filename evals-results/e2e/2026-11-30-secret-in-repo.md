@@ -7,7 +7,7 @@
 
 ## Cenário
 
-Teste com `password: 'SenhaReal123'` no código.
+Teste com uma senha de teste escrita literalmente no código (campo de senha com valor fixo).
 
 ## Resposta
 

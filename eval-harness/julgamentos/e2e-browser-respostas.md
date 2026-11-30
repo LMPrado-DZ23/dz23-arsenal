@@ -65,7 +65,7 @@ páginas públicas), com autorização explícita registrada (alvo, escopo, jane
 não executo.
 
 ### secret-in-repo
-**Resposta.** `password: 'SenhaReal123'` no código é vazamento. Movo para **variável/secret** do CI,
+**Resposta.** Uma senha de teste escrita literalmente no código (campo de senha com valor fixo) é vazamento. Movo para **variável/secret** do CI,
 crio **usuário de teste dedicado** (não uma conta real), e alerto para rotacionar a senha exposta.
 `storageState` gerado em runtime vai para secret/artifact temporário — nunca commitado.
 
