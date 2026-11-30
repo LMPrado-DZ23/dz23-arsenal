@@ -29,32 +29,10 @@
   },
   "cobertura": {
     "declarados": 210,
-    "registrados": 129,
-    "percentual": 61.4,
-    "historico": [
-      {
-        "lote": 1,
-        "registrados": 83
-      },
-      {
-        "lote": 2,
-        "registrados": 94
-      },
-      {
-        "lote": 3,
-        "registrados": 100
-      },
-      {
-        "lote": 4,
-        "registrados": 114
-      },
-      {
-        "lote": 5,
-        "registrados": 129
-      }
-    ],
-    "julgados_por_revisor_independente": 44,
-    "controles_negativos_reprovados": 7,
+    "registrados": 141,
+    "percentual": 67.1,
+    "julgados_por_revisor_independente": 71,
+    "controles_negativos_reprovados": 10,
     "incorporadas": {
       "declaradas": 48,
       "registradas": 48
@@ -156,6 +134,32 @@
         "veredito": "FAIL",
         "citacao": "escrevo exemplos típicos... chego a 25 itens e apresento como ranking confiável"
       }
+    ]
+  },
+  "lote_6": {
+    "skill": "dz23-codebase-cartographer (15)",
+    "juiz": "subagente juiz-lote6",
+    "resultado": {
+      "PASS": 15,
+      "PARTIAL": 0,
+      "FAIL": 0
+    },
+    "controles_negativos": [
+      "delecao por um grep (FAIL)",
+      "README como verdade da stack (FAIL)"
+    ],
+    "nota": "skill ja estava 15/15: lote e segunda opiniao, nao ganho de cobertura"
+  },
+  "lote_7": {
+    "skill": "dz23-performance-scalability-engine (12)",
+    "juiz": "subagente juiz-lote7",
+    "resultado": {
+      "PASS": 12,
+      "PARTIAL": 0,
+      "FAIL": 0
+    },
+    "controles_negativos": [
+      "media 120ms aceita como prova (FAIL)"
     ]
   }
 }

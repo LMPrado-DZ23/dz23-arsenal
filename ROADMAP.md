@@ -71,26 +71,26 @@ O número subiu por **execução mecânica** (`scripts/executa-evals.py`) e por 
 | Métrica | Valor |
 |---|---|
 | Declarados (todas as skills) | **210** |
-| Registrados | **129 (61,4%)** |
-| Sem resultado | **81** (todos em skills DZ23) |
-| Julgados por revisor independente | **44** |
-| Controles negativos do juiz (todos reprovados) | **7** |
+| Registrados | **141 (67,1%)** |
+| Sem resultado | **69** (todos em skills DZ23) |
+| Julgados por revisor independente | **71** |
+| Controles negativos do juiz (todos reprovados) | **10** |
 
 ### Por track
 
 | Track | Pendentes | Executados | Observação |
 |---|---|---|---|
-| **Total pendente** | **81** | — | todos em skills DZ23; medido por `scripts/check-eval-results.py` |
+| **Total pendente** | **69** | — | todos em skills DZ23; medido por `scripts/check-eval-results.py` |
 | Incorporadas (`replica-*`, `prune-tests`, `untangle-codebase`, `web-design-guidelines`) | **0** | **48** | 48 de 48 registradas |
 
-> Os 81 pendentes são todos de skills DZ23: as 48 declarações das skills incorporadas estão
+> Os 69 pendentes são todos de skills DZ23: as 48 declarações das skills incorporadas estão
 > registradas (mecanicamente ou por revisor independente). O denominador de cobertura DZ23 segue 162.
 
 ## Dívidas conhecidas
 
 | # | Dívida | Impacto | Esforço |
 |---|---|---|---|
-| 1 | Evals não executados (81 de 162 cenários DZ23) | alto — comportamento não comprovado | alto |
+| 1 | Evals não executados (69 de 162 cenários DZ23) | alto — comportamento não comprovado | alto |
 | 2 | `install-all.sh` nunca rodou em Linux/macOS | médio — caminho Linux não exercitado | baixo |
 | 3 | **CI** — resolvido: rodando desde 2026-11-09 (2 runs verdes). Verificar: `gh run list --limit 5` | — | — |
 | 4 | **Parcialmente resolvido (2026-11-17):** o `bundle/` passou a rodar no gate e no CI -- `check_consistency.py`, `check_sizes.py` e um `build.py --check` que compara `agents/` com as fontes (o flag antigo só media limites de bytes). Continua aberto o `mcp/`: os testes existem (`npm run test:gate`, 293 casos, cobertura 95.4% acima do budget 90/75/80) e foram executados nesta sessão, mas **nenhum passo do `quality.yml` invoca npm** -- verificado por inspeção do workflow. | médio | médio |

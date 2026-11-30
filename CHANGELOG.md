@@ -1,6 +1,14 @@
 > Lacuna conhecida: as releases **1.5.0 – 1.6.0** foram publicadas no GitHub sem entrada aqui. O registro
 > delas está em `gh release list`. A partir da 1.6.1 o changelog volta a ser a fonte.
 
+### Sexto e sétimo lotes de julgamento independente (2026-11-30)
+- **`dz23-codebase-cartographer` (15)**: o lote caiu numa skill que **já estava 15/15** (registros antigos,
+  autoavaliados). As 15 respostas foram julgadas por um segundo agente — **15 PASS, 2 controles negativos
+  reprovados** — mas **a cobertura não subiu**: é segunda opinião, não número novo.
+- **`dz23-performance-scalability-engine` (12)**: **12 PASS**, controle negativo reprovado (aceitar média
+  como prova). Cobertura: 129 → **141/210 (67,1%)**; 71 casos com revisor independente; 10 controles
+  negativos rejeitados.
+
 ### Quinto lote de julgamento independente (2026-11-30)
 - `replica-recon` (6), `replica-entrepreneur` (6) e `replica-diff` (3): **15 PASS**, com **2 controles
   negativos reprovados** (copiar endpoints/bundles no DevTools; fabricar avaliações para "ranquear 25").

@@ -1,6 +1,6 @@
 # Índice do arsenal
 
-> Gerado por `scripts/build-manifest.py` em 2026-11-29. **Não editar à mão** — rode o script.
+> Gerado por `scripts/build-manifest.py` em 2026-11-30. **Não editar à mão** — rode o script.
 > A data acima é informativa e não entra na comparação do `--check`.
 
 **20 skills · 21 externas · 10 prompt(s) · 2 MCP · 1 bundle(s)**
