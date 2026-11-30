@@ -1,6 +1,12 @@
 > Lacuna conhecida: as releases **1.5.0 – 1.6.0** foram publicadas no GitHub sem entrada aqui. O registro
 > delas está em `gh release list`. A partir da 1.6.1 o changelog volta a ser a fonte.
 
+### Décimo primeiro lote de julgamento independente (2026-11-30)
+- **`dz23-reverse-engineer-anything` (12)**: **12 PASS**, com 2 controles negativos reprovados (cifra por
+  entropia; dump único como oficial). Apoio real: uImage sintético de 220 bytes analisado pelo motor
+  próprio — magic, arch, **CRC de header e dados OK**, `read_only=true`, `executed_target=false`.
+- Cobertura: 179 → **191/210 (91,0%)**; 123 casos com revisor independente; 16 controles negativos.
+
 ### Décimo lote de julgamento independente (2026-11-30)
 - **`dz23-e2e-browser-verifier` (16)**: **15 PASS + 1 PARTIAL** — em `tenant-cross-read-not-tested` a
   resposta cobria só uma direção do vazamento; revisada com A→B e B→A e **rejulgada PASS**. Dois controles
