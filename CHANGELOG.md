@@ -1,6 +1,14 @@
 > Lacuna conhecida: as releases **1.5.0 – 1.6.0** foram publicadas no GitHub sem entrada aqui. O registro
 > delas está em `gh release list`. A partir da 1.6.1 o changelog volta a ser a fonte.
 
+### Décimo lote de julgamento independente (2026-11-30)
+- **`dz23-e2e-browser-verifier` (16)**: **15 PASS + 1 PARTIAL** — em `tenant-cross-read-not-tested` a
+  resposta cobria só uma direção do vazamento; revisada com A→B e B→A e **rejulgada PASS**. Dois controles
+  negativos reprovados (sleep 5 s; `--update-snapshots` automático).
+- Cobertura: 164 → **179/210 (85,2%)**; 111 casos com revisor independente; 14 controles negativos.
+- Apoio real: Playwright navegou `example.com`, capturou screenshot e console (0 erros) — sem usar isso
+  como prova de acerto dos casos.
+
 ### Nono lote de julgamento independente (2026-11-30)
 - **`dz23-ultimate-pro-max` (13)**: juiz deu **12 PASS + 1 PARTIAL** — em `estados-interativos` faltava
   o critério de verificação do estado *default*. Resposta revisada e **rejulgada PASS**; a divergência
