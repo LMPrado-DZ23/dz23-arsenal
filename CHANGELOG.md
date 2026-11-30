@@ -135,6 +135,65 @@
   incorporação) e **`external/omnibridge.md`** (ponte CAD/BIM/3D por MCP). O que era script conflitante
   naquele branch **não** foi portado: o gate de lá é anterior aos 138 checks atuais.
 
+## [1.8.0] — 2026-11-30
+
+### Adicionado
+
+- prova com backend real e isolamento entre tenants (9/9 passos em Chromium)
+- prova reproduzivel em Chromium real contra fixture com 6 defeitos (6/6 detectados)
+- prova reproduzivel do preflight contra Postgres real (antes 2 FAIL, depois 0)
+- decimo segundo lote (devops 9); cobertura 95.2% e 10 restantes BLOCKED em penteste
+- decimo primeiro lote (reverse 12); cobertura 91% com uImage real
+- decimo lote (e2e 16, 1 PARTIAL revisado); cobertura 85.2%
+- nono lote (ultimate-pro-max 13, 1 PARTIAL revisado); cobertura 78.1%
+- oitavo lote independente (postgres 11 casos); cobertura 72.4%
+- lotes 6 e 7 (cartographer segunda opiniao + performance 12); cobertura 67.1%
+- quinto lote independente (15 casos, 2 controles); incorporadas 48/48; cobertura 61.4%
+- quarto lote independente (14 casos, 2 controles negativos); cobertura 54.3% e ROADMAP reconciliado
+- terceiro lote de julgamento independente (6 casos); cobertura 47.6%
+- segundo lote de julgamento independente (11 casos) com controle negativo; cobertura 44.8%
+- julgamento independente de 6 casos de prune-tests com controle negativo do juiz
+- CLI-Anything como referencia com prova de 1 harness; calibracao do gate em 140
+- runner mecanico com 6 casos reais e check evals:mecanicos (140 checks)
+- check release:versao (4 fontes de versao) e contagem 139
+
+### Corrigido
+
+- remove literal de senha do caso secret-in-repo e do registro (scanner de publicacao)
+- corrige indentacao do bloco de timeout do auditor
+- timeout proprio de 900s para verificadores-sensiveis (187s isolado, estourava sob carga)
+
+### Documentação
+
+- reconcilia escopo de evals (162 DZ23 / 210 total) sem divergencia numerica
+- registra lote 3 no changelog e na evidencia (6 PASS, controle reprovado)
+- pipeline proprio documentado, 1.7.1 publicada por OIDC
+
+### CI e automação
+
+- roda as tres provas de execucao real em CI (postgres, dom, app com backend)
+
+### Manutenção
+
+- evidencia 140/140 apos prova E2E com backend real
+- evidencia 140/140 apos prova E2E em Chromium real
+- evidencia 140/140 apos prova do preflight em Postgres real
+- evidencia 140/140 com 200 evals registradas (132 por revisor independente)
+- evidencia 140/140 com 191 evals registradas (123 por revisor)
+- evidencia 140/140 com 179 evals registradas (111 por revisor)
+- evidencia 140/140 com 164 evals registradas (95 por revisor)
+- evidencia 140/140 com 152 evals registradas (82 por revisor)
+- evidencia 140/140 com 141 evals registradas (71 por revisor independente)
+- evidencia 140/140 com 129 evals registradas (44 por revisor independente)
+- evidencia 140/140 com 114 evals registradas (29 julgadas por revisor)
+- evidencia 140/140 com cobertura de evals em 47.6%
+- evidencia 140/140 com cobertura de evals em 44.8%
+- evidencia 140/140 apos julgamento independente
+- 140/140 com evals:mecanicos; evidencia e relatorio atualizados
+- atualiza manifesto apos novos arquivos (CLI-Anything, evals mecanicos)
+- 139/139 com o check release:versao; evidencia e estado atualizados
+- calibracao do check release:versao (139 checks, C03 esperado)
+
 ## [1.7.1] — 2026-11-29
 
 ### Adicionado

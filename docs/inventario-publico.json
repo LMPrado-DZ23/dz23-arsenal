@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "medido_em_utc": "2026-11-30T06:13:54+00:00",
-  "commit": "447a14d3f538e187c0da6ab4f2f1f071b0e6d90c",
+  "medido_em_utc": "2026-11-30T08:16:40+00:00",
+  "commit": "514c7a420516872004c6a0ebc4e9e4a761f3b8ab",
   "skills": {
     "total": 20,
     "proprias": [
@@ -208,7 +208,7 @@
     "bundle_agentes": 88
   },
   "prompts": 10,
-  "scripts": 132,
+  "scripts": 135,
   "mcps": [
     "dz23-subagents-universal-mcp",
     "pentagi-mcp"
