@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "gerado_em_utc": "2026-11-30T01:25:35+00:00",
-  "commit": "80784b23f84e4a136361bdb4381199bd7a48ef50",
+  "gerado_em_utc": "2026-11-30T01:40:52+00:00",
+  "commit": "afe61905a172f3f4189bec403c77d109384922a4",
   "ambiente": "Windows 11 · Python 3.12.10",
   "itens": [
     {
       "nome": "gate",
-      "caminho": "docs/evidence/gate-20261130T011641Z.log",
+      "caminho": "docs/evidence/gate-20261130T014051Z.log",
       "bytes": 19410,
-      "sha256": "7ab01a857b3784bd0ecde9ba8f9547ac057687b12e14255a32bb599c49549202",
+      "sha256": "92a318b140ca14313b30fb06efdabe3e6dfe200f6988d4110cbd243a987067a6",
       "eol_normalizado": true,
       "estado": "OK"
     },

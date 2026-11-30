@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "log": "docs/evidence/gate-20261130T014051Z.log",
+  "sha256": "b14a4b13e81806bfaeb36e2b7ba3209628b23ddafe48d166ca759f9493c77f5e",
+  "executado_em_utc": "2026-11-30T01:40:51+00:00",
+  "commit": "afe61905a172f3f4189bec403c77d109384922a4",
+  "arvore_suja": false,
+  "comando": "python scripts/quality-gate.py --json",
+  "ambiente": "Windows 11 · Python 3.12.10",
+  "passaram": 140,
+  "checks": 140,
+  "exit_code": 0,
+  "duracao_s": null,
+  "log_origem": "log derivado da saida --json da MESMA execucao"
+}
