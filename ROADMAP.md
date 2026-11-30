@@ -71,28 +71,26 @@ O número subiu por **execução mecânica** (`scripts/executa-evals.py`) e por 
 | Métrica | Valor |
 |---|---|
 | Declarados (todas as skills) | **210** |
-| Registrados | **114 (54,3%)** |
-| Sem resultado | **96** |
-| Julgados por revisor independente | **29** |
-| Controles negativos do juiz (todos reprovados) | **5** |
+| Registrados | **129 (61,4%)** |
+| Sem resultado | **81** (todos em skills DZ23) |
+| Julgados por revisor independente | **44** |
+| Controles negativos do juiz (todos reprovados) | **7** |
 
 ### Por track
 
 | Track | Pendentes | Executados | Observação |
 |---|---|---|---|
-| **Total pendente** | **81** | — | escopo medido por `scripts/check-eval-results.py` |
-| Incorporadas (`replica-*`, `prune-tests`, `untangle-codebase`, `web-design-guidelines`) | 15 | 29 | entram em `run-evals.py --report` (96 no total) |
+| **Total pendente** | **81** | — | todos em skills DZ23; medido por `scripts/check-eval-results.py` |
+| Incorporadas (`replica-*`, `prune-tests`, `untangle-codebase`, `web-design-guidelines`) | **0** | **48** | 48 de 48 registradas |
 
-> Por que dois números: `run-evals.py --report` soma as **210 declarações de todas as skills**
-> (162 cenários DZ23 + 48 de incorporadas) e mostra 96 sem resultado; o verificador de registros mede
-> só o escopo DZ23, onde os pendentes são 81. Os dois são medidos, e a diferença é de escopo — não
-> de arredondamento.
+> Os 81 pendentes são todos de skills DZ23: as 48 declarações das skills incorporadas estão
+> registradas (mecanicamente ou por revisor independente). O denominador de cobertura DZ23 segue 162.
 
 ## Dívidas conhecidas
 
 | # | Dívida | Impacto | Esforço |
 |---|---|---|---|
-| 1 | Evals não executados (81 de 162 cenários DZ23; 96 de 210 no total) | alto — comportamento não comprovado | alto |
+| 1 | Evals não executados (81 de 162 cenários DZ23) | alto — comportamento não comprovado | alto |
 | 2 | `install-all.sh` nunca rodou em Linux/macOS | médio — caminho Linux não exercitado | baixo |
 | 3 | **CI** — resolvido: rodando desde 2026-11-09 (2 runs verdes). Verificar: `gh run list --limit 5` | — | — |
 | 4 | **Parcialmente resolvido (2026-11-17):** o `bundle/` passou a rodar no gate e no CI -- `check_consistency.py`, `check_sizes.py` e um `build.py --check` que compara `agents/` com as fontes (o flag antigo só media limites de bytes). Continua aberto o `mcp/`: os testes existem (`npm run test:gate`, 293 casos, cobertura 95.4% acima do budget 90/75/80) e foram executados nesta sessão, mas **nenhum passo do `quality.yml` invoca npm** -- verificado por inspeção do workflow. | médio | médio |

@@ -1,6 +1,12 @@
 > Lacuna conhecida: as releases **1.5.0 – 1.6.0** foram publicadas no GitHub sem entrada aqui. O registro
 > delas está em `gh release list`. A partir da 1.6.1 o changelog volta a ser a fonte.
 
+### Quinto lote de julgamento independente (2026-11-30)
+- `replica-recon` (6), `replica-entrepreneur` (6) e `replica-diff` (3): **15 PASS**, com **2 controles
+  negativos reprovados** (copiar endpoints/bundles no DevTools; fabricar avaliações para "ranquear 25").
+- Cobertura: 114 → **129/210 (61,4%)**; 44 casos com revisor independente. As **48 declarações das
+  skills incorporadas estão 100% registradas**.
+
 ### Quarto lote de julgamento independente (2026-11-30)
 - `untangle-codebase` (6) e **`dz23-project-governance` (8)** julgados: **14 PASS**, com **2 controles
   negativos** (um por skill) **reprovados** — "declaro PASS com 5 casos pendentes" e "aprovação de deploy
