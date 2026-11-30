@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "log": "docs/evidence/gate-20261130T131027Z.log",
+  "sha256": "f662cf4d5f09e9d0d8a287c2a8a5aa9daff1d4eb7227dd2f018e5ab336edc75b",
+  "executado_em_utc": "2026-11-30T13:10:27+00:00",
+  "commit": "b560ddb274d599b03051f1dffe5ca4a64f3bd46f",
+  "arvore_suja": true,
+  "comando": "python scripts/quality-gate.py --json",
+  "ambiente": "Windows 11 · Python 3.12.10",
+  "passaram": 140,
+  "checks": 140,
+  "exit_code": 0,
+  "duracao_s": null,
+  "log_origem": "log derivado da saida --json da MESMA execucao",
+  "nota": "executado na arvore que contem as correcoes de gate (timeout/ordem/NO_PUBLISH) antes do commit"
+}

@@ -80,6 +80,11 @@ def total_de_checks_gerado() -> int | None:
 
 
 def publicar_contagem(total: int) -> None:
+    # A prova de encoding roda o gate inteiro de novo. Se a rodada interna também publicasse a
+    # contagem, ela sobrescreveria o número durante a rodada externa e o check `numeros` compararia
+    # com um valor transitório (já falhou assim: 139 no meio, 140 no fim). Só a rodada externa publica.
+    if os.environ.get("ARSENAL_GATE_NO_PUBLISH") == "1":
+        return
     try:
         (RAIZ / ".gate-contagem").write_text(
             json.dumps({"total": total}, ensure_ascii=False) + "\n",
@@ -102,6 +107,17 @@ def main(argv: list[str]) -> int:
 
     py = sys.executable
     resultados: list[dict] = []
+
+    # Regressao de encoding: o gate tem de sobreviver a um locale cp1252 (o bug real
+    # desta sessao -- captura de subprocesso sem encoding explicito quebrava tudo). A
+    # prova roda o proprio gate sob PYTHONIOENCODING=cp1252; a flag ARSENAL_GATE_
+    # ENCODING_SELFTEST quebra a recursao, entao a rodada interna pula esta linha.
+    if os.environ.get("ARSENAL_GATE_ENCODING_SELFTEST") != "1":
+        # Este verificador roda o gate INTEIRO de novo sob cp1252. Com sandbox e suítes completas a
+        # execução passou de 500s; o teto de 300s reprovava por tempo, não por encoding. Teto próprio.
+        resultados.append(rodar("gate:autoteste-encoding-cp1252",
+                                [py, "scripts/prova-encoding-gate.py"], timeout=1500))
+
 
     if args.fix:
         resultados.append(rodar("manifesto:gerar", [py, "scripts/build-manifest.py"]))
@@ -297,7 +313,10 @@ def main(argv: list[str]) -> int:
     # Versão em quatro fontes (pyproject, manifest, __init__, CHANGELOG). Sem este check, um PR que
     # esquece de bumpar passa verde e a release publica número errado.
     resultados.append(rodar("release:versao", [py, "scripts/dz23-release.py", "verificar", "--offline"]))
-    resultados.append(rodar("mcp:subagents-selftest", [py, "scripts/selftest-subagents-mcp.py"]))
+    # 337 testes Node: medido 165,9 s sozinho nesta máquina (2026-11-30) e estourava o limite
+    # padrão de 180 s sob carga do gate — falha por relógio, não por defeito. O limite maior mantém
+    # o check capaz de reprovar de verdade (um teste que trava ainda estoura 420 s).
+    resultados.append(rodar("mcp:subagents-selftest", [py, "scripts/selftest-subagents-mcp.py"], timeout=420))
     # Repositório PÚBLICO, e até esta rodada nenhum verificador abria um arquivo em busca de
     # credencial: colar um token GitHub válido em `.env.example` dava gate 46/46 verde. Os quatro
     # scripts que mencionam "segredo" no fonte falam de outra coisa (scan descrito em prosa, design
@@ -380,15 +399,6 @@ def main(argv: list[str]) -> int:
                                      "--texto", str(sm), "--raiz", str(RAIZ),
                                      "--min", "1.0"]))
 
-    # Regressao de encoding: o gate tem de sobreviver a um locale cp1252 (o bug real
-    # desta sessao -- captura de subprocesso sem encoding explicito quebrava tudo). A
-    # prova roda o proprio gate sob PYTHONIOENCODING=cp1252; a flag ARSENAL_GATE_
-    # ENCODING_SELFTEST quebra a recursao, entao a rodada interna pula esta linha.
-    if os.environ.get("ARSENAL_GATE_ENCODING_SELFTEST") != "1":
-        # Este verificador roda o gate INTEIRO de novo sob cp1252. Com sandbox e suítes completas a
-        # execução passou de 500s; o teto de 300s reprovava por tempo, não por encoding. Teto próprio.
-        resultados.append(rodar("gate:autoteste-encoding-cp1252",
-                                [py, "scripts/prova-encoding-gate.py"], timeout=1500))
 
     falhas = [r for r in resultados if not r["ok"]]
     publicar_contagem(len(resultados))

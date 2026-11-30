@@ -56,6 +56,7 @@ def main() -> int:
     env = dict(os.environ)
     env["PYTHONIOENCODING"] = "cp1252"  # o locale hostil que quebrava o gate
     env[FLAG] = "1"                     # a rodada interna pula esta prova
+    env["ARSENAL_GATE_NO_PUBLISH"] = "1"  # a rodada interna não publica contagem
 
     try:
         p = subprocess.run(
