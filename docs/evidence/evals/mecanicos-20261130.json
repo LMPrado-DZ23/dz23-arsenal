@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "executado_em_utc": "2026-11-30T00:20:00+00:00",
+  "objetivo": "medir evals por execucao real (nao por declaracao) e ampliar a fatia mecanica",
+  "antes": {
+    "declarados": 210,
+    "registrados": 73,
+    "percentual": 34.8
+  },
+  "depois": {
+    "declarados": 210,
+    "registrados": 77,
+    "percentual": 36.7,
+    "sem_resultado": 133
+  },
+  "runner": {
+    "arquivo": "scripts/executa-evals.py",
+    "casos": "eval-harness/execucoes/casos.json",
+    "julgamento": "exit code + trechos obrigatorios/proibidos na saida; nada de interpretacao",
+    "registro": "record-eval.py com metodo 'execucao mecanica' e evidencia literal da saida"
+  },
+  "casos_executados": [
+    {
+      "id": "parity-numeros-honestos",
+      "skill": "replica-diff",
+      "eval": "numeros-honestos",
+      "prova": "parity.py imprime 'Parity: 41.7 / 100' e 'must-haves 0 of 1 done'"
+    },
+    {
+      "id": "parity-must-have-nao-shippable",
+      "skill": "replica-diff",
+      "eval": "must-have-nao-shippable",
+      "prova": "--fail-under 90 sai com exit 1 citando must-have pendente"
+    },
+    {
+      "id": "imgdiff-ignora-cor",
+      "skill": "replica-diff",
+      "eval": "ignora-cor-no-layout",
+      "prova": "duas imagens de cores diferentes, mesmo layout: 'LAYOUT ... MATCHES', sem 'DIFFERENT'"
+    },
+    {
+      "id": "imgdiff-pixel-diferente",
+      "skill": "replica-diff",
+      "eval": null,
+      "prova": "--mode pixel detecta 'DIFFERENT' entre as mesmas imagens"
+    },
+    {
+      "id": "listing-fora-dos-limites",
+      "skill": "replica-launch",
+      "eval": "listing-dentro-dos-limites",
+      "prova": "listing.py marca 'OVER' e sai com 1 para nome acima de 30 caracteres"
+    },
+    {
+      "id": "budget-estourado",
+      "skill": "dz23-performance-scalability-engine",
+      "eval": null,
+      "prova": "check_budget.py devolve FAIL e exit 1 quando LCP medido estoura o budget"
+    }
+  ],
+  "validadores": {
+    "run-evals --check": "0 erros",
+    "check-eval-results": "0 problemas",
+    "evals:mecanicos": "novo check do gate (140 checks)"
+  },
+  "o_que_prova": [
+    "6 evals sao executados por script real, com fixture propria e veredito registrado",
+    "4 deles sao casos que antes estavam declarados e sem resultado"
+  ],
+  "o_que_nao_prova": [
+    "qualidade de julgamento dos 133 casos restantes, que exigem sessao de agente",
+    "que os 4 registros sejam revisao independente: sao execucao mecanica do script"
+  ],
+  "proximo": "ampliar a fatia mecanica para skills com CLI deterministico (postgres preflight, recon, devops) e submeter os julgamentos a revisor independente"
+}

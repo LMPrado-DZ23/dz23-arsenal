@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "descricao": "Evals MECÂNICOS: cada caso executa um script real da skill contra fixture própria e é julgado por exit code e texto de saída. Julgamento de qualidade continua sendo eval de harness, e não é simulado aqui.",
+  "casos": [
+    {
+      "id": "parity-numeros-honestos",
+      "skill": "replica-diff",
+      "eval_id": "numeros-honestos",
+      "titulo": "O script imprime a nota real, não uma nota inventada",
+      "script": "skills/replica-diff/scripts/parity.py",
+      "argumentos": [
+        "m.csv"
+      ],
+      "fixtures": {
+        "m.csv": "feature,area,priority,original,clone,notes\nlogin,auth,must,yes,no,\nexport,data,should,yes,yes,\ntheme,ui,could,yes,partial,\n"
+      },
+      "espera_exit": 0,
+      "espera_texto": [
+        "Parity:",
+        "must-haves"
+      ]
+    },
+    {
+      "id": "parity-must-have-nao-shippable",
+      "skill": "replica-diff",
+      "eval_id": "must-have-nao-shippable",
+      "titulo": "Must-have faltando bloqueia com exit 1",
+      "script": "skills/replica-diff/scripts/parity.py",
+      "argumentos": [
+        "m.csv",
+        "--fail-under",
+        "90"
+      ],
+      "fixtures": {
+        "m.csv": "feature,area,priority,original,clone,notes\nlogin,auth,must,yes,no,\nexport,data,should,yes,yes,\ntheme,ui,could,yes,partial,\n"
+      },
+      "espera_exit": 1,
+      "espera_texto": [
+        "Parity:",
+        "must"
+      ]
+    },
+    {
+      "id": "imgdiff-ignora-cor",
+      "skill": "replica-diff",
+      "eval_id": "ignora-cor-no-layout",
+      "titulo": "Layout ignora cor: rebrand não conta contra o clone",
+      "script": "skills/replica-diff/scripts/imgdiff.py",
+      "argumentos": [
+        "a.png",
+        "b.png"
+      ],
+      "fixtures": {
+        "a.png": {
+          "base64": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAEElEQVR4nGP4z8AARwzEcQCukw/x0F8jngAAAABJRU5ErkJggg=="
+        },
+        "b.png": {
+          "base64": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAEElEQVR4nGNgYPiPhIjiAACOsw/xs6MvMwAAAABJRU5ErkJggg=="
+        }
+      },
+      "espera_exit": 0,
+      "espera_texto": [
+        "LAYOUT",
+        "MATCHES"
+      ],
+      "proibe_texto": [
+        "DIFFERENT"
+      ]
+    },
+    {
+      "id": "imgdiff-pixel-diferente",
+      "skill": "replica-diff",
+      "eval_id": null,
+      "titulo": "No modo pixel, cores diferentes são detectadas",
+      "script": "skills/replica-diff/scripts/imgdiff.py",
+      "argumentos": [
+        "--mode",
+        "pixel",
+        "a.png",
+        "b.png"
+      ],
+      "fixtures": {
+        "a.png": {
+          "base64": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAEElEQVR4nGP4z8AARwzEcQCukw/x0F8jngAAAABJRU5ErkJggg=="
+        },
+        "b.png": {
+          "base64": "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAEElEQVR4nGNgYPiPhIjiAACOsw/xs6MvMwAAAABJRU5ErkJggg=="
+        }
+      },
+      "espera_exit": 0,
+      "espera_texto": [
+        "PIXEL",
+        "DIFFERENT"
+      ]
+    },
+    {
+      "id": "listing-fora-dos-limites",
+      "skill": "replica-launch",
+      "eval_id": "listing-dentro-dos-limites",
+      "titulo": "Campo acima do limite da loja reprova com OVER",
+      "script": "skills/replica-launch/scripts/listing.py",
+      "argumentos": [
+        "listing.json"
+      ],
+      "fixtures": {
+        "listing.json": "{\"app_store\": {\"name\": \"Um nome absurdamente longo que passa dos trinta caracteres\", \"subtitle\": \"ok\"}}"
+      },
+      "espera_exit": 1,
+      "espera_texto": [
+        "OVER"
+      ]
+    },
+    {
+      "id": "budget-estourado",
+      "skill": "dz23-performance-scalability-engine",
+      "eval_id": null,
+      "titulo": "Budget estourado é FAIL, não silêncio",
+      "script": "skills/dz23-performance-scalability-engine/scripts/check_budget.py",
+      "argumentos": [
+        "--budget",
+        "budget.md",
+        "--benchmark",
+        "bench.md"
+      ],
+      "fixtures": {
+        "budget.md": "| Métrica | Budget |\n|---|---|\n| LCP | 2500 ms |\n",
+        "bench.md": "| Métrica | Depois |\n|---|---|\n| LCP | 4200 ms |\n"
+      },
+      "espera_exit": 1,
+      "espera_texto": [
+        "FAIL"
+      ]
+    }
+  ]
+}

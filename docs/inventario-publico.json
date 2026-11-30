@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "medido_em_utc": "2026-11-29T23:31:58+00:00",
-  "commit": "00f37fc8deffe22e29592e1230149452e4533137",
+  "medido_em_utc": "2026-11-30T00:17:23+00:00",
+  "commit": "b8d9cd67482852c578a892cfd6d8decd2ae8edcf",
   "skills": {
     "total": 20,
     "proprias": [
@@ -194,7 +194,7 @@
       "web-design-guidelines": 6
     },
     "relatorio_exit": 1,
-    "relatorio_trecho": "6           0     0        0     0        0\nreplica-recon                                       6           0     0        0     0        0\nuntangle-codebase                                   6           0     0        0     0        0\nweb-design-guidelines                               6           0     0        0     0        0\n\nTOTAL: 210 declarados · 73 registrados (34.8%) · 137 sem resultado\n"
+    "relatorio_trecho": "6           1     1        0     0        0\nreplica-recon                                       6           0     0        0     0        0\nuntangle-codebase                                   6           0     0        0     0        0\nweb-design-guidelines                               6           0     0        0     0        0\n\nTOTAL: 210 declarados · 77 registrados (36.7%) · 133 sem resultado\n"
   },
   "fontes": {
     "fontes_externas_total": 28,
@@ -204,11 +204,11 @@
   "nucleo": {
     "versao_pacote": "4.4.1",
     "arquivos_de_teste": 51,
-    "gate_checks": 139,
+    "gate_checks": 140,
     "bundle_agentes": 88
   },
   "prompts": 10,
-  "scripts": 131,
+  "scripts": 132,
   "mcps": [
     "dz23-subagents-universal-mcp",
     "pentagi-mcp"

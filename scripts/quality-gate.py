@@ -312,6 +312,9 @@ def main(argv: list[str]) -> int:
                             [py, str(_bundleraiz / "check_sizes.py")], cwd=_bundleraiz))
     resultados.append(rodar("bundle:agents-sincronizados",
                             [py, str(_bundleraiz / "build.py"), "--check"], cwd=_bundleraiz))
+    # Evals MECÂNICOS: executam script real da skill contra fixture e julgam por exit/texto.
+    # Sem este check o runner envelhece e o número publicado volta a ser só declarado.
+    resultados.append(rodar("evals:mecanicos", [py, "scripts/executa-evals.py", "--nao-registrar"]))
     resultados.append(rodar("evals:coerencia", [py, "scripts/run-evals.py", "--check"]))
     # MCP PentAGI: serviço self-hosted que normalmente está fora. O selftest agora cobra
     # degradação acionável nesse caso, então roda em qualquer máquina -- antes exigia serviço

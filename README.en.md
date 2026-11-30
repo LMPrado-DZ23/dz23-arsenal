@@ -2,7 +2,7 @@
 
 **20 skills (12 own + 8 bundled), 2 MCP servers and 1 bundle with 88 agents** for AI coding agents. Every capability ships with a verifier, evidence and declared limits — not a promise.
 
-`139 checks` in the quality gate · `28` catalogued sources · `10` prompts · `210` declared eval cases
+`140 checks` in the quality gate · `28` catalogued sources · `10` prompts · `210` declared eval cases
 
 ## What this is
 
