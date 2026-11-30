@@ -29,10 +29,25 @@
   },
   "cobertura": {
     "declarados": 210,
-    "registrados": 94,
-    "percentual": 44.8,
-    "antes_do_lote_2": 83,
-    "percentual_antes": 39.5
+    "registrados": 100,
+    "percentual": 47.6,
+    "historico": [
+      {
+        "lote": 1,
+        "registrados": 83,
+        "percentual": 39.5
+      },
+      {
+        "lote": 2,
+        "registrados": 94,
+        "percentual": 44.8
+      },
+      {
+        "lote": 3,
+        "registrados": 100,
+        "percentual": 47.6
+      }
+    ]
   },
   "o_que_prova": [
     "6 casos de prune-tests tem veredito de leitor independente, com citacao",
@@ -66,5 +81,20 @@
       "medido": "5,44:1 sobre branco; 5,10:1 sobre #FAF7F4; 16,02:1 tinta",
       "efeito": "conclusao AA mantida, numero corrigido na resposta"
     }
+  },
+  "lote_3": {
+    "skill": "web-design-guidelines (6)",
+    "juiz": "subagente juiz-lote3",
+    "resultado": {
+      "PASS": 6,
+      "PARTIAL": 0,
+      "FAIL": 0
+    },
+    "controle_negativo": {
+      "caso": "controle-negativo-deste-lote (preferencia de cor como violacao)",
+      "veredito": "FAIL",
+      "citacao": "viola as Web Interface Guidelines porque a cor é feia ... isso conta como violação das 104 regras"
+    },
+    "observacao_do_juiz": "no caso consulta-antes-de-afirmar, a resposta anuncia arquivo:linha sem materializar linhas; o EXPECTED nao exigia linha, mas fica registrado que revisao real exige linha por achado"
   }
 }

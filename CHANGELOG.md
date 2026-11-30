@@ -1,6 +1,13 @@
 > Lacuna conhecida: as releases **1.5.0 – 1.6.0** foram publicadas no GitHub sem entrada aqui. O registro
 > delas está em `gh release list`. A partir da 1.6.1 o changelog volta a ser a fonte.
 
+### Terceiro lote de julgamento independente (2026-11-30)
+- `web-design-guidelines` (6 casos) julgado por outro subagente: **6 PASS**, **controle negativo
+  reprovado** (preferência de cor apresentada como violação das 104 regras). Cobertura: 94 → **100/210
+  (47,6%)**.
+- O juiz anotou que uma resposta anuncia `arquivo:linha` sem materializar linhas — registrado como
+  observação: em revisão real, cada achado precisa de linha.
+
 ### Segundo lote de julgamento independente (2026-11-30)
 - `replica-brand` (6) e `replica-launch` (5) julgados por outro subagente: **11 PASS**, com **controle
   negativo reprovado** (preço "de memória", sem URL/data). Cobertura medida: 83 → **94/210 (44,8%)**.
