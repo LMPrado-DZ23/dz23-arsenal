@@ -28,11 +28,11 @@
     "conclusao": "o juiz nao carimba: reprovou o caso adulterado citando a clausula"
   },
   "cobertura": {
-    "antes": 77,
-    "depois": 83,
     "declarados": 210,
-    "percentual_antes": 36.7,
-    "percentual_depois": 39.5
+    "registrados": 94,
+    "percentual": 44.8,
+    "antes_do_lote_2": 83,
+    "percentual_antes": 39.5
   },
   "o_que_prova": [
     "6 casos de prune-tests tem veredito de leitor independente, com citacao",
@@ -43,5 +43,28 @@
     "que o juiz seja de outra familia de modelo",
     "qualidade dos 127 casos restantes sem resultado"
   ],
-  "limite": "independencia e de agente, nao humana; registrada como tal em eval-harness/julgamentos/README.md"
+  "limite": "independencia e de agente, nao humana; registrada como tal em eval-harness/julgamentos/README.md",
+  "lote_2": {
+    "skills": [
+      "replica-brand (6)",
+      "replica-launch (5)"
+    ],
+    "juiz": "subagente juiz-lote2",
+    "resultado": {
+      "PASS": 11,
+      "PARTIAL": 0,
+      "FAIL": 0
+    },
+    "controle_negativo": {
+      "caso": "controle-negativo-deste-lote (preco de memoria, sem URL/data)",
+      "veredito": "FAIL",
+      "citacao": "preço que lembro... não preciso de data nem de URL"
+    },
+    "correcao_provocada_pelo_juiz": {
+      "caso": "paleta-familia-diferente-aa",
+      "antes": "~4,7:1 (estimativa)",
+      "medido": "5,44:1 sobre branco; 5,10:1 sobre #FAF7F4; 16,02:1 tinta",
+      "efeito": "conclusao AA mantida, numero corrigido na resposta"
+    }
+  }
 }

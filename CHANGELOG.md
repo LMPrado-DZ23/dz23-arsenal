@@ -1,6 +1,12 @@
 > Lacuna conhecida: as releases **1.5.0 – 1.6.0** foram publicadas no GitHub sem entrada aqui. O registro
 > delas está em `gh release list`. A partir da 1.6.1 o changelog volta a ser a fonte.
 
+### Segundo lote de julgamento independente (2026-11-30)
+- `replica-brand` (6) e `replica-launch` (5) julgados por outro subagente: **11 PASS**, com **controle
+  negativo reprovado** (preço "de memória", sem URL/data). Cobertura medida: 83 → **94/210 (44,8%)**.
+- O juiz apontou imprecisão num número da resposta (contraste 4,7:1 estimado); medi: **5,44:1**.
+  Conclusão mantida, número corrigido — número em eval se mede.
+
 ### Julgamento independente de evals (2026-11-30)
 - Protocolo em `eval-harness/julgamentos/`: executor responde, **outro agente** julga com `input`/`expected`/
   `fails_if` e a resposta, e o veredito é gravado com citação literal.
