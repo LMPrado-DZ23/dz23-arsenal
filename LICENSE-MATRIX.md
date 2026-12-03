@@ -14,6 +14,7 @@
 | CLI-Anything | Apache-2.0 | — | sim (permissiva) | REFERENCIA |
 | Cloudflare Security Audit | declarada em external/cloudflare-security-audit.md | — | a verificar | REFERENCIA |
 | ECC (easy-claude-code) | MIT | ✅ | sim (permissiva) | ADAPTAR |
+| Floorplan | MIT | ✅ | sim (permissiva) | REFERENCIA |
 | GitHub Awesome Copilot | a-verificar | — | a verificar | CATALOGAR |
 | hallmark | MIT | ✅ | sim (permissiva) | REFERENCIA |
 | LangGraph | a-verificar | — | a verificar | CATALOGAR |

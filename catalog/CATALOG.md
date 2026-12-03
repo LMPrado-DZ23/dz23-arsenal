@@ -2,7 +2,7 @@
 
 > **Gerado** por `scripts/gera-catalog.py` a partir de `catalog/catalog.json`. Não edite à mão — o gate (`catalogo:indice`) reprova divergência.
 
-42 fontes · 14 com licença **verificada** (LICENSE lido, sha256 registrado) · as demais **a-verificar** (catalogadas por URL, nada copiado).
+43 fontes · 15 com licença **verificada** (LICENSE lido, sha256 registrado) · as demais **a-verificar** (catalogadas por URL, nada copiado).
 
 Decisões: INCORPORAR · ADAPTAR · INTEGRAR_POR_ADAPTADOR · CATALOGAR · REFERENCIA · REJEITAR.
 
@@ -50,6 +50,7 @@ Decisões: INCORPORAR · ADAPTAR · INTEGRAR_POR_ADAPTADOR · CATALOGAR · REFER
 | [OmniBridge MCP](https://github.com/ayoubmep/omnibridge-mcp) | MIT | — | INTEGRAR_POR_ADAPTADOR | Ponte MCP para apps CAD/BIM/3D instalados (scripts rodam dentro do app) | App CAD instalado no Windows; Python/uv para o pacote | medio — executa scripts no app do usuario; exige allowlist e confirmacao | nenhum: sem app CAD nao ha o que automatizar; declarar BLOCKED |
 | [App Store Compliance](https://github.com/mjmirza/app-store-compliance) | LicenseRef-OpenRoots-ORA-2.3 | — | REFERENCIA | Auditoria pre-submissao contra App Store Review Guidelines e Google Play Policies | bash/PowerShell e Python; instalador proprio do projeto | alto — source-available (ORA 2.3): royalty acima de US$ 20 mi/ano e vedacao de treino de IA | checklist proprio de publicacao mobile; nao copia conteudo do pacote |
 | [CLI-Anything](https://github.com/HKUDS/CLI-Anything) | Apache-2.0 | — | REFERENCIA | ~80 CLIs agent-native para softwares sem API (Blender, GIMP, FreeCAD, OBS, QGIS, LibreOffice...) | click/prompt-toolkit por harness; alguns exigem o app alvo instalado | medio — instalar muitos harnesses vira peso; cada um tem dependencias proprias | skills dz23 cobrem o essencial via MCP; adotar harness sob demanda |
+| [Floorplan](https://github.com/haydenschmitty/floorplan) | MIT | ✅ | REFERENCIA | mapa navegavel do codebase: subsistemas, arquivos e rotas HTTP com nome e descricao, ligados por imports e chamadas HTTP, com health check, tour e highlights de trabalho recente | Node 18+ para os scripts; git para o scan; opcional claude ou codex para a barra de perguntas do mapa | baixo — sem hooks, sem MCP, sem dependencias npm e sem eval; servidor so em 127.0.0.1 com token; escreve apenas floorplan/ dentro do repo (e CLAUDE.local.md opt-in) | dz23-codebase-cartographer (mapa em texto, arquivo:linha) + dz23-spec-to-system-engine (arquitetura) |
 
 ## Notas
 

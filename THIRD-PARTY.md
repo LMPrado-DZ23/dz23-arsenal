@@ -8,6 +8,7 @@
 | astryx | https://github.com/facebook/astryx | MIT | sim | REFERENCIA | external/astryx.md |
 | Caldo Skills | https://github.com/caldoai/skills | MIT | sim | INCORPORAR | external/caldoai-skills.md |
 | ECC (easy-claude-code) | https://github.com/badlogic/claude-commands | MIT | sim | ADAPTAR | — |
+| Floorplan | https://github.com/haydenschmitty/floorplan | MIT | sim | REFERENCIA | external/floorplan.md |
 | hallmark | https://github.com/Nutlope/hallmark | MIT | sim | REFERENCIA | external/hallmark.md |
 | modern-web-guidance-src | https://github.com/GoogleChrome/modern-web-guidance-src | Apache-2.0 | sim | ADAPTAR | external/modern-web-guidance.md |
 | open-code-review | https://github.com/alibaba/open-code-review | Apache-2.0 | sim | ADAPTAR | — |
