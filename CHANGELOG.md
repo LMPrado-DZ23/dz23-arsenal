@@ -1,6 +1,24 @@
 > Lacuna conhecida: as releases **1.5.0 – 1.6.0** foram publicadas no GitHub sem entrada aqui. O registro
 > delas está em `gh release list`. A partir da 1.6.1 o changelog volta a ser a fonte.
 
+### Floorplan registrado como fonte externa (2026-12-03)
+- **`external/floorplan.md`** — [`haydenschmitty/floorplan`](https://github.com/haydenschmitty/floorplan)
+  (MIT): desenha um **mapa navegável do codebase** em `floorplan/index.html` — subsistemas, arquivos e
+  rotas HTTP com nome e descrição em linguagem simples, ligados pelos **imports reais** e pelas
+  **chamadas HTTP que casam com rotas** do outro repo. Tem health check, telas, tour, highlights de
+  trabalho recente, barra de perguntas (`claude -p` read-only ou `codex exec --sandbox read-only`) e o
+  modo **blueprint**, que planeja o mesmo mapa a partir de um PRD quando ainda não há código.
+  Entra como **ficha + link**, como as demais: nenhum arquivo do pacote é versionado aqui.
+- Entrada `Floorplan` em `catalog/catalog.json` com licença MIT verificada na API do GitHub e
+  `sha256_zip` do artefato lido (`b73e1aad2e20eac0`, zip do `main` em 2026-12-03). O catálogo passa de
+  **42 para 43 fontes**.
+- Instalado por **plugin oficial** no Claude Code (`floorplan@floorplan` 0.11.0) e no Codex, e por skill
+  copiada no DSH, Qwen Code, Antigravity e Cursor.
+- **Verificado:** `node --test tests/supply-chain.test.mjs` no clone do plugin, **9/9 pass** (sem hooks,
+  sem MCP, sem dependências npm, sem `eval`); SHA-256 do `SKILL.md` idêntico nas 6 cópias instaladas
+  (`772f06b0…c2b144`); smoke test `status.mjs` em repo real, exit 0.
+- **NOT_TESTED:** qualidade do mapa produzido — nenhum floorplan foi desenhado nesta máquina ainda.
+
 ### Prova E2E com backend real e isolamento entre tenants (2026-11-30)
 - **`scripts/prova-e2e-backend.py`** sobe `docs/evidence/e2e/fixture-app-full/app.py` (token + autorização
   por tenant) e roda **9 passos** em Chromium: login pela UI, listagem filtrada, **404** para pedido de

@@ -558,6 +558,19 @@
       "fallback_local": "skills dz23 cobrem o essencial via MCP; adotar harness sob demanda",
       "doc": "external/cli-anything.md",
       "observacao_licenca": "Apache-2.0 lida no LICENSE do zip; sem hash de pacote, nao conta como verificada"
+    },
+    {
+      "nome": "Floorplan",
+      "url": "https://github.com/haydenschmitty/floorplan",
+      "licenca": "MIT",
+      "licenca_verificada": true,
+      "sha256_zip": "b73e1aad2e20eac0",
+      "funcao": "mapa navegavel do codebase: subsistemas, arquivos e rotas HTTP com nome e descricao, ligados por imports e chamadas HTTP, com health check, tour e highlights de trabalho recente",
+      "decisao": "REFERENCIA",
+      "dependencias": "Node 18+ para os scripts; git para o scan; opcional claude ou codex para a barra de perguntas do mapa",
+      "risco": "baixo — sem hooks, sem MCP, sem dependencias npm e sem eval; servidor so em 127.0.0.1 com token; escreve apenas floorplan/ dentro do repo (e CLAUDE.local.md opt-in)",
+      "fallback_local": "dz23-codebase-cartographer (mapa em texto, arquivo:linha) + dz23-spec-to-system-engine (arquitetura)",
+      "doc": "external/floorplan.md"
     }
   ]
 }

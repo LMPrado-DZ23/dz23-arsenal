@@ -1,9 +1,9 @@
 # Skills externas recomendadas
 
-**Vinte e um** projetos mantidos por outras organizações que **complementam** as skills DZ23. Nenhum deles
+**Vinte e dois** projetos mantidos por outras organizações que **complementam** as skills DZ23. Nenhum deles
 está redistribuído aqui — cada arquivo documenta o repositório oficial, o gap que preenche e os cuidados.
 
-Doze são **skills**, uma é **coleção de skills** (Caldo), seis são **plataformas** (PentAGI, Modern Web
+Treze são **skills**, uma é **coleção de skills** (Caldo), seis são **plataformas** (PentAGI, Modern Web
 Guidance, Astryx, phone-agent-harness, OpenBot, Paperclip) e uma é **ferramenta de instalação** (Skills CLI).
 Duas entraram em 2026-11-29 ao fechar a fila de PRs antigos: **App Store Compliance** (source-available,
 só ponteiro) e **OmniBridge** (ponte para CAD/BIM/3D).
@@ -33,6 +33,7 @@ só ponteiro) e **OmniBridge** (ponte para CAD/BIM/3D).
 | [App Store Compliance](app-store-compliance.md) | mjmirza | auditoria **pré-submissão** de App Store/Google Play (licença ORA: só referência) |
 | [OmniBridge](omnibridge.md) | ayoubmep | **CAD/BIM/3D por MCP**, com scripts que rodam dentro do app |
 | [Hallmark](hallmark.md) | Nutlope | **piso de design anti-AI-slop**: 48 regras, 51 temas e linter com gates |
+| [Floorplan](floorplan.md) | Hayden Smith | **mapa navegável do codebase**: rotas, imports e chamadas HTTP com nome e descrição |
 
 ## Como escolher
 
@@ -56,6 +57,7 @@ só ponteiro) e **OmniBridge** (ponte para CAD/BIM/3D).
 | equipe de agentes viva, com fila e browser compartilhado | OpenBot (licença noncommercial, ver o arquivo) |
 | time com metas, cargos e orçamento num painel | Paperclip (`http://127.0.0.1:3100`) |
 | impedir o visual "cara de IA" e provar por gate | Hallmark (`sloplint`, 51 temas, hook de lint) |
+| entender um repo inteiro de relance, com rotas e imports | Floorplan (`floorplan/index.html`, atualizável por `refresh`) |
 
 ## Regra de convivência
 
@@ -83,5 +85,6 @@ próprio repositório.
 | OpenBot | app desktop (Electron/Bun) + CLIs via ACP | app próprio; agentes ficam dentro dele |
 | Paperclip | servidor Node + UI React (`paperclipai run`) | painel web em `127.0.0.1:3100` |
 | Hallmark | skill + scripts Node (`install.mjs`) | skill em `~/.agents/skills` + `sloplint` e hook de lint |
+| Floorplan | plugin oficial (Claude/Codex) + skill copiada | skill `floorplan` + mapa em `floorplan/index.html` |
 
 Como registrar em cada harness: [`docs/harness-integration.md`](../docs/harness-integration.md).

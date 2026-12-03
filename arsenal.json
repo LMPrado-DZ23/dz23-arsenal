@@ -3,7 +3,7 @@
   "generated_by": "scripts/build-manifest.py",
   "counts": {
     "skills": 20,
-    "external": 21,
+    "external": 22,
     "prompts": 10,
     "mcp": 2,
     "bundle": 1
@@ -280,6 +280,11 @@
       "file": "external/cloudflare-security-audit.md",
       "autor": "Cloudflare",
       "repo": "https://github.com/cloudflare/security-audit-skill"
+    },
+    {
+      "file": "external/floorplan.md",
+      "autor": "Hayden Smith",
+      "repo": "https://github.com/haydenschmitty/floorplan"
     },
     {
       "file": "external/hallmark.md",

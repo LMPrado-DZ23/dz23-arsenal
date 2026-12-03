@@ -1,9 +1,9 @@
 # Índice do arsenal
 
-> Gerado por `scripts/build-manifest.py` em 2026-11-30. **Não editar à mão** — rode o script.
+> Gerado por `scripts/build-manifest.py` em 2026-12-03. **Não editar à mão** — rode o script.
 > A data acima é informativa e não entra na comparação do `--check`.
 
-**20 skills · 21 externas · 10 prompt(s) · 2 MCP · 1 bundle(s)**
+**20 skills · 22 externas · 10 prompt(s) · 2 MCP · 1 bundle(s)**
 
 ## Skills
 
@@ -48,6 +48,7 @@
 | [caldoai-skills](external/caldoai-skills.md) | caldoai | https://github.com/caldoai/skills |
 | [cli-anything](external/cli-anything.md) | HKUDS (University of Hong Kong Data Intelligence Lab) | https://github.com/HKUDS/CLI-Anything |
 | [cloudflare-security-audit](external/cloudflare-security-audit.md) | Cloudflare | https://github.com/cloudflare/security-audit-skill |
+| [floorplan](external/floorplan.md) | Hayden Smith | https://github.com/haydenschmitty/floorplan |
 | [hallmark](external/hallmark.md) | Nutlope (Hassan El Mghari) | https://github.com/Nutlope/hallmark |
 | [modern-web-guidance](external/modern-web-guidance.md) | — | — |
 | [omnibridge](external/omnibridge.md) | ayoubmep | https://github.com/ayoubmep/omnibridge-mcp |
